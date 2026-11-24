@@ -93,5 +93,6 @@ get("content/seo/index.json").then(list=>{
 get("assets/diagrams/index.json").then(l=>{$("diagramList").innerHTML=l.length?l.map(n=>`<p><a class="btn" href="assets/diagrams/${encodeURIComponent(n)}.html">${esc(n.replace(/-/g," "))}</a></p>`).join(""):"No diagrams yet.";}).catch(fail("diagramList"));
 get("deploy/coolify/paperclip.compose.yml",false).then(t=>{$("compose").textContent=t;}).catch(fail("compose"));
 </script>
-<script src="owner-login.js" defer></script>
+<script src="owner-login.js?v=3" defer></script>
+<script src="assets/irun-owner.js"></script>
 </body></html>
