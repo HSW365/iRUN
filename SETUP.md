@@ -94,7 +94,7 @@ With just these, **Actions > iRun autopilot > Run workflow** (mode `draft`) make
 2. Set up the OAuth consent screen (External) and add your Google account as a test user. Then create credentials: **OAuth client ID**, type **Desktop app**.
 3. Add the secrets `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET`.
 4. On your PC, set those two values as environment variables, then run `python engine/youtube_auth.py --account hoodstar365`. Approve in the browser. Save the printed token as `YOUTUBE_REFRESH_TOKEN`.
-5. **Important:** until Google audits the API project, YouTube locks every video uploaded through it to private. iRun logs when that happens. Request the audit in the Google Cloud console (YouTube API Services compliance audit) to post publicly. While the consent screen is in "Testing", the login also expires after 7 days; publish the consent screen to stop that.
+5. iRun requests the youtube.upload scope and asks YouTube for the selected privacy setting. The current YouTube videos.insert documentation does not impose a blanket private-only restriction on unverified projects; channel or project-specific restrictions can still apply. iRun logs the privacy status YouTube actually returns. Google OAuth apps left in Testing can have refresh-token lifetime restrictions, so publish the consent screen when the app is ready for ongoing use.
 
 Other accounts: add `"youtube"` to the account's `platforms` in `config/accounts.json` and run the login with `--account <id>` and the Supabase variables set.
 

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       platform:
-        description: "tiktok, instagram, youtube, both (tiktok+instagram) or all"
+        description: "tiktok, instagram, youtube, instagram,youtube, both (tiktok+instagram) or all"
         default: "both"
       account:
         description: "account id from config/accounts.json (blank = all enabled accounts)"

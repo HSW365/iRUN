@@ -369,7 +369,7 @@ def post_video(a):
     path = a.video if os.path.isabs(a.video) else os.path.join(ROOT, a.video)
     if not os.path.exists(path):
         return f"No video at {a.video}"
-    pfs = {"both": ["tiktok", "instagram"], "all": ["tiktok", "instagram", "youtube"]}.get(a.platform, [a.platform or "instagram"])
+    pfs = {"both": ["tiktok", "instagram"], "all": ["tiktok", "instagram", "youtube"], "instagram,youtube": ["instagram", "youtube"]}.get(a.platform, [a.platform or "instagram"])
     video_url = None
     if "instagram" in pfs:
         stamp = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
@@ -386,7 +386,7 @@ def post_video(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--platform", choices=["tiktok", "instagram", "youtube", "both", "all"])
+    ap.add_argument("--platform", choices=["tiktok", "instagram", "youtube", "instagram,youtube", "both", "all"])
     ap.add_argument("--account", help="only this account id")
     ap.add_argument("--product")
     ap.add_argument("--kind", choices=["auto", "promo", "faceless"], default="auto",
@@ -425,7 +425,7 @@ def main():
     elif a.platform == "all":
         wanted = ["tiktok", "instagram", "youtube"]
     elif a.platform:
-        wanted = [a.platform]
+        wanted = a.platform.split(",")
     elif a.idea or a.kind == "faceless":
         wanted = ["tiktok", "instagram", "youtube"]
     else:
