@@ -1,9 +1,9 @@
 """YouTube Shorts upload (YouTube Data API v3, resumable upload). A vertical video under 3 minutes is a Short.
 
-Needs a Google Cloud project with "YouTube Data API v3" enabled and an OAuth client (type: Desktop app).
+Needs a Google Cloud project with "YouTube Data API v3" enabled and an OAuth client.
 One-time login per channel: python engine/youtube_auth.py --account hoodstar365
-Note: until Google has audited the API project, videos uploaded through it are locked to private. Each upload
-costs 1,600 of the project's 10,000 daily quota units, so about 6 uploads a day per project.
+YouTube's current videos.insert documentation lists a 1-unit upload quota cost and does not state a blanket
+private-only restriction for unverified projects. The actual privacy setting returned by YouTube is logged.
 """
 import os
 
@@ -56,5 +56,5 @@ def publish(video_path, title, description, tags=(), account=accounts.YT_MAIN):
     body = up.json()
     got = body.get("status", {}).get("privacyStatus")
     if got and got != want:
-        print(f"[youtube] asked for {want} but YouTube set {got}. Unaudited API projects can only upload private videos.")
+        print(f"[youtube] asked for {want} but YouTube set {got}. Check the Google Cloud API project and channel restrictions.")
     return {"post_id": body["id"], "privacy": got, "url": f"https://www.youtube.com/shorts/{body['id']}"}
