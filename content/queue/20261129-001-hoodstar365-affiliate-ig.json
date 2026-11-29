@@ -1,0 +1,139 @@
+{
+  "kind": "trailer",
+  "account": "hoodstar365",
+  "product": "affiliate",
+  "platform": "instagram",
+  "shots_dir": "content/shots/affiliate-earn",
+  "accent": "#22F58A",
+  "title": "HSW365 AFFILIATE PARTNERS",
+  "open": {
+    "shot": "phone",
+    "impact": "GET PAID",
+    "cy": 0.6
+  },
+  "scenes": [
+    {
+      "shot": "creator",
+      "sub": "Your audience can become your opportunity.",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ]
+    },
+    {
+      "shot": "laptop",
+      "sub": "Share apps and SaaS people can actually use.",
+      "cy": 0.48,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "card": {
+        "title": "HSW365 AFFILIATE PROGRAM",
+        "tag": "FREE TO JOIN",
+        "rows": [
+          [
+            "Commission",
+            "20% per new subscriber"
+          ],
+          [
+            "How it works",
+            "Share your unique link"
+          ],
+          [
+            "Your next step",
+            "Join at HSW365.net"
+          ]
+        ]
+      },
+      "bg": "night",
+      "dur": 1.8
+    }
+  ],
+  "slams": [
+    {
+      "word": "SHARE",
+      "shot": "laptop",
+      "cy": 0.55,
+      "dur": 1.25
+    },
+    {
+      "word": "EARN",
+      "shot": "night",
+      "dur": 1.55,
+      "panel": {
+        "label": "HSW365 PARTNERS",
+        "title": "20% COMMISSION",
+        "working": "Your link is shared...",
+        "done": "New subscriber referred",
+        "steps": [
+          "Join free",
+          "Share link",
+          "Earn 20%"
+        ]
+      }
+    },
+    {
+      "word": "GROW",
+      "shot": "crew",
+      "cy": 0.45,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "dur": 1.35
+    }
+  ],
+  "callback": {
+    "shot": "phone",
+    "impact": "20%",
+    "cy": 0.6,
+    "dur": 1.2
+  },
+  "payoff": [
+    {
+      "shot": "crew",
+      "cy": 0.42,
+      "dur": 1.15,
+      "sub": "Build together. Earn together."
+    },
+    {
+      "shot": "hero",
+      "sub": "Your next move starts here.",
+      "cy": 0.38,
+      "zoom": [
+        1.04,
+        1.12
+      ],
+      "warm": true,
+      "dur": 1.8
+    }
+  ],
+  "end_dur": 4,
+  "end": {
+    "wordmark": [
+      "HSW365",
+      "AFFILIATES"
+    ],
+    "tagline": "Share the apps. Earn 20% per new subscriber.",
+    "cta": "JOIN FREE TODAY",
+    "lines": [
+      "20% COMMISSION PER NEW SUBSCRIBER",
+      "HSW365.NET/PAGES/AFFILIATES"
+    ],
+    "fine": "Qualifying referrals only. See affiliate program terms.",
+    "link": "https://hsw365.net/pages/affiliates?src=ig#/apply"
+  },
+  "caption": "Turn your network into opportunity. Join the HSW365 Affiliate Partner Program FREE and earn 20% commission on every qualifying new subscriber you refer to HSW365 apps and SaaS platforms. Share your link, help people discover useful tools, and earn when new subscribers join. Program terms apply. Join: https://hsw365.net/pages/affiliates",
+  "hashtags": [
+    "HSW365",
+    "AffiliateProgram",
+    "AffiliateMarketing",
+    "CreatorEconomy",
+    "SaaS",
+    "EarnOnline"
+  ]
+}
