@@ -3,14 +3,20 @@
   const ENDPOINT = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ai";
   window.IRUN_AI = async ({ system, messages, max = 3500, onText, signal }) => {
     let owner = "";
-    try { owner = localStorage.getItem("irun_owner") || ""; } catch {}
+    try { owner = localStorage.getItem("hsw_owner") || localStorage.getItem("irun_owner") || ""; } catch {}
     if (!owner) throw new Error("Sign in to iRun first. Your owner session is missing.");
-    const response = await fetch(ENDPOINT, {
-      method: "POST",
-      signal,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ owner, system, messages, max_tokens: max })
-    });
+    let response;
+    try {
+      response = await fetch(ENDPOINT, {
+        method: "POST",
+        signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ owner, system, messages, max_tokens: max })
+      });
+    } catch (error) {
+      if (error && error.name === "AbortError") throw error;
+      throw new Error("Could not reach the iRun AI server. Check your connection or the Supabase Edge Function deployment, then retry.");
+    }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       const status = data.provider_status || response.status;
