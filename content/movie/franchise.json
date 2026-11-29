@@ -1,0 +1,40 @@
+{
+  "brand": "HSW365FILMS",
+  "productionEngine": "engine/movie.py",
+  "outputFormat": "vertical 9:16 cinematic episodic films",
+  "currentProduction": {
+    "series": "hoodlum-soldier",
+    "episode": 1,
+    "status": "configured"
+  },
+  "series": [
+    {
+      "slug": "hoodlum-soldier",
+      "title": "Hoodlum Soldier",
+      "sourceBook": "Hoodlum Soldier",
+      "status": "ready",
+      "existingEpisodeCount": 25,
+      "castFile": "content/movie/hoodlum-soldier/cast.json",
+      "episodesFile": "content/movie/hoodlum-soldier/episodes.json"
+    },
+    {
+      "slug": "soldier-2-convict",
+      "title": "Soldier 2: Convict",
+      "sourceBook": "Soldier 2: Convict",
+      "status": "awaiting_source_text",
+      "note": "Create cast bible and episode shot lists from the author's source manuscript; do not invent plot details."
+    },
+    {
+      "slug": "ride-out",
+      "title": "Ride Out",
+      "sourceBook": "Ride Out",
+      "status": "awaiting_source_text",
+      "note": "Create cast bible and episode shot lists from the author's source manuscript; do not invent plot details."
+    }
+  ],
+  "workflow": "Configure config/moviego.txt with one series slug and episode number. The GitHub Actions movie workflow renders drafts to content/review and never auto-posts.",
+  "requiredSeriesFiles": [
+    "cast.json",
+    "episodes.json"
+  ]
+}
