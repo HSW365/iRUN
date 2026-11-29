@@ -135,5 +135,14 @@
     "CreatorEconomy",
     "SaaS",
     "EarnOnline"
+  ],
+  "attempts": [
+    {
+      "at": "2026-11-29T16:49:51.619985Z",
+      "platform": "instagram",
+      "status": "posted",
+      "error": null,
+      "external_id": "18117136790116665"
+    }
   ]
 }
