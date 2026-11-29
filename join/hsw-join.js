@@ -16,6 +16,17 @@
   const KEY = "sb_publishable_J5jD9bSIjoKEwyR5b5S4oQ_B4RQYo9T";
   const FN = SB + "/functions/v1/hsw-join";
   const CASHTAG = "$hsw365", ZELLE = "856-796-8081";
+  const PASSWORDLESS_EMAILS = ["emilymahan8792@gmail.com"];
+  const passwordless = (email) => PASSWORDLESS_EMAILS.includes(String(email || "").trim().toLowerCase());
+  function captureMagicLink() {
+    const h = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const access_token = h.get("access_token"), refresh_token = h.get("refresh_token");
+    if (!access_token || !refresh_token || h.get("type") !== "magiclink") return false;
+    sess = { access_token, refresh_token, expires_at: Date.now() + Number(h.get("expires_in") || 3600) * 1000 };
+    store.set(skey(), sess);
+    history.replaceState(null, "", location.pathname + location.search);
+    return true;
+  }
   let cfg = {}, plans = [], sess = null, state = { active: false }, plan = null, method = "cashapp", mode = "up", root = null;
   const listeners = [];
   const store = {
@@ -121,11 +132,15 @@
     if (!root) return;
     const $ = (s) => root.querySelector(s);
     const p = plans.find((x) => x.id === plan) || plans[0] || { name: "", price: 0 };
+    const emailOnly = passwordless($("#hjE").value);
     const signedIn = !!sess, upgrade = signedIn && !state.active;
     const nm = esc(cfg.name || "").replace(/(\d+|[A-Z]{2,}\b)$/, "<b>$1</b>");
     $("#hjT").innerHTML = mode === "in" && !signedIn ? "Welcome <b>back</b>" : upgrade ? "Unlock " + nm : "Join " + nm;
     $("#hjTl").textContent = mode === "in" && !signedIn ? "Sign in to pick up where you left off." : cfg.tagline || "";
     $("#hjPl").innerHTML = plans.map((x) => `<button data-p="${x.id}" class="${x.id === plan ? "on" : ""}">${esc(x.name)}<small>${money(x.price)}${x.per === "once" ? " once" : "/mo"}</small></button>`).join("");
+    $("#hjPl").style.display = emailOnly ? "none" : (mode === "in" && !signedIn ? "none" : "");
+    $("#hjP").parentElement.style.display = emailOnly ? "none" : "";
+    $("#hjPay").style.display = emailOnly || (mode === "in" && !signedIn) ? "none" : "";
     $("#hjPl").style.display = mode === "in" && !signedIn ? "none" : "";
     root.querySelectorAll("#hjM button").forEach((b) => b.classList.toggle("on", b.dataset.m === method));
     $("#hjPay").style.display = mode === "in" && !signedIn ? "none" : "";
@@ -134,7 +149,7 @@
     $("#hjR").placeholder = method === "cashapp" ? "$yourcashtag" : "First Last";
     const two = root.querySelector(".two"); two.style.display = signedIn ? "none" : "";
     $("#hjE").autocomplete = "email"; $("#hjP").autocomplete = mode === "in" ? "current-password" : "new-password";
-    $("#hjGo").textContent = mode === "in" && !signedIn ? "Sign in" : signedIn ? `I sent ${money(p.price)} · unlock ${p.name}` : `Create account & unlock ${p.name}`;
+    $("#hjGo").textContent = emailOnly ? "Email me a sign-in link" : mode === "in" && !signedIn ? "Sign in" : signedIn ? `I sent ${money(p.price)} · unlock ${p.name}` : `Create account & unlock ${p.name}`;
     $("#hjAl").innerHTML = signedIn ? "" : mode === "in" ? `New here? <a href="#">Create an account</a>` : `Already a member? <a href="#">Sign in</a>`;
   }
   function paintBadge() {
@@ -156,6 +171,22 @@
     const $ = (s) => root.querySelector(s), er = $("#hjEr"), btn = $("#hjGo");
     er.textContent = "";
     const email = $("#hjE").value.trim(), password = $("#hjP").value, ref = $("#hjR").value.trim();
+    if (passwordless(email) && !sess) {
+      if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return (er.textContent = "Enter a valid email.");
+      btn.disabled = true;
+      try {
+        const redirect = location.origin + location.pathname + location.search;
+        const response = await fetch(SB + "/auth/v1/otp?redirect_to=" + encodeURIComponent(redirect), {
+          method: "POST", headers: { "content-type": "application/json", apikey: KEY },
+          body: JSON.stringify({ email, create_user: true })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.msg || result.message || result.error_description || "Could not send the sign-in link.");
+        er.textContent = "Sign-in link sent. Open the email on this device to enter iRUN.";
+        return;
+      } catch (e) { er.textContent = e.message; return; }
+      finally { btn.disabled = false; }
+    }
     if (!sess) {
       if (!/^\S+@\S+\.\S+$/.test(email)) return (er.textContent = "Enter a valid email.");
       if (password.length < 8) return (er.textContent = "Password needs 8+ characters.");
@@ -189,6 +220,7 @@
   async function init(c) {
     cfg = c || {}; if (c.onChange) listeners.push(c.onChange);
     sess = store.get(skey());
+    captureMagicLink();
     const ready = () => new Promise((r) => (document.body ? r() : document.addEventListener("DOMContentLoaded", r)));
     await ready();
     build();
