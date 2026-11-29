@@ -105,6 +105,11 @@
   }
   window.HSW_OWNER_OPEN = open;
 
+  // Direct entry from the HSW365.net / iRun OWNER LOGIN link.
+  if (new URLSearchParams(window.location.search).get("owner") === "1") {
+    setTimeout(open, 120);
+  }
+
   // restore session
   var tok = ls.get(KEY);
   if (tok) call({ a: "verify", token: tok }).then(function (r) { if (r && r.ok) { setOwner(true); openOwnerDashboard(); } else ls.del(KEY); });
