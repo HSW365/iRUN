@@ -1,0 +1,61 @@
+name: iRun HSW365 affiliate promo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/queue/20261129-001-hoodstar365-affiliate-ig.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-hsw365-affiliate-promo
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install iRun media dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+      - name: Render affiliate flyer with iRun
+        run: |
+          python engine/affiliate_flyer.py out/affiliate-flyer
+          test -s out/affiliate-flyer/affiliate-20-feed.png
+          test -s out/affiliate-flyer/affiliate-20-story.png
+      - name: Render and publish Instagram Reel through iRun
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IRUN_MODE: live
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          python engine/run.py --platform instagram --account hoodstar365 --product affiliate --mode live
+      - name: Save iRun queue status
+        if: always()
+        run: |
+          git config user.name "iRun"
+          git config user.email "hsw365media@gmail.com"
+          git add content/queue content/posted content/failed || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "iRun: record HSW365 affiliate Reel result [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsw365-affiliate-promo-assets
+          path: out/
+          retention-days: 30
