@@ -1,15 +1,18 @@
-# iRUN LTX-2.5 Video Studio Integration
+# iRUN LTX-2.5 Video Studio
 
-This module provides a server-side adapter for LTX-2.5 generation. It does NOT copy Lightricks model weights or reproduce their model architecture. It connects iRUN to the official LTX API, with an optional self-hosted deployment later.
+Server-side integration scaffolding for LTX-2.5 and a one-minute cinematic workflow.
 
-## Features planned
-- Text-to-video and image-to-video
-- Fast / Pro model selection
-- 720p through 4K, portrait/landscape/square aspect ratios
-- Multi-shot prompt workflow and audio-video generation where supported
-- Job status polling and output handling
-- Subscriber credits, rate limits, and server-side key storage
+**Important:** Native LTX-2.5 clips are limited to short durations (up to 20 seconds for Fast at supported settings). A 60-second film is assembled from multiple generated shots/clips, stitched and audio-mixed server-side. This orchestrates the official model/API; it does not clone model weights.
 
-## Configuration
-Set LTX_API_KEY on the server only. Never expose it in frontend JavaScript.
-Configure your server route to call the official API: https://docs.ltx.io/
+## One-minute workflow
+- Set target duration to 60 seconds.
+- Plan six 10-second scenes (or smaller supported clips).
+- Apply a persistent character bible, wardrobe, setting, style, and continuity notes to each prompt.
+- Generate clips at 24 FPS and supported resolution/model settings.
+- Track jobs, retry failures, store clips, and assemble with FFmpeg.
+- Optional narration, soundtrack, subtitles and end-card layers.
+- Reserve subscriber credits before generation and release unused credits on failure/completion.
+
+Official docs: https://docs.ltx.io/models/ltx-2-5/ and https://docs.ltx.io/pricing/
+
+Keep LTX_API_KEY server-side, never in frontend code.
