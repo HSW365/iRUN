@@ -1,2 +1,2 @@
-series=hoodstarworld-journey
+series=hoodlum-soldier
 episodes=1
