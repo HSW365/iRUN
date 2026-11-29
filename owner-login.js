@@ -67,6 +67,13 @@
     setMode("login");
   }
   function close() { ov.classList.remove("open"); }
+  // After verified owner authentication, land on the full Studio dashboard.
+  function openOwnerDashboard() {
+    var path = window.location.pathname || "";
+    if (!/(^|\\/)app\\.html$/.test(path) && !window.IRUN_SUB) {
+      window.location.assign("app.html");
+    }
+  }
   $(".hswo-x").onclick = close;
   ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
@@ -78,7 +85,7 @@
     go.disabled = true; msg.textContent = "";
     call(mode === "setup" ? { a: "setup", code: code.value, pin: pin.value } : { a: "login", pin: pin.value }).then(function (r) {
       go.disabled = false;
-      if (r && r.ok && r.token) { setOwner(true, r.token); close(); }
+      if (r && r.ok && r.token) { setOwner(true, r.token); close(); openOwnerDashboard(); }
       else if (r && r.needSetup) { setMode("setup"); msg.textContent = r.error; }
       else { msg.textContent = (r && r.error) || "Try again."; pin.value = ""; }
     });
@@ -100,5 +107,5 @@
 
   // restore session
   var tok = ls.get(KEY);
-  if (tok) call({ a: "verify", token: tok }).then(function (r) { if (r && r.ok) setOwner(true); else ls.del(KEY); });
+  if (tok) call({ a: "verify", token: tok }).then(function (r) { if (r && r.ok) { setOwner(true); openOwnerDashboard(); } else ls.del(KEY); });
 })();
