@@ -997,9 +997,24 @@ async function subscriberMode() {
   status.textContent="Writing Instagram script for: "+topic;
   try{const s=await writeScript(p,"instagram",topic);showEditor(s);setStatus("wStatus","Voice command script ready.","ok");status.textContent="Script created. Rendering now...";
    $("btnRender").disabled=true;STOP=false;const res=await renderVideo(s,$("beatBed").checked,progress=>{$("rBar").style.width=(progress*100).toFixed(0)+"%";});
-   outCard({...s},res,$("makeOut"));$("rBar").style.width="100%";setStatus("rStatus","Rendered. Review it and use Share to publish.","ok");$("btnRender").disabled=false;
-   status.textContent="Done. Video rendered and ready to share to Instagram. iRun does not currently publish this voice-created clip directly without your review.";
-   say("Your Instagram video is ready. Review it and share to publish.");
+   outCard({...s},res,$("makeOut"));$("rBar").style.width="100%";setStatus("rStatus","Rendered. Publishing to your connected Instagram account...","ok");
+   const ig=JSON.parse(localStorage.getItem("irun_ig")||"null");
+   if(!ig||!ig.u||!ig.s) throw new Error("Connect Instagram first at instagram.html, then run your voice command again.");
+   if(!res.blob.type.includes("mp4")) throw new Error("This browser rendered WebM, which Instagram Reels cannot publish. Use Chrome with MP4 recording support, then try again.");
+   const api="https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ig-auth";
+   const call=async(a,body={})=>{const r=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({a,u:ig.u,s:ig.s,...body})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||"Instagram request failed ("+r.status+")");return j;};
+   const file=new File([res.blob],"irun-"+Date.now()+".mp4",{type:"video/mp4"});
+   const up=await call("upload_url",{type:"video/mp4"});
+   const fd=new FormData();fd.append("cacheControl","3600");fd.append("",file);
+   const ur=await fetch(up.upload,{method:"PUT",body:fd});if(!ur.ok)throw new Error("Instagram media upload failed ("+ur.status+").");
+   const created=await call("create",{kind:"REELS",url:up.url,caption:s.caption||""});
+   let ready=false;
+   for(let n=0;n<90;n++){const st=await call("status",{id:created.id});if(st.status==="FINISHED"){ready=true;break;}if(st.status==="ERROR"||st.status==="EXPIRED")throw new Error("Instagram could not process the Reel.");await new Promise(r=>setTimeout(r,n<3?2000:4000));}
+   if(!ready)throw new Error("Instagram is still processing the Reel. Run the command again in a minute.");
+   const posted=await call("publish",{id:created.id});
+   setStatus("rStatus","Published to Instagram"+(posted.permalink?" — "+posted.permalink:""),"ok");
+   status.textContent="Done. Your video is live on Instagram.";
+   say("Your video is now published to Instagram.");
   }catch(e){status.textContent="Couldn't finish: "+e.message; say("I couldn't finish that command.");}
  };
 })();
