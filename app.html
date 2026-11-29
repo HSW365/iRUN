@@ -60,6 +60,12 @@ canvas#stage{display:none}
 <body>
 <div class="wrap">
   <header><div class="logo">iRUN <b>STUDIO</b></div><span class="mono" id="hdrOwner">HSW365 Media</span><a class="btn cy" href="app.html" style="font-size:12px;padding:8px 12px">OWNER DASHBOARD</a></header>
+  <section class="card" id="voiceCommander" style="border:1px solid var(--cyan);margin-bottom:16px">
+    <h2>Voice Commander</h2><p class="note">Say: "Make an Instagram video about [topic]" or "Create a video promoting [app]." iRun will write and render it.</p>
+    <div class="btns"><button class="btn cy" id="voiceStart">🎙 Speak a command</button><button class="btn ghost" id="voiceStop" hidden>Stop listening</button></div>
+    <label>Command</label><input id="voiceText" placeholder="Voice command appears here; you can edit it">
+    <div class="btns"><button class="btn" id="voiceRun">Run command</button></div><div class="status" id="voiceStatus"></div>
+  </section>
   <nav>
     <button data-v="make" class="on">Make</button>
     <button data-v="faceless">Faceless</button>
@@ -964,6 +970,39 @@ async function subscriberMode() {
   }
 }
 
+/* ---------- voice command interface ---------- */
+(function setupVoiceCommander(){
+ const input=$("voiceText"), status=$("voiceStatus"), start=$("voiceStart"), stop=$("voiceStop"), run=$("voiceRun");
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let rec=null;
+ function say(t){ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.rate=1;window.speechSynthesis.speak(u);} }
+ start.onclick=()=>{ if(!Speech){status.textContent="Voice recognition isn't supported in this browser. Use Chrome or type the command.";return;}
+  rec=new Speech();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onstart=()=>{status.textContent="Listening...";start.disabled=true;stop.hidden=false;};
+  rec.onresult=e=>{input.value=e.results[0][0].transcript;status.textContent="Command captured.";};
+  rec.onerror=e=>{status.textContent="Voice input error: "+e.error;};
+  rec.onend=()=>{start.disabled=false;stop.hidden=true;};
+  rec.start(); };
+ stop.onclick=()=>{if(rec)rec.stop();};
+ run.onclick=async()=>{
+  const cmd=input.value.trim();if(!cmd){status.textContent="Speak or type a command first.";return;}
+  const match=cmd.match(/(?:about|promoting|promo(?:te)?|for)\\s+(.+)/i);
+  const topic=(match&&match[1]||cmd).replace(/\\b(and post|then post|post it)\\b.*$/i,"").trim();
+  const productId=$("product").value; let p=prod(productId);
+  if(!p){status.textContent="Products aren't loaded yet. Try again shortly.";return;}
+  $("platform").value="instagram";
+  $("angle").value=topic;
+  $("v-make").hidden=false;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==="make"));
+  document.querySelectorAll("section[id^='v-']").forEach(s=>s.hidden=s.id!=="v-make");
+  status.textContent="Writing Instagram script for: "+topic;
+  try{const s=await writeScript(p,"instagram",topic);showEditor(s);setStatus("wStatus","Voice command script ready.","ok");status.textContent="Script created. Rendering now...";
+   $("btnRender").disabled=true;STOP=false;const res=await renderVideo(s,$("beatBed").checked,progress=>{$("rBar").style.width=(progress*100).toFixed(0)+"%";});
+   outCard({...s},res,$("makeOut"));$("rBar").style.width="100%";setStatus("rStatus","Rendered. Review it and use Share to publish.","ok");$("btnRender").disabled=false;
+   status.textContent="Done. Video rendered and ready to share to Instagram. iRun does not currently publish this voice-created clip directly without your review.";
+   say("Your Instagram video is ready. Review it and share to publish.");
+  }catch(e){status.textContent="Couldn't finish: "+e.message; say("I couldn't finish that command.");}
+ };
+})();
 /* ---------- boot ---------- */
 loadSettings(); (window.IRUN_SUB ? subscriberMode() : loadProducts().then(pmFill)); loadStyles();
 if (!window.MediaRecorder || !cv.captureStream) setStatus("wStatus", "This browser can't record video. Use Safari (iPhone) or Chrome.", "err");
