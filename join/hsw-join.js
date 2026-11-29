@@ -124,6 +124,7 @@
     $("#hjM").onclick = (e) => { const b = e.target.closest("button"); if (b) { method = b.dataset.m; paint(); } };
     $("#hjPl").onclick = (e) => { const b = e.target.closest("button"); if (b) { plan = b.dataset.p; paint(); } };
     $("#hjAl").onclick = (e) => { if (e.target.tagName === "A") { e.preventDefault(); mode = mode === "up" ? "in" : "up"; paint(); } };
+    $("#hjE").addEventListener("input", paint);
     $("#hjGo").onclick = go;
     root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") go(); });
     const bd = document.createElement("button"); bd.className = "hjb"; bd.id = "hjBadge"; bd.onclick = () => open(); document.body.appendChild(bd);
@@ -172,7 +173,7 @@
     er.textContent = "";
     const email = $("#hjE").value.trim(), password = $("#hjP").value, ref = $("#hjR").value.trim();
     if (passwordless(email) && !sess) {
-      if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return (er.textContent = "Enter a valid email.");
+      if (!/^\S+@\S+\.\S+$/.test(email)) return (er.textContent = "Enter a valid email.");
       btn.disabled = true;
       try {
         const redirect = location.origin + location.pathname + location.search;
