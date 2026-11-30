@@ -235,10 +235,16 @@ let PRODUCTS = [];
 let current = null; // {product, platform, beats, emphasis, caption}
 
 /* ---------- nav ---------- */
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll("section[id^='v-']").forEach(x => x.hidden = x.id !== "v-" + b.dataset.v);
-  if (b.dataset.v === "leads") loadLeads();
+/* Resilient tab switching: isolate each tab, restore visibility, and never let a tab action crash the app. */
+function switchTab(name) {
+  const target = document.getElementById("v-" + name);
+  if (!target) return;
+  document.querySelectorAll("nav button[data-v]").forEach(x => x.classList.toggle("on", x.dataset.v === name));
+  document.querySelectorAll("section[id^='v-']").forEach(x => { x.hidden = x.id !== "v-" + name; });
+  if (name === "leads") Promise.resolve().then(() => loadLeads()).catch(e => setStatus("lStatus", e.message || "Couldn't load leads.", "err"));
+}
+document.querySelectorAll("nav button[data-v]").forEach(b => {
+  b.addEventListener("click", () => { try { switchTab(b.dataset.v); } catch (e) { console.error("iRUN tab error:", e); } });
 });
 
 /* ---------- settings ---------- */
