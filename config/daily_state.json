@@ -1,5 +1,5 @@
 {
-  "cursor": 1,
+  "cursor": 2,
   "used": {
     "calltwin": [
       "answers",
@@ -8,7 +8,8 @@
     ],
     "klipit": [
       "vod",
-      "formats"
+      "formats",
+      "captions"
     ],
     "queenee": [
       "built",
@@ -68,14 +69,14 @@
     ]
   },
   "voices": [
-    "en-US-ChristopherNeural",
     "en-US-EricNeural",
     "en-US-AriaNeural",
     "en-GB-SoniaNeural",
     "en-AU-WilliamMultilingualNeural",
     "en-US-JennyNeural",
     "en-US-EricNeural",
-    "en-US-ChristopherNeural"
+    "en-US-ChristopherNeural",
+    "en-IE-ConnorNeural"
   ],
   "log": [
     {
@@ -307,6 +308,13 @@
       "app": "calltwin",
       "cap": "alerts",
       "voice": "en-US-ChristopherNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-11-30T04:08Z",
+      "app": "klipit",
+      "cap": "captions",
+      "voice": "en-IE-ConnorNeural",
       "posted": true
     }
   ]
