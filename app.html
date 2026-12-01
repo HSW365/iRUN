@@ -76,6 +76,7 @@ canvas#stage{display:none}
     <a href="sales.html" id="salesLink">Sales Agent</a>
     <a href="team.html" id="teamLink">AI Team</a>
     <a href="workforce.html">Workforce</a>
+    <a href="toolkit.html">Toolkit</a>
     <a href="creator.html">Creator Hub</a>
   </nav>
 
@@ -206,7 +207,7 @@ canvas#stage{display:none}
       <label>Your handle</label><input id="sHandle" value="hsw365media">
       <label>Owner key (for Leads)</label><input id="sOwner" type="password" autocomplete="off">
       <div class="btns"><button class="btn" id="btnSave">Save</button></div>
-      <div class="status" id="sStatus"></div>
+      <div class="status" id="setMsg"></div>
     </div>
     <div class="card">
       <h2>Autopilot</h2>
@@ -258,7 +259,7 @@ $("btnSave").onclick = () => {
   store.set("anth", ""); store.set("eleven", $("sEleven").value.trim());
   store.set("voice", $("sVoice").value.trim()); store.set("handle", ($("sHandle").value.trim() || "hsw365media").replace(/^@/, ""));
   store.set("owner", $("sOwner").value.trim());
-  setStatus("sStatus", "Saved on this device.", "ok");
+  setStatus("setMsg", "Saved on this device.", "ok");
 };
 const handle = () => (window.IRUN_SUB && window.IRUN_SUB.handle) || store.get("handle", "hsw365media");
 function setStatus(id, msg, cls = "") { const el = $(id); el.textContent = msg; el.className = "status " + cls; }
@@ -993,8 +994,8 @@ async function subscriberMode() {
  stop.onclick=()=>{if(rec)rec.stop();};
  run.onclick=async()=>{
   const cmd=input.value.trim();if(!cmd){status.textContent="Speak or type a command first.";return;}
-  const match=cmd.match(/(?:about|promoting|promo(?:te)?|for)\\s+(.+)/i);
-  const topic=(match&&match[1]||cmd).replace(/\\b(and post|then post|post it)\\b.*$/i,"").trim();
+  const match=cmd.match(/(?:about|promoting|promo(?:te)?|for)\s+(.+)/i);
+  const topic=(match&&match[1]||cmd).replace(/\b(and post|then post|post it)\b.*$/i,"").trim();
   const productId=$("product").value; let p=prod(productId);
   if(!p){status.textContent="Products aren't loaded yet. Try again shortly.";return;}
   $("platform").value="instagram";

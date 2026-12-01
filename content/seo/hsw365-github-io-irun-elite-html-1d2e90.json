@@ -1,0 +1,121 @@
+{
+ "url": "https://hsw365.github.io/iRUN/elite.html",
+ "date": "2026-12-01",
+ "ok": true,
+ "report": {
+  "url": "https://hsw365.github.io/iRUN/elite.html",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+   "title": "Start Your Elite Website Build | HSW365 Media",
+   "title_length": 45,
+   "title_count": 1,
+   "meta_description": "Bought HSW365 Elite Website Design? Lock in your domain, social handles and business details and get a live demo of your site to approve.",
+   "meta_description_length": 137,
+   "h1": [
+    "Secure your build"
+   ],
+   "h1_count": 1,
+   "heading_level_skips": 0,
+   "template_heading_level_skips": 0,
+   "canonical": "https://hsw365.github.io/iRUN/elite.html",
+   "canonical_status": "self",
+   "canonical_note": null,
+   "meta_robots": "robots: noindex,follow",
+   "x_robots_tag": null,
+   "x_robots_other_agents": [],
+   "hreflang_count": 0,
+   "lang": "en",
+   "has_doctype": true,
+   "meta_charset": "utf-8",
+   "header_charset": null,
+   "has_viewport": true,
+   "images": {
+    "total": 0,
+    "missing_alt": 0,
+    "empty_alt": 0,
+    "missing_dimensions": 0,
+    "first_image_lazy": false
+   },
+   "links": {
+    "total": 0,
+    "without_text": 0,
+    "generic_anchor": 0,
+    "http_on_https": 0
+   },
+   "mixed_content": 0,
+   "url": {
+    "length": 40,
+    "query_params": []
+   },
+   "html_bytes": 14008,
+   "dom": {
+    "nodes": 143,
+    "max_depth": 11,
+    "max_children": 11,
+    "widest_element": "head"
+   },
+   "open_graph": {},
+   "jsonld_blocks": 0,
+   "jsonld_invalid": 0,
+   "word_count": 213,
+   "words_measured": true,
+   "title_relevance": 0.83,
+   "description_relevance": 0.8
+  },
+  "findings": [
+   {
+    "id": "noindex",
+    "severity": "Critical",
+    "message": "A robots meta tag asks search engines not to index this page. Confirm this is intended.",
+    "evidence": "meta robots: noindex,follow"
+   },
+   {
+    "id": "missing-open-graph",
+    "severity": "Medium",
+    "message": "The page has neither og:title nor og:image, so shared links show no title or preview image.",
+    "evidence": "no og:title and no og:image"
+   },
+   {
+    "id": "url-uppercase",
+    "severity": "Low",
+    "message": "The URL path has uppercase letters. URLs are case sensitive, so mixed case invites duplicates and broken links.",
+    "evidence": "path /iRUN/elite.html"
+   }
+  ],
+  "not_checked": [
+   {
+    "id": "noindex-header",
+    "reason": "no response headers were supplied"
+   },
+   {
+    "id": "charset-mismatch",
+    "reason": "no response headers were supplied"
+   }
+  ],
+  "thresholds": {
+   "title_min_chars": 30,
+   "title_max_chars": 60,
+   "meta_description_min_chars": 120,
+   "meta_description_max_chars": 160,
+   "url_max_chars": 100,
+   "html_max_bytes": 2000000,
+   "thin_content_min_words": 200,
+   "dom_max_depth": 32,
+   "dom_max_children": 60,
+   "title_relevance_min": 0.3,
+   "description_relevance_min": 0.2,
+   "relevance_min_words": 50,
+   "evidence_max_chars": 200
+  },
+  "summary": {
+   "Critical": 1,
+   "High": 0,
+   "Medium": 1,
+   "Low": 1,
+   "total": 3,
+   "checks_run": 45
+  }
+ }
+}

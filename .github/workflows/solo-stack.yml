@@ -1,0 +1,48 @@
+name: iRun Solo Stack (SEO audit and diagrams)
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "seo or diagrams"
+        type: choice
+        options: [seo, diagrams]
+        default: seo
+      urls:
+        description: "SEO: URLs separated by spaces"
+        default: "https://hsw365.net https://hsw365.github.io/iRUN/"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-solo-stack
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: SEO audit (Claude SEO)
+        if: inputs.task == 'seo'
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          integrations/solo-stack/clone.sh work/solo-stack AgriciDaniel/claude-seo
+          pip install -q -r work/solo-stack/claude-seo/requirements.txt
+          python -m playwright install --with-deps chromium
+          set -f
+          python engine/seo_audit.py $URLS
+      - name: Diagrams (Archify)
+        if: inputs.task == 'diagrams'
+        run: integrations/solo-stack/diagrams.sh
+      - name: Save results
+        run: |
+          git config user.name "iRun" && git config user.email "actions@github.com"
+          git add content/seo assets/diagrams
+          git diff --cached --quiet || { git commit -qm "iRun: Solo Stack results [skip ci]" && git pull -q --rebase && git push -q; }

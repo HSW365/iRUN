@@ -1,0 +1,122 @@
+{
+ "url": "https://hsw365.github.io/iRUN/",
+ "date": "2026-12-01",
+ "ok": true,
+ "report": {
+  "url": "https://hsw365.github.io/iRUN/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+   "title": "iRun | 6 Short Videos a Day, Made & Posted for You",
+   "title_length": 50,
+   "title_count": 1,
+   "meta_description": "iRun makes and posts six short videos a day for your brand on Instagram. No filming, no editing, no scheduling. See a sample and start free today.",
+   "meta_description_length": 146,
+   "h1": [
+    "Six videos a day. Zero editing."
+   ],
+   "h1_count": 1,
+   "heading_level_skips": 1,
+   "template_heading_level_skips": 0,
+   "canonical": "https://hsw365.github.io/iRUN/",
+   "canonical_status": "self",
+   "canonical_note": null,
+   "meta_robots": null,
+   "x_robots_tag": null,
+   "x_robots_other_agents": [],
+   "hreflang_count": 0,
+   "lang": "en",
+   "has_doctype": true,
+   "meta_charset": "utf-8",
+   "header_charset": null,
+   "has_viewport": true,
+   "images": {
+    "total": 0,
+    "missing_alt": 0,
+    "empty_alt": 0,
+    "missing_dimensions": 0,
+    "first_image_lazy": false
+   },
+   "links": {
+    "total": 28,
+    "without_text": 0,
+    "generic_anchor": 0,
+    "http_on_https": 0
+   },
+   "mixed_content": 0,
+   "url": {
+    "length": 30,
+    "query_params": []
+   },
+   "html_bytes": 23027,
+   "dom": {
+    "nodes": 407,
+    "max_depth": 12,
+    "max_children": 21,
+    "widest_element": "head"
+   },
+   "open_graph": {
+    "og:type": "website",
+    "og:url": "https://hsw365.github.io/iRUN/",
+    "og:title": "iRun | 6 Short Videos a Day, Made & Posted for You",
+    "og:description": "iRun makes and posts six short videos a day for your brand on Instagram. No filming, no editing, no scheduling. See a sample and start free today.",
+    "og:image": "https://hsw365.github.io/iRUN/assets/video/irun-sample-calltwin.jpg"
+   },
+   "jsonld_blocks": 1,
+   "jsonld_invalid": 0,
+   "word_count": 1178,
+   "words_measured": true,
+   "title_relevance": 1.0,
+   "description_relevance": 0.82
+  },
+  "findings": [
+   {
+    "id": "heading-level-skip",
+    "severity": "Low",
+    "message": "Heading levels skip inside the main content, for example from H2 to H4. Google Search does not mind heading order, but screen reader users move through a page by heading level.",
+    "evidence": "1 skipped heading level(s) in the main content",
+    "count": 1
+   },
+   {
+    "id": "url-uppercase",
+    "severity": "Low",
+    "message": "The URL path has uppercase letters. URLs are case sensitive, so mixed case invites duplicates and broken links.",
+    "evidence": "path /iRUN/"
+   }
+  ],
+  "not_checked": [
+   {
+    "id": "noindex-header",
+    "reason": "no response headers were supplied"
+   },
+   {
+    "id": "charset-mismatch",
+    "reason": "no response headers were supplied"
+   }
+  ],
+  "thresholds": {
+   "title_min_chars": 30,
+   "title_max_chars": 60,
+   "meta_description_min_chars": 120,
+   "meta_description_max_chars": 160,
+   "url_max_chars": 100,
+   "html_max_bytes": 2000000,
+   "thin_content_min_words": 200,
+   "dom_max_depth": 32,
+   "dom_max_children": 60,
+   "title_relevance_min": 0.3,
+   "description_relevance_min": 0.2,
+   "relevance_min_words": 50,
+   "evidence_max_chars": 200
+  },
+  "summary": {
+   "Critical": 0,
+   "High": 0,
+   "Medium": 0,
+   "Low": 2,
+   "total": 2,
+   "checks_run": 45
+  }
+ }
+}

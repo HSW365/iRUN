@@ -1,0 +1,28 @@
+# Paperclip (agent company) for Coolify: New Resource > Docker Compose, paste this file.
+# Set BETTER_AUTH_SECRET and PAPERCLIP_TOOL_ACTION_SIGNING_SECRET (openssl rand -hex 32, one each)
+# and PAPERCLIP_PUBLIC_URL (the domain Coolify gives the service). ANTHROPIC_API_KEY runs the agents.
+services:
+  paperclip:
+    build:
+      context: https://github.com/paperclipai/paperclip.git#6678554a5acc0ff9a0c4b412acbab1c5586afec5
+      dockerfile: Dockerfile
+    pids_limit: 2048
+    stop_grace_period: 90s
+    restart: unless-stopped
+    expose:
+      - "3100"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3100"
+      SERVE_UI: "true"
+      PAPERCLIP_HOME: "/paperclip"
+      PAPERCLIP_DEPLOYMENT_MODE: "authenticated"
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: "public"
+      PAPERCLIP_PUBLIC_URL: "${PAPERCLIP_PUBLIC_URL:?set the public https URL}"
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?required}"
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: "${PAPERCLIP_TOOL_ACTION_SIGNING_SECRET:?required}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+    volumes:
+      - paperclip-data:/paperclip
+volumes:
+  paperclip-data:

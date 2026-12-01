@@ -14,15 +14,31 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
+// Owner PIN sessions are minted by the owner-pin function: "<expiry>.<HMAC of expiry>".
+async function pinSession(token: string) {
+  const [exp, sig] = token.split(".");
+  if (!exp || !sig || !(Number(exp) > Date.now())) return false;
+  const { data } = await db.from("owner_pin").select("token_secret").eq("id", 1).maybeSingle();
+  if (!data?.token_secret) return false;
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(data.token_secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  try {
+    const raw = Uint8Array.from(atob(sig.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    return await crypto.subtle.verify("HMAC", key, raw, enc.encode(exp));
+  } catch { return false; }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
   try {
     const body = await req.json();
     const owner = String(body.owner ?? "");
-    if (!owner) return json({ error: "Sign in to iRun before using its AI agents." }, 401);
+    const token = String(body.token ?? "");
+    if (!owner && !token) return json({ error: "Sign in to iRun before using its AI agents." }, 401);
     const { data: setting } = await db.from("irun_settings").select("value").eq("key", "owner_key").maybeSingle();
-    if (!setting?.value || owner !== setting.value) return json({ error: "iRun owner session is not authorized. Sign in again." }, 401);
+    const allowed = (!!setting?.value && owner === setting.value) || (await pinSession(token));
+    if (!allowed) return json({ error: "iRun owner session is not authorized. Sign in again." }, 401);
     if (!API_KEY) return json({ error: "iRun AI is not configured yet. Add ANTHROPIC_API_KEY to the Supabase Edge Function secrets, then redeploy irun-ai." }, 503);
 
     const system = String(body.system ?? "").slice(0, 16000);

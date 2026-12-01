@@ -2,16 +2,16 @@
 (() => {
   const ENDPOINT = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ai";
   window.IRUN_AI = async ({ system, messages, max = 3500, onText, signal }) => {
-    let owner = "";
-    try { owner = localStorage.getItem("hsw_owner") || localStorage.getItem("irun_owner") || ""; } catch {}
-    if (!owner) throw new Error("Sign in to iRun first. Your owner session is missing.");
+    let owner = "", token = "";
+    try { owner = localStorage.getItem("irun_owner") || ""; token = localStorage.getItem("hsw_owner") || ""; } catch {}
+    if (!owner && !token) throw new Error("Sign in to iRun first. Your owner session is missing.");
     let response;
     try {
       response = await fetch(ENDPOINT, {
         method: "POST",
         signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ owner, system, messages, max_tokens: max })
+        body: JSON.stringify({ owner, token, system, messages, max_tokens: max })
       });
     } catch (error) {
       if (error && error.name === "AbortError") throw error;

@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "How iRun makes and posts a video", "animation": "trace", "visual_preset": "signal-flow", "output": "assets/diagrams/irun-engine.html"},
+  "lanes": [
+    {"id": "owner", "label": "You"},
+    {"id": "engine", "label": "iRun engine"},
+    {"id": "live", "label": "Instagram and leads"}
+  ],
+  "mainPath": ["idea", "script", "voice", "render", "post", "dm", "lead"],
+  "nodes": [
+    {"id": "idea", "lane": "owner", "col": 0, "type": "external", "label": "Idea", "sublabel": "product + angle", "width": 132},
+    {"id": "script", "lane": "engine", "col": 1, "type": "backend", "label": "Script", "sublabel": "queue or AI", "width": 132},
+    {"id": "voice", "lane": "engine", "col": 2, "type": "backend", "label": "Voice", "sublabel": "narrator", "width": 132},
+    {"id": "render", "lane": "engine", "col": 3, "type": "backend", "label": "Render", "sublabel": "vertical video", "width": 132},
+    {"id": "post", "lane": "live", "col": 3, "type": "cloud", "label": "Post", "sublabel": "when you run it", "width": 132},
+    {"id": "dm", "lane": "live", "col": 4, "type": "messagebus", "label": "Keyword DM", "sublabel": "link sent", "width": 132},
+    {"id": "lead", "lane": "live", "col": 5, "type": "database", "label": "Lead", "sublabel": "dashboard", "width": 132}
+  ],
+  "edges": [
+    {"id": "e1", "from": "idea", "to": "script", "variant": "emphasis"},
+    {"id": "e2", "from": "script", "to": "voice"},
+    {"id": "e3", "from": "voice", "to": "render"},
+    {"id": "e4", "from": "render", "to": "post", "variant": "emphasis"},
+    {"id": "e5", "from": "post", "to": "dm"},
+    {"id": "e6", "from": "dm", "to": "lead"}
+  ]
+}

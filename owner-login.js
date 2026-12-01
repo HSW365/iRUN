@@ -70,7 +70,7 @@
   // After verified owner authentication, land on the full Studio dashboard.
   function openOwnerDashboard() {
     var path = window.location.pathname || "";
-    if (!/(^|\/)app\.html$/.test(path) && !window.IRUN_SUB) {
+    if (!/(^|\/)(app|toolkit|workforce)\.html$/.test(path) && !window.IRUN_SUB) {
       window.location.assign("app.html");
     }
   }

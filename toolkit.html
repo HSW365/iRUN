@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo Business Toolkit: AI Agents, SEO, Design | iRun</title>
+<meta name="description" content="Run a company solo with iRun: AI agent planning, AI page design, SEO audits, interactive diagrams and self-hosted deploys. Open the toolkit.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/toolkit.html">
+<meta property="og:type" content="website"><meta property="og:title" content="iRun Solo Business Toolkit"><meta property="og:description" content="AI agent planning, AI page design, SEO audits, diagrams and self-hosted deploys."><meta property="og:url" content="https://hsw365.github.io/iRUN/toolkit.html"><meta property="og:image" content="https://hsw365.github.io/iRUN/assets/video/irun-sample-calltwin.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0d0e17;--panel:#171927;--line:#2c2f47;--txt:#f4f5fb;--muted:#a5a8c0;--cyan:#42e5e5;--purple:#a56bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,rgba(165,107,255,.22),transparent),var(--bg);color:var(--txt);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:64px 14px 60px}a{color:var(--cyan)}h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:18px 0 6px;letter-spacing:-.02em}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button,.btn{background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:10px 14px;border-radius:10px;font:700 14px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+nav button.on,.btn.go{background:var(--purple);border-color:var(--purple);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}input,select,textarea{width:100%;background:#0b0c14;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}textarea{min-height:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted)}.status{margin-top:10px;white-space:pre-wrap}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0c14;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px}
+li{margin:6px 0}[hidden]{display:none!important}
+</style></head><body><main>
+<a href="app.html">&larr; iRun Studio</a>
+<h1>Solo Business Toolkit</h1>
+<p class="muted">Run a company on your own: plan work with AI agents, design pages, audit SEO, map your system and host it yourself.</p>
+<nav aria-label="Tools"><button data-t="agents" class="on">Agent Company</button><button data-t="design">Design</button><button data-t="seo">SEO Audit</button><button data-t="diagrams">Diagrams</button><button data-t="deploy">Deploy</button></nav>
+
+<section id="t-agents" class="card"><h2>Agent company plan</h2>
+<label for="goal">Company goal</label><textarea id="goal" placeholder="Example: Get 20 paying iRun subscribers in 30 days"></textarea>
+<label for="budget">Monthly budget in dollars</label><input id="budget" type="number" min="0" value="0">
+<div class="row"><button class="btn go" id="planBtn">Build the team plan</button><a class="btn" href="workforce.html">Open task board</a></div>
+<div class="status" id="planStatus" role="status"></div><ul id="planList"></ul></section>
+
+<section id="t-design" class="card" hidden><h2>AI page design</h2>
+<label for="system">Design system</label><select id="system"></select>
+<label for="brief">What to design</label><textarea id="brief" placeholder="Example: Landing page for CallTwin with a sign-up button"></textarea>
+<div class="row"><button class="btn go" id="designBtn">Design it</button><button class="btn" id="dlBtn" hidden>Download HTML</button></div>
+<div class="status" id="designStatus" role="status"></div><iframe id="preview" title="Design preview" sandbox="" hidden></iframe></section>
+
+<section id="t-seo" class="card" hidden><h2>SEO audit</h2><p class="muted">On-page checks for titles, descriptions, headings, schema, images and links.</p>
+<div class="row"><a class="btn go" href="https://github.com/HSW365/iRUN/actions/workflows/solo-stack.yml" target="_blank" rel="noopener">Run a new audit</a></div>
+<div id="seoList" class="status">Loading reports...</div></section>
+
+<section id="t-diagrams" class="card" hidden><h2>Interactive diagrams</h2><div id="diagramList" class="status">Loading...</div>
+<p class="muted">Add a spec in <code>content/diagrams/</code>, then run the workflow with task "diagrams".</p></section>
+
+<section id="t-deploy" class="card" hidden><h2>Host your own agent company</h2>
+<ol><li>Get a Linux server you control, then install Coolify: <pre>curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash</pre></li>
+<li>In Coolify choose New Resource, then Docker Compose.</li><li>Paste the Paperclip file below, set the secrets it lists, and deploy.</li></ol>
+<div class="row"><button class="btn go" id="copyBtn">Copy Paperclip file</button></div><div class="status" id="copyStatus" role="status"></div><pre id="compose">Loading...</pre></section>
+
+<section class="card"><h2>Open-source credits</h2><ul id="credits"></ul></section>
+</main>
+<script src="assets/irun-ai.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get=async(u,json=true)=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error("Couldn't load "+u+" ("+r.status+")");return json?r.json():r.text();};
+function show(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("section[id^='t-']").forEach(s=>s.hidden=s.id!=="t-"+t);}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+async function busy(btn,status,fn){btn.disabled=true;status.textContent="Working...";try{await fn();}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}}
+
+$("planBtn").onclick=()=>busy($("planBtn"),$("planStatus"),async()=>{
+  const goal=$("goal").value.trim();if(!goal)throw new Error("Type a company goal first.");
+  const text=await window.IRUN_AI({system:'You run an AI agent company. Break the goal into work for a small org chart. Be realistic about the budget; use free methods when it is 0. Never claim work is done. Return ONLY JSON: {"tasks":[{"agent":"role","text":"one concrete task","budget":0}]} with 5 to 10 tasks.',messages:[{role:"user",content:`Goal: ${goal}\nMonthly budget: $${Number($("budget").value)||0}`}],max:2000});
+  const m=text.match(/\{[\s\S]*\}/);let tasks=[];try{tasks=JSON.parse(m[0]).tasks.filter(t=>t&&t.agent&&t.text);}catch{}
+  if(!tasks.length)throw new Error("The planner returned no tasks. Try again.");
+  $("planList").innerHTML=tasks.map(t=>`<li><b>${esc(t.agent)}</b>: ${esc(t.text)} <span class="muted">($${Number(t.budget)||0})</span></li>`).join("");
+  let board=[];try{board=JSON.parse(localStorage.getItem("irunwf_tasks")||"[]");}catch{}
+  try{localStorage.setItem("irunwf_tasks",JSON.stringify(board.concat(tasks.map(t=>({agent:String(t.agent),text:String(t.text)})))));$("planStatus").textContent="Added to your task board.";}catch{$("planStatus").textContent="Plan ready. This browser couldn't save it to the task board.";}
+});
+
+let html="";
+$("designBtn").onclick=()=>busy($("designBtn"),$("designStatus"),async()=>{
+  const brief=$("brief").value.trim();if(!brief)throw new Error("Describe what to design first.");
+  const base="integrations/solo-stack/design-systems/"+$("system").value+"/";
+  const [rules,tokens]=await Promise.all([get(base+"DESIGN.md",false),get(base+"tokens.css",false)]);
+  const out=await window.IRUN_AI({system:("You are a senior web designer. Return ONLY one complete self-contained HTML file: mobile-first, no scripts, no invented testimonials, prices or statistics, with a title, meta description and one H1. Follow this design system.\n\n"+rules+"\n\nTokens:\n"+tokens).slice(0,16000),messages:[{role:"user",content:brief}],max:8000});
+  const m=out.match(/<!doctype html[\s\S]*<\/html>/i);if(!m)throw new Error("The design came back incomplete. Try a shorter brief.");
+  html=m[0];$("preview").srcdoc=html;$("preview").hidden=false;$("dlBtn").hidden=false;$("designStatus").textContent="Done.";
+});
+$("dlBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="irun-design.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("compose").textContent);$("copyStatus").textContent="Copied.";}catch{$("copyStatus").textContent="Select the text below and copy it.";}};
+
+const fail=id=>e=>{$(id).textContent=e.message;};
+get("integrations/solo-stack/manifest.json").then(m=>{
+  $("system").innerHTML=m.designSystems.map(d=>`<option value="${esc(d)}">${esc(d.replace(/-/g," ").replace(/^./,c=>c.toUpperCase()))}</option>`).join("");
+  $("credits").innerHTML=m.repos.map(r=>`<li><a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>: ${esc(r.use)} <span class="muted">(${esc(r.license)})</span></li>`).join("");
+}).catch(fail("credits"));
+get("content/seo/index.json").then(list=>{
+  if(!list.length){$("seoList").textContent="No reports yet. Run an audit.";return;}
+  $("seoList").innerHTML="";list.forEach(i=>{const d=document.createElement("details");d.className="card";d.innerHTML=`<summary>${esc(i.url)} <span class="muted">${esc(i.date)}${i.ok?"":" (failed)"}</span></summary><div class="muted">Loading...</div>`;
+    d.addEventListener("toggle",async()=>{if(!d.open||d.dataset.done)return;try{const {report}=await get("content/seo/"+i.file);const f=report.findings||[];d.lastChild.innerHTML=report.error?esc(report.error):f.length?"<ul>"+f.map(x=>`<li><b>${esc(x.severity)}</b>: ${esc(x.message)}</li>`).join("")+"</ul>":"No problems found.";d.dataset.done=1;}catch(e){d.lastChild.textContent=e.message;}});
+    $("seoList").appendChild(d);});
+}).catch(fail("seoList"));
+get("assets/diagrams/index.json").then(l=>{$("diagramList").innerHTML=l.length?l.map(n=>`<p><a class="btn" href="assets/diagrams/${encodeURIComponent(n)}.html">${esc(n.replace(/-/g," "))}</a></p>`).join(""):"No diagrams yet.";}).catch(fail("diagramList"));
+get("deploy/coolify/paperclip.compose.yml",false).then(t=>{$("compose").textContent=t;}).catch(fail("compose"));
+</script>
+<script src="owner-login.js" defer></script>
+</body></html>

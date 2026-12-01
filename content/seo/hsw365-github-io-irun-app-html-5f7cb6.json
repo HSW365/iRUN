@@ -1,0 +1,143 @@
+{
+ "url": "https://hsw365.github.io/iRUN/app.html",
+ "date": "2026-12-01",
+ "ok": true,
+ "report": {
+  "url": "https://hsw365.github.io/iRUN/app.html",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+   "title": "iRun Studio",
+   "title_length": 11,
+   "title_count": 1,
+   "meta_description": "iRun private workspace.",
+   "meta_description_length": 23,
+   "h1": [],
+   "h1_count": 0,
+   "heading_level_skips": 0,
+   "template_heading_level_skips": 0,
+   "canonical": null,
+   "canonical_status": "missing",
+   "canonical_note": null,
+   "meta_robots": "robots: noindex",
+   "x_robots_tag": null,
+   "x_robots_other_agents": [],
+   "hreflang_count": 0,
+   "lang": "en",
+   "has_doctype": true,
+   "meta_charset": "utf-8",
+   "header_charset": null,
+   "has_viewport": true,
+   "images": {
+    "total": 0,
+    "missing_alt": 0,
+    "empty_alt": 0,
+    "missing_dimensions": 0,
+    "first_image_lazy": false
+   },
+   "links": {
+    "total": 7,
+    "without_text": 0,
+    "generic_anchor": 0,
+    "http_on_https": 0
+   },
+   "mixed_content": 0,
+   "url": {
+    "length": 38,
+    "query_params": []
+   },
+   "html_bytes": 72818,
+   "dom": {
+    "nodes": 210,
+    "max_depth": 9,
+    "max_children": 13,
+    "widest_element": "div"
+   },
+   "open_graph": {},
+   "jsonld_blocks": 0,
+   "jsonld_invalid": 0,
+   "word_count": 41,
+   "words_measured": true,
+   "title_relevance": 0.5,
+   "description_relevance": 0.33
+  },
+  "findings": [
+   {
+    "id": "noindex",
+    "severity": "Critical",
+    "message": "A robots meta tag asks search engines not to index this page. Confirm this is intended.",
+    "evidence": "meta robots: noindex"
+   },
+   {
+    "id": "title-too-short",
+    "severity": "Medium",
+    "message": "The title is shorter than 30 characters. A very short title rarely describes the page well enough to earn a click. This is a heuristic, not a search engine rule.",
+    "evidence": "11 characters: iRun Studio"
+   },
+   {
+    "id": "missing-h1",
+    "severity": "Medium",
+    "message": "No H1 heading was found on the page.",
+    "evidence": "no H1 element with text"
+   },
+   {
+    "id": "missing-canonical",
+    "severity": "Medium",
+    "message": "The page has no canonical link. Search engines then choose the preferred URL themselves.",
+    "evidence": "no <link rel=\"canonical\"> with an href"
+   },
+   {
+    "id": "missing-open-graph",
+    "severity": "Medium",
+    "message": "The page has neither og:title nor og:image, so shared links show no title or preview image.",
+    "evidence": "no og:title and no og:image"
+   },
+   {
+    "id": "thin-content",
+    "severity": "Medium",
+    "message": "The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.",
+    "evidence": "41 words of visible body text"
+   },
+   {
+    "id": "url-uppercase",
+    "severity": "Low",
+    "message": "The URL path has uppercase letters. URLs are case sensitive, so mixed case invites duplicates and broken links.",
+    "evidence": "path /iRUN/app.html"
+   }
+  ],
+  "not_checked": [
+   {
+    "id": "noindex-header",
+    "reason": "no response headers were supplied"
+   },
+   {
+    "id": "charset-mismatch",
+    "reason": "no response headers were supplied"
+   }
+  ],
+  "thresholds": {
+   "title_min_chars": 30,
+   "title_max_chars": 60,
+   "meta_description_min_chars": 120,
+   "meta_description_max_chars": 160,
+   "url_max_chars": 100,
+   "html_max_bytes": 2000000,
+   "thin_content_min_words": 200,
+   "dom_max_depth": 32,
+   "dom_max_children": 60,
+   "title_relevance_min": 0.3,
+   "description_relevance_min": 0.2,
+   "relevance_min_words": 50,
+   "evidence_max_chars": 200
+  },
+  "summary": {
+   "Critical": 1,
+   "High": 0,
+   "Medium": 5,
+   "Low": 1,
+   "total": 7,
+   "checks_run": 45
+  }
+ }
+}

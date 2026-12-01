@@ -1,0 +1,51 @@
+{
+ "repos": [
+  {
+   "name": "Paperclip",
+   "repo": "paperclipai/paperclip",
+   "license": "MIT",
+   "commit": "6678554a5acc0ff9a0c4b412acbab1c5586afec5",
+   "use": "AI agent company: org chart, goals, budgets"
+  },
+  {
+   "name": "Open Design",
+   "repo": "nexu-io/open-design",
+   "license": "Apache-2.0",
+   "commit": "829d4c6386089cbbbcf18b85220a1848f8409a3c",
+   "use": "Design systems for AI page design"
+  },
+  {
+   "name": "Claude SEO",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+   "use": "On-page SEO audits"
+  },
+  {
+   "name": "Archify",
+   "repo": "tt-a1i/archify",
+   "license": "Apache-2.0 / MIT",
+   "commit": "601d044fcdd86d034e8af0f22807d086e10f3b82",
+   "use": "Interactive diagrams"
+  },
+  {
+   "name": "Coolify",
+   "repo": "coollabsio/coolify",
+   "license": "Apache-2.0",
+   "commit": "50cf9ab62949ff31aeb23c89b5a2687a82350d78",
+   "use": "Self-hosted deploys"
+  }
+ ],
+ "designSystems": [
+  "bold",
+  "brutalism",
+  "corporate",
+  "default",
+  "editorial",
+  "elegant",
+  "futuristic",
+  "luxury",
+  "minimal",
+  "warm-editorial"
+ ]
+}
