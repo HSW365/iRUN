@@ -139,7 +139,7 @@ def _chatterbox(outdir, lines):
         for f in os.listdir(outdir):
             if f.startswith(f".take{i}_"):
                 os.remove(os.path.join(outdir, f))
-        print(f"[narrator] vo{i}.wav  match {best[0]:.2f}  {text}")
+        print(f"[narrator] vo{i}.wav  match {best[0]:.2f}  {'' if os.environ.get('IRUN_QUIET') else text}")
 
 
 def _kokoro_lines(outdir, lines, speed=None):
@@ -154,7 +154,7 @@ def _kokoro_lines(outdir, lines, speed=None):
         sf.write(raw, a, sr)
         _ffmpeg(raw, POLISH, os.path.join(outdir, f"vo{i}.wav"))
         os.remove(raw)
-        print(f"[narrator:kokoro] vo{i}.wav  {text}")
+        print(f"[narrator:kokoro] vo{i}.wav  {'' if os.environ.get('IRUN_QUIET') else text}")
 
 
 def main(outdir, lines, speed=None):

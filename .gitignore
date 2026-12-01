@@ -4,3 +4,4 @@ __pycache__/
 .env
 assets/voice/models/
 work/
+assets/faces/_orders/
