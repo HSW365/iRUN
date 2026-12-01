@@ -48,23 +48,23 @@ LINKS = {
     "store": "https://hsw365.net",
 }
 PRICES = [
-    ("New website or full upgrade", "Mobile-first, built to book jobs, hosting and updates included", "$299 setup + $20/mo"),
+    ("Website build", "Mobile-first, built to book jobs", "from $1,500"),
+    ("Website + CallTwin", "New website with the AI receptionist built in", "from $2,500"),
+    ("Website + CallTwin + Estimates & Proposals", "The full front office", "from $3,000"),
     ("CallTwin AI receptionist", "Answers calls, texts and site chat 24/7 and sends every job to your phone",
      "$500 setup, 14 days free, then $99/mo"),
     ("AI Estimates & Proposals", "Photos or video of the job become a finished estimate and proposal, e-sign and deposit",
      "14 days free, then $49/mo"),
-    ("Social promotion", "Auto-posts your work to TikTok and Instagram", "from $15/mo"),
-    ("All-in bundle", "Website + CallTwin + Estimates & Proposals", "$1,500 + $99/mo"),
+    ("Social promotion", "Auto-posts your work to Instagram", "from $15/mo"),
 ]
 FACTS = f"""HSW365 Media LLC, veteran-owned, New Jersey. Founder: Elvin Torres Sr.
 Products and exact prices (never change them, never discount, never add features):
-- QUEENEE website (new site or full upgrade, built from the customer's info, on their own domain): $299 setup + $20/mo. Pay: {LINKS['queenee_pay']}
-- CallTwin AI receptionist: answers calls, texts and website chat 24/7, collects caller name, number, address and the job, sends job alerts by text and email to the owner. $500 one-time setup, 14 days free after setup, then plans: Care $49/mo, Pro $99/mo, Managed Business $199/mo. Sign up: {LINKS['calltwin_signup']}
-- CallTwin added to a QUEENEE website: $99 on the day of purchase, then $99/mo for 5 months.
+- Website build: from $1,500.
+- Website + CallTwin: from $2,500. Website + CallTwin + Estimates & Proposals: from $3,000.
+- HSW365 Elite Website Design: $4,999, 50% deposit ($2,499.50) to start, balance at launch. Checkout: https://hsw365.net/products/hsw365-website-design-elite
+- CallTwin AI receptionist: answers calls, texts and website chat 24/7, collects caller name, number, address and the job, sends job alerts to the owner. $500 one-time setup, 14 days free after setup, then plans: Care $49/mo, Pro $99/mo, Managed Business $199/mo. Sign up: {LINKS['calltwin_signup']}
 - AI Estimates & Proposals add-on: job photos or video become a finished estimate and proposal with e-sign and deposit. 14 days free, then $49/mo.
-- Social promotion (auto-posts the business's work to TikTok and Instagram): $15, $35 or $60 a month.
-- All-in bundle (website + CallTwin + Estimates & Proposals): $1,500 + $99/mo.
-- Brochures: {LINKS['calltwin_pdf']} and {LINKS['queenee_pdf']}
+- Social promotion (auto-posts the business's work to Instagram): $15, $35 or $60 a month.
 - Other ways to pay: Zelle 856-796-8081, Cash App $hsw365, or {LINKS['store']}"""
 
 STATES = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA",
@@ -196,6 +196,8 @@ _RELAY = None
 def relay():
     """(url, token) of the CallTwin mail relay, stored in irun_settings. Preferred over SMTP when present."""
     global _RELAY
+    if os.environ.get("SALES_OWN_MAILBOX"):  # send and read directly from the owner's mailbox
+        return ()
     if _RELAY is None:
         try:
             url, tok = setting("calltwin_relay_url"), setting("calltwin_relay_token")
@@ -290,8 +292,8 @@ def first_email(l):
              f"businesses like {html.escape(l['business'])}{html.escape(where)}.</p>"
              f"<p>{hook}</p>"
              f"{price_table()}"
-             f'<p>Full details: <a href="{LINKS["calltwin_pdf"]}">CallTwin brochure</a> &middot; '
-             f'<a href="{LINKS["queenee_pdf"]}">Website brochure</a></p>'
+             f'<p>Full details: <a href="{LINKS["calltwin"]}">CallTwin</a> &middot; '
+             f'<a href="{LINKS["queenee"]}">Websites</a></p>'
              f"<p>Reply <b>\"YES\"</b> and I'll send a free written estimate and proposal for {html.escape(l['business'])}. "
              "No cost, no obligation.</p>")
     return f"{l['business']} — never miss another {'job' if service else 'customer'} call", wrap(inner)
@@ -308,9 +310,9 @@ def followup_email(l):
         return "Re: " + (l.get("last_subject") or l.get("subject") or l["business"]), wrap(l["followup_body"])
     inner = (f"<p>Hi {html.escape((l.get('contact') or '').strip() or l['business'] + ' team')},</p>"
              "<p>Following up on my note about answering every call and getting a website that books jobs. "
-             "Both brochures with full pricing:</p>"
-             f'<p><a href="{LINKS["calltwin_pdf"]}">CallTwin AI receptionist</a><br>'
-             f'<a href="{LINKS["queenee_pdf"]}">Websites</a></p>'
+             "Details:</p>"
+             f'<p><a href="{LINKS["calltwin"]}">CallTwin AI receptionist</a><br>'
+             f'<a href="{LINKS["queenee"]}">Websites</a></p>'
              "<p>If it's a fit, reply \"YES\" and I'll send your free estimate and proposal. If not, no problem.</p>")
     return "Re: " + (l.get("last_subject") or f"{l['business']} — never miss another job call"), wrap(inner)
 
@@ -356,7 +358,8 @@ def outreach():
     # Sales Agent leads the owner approved in sales.html go first, with their own personal draft.
     batch = [] if os.environ.get("SALES_OFFER") == "elite" else \
         db.select("irun_sales_leads", f"status=eq.approved&select=*&order=approved_at.asc&limit={room}")
-    if len(batch) < room:
+    # Cold leads are only mailed when the Elite offer is explicitly chosen; a normal run sends approved drafts only.
+    if os.environ.get("SALES_OFFER") == "elite" and len(batch) < room:
         stock_leads(room - len(batch))
         batch += db.select("irun_sales_leads", f"status=eq.new&select=*&order=created_at.asc&limit={room - len(batch)}")
     sent = 0
@@ -493,22 +496,37 @@ def groq_answer(l, text):
         return None
 
 
+def is_elite(l):
+    return not l.get("product") and "earns the call" in (l.get("last_subject") or "")
+
+
 def proposal_html(l):
-    return (f"<p>Thanks for the reply. Here's your estimate and proposal for {html.escape(l.get('business') or 'your business')}.</p>"
+    who = html.escape(l.get('business') or 'your business')
+    if is_elite(l):
+        return (f"<p>Thanks for the reply. Here's your proposal for {who}.</p>"
+                "<p><b>HSW365 Elite Website Design</b>: $4,999. A 50% deposit ($2,499.50) starts the build and the "
+                "balance is due at launch.</p>"
+                f'<p><b>Next step</b><br><a href="{ELITE_LINK}">Details and checkout</a></p>'
+                "<p>Reply with your business name, your domain if you have one, and the best number to reach you.</p>")
+    return (f"<p>Thanks for the reply. Here's your estimate and proposal for {who}.</p>"
             f"{price_table()}"
             "<p><b>Next step</b><br>"
-            f'Website: <a href="{LINKS["queenee_pay"]}">start here</a> ($299 setup + $20/mo)<br>'
             f'CallTwin: <a href="{LINKS["calltwin_signup"]}">sign up here</a> ($500 setup, 14 days free, then $99/mo)<br>'
-            "Prefer another way to pay? Zelle 856-796-8081 or Cash App $hsw365.</p>"
+            "Website: reply with the details below and I'll write your quote.</p>"
             "<p>Reply with your business name, your domain if you have one, and the best number to reach you, "
             "and I'll get your setup started.</p>")
 
 
 def question_html(l):
+    if is_elite(l):
+        return ("<p>Thanks for getting back to me.</p>"
+                "<p>HSW365 Elite Website Design is a premium site built around your business: $4,999, with a 50% deposit "
+                f'to start. <a href="{ELITE_LINK}">Details and checkout</a>.</p>'
+                "<p>Reply \"YES\" with the best number to reach you and I'll put together your proposal.</p>")
     return ("<p>Thanks for getting back to me. Here's the full breakdown:</p>"
             f"{price_table()}"
-            f'<p>More detail: <a href="{LINKS["calltwin_pdf"]}">CallTwin brochure</a> &middot; '
-            f'<a href="{LINKS["queenee_pdf"]}">Website brochure</a></p>'
+            f'<p>More detail: <a href="{LINKS["calltwin"]}">CallTwin</a> &middot; '
+            f'<a href="{LINKS["queenee"]}">Websites</a></p>'
             "<p>Reply \"YES\" with the best number to reach you and I'll put together your proposal.</p>")
 
 
