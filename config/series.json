@@ -125,6 +125,58 @@
         "caption": "Explore the HSW365MEDIA ecosystem at Hsw365.co. Join the affiliate program to earn 20% per subscriber for the full duration of their subscription, subject to program terms."
       },
       "collaborators": []
+    },
+    {
+      "id": "soldier-code",
+      "account": "hoodstar365",
+      "name": "THE SOLDIER CODE",
+      "enabled": true,
+      "style": "vintage",
+      "topic": "Short lessons from a U.S. Army veteran's mindset: discipline, accountability, showing up on the hard days, leading yourself first. Told as lessons and scenes, never as made-up claims about real people or specific missions. Only facts that are true: Hoodstar365 served honorably in the U.S. Army.",
+      "audience": "veterans, people rebuilding their lives, and anyone who wants discipline",
+      "angles": [
+        "do it tired, do it anyway",
+        "accountability starts with the mirror",
+        "the mission does not care how you feel",
+        "lead yourself before you lead anyone",
+        "small standards, kept daily",
+        "what the Army taught me about starting over"
+      ],
+      "cta": {
+        "spoken": "Follow for more. Turn negative into positive.",
+        "screen": [
+          "FOLLOW @HOODSTAR365",
+          "THE SOLDIER CODE"
+        ],
+        "caption": "Follow @hoodstar365 for the next one. Turn Negative Into Positive. #veteran #armyveteran #discipline #motivation #mindset"
+      },
+      "collaborators": []
+    },
+    {
+      "id": "court-to-stage",
+      "account": "hoodstar365",
+      "name": "COURT TO STAGE",
+      "enabled": true,
+      "style": "photoreal",
+      "topic": "Lessons from a former college basketball player turned author, recording artist, podcast host and speaker: practice when nobody watches, taking the loss, coming back, and building a life after the game. Only true facts; no invented game stories or stats.",
+      "audience": "young athletes, parents, coaches and people chasing a second chapter",
+      "angles": [
+        "the work nobody claps for",
+        "a loss is film, not a verdict",
+        "your second chapter starts now",
+        "from the court to the stage",
+        "be coachable",
+        "what the game gave me that lasted"
+      ],
+      "cta": {
+        "spoken": "Follow for more. Turn negative into positive.",
+        "screen": [
+          "FOLLOW @HOODSTAR365",
+          "COURT TO STAGE"
+        ],
+        "caption": "Follow @hoodstar365 for more. Turn Negative Into Positive. #basketball #collegebasketball #motivation #mindset #author"
+      },
+      "collaborators": []
     }
   ]
 }
