@@ -42,9 +42,10 @@ import voice  # noqa: E402
 import writer  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-# UTC hour -> platforms. 4 TikTok + 2 Instagram per account per day (8am, 11am, 2pm, 6pm ET during EDT).
+# UTC hour -> platforms. 4 TikTok + 2 Instagram + 2 YouTube Shorts + 2 Facebook Reels per account per day (8am, 11am, 2pm, 6pm ET during EDT).
 # GitHub often starts scheduled runs late, so a run belongs to the nearest slot at or before its start hour.
-SCHEDULE = {12: ["tiktok"], 15: ["tiktok", "instagram", "youtube"], 18: ["tiktok"], 22: ["tiktok", "instagram", "youtube"]}
+SCHEDULE = {12: ["tiktok"], 15: ["tiktok", "instagram", "youtube", "facebook"], 18: ["tiktok"],
+            22: ["tiktok", "instagram", "youtube", "facebook"]}
 FACELESS_HOUR = 22  # the slot where an account's daily faceless video goes out on every platform in that slot
 
 
@@ -163,6 +164,9 @@ def publish(acct, platform, mode, video, video_url, caption, row, title=None, ta
         elif platform == "youtube":
             import youtube
             res = youtube.publish(video, title or row.get("hook") or acct["brand"], caption, tags, account=login)
+        elif platform == "facebook":
+            import facebook
+            res = facebook.publish(video, caption, account=acct["id"])
         else:
             import instagram
             res = instagram.publish(video_url, caption, account=acct["id"], collaborators=collab,
@@ -350,7 +354,8 @@ def preflight(accts, mode):
     print(f"mode: {mode}")
     for k in ["SUPABASE_SERVICE_KEY", "ANTHROPIC_API_KEY", "ELEVENLABS_API_KEY", "TIKTOK_CLIENT_KEY",
               "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN", "IG_ACCESS_TOKEN", "YOUTUBE_CLIENT_ID",
-              "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "POLLINATIONS_TOKEN"]:
+              "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_TOKEN",
+              "POLLINATIONS_TOKEN"]:
         print(f"  {k:<22} {has(k)}")
     q = content_queue.counts()
     for a in accts:
@@ -369,7 +374,15 @@ def post_video(a):
     path = a.video if os.path.isabs(a.video) else os.path.join(ROOT, a.video)
     if not os.path.exists(path):
         return f"No video at {a.video}"
-    pfs = {"both": ["tiktok", "instagram"], "all": ["tiktok", "instagram", "youtube"], "instagram,youtube": ["instagram", "youtube"]}.get(a.platform, [a.platform or "instagram"])
+    pfs = {"both": ["tiktok", "instagram"], "all": ["tiktok", "instagram", "youtube", "facebook"],
+           "instagram,youtube": ["instagram", "youtube"]}.get(a.platform, [a.platform or "instagram"])
+    if a.platform == "all":  # "all" means every platform this account has turned on and connected
+        pfs = [p for p in pfs if p in acct["platforms"]]
+        for p in list(pfs):
+            ok, why = accounts.connected(acct["id"], p)
+            if not ok:
+                print(f"[{acct['id']}/{p}] skipped: {why}")
+                pfs.remove(p)
     video_url = None
     if "instagram" in pfs:
         stamp = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
@@ -386,7 +399,7 @@ def post_video(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--platform", choices=["tiktok", "instagram", "youtube", "instagram,youtube", "both", "all"])
+    ap.add_argument("--platform", choices=["tiktok", "instagram", "youtube", "facebook", "instagram,youtube", "both", "all"])
     ap.add_argument("--account", help="only this account id")
     ap.add_argument("--product")
     ap.add_argument("--kind", choices=["auto", "promo", "faceless"], default="auto",
@@ -423,11 +436,11 @@ def main():
     if a.platform == "both":
         wanted = ["tiktok", "instagram"]
     elif a.platform == "all":
-        wanted = ["tiktok", "instagram", "youtube"]
+        wanted = ["tiktok", "instagram", "youtube", "facebook"]
     elif a.platform:
         wanted = a.platform.split(",")
     elif a.idea or a.kind == "faceless":
-        wanted = ["tiktok", "instagram", "youtube"]
+        wanted = ["tiktok", "instagram", "youtube", "facebook"]
     else:
         wanted = slot_platforms(now.hour)
     want_faceless = bool(a.idea) or a.kind == "faceless" or (

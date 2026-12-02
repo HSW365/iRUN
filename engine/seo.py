@@ -88,7 +88,7 @@ LOCAL_SEARCH = {
     "sprinklers": "fire sprinkler installation NJ",
 }
 
-LIMITS = {"instagram": 5, "tiktok": 5, "youtube": 3}
+LIMITS = {"instagram": 5, "tiktok": 5, "youtube": 3, "facebook": 3}
 
 
 def _tag(t):
