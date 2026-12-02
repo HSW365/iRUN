@@ -2,14 +2,21 @@ name: iRun Voice Caller (South Jersey contractors)
 
 on:
   schedule:
-    # Weekdays 10:00 and 13:00 Eastern in winter (11:00 and 14:00 in summer); engine enforces 9am-5pm ET Mon-Fri
+    # UTC schedule; engine independently enforces weekdays 9am-5pm America/New_York.
     - cron: "0 15,18 * * 1-5"
     - cron: "30 21 * * 1-5"
   workflow_dispatch:
     inputs:
       task:
         description: "leads, dial, summary or all"
-        default: "all"
+        type: choice
+        options:
+          - all
+          - leads
+          - dial
+          - summary
+        default: all
+        required: true
 
 permissions:
   contents: read
@@ -40,7 +47,25 @@ jobs:
           VOICE_MODE: ${{ vars.VOICE_MODE || 'dry' }}
           SMTP_USER: hsw365media@gmail.com
           SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}
+          TASK_INPUT: ${{ inputs.task || 'all' }}
         run: |
-          TASK="${{ github.event.inputs.task || 'all' }}"
+          set -euo pipefail
+          if [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "::error::Missing repository secret SUPABASE_SERVICE_KEY"
+            exit 1
+          fi
+          if [ -z "$SIGNALWIRE_API_TOKEN" ]; then
+            echo "::error::Missing repository secret SIGNALWIRE_API_TOKEN (required for landline verification)"
+            exit 1
+          fi
+          case "$VOICE_MODE" in
+            dry|live) ;;
+            *) echo "::error::VOICE_MODE must be dry or live"; exit 1 ;;
+          esac
+          case "$TASK_INPUT" in
+            leads|dial|summary|all) TASK="$TASK_INPUT" ;;
+            *) echo "::error::Invalid task"; exit 2 ;;
+          esac
           if [ "${{ github.event.schedule }}" = "30 21 * * 1-5" ]; then TASK=summary; fi
+          python -m py_compile engine/voicecall.py engine/db.py
           python engine/voicecall.py --task "$TASK"
