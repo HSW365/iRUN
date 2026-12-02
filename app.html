@@ -984,13 +984,23 @@ async function subscriberMode() {
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
  let rec=null;
  function say(t){ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.rate=1;window.speechSynthesis.speak(u);} }
- start.onclick=()=>{ if(!Speech){status.textContent="Voice recognition isn't supported in this browser. Use Chrome or type the command.";return;}
-  rec=new Speech();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;
-  rec.onstart=()=>{status.textContent="Listening...";start.disabled=true;stop.hidden=false;};
-  rec.onresult=e=>{input.value=e.results[0][0].transcript;status.textContent="Command captured.";};
-  rec.onerror=e=>{status.textContent="Voice input error: "+e.error;};
-  rec.onend=()=>{start.disabled=false;stop.hidden=true;};
-  rec.start(); };
+ const ERR={"not-allowed":"Mic is blocked. Tap the lock icon in the address bar, set Microphone to Allow, then try again.","service-not-allowed":"This browser blocked speech recognition. Open iRun in Chrome (or Safari with Dictation on) and allow the mic.","audio-capture":"No microphone found. Plug one in or check your device's mic settings.","no-speech":"Didn't hear anything. Tap the button and speak right away.","network":"Speech service couldn't connect. Check your internet and try again, or type the command.","aborted":"Listening stopped."};
+ function reset(){start.disabled=false;stop.hidden=true;}
+ start.onclick=async()=>{
+  if(!Speech){status.textContent="Voice recognition isn't supported in this browser. Use Chrome or Safari, or type the command.";return;}
+  if(!window.isSecureContext){status.textContent="Mic needs a secure (https) page. Open iRun from its https address.";return;}
+  if(rec){try{rec.abort();}catch(_){}rec=null;}
+  start.disabled=true;status.textContent="Asking for the mic...";
+  try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());} }
+  catch(e){reset();status.textContent=(e&&e.name==="NotFoundError")?ERR["audio-capture"]:ERR["not-allowed"];return;}
+  let got=false;
+  rec=new Speech();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onstart=()=>{status.textContent="Listening... speak now.";start.disabled=true;stop.hidden=false;};
+  rec.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;input.value=t.trim();if(e.results[e.results.length-1].isFinal){got=true;status.textContent="Command captured. Edit it or tap Run command.";}};
+  rec.onerror=e=>{status.textContent=ERR[e.error]||("Voice input error: "+e.error);};
+  rec.onend=()=>{reset();if(!got&&input.value.trim()&&/Listening/.test(status.textContent))status.textContent="Command captured. Edit it or tap Run command.";};
+  try{rec.start();}catch(e){reset();status.textContent="Couldn't start the mic: "+e.message;}
+ };
  stop.onclick=()=>{if(rec)rec.stop();};
  run.onclick=async()=>{
   const cmd=input.value.trim();if(!cmd){status.textContent="Speak or type a command first.";return;}
