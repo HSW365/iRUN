@@ -17,6 +17,14 @@ on:
           - summary
         default: all
         required: true
+      mode:
+        description: "dry = verify only; live = place calls"
+        type: choice
+        options:
+          - dry
+          - live
+        default: dry
+        required: true
 
 permissions:
   contents: read
@@ -44,7 +52,7 @@ jobs:
           SIGNALWIRE_API_TOKEN: ${{ secrets.SIGNALWIRE_API_TOKEN }}
           VOICE_FROM: ${{ vars.VOICE_FROM || '+18882067491' }}
           VOICE_DAILY_CAP: ${{ vars.VOICE_DAILY_CAP || '25' }}
-          VOICE_MODE: ${{ vars.VOICE_MODE || 'dry' }}
+          VOICE_MODE: ${{ inputs.mode || 'dry' }}
           SMTP_USER: hsw365media@gmail.com
           SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}
           TASK_INPUT: ${{ inputs.task || 'all' }}
