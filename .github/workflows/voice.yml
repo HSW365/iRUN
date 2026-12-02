@@ -35,7 +35,7 @@ jobs:
           SIGNALWIRE_SPACE: ${{ vars.SIGNALWIRE_SPACE || 'hsw365-media.signalwire.com' }}
           SIGNALWIRE_PROJECT_ID: ${{ vars.SIGNALWIRE_PROJECT_ID || '37d7b47c-f19c-40b4-ae99-172cbcf3ebda' }}
           SIGNALWIRE_API_TOKEN: ${{ secrets.SIGNALWIRE_API_TOKEN }}
-          VOICE_FROM: ${{ vars.VOICE_FROM || '+18565943303' }}
+          VOICE_FROM: ${{ vars.VOICE_FROM || '+18882067491' }}
           VOICE_DAILY_CAP: ${{ vars.VOICE_DAILY_CAP || '25' }}
           VOICE_MODE: ${{ vars.VOICE_MODE || 'dry' }}
           SMTP_USER: hsw365media@gmail.com
