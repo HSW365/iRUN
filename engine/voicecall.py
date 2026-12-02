@@ -5,9 +5,9 @@ Supabase edge function `irun-voice` (Claude writes each reply, SignalWire speaks
 
 Guardrails (all enforced here or in the edge function):
   - business numbers only, from public business listings; never consumers
-  - carrier lookup first: mobile and VoIP numbers are skipped, only landlines are dialed
+  - carrier lookup first in BOTH dry-run and live mode; only confirmed landlines are eligible
   - the AI says it is an AI in the first sentence; asking to stop adds the number to irun_voice_dnc instantly
-  - weekdays 9am-5pm Eastern only, one attempt per number, daily cap
+  - weekdays 9am-5pm Eastern only; window rechecked before every live call; one attempt per number, daily cap
   - answering machines get a hang-up, no voicemail
 
 Usage
@@ -102,6 +102,9 @@ def refresh_leads():
 
 def line_type(phone):
     """Carrier lookup through SignalWire. Unknown counts as not callable."""
+    if not PROJECT or not TOKEN:
+        print("carrier lookup unavailable: SignalWire project/token missing")
+        return "unknown"
     try:
         r = requests.get(f"https://{SPACE}/api/relay/rest/lookup/phone_number/{urllib.parse.quote(phone)}",
                          params={"include": "carrier"}, auth=(PROJECT, TOKEN), timeout=30)
@@ -134,38 +137,43 @@ def dial():
     if LIVE and not (PROJECT and TOKEN and SECRET):
         print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / SUPABASE_SERVICE_KEY missing; idle")
         return
-    since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+    since = dt.datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()
     done = len(db.select("irun_voice_leads", f"last_called_at=gte.{urllib.parse.quote(since)}&select=id"))
     room = max(0, CAP - done)
     dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
     leads = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0&select=*&order=id.asc&limit={room * 3 or 1}")
-    placed = 0
+    checked = 0
     for lead in leads:
-        if placed >= room:
+        if checked >= room:
+            break
+        if not in_window():
+            print("calling window ended; stopping batch")
             break
         if lead["phone"] in dnc:
             db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "dnc", "outcome": "dnc"})
             continue
-        if not LIVE:
-            print(f"[dry run] would call {lead['name']} {lead['phone']}")
-            placed += 1
-            continue
         lt = line_type(lead["phone"])
         if lt != "landline":
-            db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "skipped", "line_type": lt,
-                                                               "outcome": f"skipped_{lt}"})
+            print(f"skip {lead['name']} {lead['phone']}: carrier type {lt}; only confirmed landlines qualify")
+            if LIVE:
+                db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "skipped", "line_type": lt,
+                                                                   "outcome": f"skipped_{lt}"})
+            continue
+        if not LIVE:
+            print(f"[dry run] confirmed landline; would call {lead['name']} {lead['phone']}")
+            checked += 1
             continue
         try:
             sid = place_call(lead)
             db.update("irun_voice_leads", {"id": lead["id"]}, {
                 "status": "calling", "attempts": 1, "line_type": lt, "call_sid": sid,
                 "last_called_at": dt.datetime.now(dt.timezone.utc).isoformat()})
-            placed += 1
+            checked += 1
             print("called", lead["name"], lead["phone"])
         except Exception as e:  # noqa: BLE001
             print("call failed", lead["name"], e)
-        time.sleep(45)  # one call at a time, spaced out
-    print(f"placed {placed} calls ({done} earlier today, cap {CAP})")
+        time.sleep(45)
+    print(f"processed {checked} eligible numbers ({done} calls earlier today, cap {CAP}; live={LIVE})")
 
 
 def summary():
