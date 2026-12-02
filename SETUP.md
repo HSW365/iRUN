@@ -173,3 +173,16 @@ its own website, and every lead gets its own personal draft. Read or edit any dr
 right away through the CallTwin mail relay (daily cap `irun_settings.agent_daily_cap`, default 150), the rest on the next hourly
 Sales Autopilot run. Follow-ups go out automatically after 4 days, replies are answered (or flagged "Needs you") by `engine/sales.py`.
 "Add your own list" drafts emails to people you already have (investors, partners). Unlock it with the owner key.
+
+## AI voice sales caller (South Jersey contractors)
+
+`engine/voicecall.py` + edge function `irun-voice` + workflows `voice.yml` / `deploy-irun-voice.yml`.
+Finds South Jersey contractors (OpenStreetMap business listings), carrier-checks each number (landlines only),
+and phones them 9am-5pm ET Mon-Fri with an AI voice that says it is an AI first, pitches CallTwin, AI Estimates
+and QUEENEE, and logs the result. "Stop" adds the number to `irun_voice_dnc` immediately.
+
+Add in GitHub (Settings > Secrets and variables > Actions):
+- secrets: `SIGNALWIRE_API_TOKEN`, `VOICE_WEBHOOK_SECRET` (any long random string), `SUPABASE_ACCESS_TOKEN` (already used by the AI gateway), `ANTHROPIC_API_KEY`
+- variables: `VOICE_MODE=live` to place real calls (anything else = dry run), optional `VOICE_FROM` (default +18565943303), `VOICE_DAILY_CAP` (default 25)
+
+Then run **Deploy iRun voice function**, then **iRun Voice Caller** (task `all`).

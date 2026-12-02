@@ -1,0 +1,47 @@
+name: iRun Voice Caller (South Jersey contractors)
+
+on:
+  schedule:
+    # Weekdays 10:00 and 13:00 Eastern in winter (11:00 and 14:00 in summer); engine enforces 9am-5pm ET Mon-Fri
+    - cron: "0 15,18 * * 1-5"
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "leads, dial, summary or all"
+        default: "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: irun-voice
+  cancel-in-progress: false
+
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Run
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SIGNALWIRE_SPACE: ${{ vars.SIGNALWIRE_SPACE || 'hsw365-media.signalwire.com' }}
+          SIGNALWIRE_PROJECT_ID: ${{ vars.SIGNALWIRE_PROJECT_ID || '37d7b47c-f19c-40b4-ae99-172cbcf3ebda' }}
+          SIGNALWIRE_API_TOKEN: ${{ secrets.SIGNALWIRE_API_TOKEN }}
+          VOICE_FROM: ${{ vars.VOICE_FROM || '+18565943303' }}
+          VOICE_WEBHOOK_SECRET: ${{ secrets.VOICE_WEBHOOK_SECRET }}
+          VOICE_DAILY_CAP: ${{ vars.VOICE_DAILY_CAP || '25' }}
+          VOICE_MODE: ${{ vars.VOICE_MODE || 'dry' }}
+          SMTP_USER: hsw365media@gmail.com
+          SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}
+        run: |
+          TASK="${{ github.event.inputs.task || 'all' }}"
+          if [ "${{ github.event.schedule }}" = "30 21 * * 1-5" ]; then TASK=summary; fi
+          python engine/voicecall.py --task "$TASK"
