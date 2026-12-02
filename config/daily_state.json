@@ -1,5 +1,5 @@
 {
-  "cursor": 6,
+  "cursor": 7,
   "used": {
     "calltwin": [
       "answers",
@@ -33,7 +33,8 @@
     ],
     "studio": [
       "record",
-      "tune"
+      "tune",
+      "master"
     ],
     "estimate": [
       "photos",
@@ -73,14 +74,14 @@
     ]
   },
   "voices": [
-    "en-US-JennyNeural",
     "en-US-EricNeural",
     "en-US-ChristopherNeural",
     "en-IE-ConnorNeural",
     "en-US-AvaMultilingualNeural",
     "en-US-JennyNeural",
     "en-US-EricNeural",
-    "en-US-AndrewMultilingualNeural"
+    "en-US-AndrewMultilingualNeural",
+    "en-US-GuyNeural"
   ],
   "log": [
     {
@@ -347,6 +348,13 @@
       "app": "flipit",
       "cap": "buyers",
       "voice": "en-US-AndrewMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-02T15:05Z",
+      "app": "studio",
+      "cap": "master",
+      "voice": "en-US-GuyNeural",
       "posted": true
     }
   ]
