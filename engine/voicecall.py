@@ -48,55 +48,69 @@ ET = ZoneInfo("America/New_York")
 SJ_AREA_CODES = ("856", "609", "640")
 TRADES = "plumber|hvac|electrician|roofer|builder|carpenter|painter|plasterer|tiler|glaziery|stonemason|handyman|window_construction|insulation|floorer|gardener|HVAC|sheet_metal_worker"
 
+STATE_TZ = {}
+for _tz, _sts in {"America/New_York": "CT DE DC FL GA IN KY ME MD MA MI NH NJ NY NC OH PA RI SC TN VT VA WV",
+                  "America/Chicago": "AL AR IL IA KS LA MN MS MO NE ND OK SD TX WI",
+                  "America/Denver": "CO ID MT NM UT WY AZ", "America/Los_Angeles": "CA NV OR WA",
+                  "America/Anchorage": "AK", "Pacific/Honolulu": "HI"}.items():
+    for _s in _sts.split():
+        STATE_TZ[_s] = _tz
+STATES = sorted(STATE_TZ)
+
 OVERPASS = """[out:json][timeout:180];
-area["ISO3166-2"="US-NJ"]->.nj;
-area["admin_level"="6"]["name"~"^(Atlantic|Burlington|Camden|Cape May|Cumberland|Gloucester|Salem) County$"](area.nj)->.sj;
-(nwr(area.sj)["craft"~"^(%(t)s)$"]["phone"];
- nwr(area.sj)["craft"~"^(%(t)s)$"]["contact:phone"];
- nwr(area.sj)["shop"~"^(hvac|trade|electrical)$"]["phone"];
- nwr(area.sj)["office"~"^(construction_company|contractor)$"]["phone"];);
-out tags center;""" % {"t": TRADES}
+area["ISO3166-2"="US-%(st)s"]->.a;
+(nwr(area.a)["craft"~"^(%(t)s)$"]["phone"];
+ nwr(area.a)["craft"~"^(%(t)s)$"]["contact:phone"];
+ nwr(area.a)["shop"~"^(hvac|trade|electrical)$"]["phone"];
+ nwr(area.a)["office"~"^(construction_company|contractor)$"]["phone"];);
+out tags center 400;"""
+HDR = {"User-Agent": "iRun-leads/1.0 (hsw365media@gmail.com)"}
 
 
 def e164(raw):
     d = re.sub(r"\D", "", raw or "")
     if len(d) == 11 and d.startswith("1"):
         d = d[1:]
-    return "+1" + d if len(d) == 10 and d[:3] in SJ_AREA_CODES else None
+    return "+1" + d if len(d) == 10 and d[0] in "23456789" and d[3] in "23456789" else None
 
 
 def refresh_leads():
-    r = None
-    for host in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
-        try:
-            r = requests.post(host, data={"data": OVERPASS}, timeout=240)
-            r.raise_for_status()
-            break
-        except Exception as e:  # noqa: BLE001
-            print("overpass failed", host, e)
-            r = None
-    if r is None:
-        return 0
+    n = int(os.environ.get("VOICE_STATES_PER_RUN") or 3)
+    start = (dt.date.today().toordinal() * 3 + int(time.time() // 3600) % 3) % len(STATES)
     added = 0
     dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
-    for el in r.json().get("elements", []):
-        t = el.get("tags", {})
-        phone = None
-        for raw in re.split(r"[;,]", t.get("phone") or t.get("contact:phone") or ""):
-            phone = e164(raw.strip())
-            if phone:
+    for st in [STATES[(start + i) % len(STATES)] for i in range(n)]:
+        r = None
+        for host in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
+            try:
+                r = requests.post(host, data={"data": OVERPASS % {"t": TRADES, "st": st}}, headers=HDR, timeout=240)
+                r.raise_for_status()
                 break
-        name = (t.get("name") or "").strip()
-        if not phone or not name or phone in dnc:
+            except Exception as e:  # noqa: BLE001
+                print("overpass failed", st, host, e)
+                r = None
+        if r is None:
             continue
-        cat = t.get("craft") or t.get("shop") or t.get("office") or "contractor"
-        try:
-            db.insert("irun_voice_leads", {"name": name[:120], "phone": phone, "category": cat,
-                                           "city": t.get("addr:city", "")[:60]}, upsert_on="phone")
-            added += 1
-        except Exception as e:  # noqa: BLE001
-            print("skip", name, e)
-    print(f"leads: {added} South Jersey contractors with business phone numbers")
+        for el in r.json().get("elements", []):
+            t = el.get("tags", {})
+            phone = None
+            for raw in re.split(r"[;,]", t.get("phone") or t.get("contact:phone") or ""):
+                phone = e164(raw.strip())
+                if phone:
+                    break
+            name = (t.get("name") or "").strip()
+            if not phone or not name or phone in dnc:
+                continue
+            cat = t.get("craft") or t.get("shop") or t.get("office") or "contractor"
+            city = ((t.get("addr:city") or "")[:50] + ", " + st)
+            try:
+                db.insert("irun_voice_leads", {"name": name[:120], "phone": phone, "category": cat, "city": city},
+                          upsert_on="phone")
+                added += 1
+            except Exception as e:  # noqa: BLE001
+                print("skip", name, e)
+        time.sleep(10)
+    print(f"leads: {added} contractors with business phone numbers added")
     return added
 
 
@@ -115,8 +129,10 @@ def line_type(phone):
         return "unknown"
 
 
-def in_window(now=None):
-    now = now or dt.datetime.now(ET)
+def in_window(now=None, city=""):
+    st = (city or "").rsplit(",", 1)[-1].strip()
+    tz = ZoneInfo(STATE_TZ.get(st, "America/New_York"))
+    now = (now or dt.datetime.now(tz)).astimezone(tz)
     return now.weekday() < 5 and 9 <= now.hour < 17
 
 
@@ -131,9 +147,6 @@ def place_call(lead):
 
 
 def dial():
-    if not in_window():
-        print("outside calling window (Mon-Fri 9am-5pm Eastern); no calls placed")
-        return
     if LIVE and not (PROJECT and TOKEN and SECRET):
         print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / SUPABASE_SERVICE_KEY missing; idle")
         return
@@ -141,14 +154,13 @@ def dial():
     done = len(db.select("irun_voice_leads", f"last_called_at=gte.{urllib.parse.quote(since)}&select=id"))
     room = max(0, CAP - done)
     dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
-    leads = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0&select=*&order=id.asc&limit={room * 3 or 1}")
+    leads = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0&select=*&order=id.asc&limit=600")
     checked = 0
     for lead in leads:
         if checked >= room:
             break
-        if not in_window():
-            print("calling window ended; stopping batch")
-            break
+        if not in_window(city=lead.get("city")):
+            continue
         if lead["phone"] in dnc:
             db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "dnc", "outcome": "dnc"})
             continue
@@ -190,7 +202,7 @@ def summary():
     u, p = os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASS")
     if u and p:
         m = EmailMessage()
-        m["From"], m["To"], m["Subject"] = u, OWNER, "iRun voice caller: South Jersey results"
+        m["From"], m["To"], m["Subject"] = u, OWNER, "iRun voice caller: nationwide results"
         m.set_content(text)
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
             s.login(u, p)
