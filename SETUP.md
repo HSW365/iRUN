@@ -182,7 +182,7 @@ and phones them 9am-5pm ET Mon-Fri with an AI voice that says it is an AI first,
 and QUEENEE, and logs the result. "Stop" adds the number to `irun_voice_dnc` immediately.
 
 Add in GitHub (Settings > Secrets and variables > Actions):
-- secrets: `SIGNALWIRE_API_TOKEN`, `VOICE_WEBHOOK_SECRET` (any long random string), `SUPABASE_ACCESS_TOKEN` (already used by the AI gateway), `ANTHROPIC_API_KEY`
+- secrets: `SIGNALWIRE_API_TOKEN` (the only new one; `SUPABASE_SERVICE_KEY` and `ANTHROPIC_API_KEY` already exist)
 - variables: `VOICE_MODE=live` to place real calls (anything else = dry run), optional `VOICE_FROM` (default +18565943303), `VOICE_DAILY_CAP` (default 25)
 
 Then run **Deploy iRun voice function**, then **iRun Voice Caller** (task `all`).

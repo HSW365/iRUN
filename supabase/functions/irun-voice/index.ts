@@ -5,7 +5,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const API_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const MODEL = Deno.env.get("IRUN_VOICE_MODEL") ?? "claude-sonnet-4-5";
-const SECRET = Deno.env.get("VOICE_WEBHOOK_SECRET") ?? "";
+// Shared webhook secret derived from the service key, so no extra secret has to be set anywhere.
+const SECRET = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("irun-voice:" + Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)))).map((b) => b.toString(16).padStart(2, "0")).join("");
 const VOICE = Deno.env.get("VOICE_NAME") ?? "Polly.Joanna";
 const MAX_TURNS = 8;
 const DNC = /(stop calling|do not call|don'?t call|take me off|remove (me|my number)|no more calls|put me on the (do not|don'?t) call|unsubscribe|quit calling)/i;

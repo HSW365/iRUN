@@ -16,10 +16,11 @@ Usage
   python engine/voicecall.py --task summary   # print/email the outcome summary
 
 Env: SUPABASE_URL, SUPABASE_SERVICE_KEY, SIGNALWIRE_SPACE, SIGNALWIRE_PROJECT_ID, SIGNALWIRE_API_TOKEN,
-     VOICE_FROM (caller ID), VOICE_WEBHOOK_SECRET, VOICE_DAILY_CAP (default 25), VOICE_MODE (live|dry)
+     VOICE_FROM (caller ID), VOICE_DAILY_CAP (default 25), VOICE_MODE (live|dry)
 """
 import argparse
 import datetime as dt
+import hashlib
 import os
 import re
 import smtplib
@@ -38,7 +39,7 @@ SPACE = os.environ.get("SIGNALWIRE_SPACE", "hsw365-media.signalwire.com")
 PROJECT = os.environ.get("SIGNALWIRE_PROJECT_ID", "")
 TOKEN = os.environ.get("SIGNALWIRE_API_TOKEN", "")
 FROM = os.environ.get("VOICE_FROM", "+18565943303")
-SECRET = os.environ.get("VOICE_WEBHOOK_SECRET", "")
+SECRET = hashlib.sha256(("irun-voice:" + db.KEY).encode()).hexdigest() if db.KEY else ""
 CAP = int(os.environ.get("VOICE_DAILY_CAP") or 25)
 LIVE = (os.environ.get("VOICE_MODE") or "dry").lower() == "live"
 FUNC = os.environ.get("VOICE_FUNC_URL", "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-voice")
@@ -131,7 +132,7 @@ def dial():
         print("outside calling window (Mon-Fri 9am-5pm Eastern); no calls placed")
         return
     if LIVE and not (PROJECT and TOKEN and SECRET):
-        print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / VOICE_WEBHOOK_SECRET missing; idle")
+        print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / SUPABASE_SERVICE_KEY missing; idle")
         return
     since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
     done = len(db.select("irun_voice_leads", f"last_called_at=gte.{urllib.parse.quote(since)}&select=id"))
