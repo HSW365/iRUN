@@ -5,3 +5,14 @@ __pycache__/
 assets/voice/models/
 work/
 assets/faces/_orders/
+.env.*
+*.pem
+*.key
+*.p12
+*.p8
+*.mobileprovision
+*.keystore
+*.jks
+service-account*.json
+secrets/
+*.sqlite
