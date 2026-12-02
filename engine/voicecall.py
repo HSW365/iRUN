@@ -1,0 +1,204 @@
+"""iRun AI voice sales caller: finds South Jersey contractors and phones them with an AI voice (SignalWire).
+
+Pitch: CallTwin AI receptionist, AI Estimates & Proposals, QUEENEE websites. The conversation itself runs in the
+Supabase edge function `irun-voice` (Claude writes each reply, SignalWire speaks it).
+
+Guardrails (all enforced here or in the edge function):
+  - business numbers only, from public business listings; never consumers
+  - carrier lookup first: mobile and VoIP numbers are skipped, only landlines are dialed
+  - the AI says it is an AI in the first sentence; asking to stop adds the number to irun_voice_dnc instantly
+  - weekdays 9am-5pm Eastern only, one attempt per number, daily cap
+  - answering machines get a hang-up, no voicemail
+
+Usage
+  python engine/voicecall.py --task leads     # refresh the South Jersey contractor list
+  python engine/voicecall.py --task dial      # place the next batch of calls (VOICE_MODE=live to really dial)
+  python engine/voicecall.py --task summary   # print/email the outcome summary
+
+Env: SUPABASE_URL, SUPABASE_SERVICE_KEY, SIGNALWIRE_SPACE, SIGNALWIRE_PROJECT_ID, SIGNALWIRE_API_TOKEN,
+     VOICE_FROM (caller ID), VOICE_DAILY_CAP (default 25), VOICE_MODE (live|dry)
+"""
+import argparse
+import datetime as dt
+import hashlib
+import os
+import re
+import smtplib
+import sys
+import time
+import urllib.parse
+from email.message import EmailMessage
+from zoneinfo import ZoneInfo
+
+import requests
+
+sys.path.insert(0, os.path.dirname(__file__))
+import db  # noqa: E402
+
+SPACE = os.environ.get("SIGNALWIRE_SPACE", "hsw365-media.signalwire.com")
+PROJECT = os.environ.get("SIGNALWIRE_PROJECT_ID", "")
+TOKEN = os.environ.get("SIGNALWIRE_API_TOKEN", "")
+FROM = os.environ.get("VOICE_FROM", "+18882067491")
+SECRET = hashlib.sha256(("irun-voice:" + db.KEY).encode()).hexdigest() if db.KEY else ""
+CAP = int(os.environ.get("VOICE_DAILY_CAP") or 25)
+LIVE = (os.environ.get("VOICE_MODE") or "dry").lower() == "live"
+FUNC = os.environ.get("VOICE_FUNC_URL", "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-voice")
+OWNER = os.environ.get("SALES_OWNER_EMAIL", "hsw365media@gmail.com")
+ET = ZoneInfo("America/New_York")
+SJ_AREA_CODES = ("856", "609", "640")
+TRADES = "plumber|hvac|electrician|roofer|builder|carpenter|painter|plasterer|tiler|glaziery|stonemason|handyman|window_construction|insulation|floorer|gardener|HVAC|sheet_metal_worker"
+
+OVERPASS = """[out:json][timeout:180];
+area["ISO3166-2"="US-NJ"]->.nj;
+area["admin_level"="6"]["name"~"^(Atlantic|Burlington|Camden|Cape May|Cumberland|Gloucester|Salem) County$"](area.nj)->.sj;
+(nwr(area.sj)["craft"~"^(%(t)s)$"]["phone"];
+ nwr(area.sj)["craft"~"^(%(t)s)$"]["contact:phone"];
+ nwr(area.sj)["shop"~"^(hvac|trade|electrical)$"]["phone"];
+ nwr(area.sj)["office"~"^(construction_company|contractor)$"]["phone"];);
+out tags center;""" % {"t": TRADES}
+
+
+def e164(raw):
+    d = re.sub(r"\D", "", raw or "")
+    if len(d) == 11 and d.startswith("1"):
+        d = d[1:]
+    return "+1" + d if len(d) == 10 and d[:3] in SJ_AREA_CODES else None
+
+
+def refresh_leads():
+    r = None
+    for host in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
+        try:
+            r = requests.post(host, data={"data": OVERPASS}, timeout=240)
+            r.raise_for_status()
+            break
+        except Exception as e:  # noqa: BLE001
+            print("overpass failed", host, e)
+            r = None
+    if r is None:
+        return 0
+    added = 0
+    dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
+    for el in r.json().get("elements", []):
+        t = el.get("tags", {})
+        phone = None
+        for raw in re.split(r"[;,]", t.get("phone") or t.get("contact:phone") or ""):
+            phone = e164(raw.strip())
+            if phone:
+                break
+        name = (t.get("name") or "").strip()
+        if not phone or not name or phone in dnc:
+            continue
+        cat = t.get("craft") or t.get("shop") or t.get("office") or "contractor"
+        try:
+            db.insert("irun_voice_leads", {"name": name[:120], "phone": phone, "category": cat,
+                                           "city": t.get("addr:city", "")[:60]}, upsert_on="phone")
+            added += 1
+        except Exception as e:  # noqa: BLE001
+            print("skip", name, e)
+    print(f"leads: {added} South Jersey contractors with business phone numbers")
+    return added
+
+
+def line_type(phone):
+    """Carrier lookup through SignalWire. Unknown counts as not callable."""
+    try:
+        r = requests.get(f"https://{SPACE}/api/relay/rest/lookup/phone_number/{urllib.parse.quote(phone)}",
+                         params={"include": "carrier"}, auth=(PROJECT, TOKEN), timeout=30)
+        r.raise_for_status()
+        return (r.json().get("carrier") or {}).get("linetype", "").lower() or "unknown"
+    except Exception as e:  # noqa: BLE001
+        print("lookup failed", phone, e)
+        return "unknown"
+
+
+def in_window(now=None):
+    now = now or dt.datetime.now(ET)
+    return now.weekday() < 5 and 9 <= now.hour < 17
+
+
+def place_call(lead):
+    base = f"{FUNC}?k={urllib.parse.quote(SECRET)}&lead={lead['id']}"
+    r = requests.post(
+        f"https://{SPACE}/api/laml/2010-04-01/Accounts/{PROJECT}/Calls.json", auth=(PROJECT, TOKEN), timeout=30,
+        data={"From": FROM, "To": lead["phone"], "Url": base, "Method": "POST", "MachineDetection": "Enable",
+              "StatusCallback": base + "&status=1", "StatusCallbackMethod": "POST", "Timeout": 25})
+    r.raise_for_status()
+    return r.json().get("sid", "")
+
+
+def dial():
+    if not in_window():
+        print("outside calling window (Mon-Fri 9am-5pm Eastern); no calls placed")
+        return
+    if LIVE and not (PROJECT and TOKEN and SECRET):
+        print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / SUPABASE_SERVICE_KEY missing; idle")
+        return
+    since = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+    done = len(db.select("irun_voice_leads", f"last_called_at=gte.{urllib.parse.quote(since)}&select=id"))
+    room = max(0, CAP - done)
+    dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
+    leads = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0&select=*&order=id.asc&limit={room * 3 or 1}")
+    placed = 0
+    for lead in leads:
+        if placed >= room:
+            break
+        if lead["phone"] in dnc:
+            db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "dnc", "outcome": "dnc"})
+            continue
+        if not LIVE:
+            print(f"[dry run] would call {lead['name']} {lead['phone']}")
+            placed += 1
+            continue
+        lt = line_type(lead["phone"])
+        if lt != "landline":
+            db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "skipped", "line_type": lt,
+                                                               "outcome": f"skipped_{lt}"})
+            continue
+        try:
+            sid = place_call(lead)
+            db.update("irun_voice_leads", {"id": lead["id"]}, {
+                "status": "calling", "attempts": 1, "line_type": lt, "call_sid": sid,
+                "last_called_at": dt.datetime.now(dt.timezone.utc).isoformat()})
+            placed += 1
+            print("called", lead["name"], lead["phone"])
+        except Exception as e:  # noqa: BLE001
+            print("call failed", lead["name"], e)
+        time.sleep(45)  # one call at a time, spaced out
+    print(f"placed {placed} calls ({done} earlier today, cap {CAP})")
+
+
+def summary():
+    rows = db.select("irun_voice_leads", "select=name,phone,status,outcome,notes,last_called_at&attempts=gt.0&order=last_called_at.desc&limit=200")
+    counts = {}
+    for r in rows:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    hot = [r for r in rows if r["status"] == "interested"]
+    lines = ["iRun voice caller summary", "", "Totals: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))]
+    if hot:
+        lines += ["", "Interested (call back / email):"] + [f"- {r['name']} {r['phone']} {r.get('notes') or ''}" for r in hot]
+    text = "\n".join(lines)
+    print(text)
+    u, p = os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASS")
+    if u and p:
+        m = EmailMessage()
+        m["From"], m["To"], m["Subject"] = u, OWNER, "iRun voice caller: South Jersey results"
+        m.set_content(text)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
+            s.login(u, p)
+            s.send_message(m)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--task", default="dial", choices=["leads", "dial", "summary", "all"])
+    a = ap.parse_args()
+    if not db.enabled():
+        print("idle: SUPABASE_SERVICE_KEY missing")
+        sys.exit(0)
+    if a.task in ("leads", "all"):
+        refresh_leads()
+    if a.task in ("dial", "all"):
+        dial()
+    if a.task in ("summary", "all"):
+        summary()
