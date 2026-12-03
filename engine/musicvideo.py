@@ -200,7 +200,7 @@ def plan(kind, desc, style, title, artist, durs):
         import llm
         if not llm.available():
             raise RuntimeError("no ANTHROPIC_API_KEY")
-        p = llm.ask_json(sysmsg, user, max_tokens=5000)
+        p = llm.ask_json(sysmsg, user, max_tokens=max(5000, min(16000, 200 * n)))
         shots = p.get("shots") or []
         if len(shots) < n:
             raise ValueError(f"plan has {len(shots)} shots, need {n}")
@@ -516,6 +516,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     style = style if style in STYLES else "cinematic"
     look_style, grade, accent = STYLES[style]
     os.makedirs(work, exist_ok=True)
+    length = min(float(length), 172.0)  # footage cap; title and end cards fill out the 3 minutes
     step = progress or (lambda p, s: log(f"{p:3d}%", s))
     report = {"kind": kind, "style": style, "engine": ENGINE, "shots": [],
               "balance_start": _credits() if el else M.balance()}
@@ -689,6 +690,10 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
         M.sh(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[mix]",
               "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
 
+    if M.probe_dur(out) > 180:  # spoken lines can stretch shots; YouTube Shorts stop at 3 minutes
+        trim = out.rsplit(".", 1)[0] + "_t.mp4"
+        M.sh(["ffmpeg", "-y", "-v", "error", "-i", out, "-t", "179.9", "-c", "copy", "-movflags", "+faststart", trim])
+        os.replace(trim, out)
     poster = out.rsplit(".", 1)[0] + ".jpg"
     M.sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(1.2, body / 2):.2f}", "-i", out, "-frames:v", "1",
           "-q:v", "3", poster])
