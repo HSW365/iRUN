@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iRun Movies | AI Short Drama Maker</title>
+<meta name="description" content="Turn one story idea into a vertical AI short drama with iRun by HSW365.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07070b;color:#f4f5fa;font:16px/1.5 system-ui,sans-serif;padding:32px 20px;max-width:560px;margin:auto}
+h1{font-size:clamp(40px,12vw,64px);line-height:.95;margin:0 0 8px;letter-spacing:-.03em}
+h1 span{background:linear-gradient(90deg,#9db4ff,#ff7ad9);-webkit-background-clip:text;color:transparent}
+label{display:block;margin:20px 0 6px;color:#a9abbd;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+input,textarea,select{width:100%;background:#13131c;border:1px solid #2b2b3d;border-radius:14px;color:inherit;padding:14px;font:inherit}
+textarea{min-height:170px}button{width:100%;border:0;border-radius:99px;padding:16px;font:700 17px system-ui;margin-top:14px;cursor:pointer}
+#go{background:linear-gradient(90deg,#9db4ff,#ff7ad9);color:#07070b;margin-top:28px}#inspire{background:#1b1b28;color:#f4f5fa}
+p.s{color:#8b8d9f;font-size:13px}a{color:#9db4ff}
+</style></head><body>
+<h1>Hello,<br><span>Director.</span></h1>
+<p>Give iRun the story in your mind. Use your keyboard mic to talk it in.</p>
+<form id="f">
+<label for="title">Movie title (1-3 words)</label><input id="title" required maxlength="30">
+<label for="story">Story</label><textarea id="story" required maxlength="5000"></textarea>
+<button type="button" id="inspire">Inspire me</button>
+<label for="n1">Lead role</label><input id="n1" placeholder="Character name"><input id="p1" type="url" placeholder="Photo link (https, optional)">
+<label for="n2">Second role</label><input id="n2" placeholder="Character name"><input id="p2" type="url" placeholder="Photo link (https, optional)">
+<label for="eps">Episodes (about 1 minute each)</label>
+<select id="eps"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select>
+<button id="go">Make my movie</button>
+</form>
+<p class="s">Owner studio: GitHub opens, tap <b>Commit changes</b> and the script and render start. Stories saved here are public. Only use photos you have permission to use. Finished drafts are never posted automatically. <a href="https://github.com/HSW365/iRUN/actions">Watch progress</a></p>
+<script>
+const $=i=>document.getElementById(i);
+const seeds=["A veteran comes home to Newark and finds his little brother running the block he left to escape.",
+"A single dad gets one night to win back the recording deal that could save his home.",
+"A man just released from prison has 48 hours to stop his daughter from repeating his mistake."];
+let k=0;$("inspire").onclick=()=>$("story").value=seeds[k++%seeds.length];
+$("f").onsubmit=e=>{e.preventDefault();
+const slug=($("title").value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"movie")+"-"+Date.now().toString(36);
+const roles=[1,2].map(i=>({name:$("n"+i).value.trim(),photo:$("p"+i).value.trim()})).filter(r=>r.name);
+const body=JSON.stringify({title:$("title").value.trim(),story:$("story").value.trim(),episodes:+$("eps").value,roles},null,2);
+location.href="https://github.com/HSW365/iRUN/new/main?filename="+encodeURIComponent("content/movie/"+slug+"/story.json")+"&value="+encodeURIComponent(body);};
+</script></body></html>
