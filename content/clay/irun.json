@@ -1,0 +1,17 @@
+{
+ "brand": "iRUN", "accent": "#22D3EE", "bpm": 94,
+ "cast": "the same clay barber with a short black beard, brown skin, teal apron",
+ "lines": [
+  {"text": "Empty chair, it's a quarter to three", "shot": "sad barber slumped alone in his empty clay barbershop, singing mournfully"},
+  {"text": "Phone real quiet, nobody calling me", "shot": "close-up of the barber singing at his silent phone, big teary eyes"},
+  {"text": "Too busy cutting, never time to post", "shot": "barber overwhelmed, clippers in one hand and phone in the other, mouth wide open singing"},
+  {"text": "Then iRun showed up when I needed it most", "say": "Then eye run showed up when I needed it most", "shot": "a small friendly glowing teal clay robot walks through the barbershop door, amazed barber"},
+  {"text": "Posting while I'm sleeping, working through the night", "shot": "barber asleep in bed under moonlight while the little teal clay robot types on a laptop"},
+  {"text": "Now the line's around the block, chair is booked tight", "shot": "long line of happy clay customers outside the barbershop in bright sunshine"},
+  {"text": "iRun runs it, I just do my thing", "say": "Eye run runs it, I just do my thing", "shot": "joyful barber singing and dancing in a busy barbershop with the teal clay robot, confetti"}
+ ],
+ "tagline": "IT RUNS YOUR MARKETING", "cta": "SCAN TO START", "fine": "PLANS FROM $15/MONTH",
+ "link": "https://hsw365.github.io/iRUN/start.html?src=ig-clay&plan=pro#start",
+ "caption": "Empty chair to booked solid. iRun posts while you sleep. Plans from $15/month. Scan the QR or hit hsw365.github.io/iRUN",
+ "hashtags": ["smallbusiness", "barbershop", "marketing", "claymation", "ai", "irun"]
+}
