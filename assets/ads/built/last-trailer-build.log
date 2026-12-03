@@ -1,15 +1,16 @@
-[0;93m2026-11-24 14:38:44.274619300 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  A silent phone. A website nobody trusts.
-[narrator:kokoro] vo2.wav  Zero calls this week.
-[narrator:kokoro] vo3.wav  HSW365 Elite builds a premium website for your business.
-[narrator:kokoro] vo4.wav  Make the phone ring.
-[narrator:kokoro] vo5.wav  Scan to start your Elite build.
-[hoodstar365/instagram] posted 18019298906753002
+[0;93m2026-12-03 17:15:47.591538387 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  She cooks all day. Who markets all night?
+[narrator:kokoro] vo2.wav  One subscription. Every i Run agent.
+[narrator:kokoro] vo3.wav  Website. Videos. Outreach.
+[narrator:kokoro] vo4.wav  Now she cooks. It runs.
+[narrator:kokoro] vo5.wav  i Run All Access. Scan to join.
+[shots] truck: pollinations
+[shots] clock: pollinations
+[shots] papers: pollinations
+[shots] cook: pollinations
 [shots] phone: pollinations
-[shots] owner: pollinations
-[shots] street: pollinations
-[shots] build: pollinations
-[shots] launch: pollinations
-[shots] ring: pollinations
+[shots] city: pollinations
+[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/a%20long%20excited%20line%20of%20customers%20at%20a%20brightly%20lit%20food%20truck%20at%20dusk%2C%20violet%20and%20warm%20lights%2C%20photoreal%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=3699&nologo=true&private=true&model=flux); using a plain backdrop for this scene
+[shots] line: backdrop
 [shots] hero: pollinations
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/elite-noir-ad.mp4", "seconds": 20.5}
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/irun-allaccess-ad.mp4", "seconds": 20.0}
