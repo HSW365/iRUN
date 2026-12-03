@@ -1,0 +1,36 @@
+name: iRun model shots
+on:
+  push:
+    branches: [secure365-models]
+    paths: [".github/workflows/models.yml"]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      IRUN_IMAGE_TRIES: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          cat > /tmp/m.py <<'PY'
+          import sys; sys.path.insert(0, "engine")
+          import visuals, trailer_job
+          base = "luxury streetwear fashion campaign photo, {who}, wearing a plain solid black oversized t-shirt with a completely blank chest, facing camera, waist-up, chest fully visible, arms down, {bg}, editorial studio lighting, 85mm, ultra photoreal skin, no text, no logos"
+          shots = [("a beautiful adult Black woman model age 28 with braids", "electric violet and cyan seamless backdrop"),
+                   ("a beautiful adult Latina woman model age 30 with long wavy hair", "deep cobalt blue city night with neon bokeh"),
+                   ("a handsome adult Afro-Latino male model age 32 with a trimmed beard", "crimson red seamless backdrop")]
+          for i, (w, b) in enumerate(shots, 1):
+              out = f"content/shots/secure365-models/m{i}.jpg"
+              _, src = visuals.scene_image(base.format(who=w, bg=b), "photoreal", 3650 + i * 11, out)
+              print(i, src)
+              if src.startswith("pollinations"): trailer_job.clean(out)
+          PY
+          cp /tmp/m.py ./_m.py && python _m.py && rm _m.py
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add content/shots/secure365-models && git commit -qm "iRun model shots [skip ci]" && git push -q origin HEAD:secure365-models
