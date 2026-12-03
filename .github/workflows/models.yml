@@ -31,6 +31,6 @@ jobs:
               print(i, src)
               if src.startswith("pollinations"): trailer_job.clean(out)
           PY
-          cp /tmp/m.py ./_m.py && python _m.py && rm _m.py
+          cp /tmp/m.py ./_m.py; mkdir -p content/shots/secure365-models && python _m.py && rm _m.py
           git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
           git add content/shots/secure365-models && git commit -qm "iRun model shots [skip ci]" && git push -q origin HEAD:secure365-models
