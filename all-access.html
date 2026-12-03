@@ -31,7 +31,7 @@ p.s{color:#a2a2b0;font-size:13.5px;margin-top:12px}p.s a{color:inherit;margin:0 
 <ul><li>30 credits a month, or 400 up front yearly</li><li>All iRun Operator agents in one place</li><li>AI-built website you approve</li><li>Daily videos plus faceless stories</li><li>Ad Studio included</li><li>Cold email outreach, 20 a day</li><li>Nightly AI CEO review</li></ul>
 <form id="f">
 <label class="opt"><span class="tag">SAVE 31% + 40 BONUS CREDITS</span><input type="radio" name="plan" value="allyear" checked><span><b>Yearly Access</b>$139.99/year</span><em>$11.67/mo</em></label>
-<label class="opt"><input type="radio" name="plan" value="all"><span><b>Monthly Access</b>$16.99/month · 3 days free</span></label>
+<label class="opt"><input type="radio" name="plan" value="all"><span><b>Monthly Access</b>$16.99/month<i id="trial"></i></span></label>
 <input class="f" name="name" placeholder="Business name" required minlength="2" maxlength="80" autocomplete="organization">
 <input class="f" name="email" type="email" placeholder="Email" required autocomplete="email">
 <input class="f" name="url" type="url" placeholder="Website (https://)" required>
@@ -46,12 +46,12 @@ var API="https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-client",f=do
 function call(b){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 call({a:"plans"}).then(function(d){
   if(!d.open||!d.plans||!d.plans.all||!d.plans.allyear||!(d.card||d.zelle))return;
-  card=!!d.card;go.disabled=false;go.textContent=card?"Continue ›":"Continue with Zelle ›";
+  card=!!d.card;if(card)document.getElementById("trial").textContent=" · 3 days free";else document.getElementById("msg").textContent="Pay by Zelle. Renew when your term ends.";go.disabled=false;go.textContent=card?"Continue ›":"Continue with Zelle ›";
 });
 f.onsubmit=function(e){
   e.preventDefault();go.disabled=true;
   var v=f.elements;
-  call({a:card?"checkout":"zelle_signup",plan:v.plan.value,name:v.name.value.trim(),email:v.email.value.trim(),url:v.url.value.trim(),handles:{},notes:""}).then(function(d){
+  call({a:card&&v.plan.value==="all"?"checkout":"zelle_signup",plan:v.plan.value,name:v.name.value.trim(),email:v.email.value.trim(),url:v.url.value.trim(),handles:{},notes:""}).then(function(d){
     if(d.url)location.href=d.url;
     else if(d.c&&d.k)location.href="client.html?c="+encodeURIComponent(d.c)+"&k="+encodeURIComponent(d.k);
     else throw new Error(d.error||"Something went wrong.");

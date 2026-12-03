@@ -1,8 +1,9 @@
 name: iRun Operator
 
 on:
-  # Scheduled website publishing and outreach are paused while customer-facing changes are prohibited.
-  # Manual workflow_dispatch remains available for explicitly approved tasks.
+  # Hourly. Turned back on Dec 3 2026 with the owner's approval.
+  schedule:
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       task:
