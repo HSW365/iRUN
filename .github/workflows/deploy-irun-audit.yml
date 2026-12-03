@@ -1,0 +1,21 @@
+name: Deploy iRun Launch Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/irun-audit/**"
+      - ".github/workflows/deploy-irun-audit.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase functions deploy irun-audit --project-ref lsxdlmrjrcivxwgfkpop --no-verify-jwt

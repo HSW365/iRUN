@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free App Launch Audit: SEO, Security, Growth | iRun</title>
+<meta name="description" content="Free launch audit for your app or website. Six scores covering security, search visibility, growth and retention, plus a 30-day plan. Run yours now.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/audit.html">
+<meta property="og:type" content="website"><meta property="og:title" content="iRun Free Launch Audit"><meta property="og:description" content="Six scores and a 30-day plan for your app."><meta property="og:url" content="https://hsw365.github.io/iRUN/audit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"iRun Free Launch Audit","provider":{"@type":"Organization","name":"HSW365 Media LLC"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#07080b;--panel:#111319;--line:#262a36;--txt:#f5f6f8;--muted:#9ba1b2;--hot:#ff4d2e;--ok:#35e0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 80% -10%,rgba(255,77,46,.2),transparent),var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:56px 16px 80px}a{color:var(--txt)}
+h1{font:900 clamp(44px,11vw,92px)/.92 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:22px 0 12px}h1 span{color:var(--hot)}
+h2{margin:36px 0 10px}.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.grid .card{margin:0}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input,select{width:100%;background:#07080b;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:13px;font:inherit}
+.check{display:flex;gap:10px;align-items:center;color:var(--txt)}.check input{width:auto}
+button{width:100%;margin-top:16px;border:0;border-radius:12px;padding:16px;background:var(--hot);color:#fff;font:800 17px Inter,system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.6}
+.score{font:900 96px/1 "Barlow Condensed",Impact,sans-serif}.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+li{margin:6px 0}[hidden]{display:none!important}
+</style></head><body><main>
+<a href="./">&larr; iRun</a>
+<h1>Built it?<br><span>Now launch it.</span></h1>
+<p class="muted">Free launch audit for your app or website. Six scores, what to fix, and a 30-day plan to your first users. Works with apps built in Lovable, Bolt, Replit, Cursor, Claude Code, Base44 and v0.</p>
+
+<form class="card" id="f">
+<label for="url">Your app or site address</label><input id="url" required placeholder="yourapp.com">
+<label for="name">Name</label><input id="name" autocomplete="name">
+<label for="email">Email</label><input id="email" type="email" required autocomplete="email">
+<label for="stage">Stage</label><select id="stage"><option>Building</option><option>Built, not live</option><option>Live, no users</option><option>Live, some users</option></select>
+<label for="budget">Monthly budget (optional)</label><select id="budget"><option value="">Not sure</option><option>Under $1k</option><option>$1k to $5k</option><option>$5k to $10k</option><option>$10k+</option></select>
+<label class="check"><input id="owner" type="checkbox" required> This site is mine. Check it, and contact me about the results.</label>
+<button id="go">Run my free audit</button>
+<p id="status" role="status" class="muted"></p>
+</form>
+
+<section id="report" hidden></section>
+
+<h2>What gets scored</h2>
+<div class="grid">
+<div class="card"><b>Infrastructure</b><p class="muted">HTTPS, page weight, mobile setup.</p></div>
+<div class="card"><b>Security</b><p class="muted">Keys exposed in browser code, security headers.</p></div>
+<div class="card"><b>Search visibility</b><p class="muted">Google and AI search readiness.</p></div>
+<div class="card"><b>Customer fit</b><p class="muted">Headline, call to action, trust links.</p></div>
+<div class="card"><b>Growth plan</b><p class="muted">Tracking, sharing, signup friction.</p></div>
+<div class="card"><b>Retention</b><p class="muted">Email capture, install, help.</p></div>
+</div>
+
+<h2>Want us to do the work?</h2>
+<div class="grid">
+<div class="card"><b>Launch</b><p class="muted">Deploy, monitoring, backups, app store publishing, analytics.</p></div>
+<div class="card"><b>Launch + Growth</b><p class="muted">Launch, plus 90 days of SEO, AI search visibility, ads, CRM and lifecycle emails.</p></div>
+<div class="card"><b>Growth Partner</b><p class="muted">Ongoing engineering and marketing with weekly content.</p></div>
+</div>
+<p class="muted">Priced after your audit. You keep your code, accounts and data. The audit reads your public page only and is not a full security test.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+$("f").onsubmit=async ev=>{
+  ev.preventDefault();$("go").disabled=true;$("status").textContent="Checking your site. This takes up to a minute.";$("report").hidden=true;
+  try{
+    const body={owner:$("owner").checked};["url","name","email","stage","budget"].forEach(k=>body[k]=$(k).value);
+    const r=await fetch("https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-audit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json();if(!r.ok||!d.areas)throw new Error(d.error||"Audit failed. Try again.");
+    const out=$("report");out.replaceChildren(el("h2","Your launch score"),el("div",d.score+"/100","score"),el("p",d.url,"muted"));
+    const grid=el("div",null,"grid");
+    d.areas.forEach(a=>{const c=el("div",null,"card"),bar=el("div",null,"bar"),i=el("i");i.style.width=a.score+"%";bar.append(i);const ul=el("ul");a.findings.forEach(x=>ul.append(el("li",x)));c.append(el("b",a.name+" "+a.score),bar,ul);grid.append(c);});
+    out.append(grid,el("h2","Your 30-day plan"));
+    d.plan.forEach(w=>{const c=el("div",null,"card"),ul=el("ul");(w.tasks||[]).forEach(t=>ul.append(el("li",t)));c.append(el("b","Week "+w.week),ul);out.append(c);});
+    const save=el("button","Save report as PDF");save.type="button";save.onclick=()=>print();out.append(save);
+    out.hidden=false;$("status").textContent="Done.";out.scrollIntoView({behavior:"smooth"});
+  }catch(e){$("status").textContent=e.message==="Failed to fetch"?"Could not reach the audit server. Try again.":e.message;}
+  $("go").disabled=false;
+};
+</script>
+</body></html>
