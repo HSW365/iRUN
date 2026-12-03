@@ -46,7 +46,7 @@ jobs:
           ELEVENLABS_NARRATOR_VOICE_ID: ${{ secrets.ELEVENLABS_NARRATOR_VOICE_ID }}
           IRUN_NARRATOR: kokoro
           IRUN_SCORE: ${{ vars.IRUN_SCORE }}
-          IRUN_MODE: ${{ vars.IRUN_MODE || 'live' }}
+          IRUN_MODE: ${{ vars.IRUN_MODE || 'draft' }}
         run: |
           set -o pipefail
           mkdir -p out
