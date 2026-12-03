@@ -266,7 +266,7 @@ async function ownerAction(b: any) {
       const pl = plans[p.plan];
       if (!pl) return json({ error: "unknown plan" }, 400);
       const base = co.paid_until && new Date(co.paid_until).getTime() > Date.now() ? new Date(co.paid_until).getTime() : Date.now();
-      await sb.from("irun_companies").update({ plan: p.plan, credits: pl.credits, paid_until: new Date(base + 31 * 86400_000).toISOString(),
+      await sb.from("irun_companies").update({ plan: p.plan, credits: pl.credits, paid_until: new Date(base + (pl.interval === "year" ? 366 : 31) * 86400_000).toISOString(),
         status: ["awaiting_payment", "paused"].includes(co.status) ? (co.profile ? "active" : "pending") : co.status,
         updated_at: new Date().toISOString() }).eq("id", co.id);
       await sb.from("irun_credit_ledger").insert({ company_id: co.id, delta: pl.credits, reason: `${pl.name} plan via Zelle`, ref: `zelle:${p.id}` });
@@ -287,7 +287,7 @@ async function ownerAction(b: any) {
     if (typeof b.outreach_enabled === "boolean") up.outreach_enabled = b.outreach_enabled;
     if (b.approve_site && c.site_status === "draft") up.site_status = "approved";
     if (b.rebuild_site) up.site_status = "none";
-    if (b.plan && ["comp", "starter", "pro", "elite", "shopify"].includes(b.plan)) up.plan = b.plan;
+    if (b.plan && ["comp", "starter", "pro", "elite", "shopify", "all", "allyear"].includes(b.plan)) up.plan = b.plan;
     await sb.from("irun_companies").update(up).eq("id", c.id);
     await log(c.id, `owner update: ${Object.keys(up).filter((k) => k !== "updated_at").join(", ")}`);
     return json({ ok: true });

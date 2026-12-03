@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iRun All Access | Every AI Marketing Agent, One Subscription</title>
+<meta name="description" content="iRun All Access bundles your AI marketing agents: website, daily videos, ads, email outreach and a nightly CEO review. $16.99 a month or $139.99 a year.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/all-access.html">
+<meta property="og:title" content="iRun All Access"><meta property="og:description" content="Every iRun agent in one subscription.">
+<meta property="og:image" content="https://hsw365.github.io/iRUN/assets/video/irun-sample-calltwin.jpg">
+<meta name="theme-color" content="#08080d">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(120% 60% at 50% 0,#2a0c14 0,#08080d 60%);color:#f4f4f7;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:430px;margin:0 auto;padding:32px 20px 48px;text-align:center}
+.mark{width:68px;height:68px;margin:0 auto 10px;border-radius:20px;background:linear-gradient(145deg,#ff5a5a,#c4122f);display:grid;place-items:center;font:900 44px/1 Impact,sans-serif;box-shadow:0 18px 50px -12px #ef4444}
+.brand{letter-spacing:.42em;font-size:13px;font-weight:700;padding-left:.42em}
+h1{font-size:36px;letter-spacing:-.03em;margin:18px 0 22px}
+ul{list-style:none;padding:0;text-align:left;display:grid;gap:13px;font-weight:600;margin-bottom:28px}
+li::before{content:"✦";color:#ff5a5a;margin-right:14px}
+.opt{display:flex;align-items:center;gap:14px;position:relative;text-align:left;border:2px solid #2c2c38;border-radius:18px;padding:16px;margin-top:16px;cursor:pointer}
+.opt:has(input:checked){border-color:#ff4d5e;background:#ff4d5e14}
+.opt input{width:20px;height:20px;accent-color:#ff4d5e}
+.opt b{display:block;font-size:18px}.opt em{margin-left:auto;font-style:normal;font-weight:700}
+.tag{position:absolute;top:-12px;right:14px;background:#ff4d5e;color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800}
+.f{width:100%;height:50px;margin-top:12px;border-radius:12px;border:1px solid #2c2c38;background:#101018;color:#fff;padding:0 14px;font-size:16px}
+button{width:100%;height:58px;margin-top:16px;border:0;border-radius:16px;background:#f4f4f7;color:#0a0a0f;font-size:19px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.5}
+p.s{color:#a2a2b0;font-size:13.5px;margin-top:12px}p.s a{color:inherit;margin:0 10px}
+</style></head><body><main>
+<div class="mark">i</div><div class="brand">IRUN</div>
+<h1>All Access</h1>
+<ul><li>30 credits a month, or 400 up front yearly</li><li>All iRun Operator agents in one place</li><li>AI-built website you approve</li><li>Daily videos plus faceless stories</li><li>Ad Studio included</li><li>Cold email outreach, 20 a day</li><li>Nightly AI CEO review</li></ul>
+<form id="f">
+<label class="opt"><span class="tag">SAVE 31% + 40 BONUS CREDITS</span><input type="radio" name="plan" value="allyear" checked><span><b>Yearly Access</b>$139.99/year</span><em>$11.67/mo</em></label>
+<label class="opt"><input type="radio" name="plan" value="all"><span><b>Monthly Access</b>$16.99/month · 3 days free</span></label>
+<input class="f" name="name" placeholder="Business name" required minlength="2" maxlength="80" autocomplete="organization">
+<input class="f" name="email" type="email" placeholder="Email" required autocomplete="email">
+<input class="f" name="url" type="url" placeholder="Website (https://)" required>
+<button id="go" disabled>Opening soon</button>
+<p class="s" id="msg" role="alert">Recurring billing, cancel anytime</p>
+</form>
+<p class="s"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:hsw365media@gmail.com">Support</a></p>
+</main>
+<script>
+(function(){
+var API="https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-client",f=document.getElementById("f"),go=document.getElementById("go"),msg=document.getElementById("msg"),card=false;
+function call(b){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+call({a:"plans"}).then(function(d){
+  if(!d.open||!d.plans||!d.plans.all||!d.plans.allyear||!(d.card||d.zelle))return;
+  card=!!d.card;go.disabled=false;go.textContent=card?"Continue ›":"Continue with Zelle ›";
+});
+f.onsubmit=function(e){
+  e.preventDefault();go.disabled=true;
+  var v=f.elements;
+  call({a:card?"checkout":"zelle_signup",plan:v.plan.value,name:v.name.value.trim(),email:v.email.value.trim(),url:v.url.value.trim(),handles:{},notes:""}).then(function(d){
+    if(d.url)location.href=d.url;
+    else if(d.c&&d.k)location.href="client.html?c="+encodeURIComponent(d.c)+"&k="+encodeURIComponent(d.k);
+    else throw new Error(d.error||"Something went wrong.");
+  }).catch(function(x){msg.textContent=x.message;go.disabled=false});
+};
+})();
+</script></body></html>

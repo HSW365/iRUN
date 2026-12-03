@@ -88,6 +88,54 @@
         "Nightly AI review of what posted",
         "30 credits a month, no cut of your sales"
       ]
+    },
+    "all": {
+      "name": "All Access",
+      "cents": 1699,
+      "credits": 30,
+      "hours": [
+        12,
+        15,
+        18,
+        22
+      ],
+      "faceless": true,
+      "outreach": true,
+      "outreach_daily_cap": 20,
+      "features": [
+        "30 credits a month",
+        "All iRun Operator agents in one place",
+        "AI-built website you approve",
+        "Daily videos plus a faceless story video",
+        "Ad Studio",
+        "Cold email outreach, 20 a day",
+        "Nightly AI CEO review"
+      ],
+      "interval": "month"
+    },
+    "allyear": {
+      "name": "All Access Yearly",
+      "cents": 13999,
+      "credits": 400,
+      "hours": [
+        12,
+        15,
+        18,
+        22
+      ],
+      "faceless": true,
+      "outreach": true,
+      "outreach_daily_cap": 20,
+      "features": [
+        "400 credits a year (40 bonus)",
+        "All iRun Operator agents in one place",
+        "AI-built website you approve",
+        "Daily videos plus a faceless story video",
+        "Ad Studio",
+        "Cold email outreach, 20 a day",
+        "Nightly AI CEO review"
+      ],
+      "interval": "year"
     }
   }
 }

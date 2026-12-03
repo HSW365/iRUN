@@ -230,7 +230,7 @@ body{font-size:16px}
 
   function zbox(p, z) {
     var amt = "$" + (p.amount_cents / 100).toFixed(2);
-    var what = p.kind === "plan" ? "your " + esc(p.plan) + " plan for one month" : esc(p.qty) + " credits";
+    var what = p.kind === "plan" ? "your " + esc(p.plan) + (p.plan === "allyear" ? " plan for one year" : " plan for one month") : esc(p.qty) + " credits";
     var row = function (k, v, copy) { return "<dt>" + k + "</dt><dd><span>" + v + "</span>" + (copy ? '<button class="copy" data-copy="' + esc(copy) + '">Copy</button>' : "") + "</dd>"; };
     return '<p class="muted">Send ' + amt + ' by Zelle for ' + what + '. Put the memo code in the Zelle note so it is matched to you.</p><dl class="zdl">' +
       row("Amount", "<b>" + amt + "</b>", amt.slice(1)) +

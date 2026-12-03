@@ -27,7 +27,7 @@ const cors = {
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 
-type Plan = { name: string; cents: number; credits: number; features: string[]; outreach: boolean; outreach_daily_cap: number };
+type Plan = { name: string; cents: number; credits: number; features: string[]; outreach: boolean; outreach_daily_cap: number; interval?: "month" | "year" };
 type Plans = { credit_price_cents: number; credit_pack_min: number; credit_pack_max: number; plans: Record<string, Plan> };
 
 async function setting(key: string) {
@@ -143,7 +143,7 @@ async function activate(session: any) {
   if (!c) return;
   await db.from("irun_companies").update({
     plan: planId, credits: p.credits, stripe_customer: session.customer, stripe_sub: session.subscription,
-    paid_until: days(3), status: c.status === "awaiting_payment" || c.status === "paused" ? "pending" : c.status,
+    paid_until: days(p.interval === "year" ? 367 : 3), status: c.status === "awaiting_payment" || c.status === "paused" ? "pending" : c.status,
     updated_at: new Date().toISOString(),
   }).eq("id", cid);
   await db.from("irun_credit_ledger").insert({ company_id: cid, delta: p.credits, reason: `${p.name} plan: first month`, ref: session.id });
@@ -293,13 +293,13 @@ Deno.serve(async (req) => {
         mode: "subscription", customer_email: email, client_reference_id: id,
         "metadata[app]": "irun", "metadata[kind]": "plan", "metadata[plan]": b.plan, "metadata[company_id]": id,
         "subscription_data[metadata][app]": "irun", "subscription_data[metadata][company_id]": id,
-        "subscription_data[trial_period_days]": "3",
+        ...(plan.interval === "year" ? {} : { "subscription_data[trial_period_days]": "3" }),
         success_url: `${SITE}client.html?c=${id}&s={CHECKOUT_SESSION_ID}`,
-        cancel_url: b.plan === "shopify" ? `${SITE}shopteam.html#start` : `${SITE}start.html?plan=${b.plan}`,
+        cancel_url: b.plan.startsWith("all") ? `${SITE}all-access.html` : b.plan === "shopify" ? `${SITE}shopteam.html#start` : `${SITE}start.html?plan=${b.plan}`,
         "line_items[0][quantity]": "1",
         "line_items[0][price_data][currency]": "usd",
         "line_items[0][price_data][unit_amount]": String(plan.cents),
-        "line_items[0][price_data][recurring][interval]": "month",
+        "line_items[0][price_data][recurring][interval]": plan.interval ?? "month",
         "line_items[0][price_data][product_data][name]": `iRun ${plan.name}`,
       });
       await log(id, "billing", `checkout started for the ${plan.name} plan`);
