@@ -40,5 +40,64 @@
         "{short}. Scan to get yours."
       ]
     ]
+  },
+  "neck-massager": {
+    "playbook": "beauty",
+    "short": "HSW365 SCULPT",
+    "accent": "#14e0c0",
+    "voice": "af_bella:0.7,af_heart:0.3",
+    "tagline": "Don't skip your neck.",
+    "fine": "Cosmetic use only. Not a medical device. Results vary.",
+    "slams": [
+      "LIFT",
+      "YOUR",
+      "ROUTINE"
+    ],
+    "rows": [
+      [
+        "Red, blue, green LED",
+        "three light colors"
+      ],
+      [
+        "45°C heat + vibration",
+        "8 modes"
+      ],
+      [
+        "Cordless",
+        "USB charging"
+      ]
+    ],
+    "vo": [
+      [
+        0.3,
+        "Your neck ages first."
+      ],
+      [
+        4.0,
+        "And most routines skip it."
+      ],
+      [
+        8.0,
+        "Light, warmth and vibration."
+      ],
+      [
+        11.3,
+        "A few minutes a day."
+      ],
+      [
+        14.5,
+        "{short}. Scan to get yours."
+      ]
+    ],
+    "hashtags": [
+      "skincare",
+      "neckcare",
+      "jawline",
+      "ledlighttherapy",
+      "selfcare",
+      "beautyroutine",
+      "hsw365",
+      "shopnow"
+    ]
   }
 }

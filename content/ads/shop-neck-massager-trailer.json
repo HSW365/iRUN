@@ -1,0 +1,164 @@
+{
+  "kind": "trailer",
+  "account": "hoodstar365",
+  "product": "neck-massager",
+  "platform": "instagram",
+  "shots_dir": "content/shots/shop-neck-massager",
+  "accent": "#14e0c0",
+  "title": "HSW365 SCULPT",
+  "presents": "HSW365 PRESENTS",
+  "end_dur": 4.2,
+  "open": {
+    "shot": "mirror",
+    "impact": "TIRED",
+    "cy": 0.42,
+    "zoom": [
+      1.0,
+      1.1
+    ],
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "shelf",
+      "cy": 0.45,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "shot": "closeup",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.26
+      ]
+    },
+    {
+      "card": {
+        "title": "HSW365 SCULPT \u00b7 what's inside",
+        "tag": "INCLUDED",
+        "rows": [
+          [
+            "Red, blue, green LED",
+            "three light colors"
+          ],
+          [
+            "45\u00b0C heat + vibration",
+            "8 modes"
+          ],
+          [
+            "Cordless",
+            "USB charging"
+          ]
+        ]
+      },
+      "bg": "night"
+    },
+    {
+      "shot": "night",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "tense": true
+    }
+  ],
+  "slams": [
+    {
+      "word": "LIFT",
+      "shot": "closeup",
+      "cy": 0.42,
+      "zoom": [
+        1.0,
+        1.12
+      ]
+    },
+    {
+      "word": "YOUR",
+      "shot": "product",
+      "cy": 0.42,
+      "zoom": [
+        1.06,
+        1.1800000000000002
+      ]
+    },
+    {
+      "word": "ROUTINE",
+      "shot": "out",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.2400000000000002
+      ]
+    }
+  ],
+  "callback": {
+    "shot": "morning",
+    "impact": "GLOWING",
+    "warm": true
+  },
+  "payoff": [
+    {
+      "shot": "product",
+      "cy": 0.45,
+      "warm": true
+    }
+  ],
+  "end": {
+    "wordmark": [
+      "HSW365 ",
+      "SCULPT"
+    ],
+    "tagline": "Don't skip your neck.",
+    "cta": "SCAN TO SHOP",
+    "lines": [
+      "$21.99  \u00b7  STRAIGHT TO CHECKOUT",
+      "HSW365.NET"
+    ],
+    "fine": "Cosmetic use only. Not a medical device. Results vary.",
+    "link": "https://hsw365.net/cart/46872893784225:1"
+  },
+  "caption": "Your neck ages first. Light, warmth and vibration. HSW365 SCULPT \u2014 LED Neck & Jawline Device, $21.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/neck-massager (link in bio).",
+  "hashtags": [
+    "skincare",
+    "neckcare",
+    "jawline",
+    "ledlighttherapy",
+    "selfcare",
+    "beautyroutine",
+    "hsw365",
+    "shopnow"
+  ],
+  "vo": [
+    {
+      "file": "assets/voice/shop-neck-massager/vo1.wav",
+      "at": 0.3,
+      "text": "Your neck ages first."
+    },
+    {
+      "file": "assets/voice/shop-neck-massager/vo2.wav",
+      "at": 4.0,
+      "text": "And most routines skip it."
+    },
+    {
+      "file": "assets/voice/shop-neck-massager/vo3.wav",
+      "at": 8.0,
+      "text": "Light, warmth and vibration."
+    },
+    {
+      "file": "assets/voice/shop-neck-massager/vo4.wav",
+      "at": 11.3,
+      "text": "A few minutes a day."
+    },
+    {
+      "file": "assets/voice/shop-neck-massager/vo5.wav",
+      "at": 14.5,
+      "text": "HSW365 SCULPT. Scan to get yours."
+    }
+  ],
+  "vo_captions": true,
+  "duck": 0.55
+}

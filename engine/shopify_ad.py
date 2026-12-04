@@ -181,6 +181,10 @@ def short_name(title):
     return s if len(s) <= 22 else " ".join(s.split()[:3])
 
 
+def money(x):
+    return f"{x:,.0f}" if float(x).is_integer() else f"{x:,.2f}"
+
+
 def spoken(s):
     return re.sub(r"HSW365", "H S W three sixty five", s, flags=re.I)
 
@@ -201,7 +205,7 @@ def card_rows(p):
         m = re.split(r"\s(?:with|that|for|,)\s|,\s", b, maxsplit=1)
         label, rest = (m[0], m[1]) if len(m) > 1 else (" ".join(b.split()[:3]), " ".join(b.split()[3:]) or "included")
         rows.append([_trim(label, 24), _trim(rest, 28)])
-    return rows or [["Price", f"${p['price']:,.0f}"], ["Ships", f"from {p['store']}"], ["Checkout", "scan the QR"]]
+    return rows or [["Price", f"${money(p['price'])}"], ["Ships", f"from {p['store']}"], ["Checkout", "scan the QR"]]
 
 
 # ---------- shots ----------
@@ -306,12 +310,12 @@ def build_spec(p, kind, slug, account):
         "callback": {"shot": pb["callback"], "impact": pb["callback_impact"], "warm": True},
         "payoff": payoff,
         "end": {"wordmark": wordmark, "tagline": pb["tagline"], "cta": "SCAN TO SHOP",
-                "lines": [f"${p['price']:,.0f}  ·  STRAIGHT TO CHECKOUT", p["store"].upper()],
+                "lines": [f"${money(p['price'])}  ·  STRAIGHT TO CHECKOUT", p["store"].upper()],
                 "fine": pb["fine"], "link": p["checkout"]},
         "caption": "",
         "hashtags": [],
     }
-    lines = [(at, t.format(short=short, title=p["title"], price=f"{p['price']:,.0f}")) for at, t in pb["vo"]]
+    lines = [(at, t.format(short=short, title=p["title"], price=money(p["price"]))) for at, t in pb["vo"]]
     spec["vo"] = [{"file": f"assets/voice/{slug}/vo{i}.wav", "at": at, "text": t} for i, (at, t) in enumerate(lines, 1)]
     spec["vo_captions"] = True; spec["duck"] = 0.55
     junk = ("bucket", "update", "push", "live", "allproducts", "sale", "new", "hidden", "akeneo", "activity", "filter")
@@ -322,7 +326,8 @@ def build_spec(p, kind, slug, account):
         tags.insert(0, ptype)
     own = ["hsw365", "hsw365co"] if is_house(p) else [re.sub(r"[^a-z0-9]", "", brand(p).lower())]
     spec["hashtags"] = [t for t in tags if t] + [t for t in own if t] + ["shopnow"]
-    spec["caption"] = (f"{lines[0][1]} {lines[2][1]} {p['title']}, ${p['price']:,.0f}. Scan the QR in the video to go "
+    spec["hashtags"] = overrides(p["handle"]).get("hashtags") or spec["hashtags"]
+    spec["caption"] = (f"{lines[0][1]} {lines[2][1]} {p['title']}, ${money(p['price'])}. Scan the QR in the video to go "
                        f"straight to checkout, or shop {p['url'].replace('https://', '')} (link in bio).")
     return spec, [spoken(t) for _, t in lines]
 
@@ -349,8 +354,13 @@ def make(product, store="hsw365.net", account="hoodstar365", playbook=None, seed
 
     shots = make_shots(dict(PLAYBOOKS[kind]), p, os.path.join(ROOT, spec["shots_dir"]), seed)
     print(json.dumps({"shots": shots}))
+    env = dict(os.environ)
+    voice = overrides(p["handle"]).get("voice")
+    if voice:
+        env.update(IRUN_NARRATOR_BLEND=voice, IRUN_NARRATOR_TONE="bright",
+                   IRUN_NARRATOR_REF=os.path.join(ROOT, "assets", "voice", slug, "ref.wav"))
     subprocess.run([sys.executable, os.path.join(HERE, "narrator.py"), os.path.join(ROOT, "assets", "voice", slug),
-                    *vo_lines], check=True)
+                    *vo_lines], check=True, env=env)
 
     import trailer
     os.makedirs(out, exist_ok=True)
