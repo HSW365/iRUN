@@ -168,7 +168,7 @@ def main():
                 continue
             if not a.no_post:
                 r = subprocess.run([sys.executable, os.path.join(ROOT, "engine", "run.py"), "--account", account,
-                                    "--platform", "instagram", "--mode", os.environ.get("IRUN_MODE", "live"),
+                                    "--platform", "all", "--mode", os.environ.get("IRUN_MODE", "live"),
                                     "--video", out, "--caption", cap_text])
                 if r.returncode != 0:
                     print(f"[daily] post failed for {app_id}/{cap['id']}")
