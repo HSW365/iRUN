@@ -1,15 +1,17 @@
-[0;93m2026-10-30 17:29:27.585904456 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator] vo1.wav  Every morning, the mirror told her the same story.
-[narrator] vo2.wav  Ten products. Nothing changed.
-[narrator] vo3.wav  Then she gave it ten minutes of red light.
-[narrator] vo4.wav  Now the mirror tells a new one.
-[narrator] vo5.wav  H S W three sixty five GLOW. Scan to get yours.
+[0;93m2026-12-04 01:28:51.652007411 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Your neck ages first.
+[narrator:kokoro] vo2.wav  And most routines skip it.
+[narrator:kokoro] vo3.wav  Light, warmth and vibration.
+[narrator:kokoro] vo4.wav  A few minutes a day.
+[narrator:kokoro] vo5.wav  H S W three sixty five SCULPT. Scan to get yours.
+[hoodstar365/instagram] posted 18046761056837422
 {
-  "product": "HSW365 GLOW \u2014 LED Red Light Therapy Mask",
-  "price": 299.0,
+  "product": "HSW365 SCULPT \u2014 LED Neck & Jawline Device",
+  "price": 21.99,
   "playbook": "beauty",
-  "spec": "/home/runner/work/iRUN/iRUN/engine/../content/ads/shop-hsw365-glow-led-red-light-therapy-mask-trailer.json",
-  "qr": "https://hsw365.net/cart/48083948306593:1"
+  "spec": "/home/runner/work/iRUN/iRUN/engine/../content/ads/shop-neck-massager-trailer.json",
+  "qr": "https://hsw365.net/cart/46872893784225:1",
+  "caption": "Your neck ages first. Light, warmth and vibration. HSW365 SCULPT \u2014 LED Neck & Jawline Device, $21.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/neck-massager (link in bio).\n\n#skincare #neckcare #jawline #ledlighttherapy #selfcare #beautyroutine #hsw365 #shopnow"
 }
-{"shots": {"mirror": "cached", "shelf": "cached", "closeup": "cached", "night": "cached", "morning": "cached", "out": "cached", "product": "store photo"}}
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/shop-hsw365-glow-led-red-light-therapy-mask-ad.mp4", "seconds": 18.55}
+{"shots": {"mirror": "pollinations", "shelf": "pollinations", "closeup": "pollinations", "night": "pollinations", "morning": "pollinations", "out": "pollinations", "product": "store photo"}}
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/shop-neck-massager-ad.mp4", "seconds": 18.55}
