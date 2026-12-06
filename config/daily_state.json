@@ -1,5 +1,5 @@
 {
-  "cursor": 3,
+  "cursor": 4,
   "used": {
     "calltwin": [
       "answers",
@@ -21,7 +21,8 @@
     "shopteam": [
       "daily-ad",
       "brand",
-      "checkout"
+      "checkout",
+      "no-install"
     ],
     "irun": [
       "daily",
@@ -85,14 +86,14 @@
     ]
   },
   "voices": [
-    "en-US-GuyNeural",
     "en-US-ChristopherNeural",
     "en-AU-WilliamMultilingualNeural",
     "en-GB-SoniaNeural",
     "en-US-AriaNeural",
     "en-US-BrianMultilingualNeural",
     "en-US-ChristopherNeural",
-    "en-US-EricNeural"
+    "en-US-EricNeural",
+    "en-GB-SoniaNeural"
   ],
   "log": [
     {
@@ -450,6 +451,13 @@
       "app": "queenee",
       "cap": "mobile",
       "voice": "en-US-EricNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-06T21:38Z",
+      "app": "shopteam",
+      "cap": "no-install",
+      "voice": "en-GB-SoniaNeural",
       "posted": true
     }
   ]
