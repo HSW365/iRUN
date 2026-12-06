@@ -1,5 +1,5 @@
 {
-  "cursor": 2,
+  "cursor": 3,
   "used": {
     "calltwin": [
       "answers",
@@ -15,7 +15,8 @@
     "queenee": [
       "built",
       "books",
-      "hosting"
+      "hosting",
+      "mobile"
     ],
     "shopteam": [
       "daily-ad",
@@ -84,14 +85,14 @@
     ]
   },
   "voices": [
-    "en-US-BrianMultilingualNeural",
     "en-US-GuyNeural",
     "en-US-ChristopherNeural",
     "en-AU-WilliamMultilingualNeural",
     "en-GB-SoniaNeural",
     "en-US-AriaNeural",
     "en-US-BrianMultilingualNeural",
-    "en-US-ChristopherNeural"
+    "en-US-ChristopherNeural",
+    "en-US-EricNeural"
   ],
   "log": [
     {
@@ -442,6 +443,13 @@
       "app": "klipit",
       "cap": "vod",
       "voice": "en-US-ChristopherNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-06T03:52Z",
+      "app": "queenee",
+      "cap": "mobile",
+      "voice": "en-US-EricNeural",
       "posted": true
     }
   ]
