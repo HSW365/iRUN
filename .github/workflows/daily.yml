@@ -1,6 +1,6 @@
 name: iRun daily app promo
 
-# One ad per slot, three slots a day (9am, 1pm and 6pm Eastern in winter; shift the hours an hour earlier UTC when daylight saving starts).
+# One ad per slot, six slots a day (7am, 9am, 11am, 1pm, 4pm and 6pm Eastern in winter; shift the hours an hour earlier UTC when daylight saving starts).
 # Each ad promotes ONE real capability of ONE HSW365 app (config/capabilities.json), rotating through config/daily.json.
 # Own layout, own narrator voice, QR straight to that app's sign-up, posted to Instagram @hoodstar365. Engine: engine/daily.py.
 on:
@@ -8,6 +8,9 @@ on:
     - cron: "0 14 * * *"
     - cron: "0 18 * * *"
     - cron: "0 23 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       count:
