@@ -1,5 +1,5 @@
 {
-  "cursor": 6,
+  "cursor": 11,
   "used": {
     "calltwin": [
       "answers",
@@ -37,29 +37,30 @@
       "preservation"
     ],
     "studio": [
-      "record",
       "tune",
-      "master"
+      "master",
+      "record"
     ],
     "estimate": [
-      "photos",
       "plans",
-      "proposal"
+      "proposal",
+      "photos"
     ],
     "operator": [
-      "website-in",
       "posts",
-      "report"
+      "report",
+      "website-in"
     ],
     "nil": [
       "profile",
       "apply",
-      "parents"
+      "parents",
+      "brands"
     ],
     "friendy": [
-      "anytime",
       "five",
-      "remember"
+      "remember",
+      "anytime"
     ],
     "affiliate": [
       "twenty",
@@ -89,13 +90,13 @@
   },
   "voices": [
     "en-GB-SoniaNeural",
-    "en-US-AriaNeural",
-    "en-US-BrianMultilingualNeural",
-    "en-US-ChristopherNeural",
-    "en-US-EricNeural",
-    "en-GB-SoniaNeural",
     "en-US-JennyNeural",
-    "en-US-AriaNeural"
+    "en-US-AriaNeural",
+    "en-US-ChristopherNeural",
+    "en-IE-ConnorNeural",
+    "en-US-AvaMultilingualNeural",
+    "en-US-AndrewMultilingualNeural",
+    "en-GB-RyanNeural"
   ],
   "log": [
     {
@@ -474,6 +475,41 @@
       "app": "flipit",
       "cap": "preservation",
       "voice": "en-US-AriaNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-07T23:25Z",
+      "app": "studio",
+      "cap": "record",
+      "voice": "en-US-ChristopherNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-07T23:28Z",
+      "app": "estimate",
+      "cap": "photos",
+      "voice": "en-IE-ConnorNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-07T23:31Z",
+      "app": "operator",
+      "cap": "website-in",
+      "voice": "en-US-AvaMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-07T23:34Z",
+      "app": "nil",
+      "cap": "brands",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-07T23:37Z",
+      "app": "friendy",
+      "cap": "anytime",
+      "voice": "en-GB-RyanNeural",
       "posted": true
     }
   ]
