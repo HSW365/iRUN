@@ -1,0 +1,37 @@
+{
+ "kind":"trailer","account":"hoodstar365","product":"klipit","platform":"instagram",
+ "shots_dir":"content/shots/klipit-barbershop","accent":"#22D3EE","title":"KLIPIT","presents":"THE SHOP SAW IT FIRST",
+ "look":"bright","title_style":"wipe","slam_style":"stamp","cut_style":"glitch","end_style":"center",
+ "bug":{"text":"KLIPIT","pos":"tl"},"score":{"shift":-4,"tempo":1.2},
+ "narrator":{"blend":{"am_michael":0.55,"am_puck":0.45},"tone":"bright","speed":1.05,"exag":0.7},
+ "shot_prompts":{
+  "shop":"candid vertical iPhone photo inside a real busy neighborhood barbershop, a young Black man in a barber chair with a cape on holding up his phone while barbers and customers crowd around yelling in disbelief, daylight through the storefront window, handheld, imperfect framing, raw UGC look",
+  "barber":"candid vertical iPhone close-up of a barber with clippers frozen mid-air, jaw dropped, looking at a phone, real barbershop, daylight, handheld, raw UGC look",
+  "streamer":"candid vertical iPhone close-up of the young Black man in the barber cape looking confused and then shocked at his phone, real barbershop, daylight, raw UGC look",
+  "long":"candid vertical iPhone photo of a laptop on a barbershop waiting bench showing a very long video timeline, a tired hand on the trackpad, daylight, raw UGC look",
+  "paste":"over-the-shoulder candid vertical iPhone photo of hands pasting a link into a laptop on a barbershop counter with clippers and combs, daylight, raw UGC look",
+  "phone":"candid vertical iPhone photo of a hand holding a phone showing a grid of vertical gaming video thumbnails, barbershop blurred behind, daylight, raw UGC look",
+  "win":"candid vertical iPhone photo of barbers and customers laughing and dapping up the young man in the barber chair, real barbershop, warm sun, handheld motion blur, raw UGC look"
+ },
+ "open":{"shot":"shop","impact":"THAT'S YOU?!","cy":0.45,"dur":2.0},
+ "scenes":[
+  {"shot":"barber","cy":0.45,"zoom":[1.05,1.2],"dur":1.1},
+  {"shot":"streamer","cy":0.42,"zoom":[1.08,1.22],"dur":1.1},
+  {"shot":"long","cy":0.5,"dur":1.1},
+  {"card":{"title":"KLIPIT · STREAM SCANNED","tag":"FOUND","rows":[["01:12:40","CLUTCH PLAY"],["02:47:05","CHAT GOES CRAZY"],["03:31:18","FUNNIEST FAIL"]]},"bg":"long","dur":1.7}
+ ],
+ "slams":[{"word":"PASTE","shot":"paste","dur":1.2},{"word":"KLIP","shot":"phone","dur":1.2},{"word":"POST","shot":"streamer","dur":1.2}],
+ "callback":{"shot":"shop","impact":"KLIPPED","cy":0.45,"dur":1.3},
+ "payoff":[{"shot":"win","cy":0.42,"dur":1.9,"sub":"Paste the stream. Post the klips."}],
+ "vo_lines":[
+  [0.3,"Whole barbershop saw it before he did."],
+  [3.5,"Best play, buried in a four hour stream."],
+  [8.3,"Paste the link. Klip it finds the moment.","Paste the link. KLIPIT finds the moment."],
+  [11.8,"Cut vertical. Ready to post."],
+  [16.3,"Scan the code and get yours."]
+ ],
+ "vo_captions":true,"duck":0.62,"end_dur":4.0,
+ "end":{"wordmark":["KLIP","IT"],"tagline":"Paste the stream. Post the klips.","cta":"SCAN TO SIGN UP","lines":["YOUTUBE · TWITCH · KICK","PLANS FROM $10/MONTH"],"fine":"Cancel anytime.","link":"https://klipit.onrender.com/?signup=pro&src=ig-barbershop"},
+ "caption":"The whole barbershop saw his best play before he did.\n\nKLIPIT: paste your YouTube, Twitch or Kick stream link and get your best moments cut vertical and wide. Plans from $10/month, cancel anytime.\n\nScan the QR to sign up: klipit.onrender.com (link in bio).",
+ "hashtags":["streamer","twitchstreamer","kickstreaming","gamingclips","contentcreator","klipit"]
+}
