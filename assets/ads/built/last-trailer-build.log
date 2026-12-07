@@ -1,16 +1,15 @@
-[0;93m2026-12-03 17:15:47.591538387 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  She cooks all day. Who markets all night?
-[narrator:kokoro] vo2.wav  One subscription. Every i Run agent.
-[narrator:kokoro] vo3.wav  Website. Videos. Outreach.
-[narrator:kokoro] vo4.wav  Now she cooks. It runs.
-[narrator:kokoro] vo5.wav  i Run All Access. Scan to join.
-[shots] truck: pollinations
-[shots] clock: pollinations
-[shots] papers: pollinations
-[shots] cook: pollinations
+[0;93m2026-12-07 16:40:43.390570707 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Whole barbershop saw it before he did.
+[narrator:kokoro] vo2.wav  Best play, buried in a four hour stream.
+[narrator:kokoro] vo3.wav  Paste the link. Klip it finds the moment.
+[narrator:kokoro] vo4.wav  Cut vertical. Ready to post.
+[narrator:kokoro] vo5.wav  Scan the code and get yours.
+[shots] shop: pollinations
+[shots] barber: pollinations
+[visuals] image failed after 8 tries (503 Server Error: Service Unavailable for url: https://image.pollinations.ai/prompt/candid%20vertical%20iPhone%20close-up%20of%20the%20young%20Black%20man%20in%20the%20barber%20cape%20looking%20confused%20and%20then%20shocked%20at%20his%20phone%2C%20real%20barbershop%2C%20daylight%2C%20raw%20UGC%20look%2C%20cinematic%20film%20still%2C%20bright%20high-key%20daylight%2C%20vivid%20saturated%20color%2C%20sunlit%2C%20clean%20airy%20exposure%2C%20shallow%20depth%20of%20field%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=3671&nologo=true&private=true&model=flux); using a plain backdrop for this scene
+[shots] streamer: backdrop
+[shots] long: pollinations
+[shots] paste: pollinations
 [shots] phone: pollinations
-[shots] city: pollinations
-[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/a%20long%20excited%20line%20of%20customers%20at%20a%20brightly%20lit%20food%20truck%20at%20dusk%2C%20violet%20and%20warm%20lights%2C%20photoreal%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=3699&nologo=true&private=true&model=flux); using a plain backdrop for this scene
-[shots] line: backdrop
-[shots] hero: pollinations
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/irun-allaccess-ad.mp4", "seconds": 20.0}
+[shots] win: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/klipit-barbershop-ad.mp4", "seconds": 19.25}
