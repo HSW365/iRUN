@@ -1,5 +1,5 @@
 {
-  "cursor": 4,
+  "cursor": 5,
   "used": {
     "calltwin": [
       "answers",
@@ -27,7 +27,8 @@
     "irun": [
       "daily",
       "script",
-      "video"
+      "video",
+      "leads"
     ],
     "flipit": [
       "mao",
@@ -86,14 +87,14 @@
     ]
   },
   "voices": [
-    "en-US-ChristopherNeural",
     "en-AU-WilliamMultilingualNeural",
     "en-GB-SoniaNeural",
     "en-US-AriaNeural",
     "en-US-BrianMultilingualNeural",
     "en-US-ChristopherNeural",
     "en-US-EricNeural",
-    "en-GB-SoniaNeural"
+    "en-GB-SoniaNeural",
+    "en-US-JennyNeural"
   ],
   "log": [
     {
@@ -458,6 +459,13 @@
       "app": "shopteam",
       "cap": "no-install",
       "voice": "en-GB-SoniaNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-07T00:06Z",
+      "app": "irun",
+      "cap": "leads",
+      "voice": "en-US-JennyNeural",
       "posted": true
     }
   ]
