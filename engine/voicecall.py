@@ -1,4 +1,4 @@
-"""iRun AI voice sales caller: finds South Jersey contractors and phones them with an AI voice (SignalWire).
+"""iRun AI voice sales caller: finds US contractors and phones them with an AI voice (SignalWire).
 
 Pitch: CallTwin AI receptionist, AI Estimates & Proposals, QUEENEE websites. The conversation itself runs in the
 Supabase edge function `irun-voice` (Claude writes each reply, SignalWire speaks it).
@@ -7,11 +7,11 @@ Guardrails (all enforced here or in the edge function):
   - business numbers only, from public business listings; never consumers
   - carrier lookup first in BOTH dry-run and live mode; only confirmed landlines are eligible
   - the AI says it is an AI in the first sentence; asking to stop adds the number to irun_voice_dnc instantly
-  - weekdays 9am-5pm Eastern only; window rechecked before every live call; one attempt per number, daily cap
+  - weekdays 9am-5pm in the lead's state only; window rechecked before every live call; one attempt per number, daily cap
   - answering machines get a hang-up, no voicemail
 
 Usage
-  python engine/voicecall.py --task leads     # refresh the South Jersey contractor list
+  python engine/voicecall.py --task leads     # refresh the contractor list
   python engine/voicecall.py --task dial      # place the next batch of calls (VOICE_MODE=live to really dial)
   python engine/voicecall.py --task summary   # print/email the outcome summary
 
@@ -45,7 +45,7 @@ LIVE = (os.environ.get("VOICE_MODE") or "dry").lower() == "live"
 FUNC = os.environ.get("VOICE_FUNC_URL", "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-voice")
 OWNER = os.environ.get("SALES_OWNER_EMAIL", "hsw365media@gmail.com")
 ET = ZoneInfo("America/New_York")
-SJ_AREA_CODES = ("856", "609", "640")
+TOLL_FREE = ("800", "833", "844", "855", "866", "877", "888")
 TRADES = "plumber|hvac|electrician|roofer|builder|carpenter|painter|plasterer|tiler|glaziery|stonemason|handyman|window_construction|insulation|floorer|gardener|HVAC|sheet_metal_worker"
 
 STATE_TZ = {}
@@ -85,6 +85,7 @@ def refresh_leads():
             try:
                 r = requests.post(host, data={"data": OVERPASS % {"t": TRADES, "st": st}}, headers=HDR, timeout=240)
                 r.raise_for_status()
+                r.json()
                 break
             except Exception as e:  # noqa: BLE001
                 print("overpass failed", st, host, e)
@@ -122,6 +123,8 @@ def line_type(phone):
     try:
         r = requests.get(f"https://{SPACE}/api/relay/rest/lookup/phone_number/{urllib.parse.quote(phone)}",
                          params={"include": "carrier"}, auth=(PROJECT, TOKEN), timeout=30)
+        if r.status_code in (401, 403):
+            sys.exit(f"SignalWire rejected the lookup ({r.status_code}): check SIGNALWIRE_API_TOKEN. No calls placed.")
         r.raise_for_status()
         return (r.json().get("carrier") or {}).get("linetype", "").lower() or "unknown"
     except Exception as e:  # noqa: BLE001
@@ -164,7 +167,11 @@ def dial():
         if lead["phone"] in dnc:
             db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "dnc", "outcome": "dnc"})
             continue
+        if lead["phone"][2:5] in TOLL_FREE:
+            continue
         lt = line_type(lead["phone"])
+        if lt == "unknown":
+            continue  # retry later; never dialed until confirmed landline
         if lt != "landline":
             print(f"skip {lead['name']} {lead['phone']}: carrier type {lt}; only confirmed landlines qualify")
             if LIVE:
