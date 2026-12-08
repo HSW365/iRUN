@@ -974,7 +974,7 @@ async function subscriberMode() {
     if ($("kName") && $("kName").value === "My brand") { $("kName").value = c.name; $("kHandle").value = S.handle; $("kSite").value = c.site_url || ""; $("kSave").click(); setStatus("kStatus", ""); }
     const ads = document.querySelector('nav [data-v="ads"]'); if (ads) ads.click();
   } catch (e) {
-    document.querySelector(".wrap").innerHTML = `<header><div class="logo">iRUN <b>STUDIO</b></div></header><div class="card"><h2>Can't open Studio</h2><p class="note">${esc(e.message)} Open Studio from your company page, or email hsw365media@gmail.com.</p></div>`;
+    document.querySelector(".wrap").innerHTML = `<header><div class="logo">iRUN <b>STUDIO</b></div></header><div class="card"><h2>Can't open Studio</h2><p class="note">${esc(e.message)} Open Studio from your company page, or email info@hsw365.net.</p></div>`;
   }
 }
 

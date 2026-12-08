@@ -61,7 +61,7 @@ function poll(){clearTimeout(timer);timer=setTimeout(load,15000)}
 function load(){
  if(!id||!key){msg("Link incomplete","Open the review link from your email.");return}
  call({a:"view"}).then(function(j){
-  if(j.error){msg("Not found","This link is not valid. Email hsw365media@gmail.com.");return}
+  if(j.error){msg("Not found","This link is not valid. Email info@hsw365.net.");return}
   document.getElementById("who").innerHTML="Demo for <b></b>";document.querySelector("#who b").textContent=j.business;
   document.getElementById("ver").textContent=j.version?"VERSION "+j.version:"";
   if(j.status==="demo_ready"&&j.demo_html){

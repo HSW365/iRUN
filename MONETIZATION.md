@@ -21,7 +21,7 @@ Primary brand: HSW365 / HSW365Media
 Website: https://hsw365media.com
 Shop: https://hsw365.net
 Business email: book@hoodstar365.com
-Business sales: hsw365media@gmail.com
+Business sales: info@hsw365.net
 
 ## Cross-sell
 Where relevant, surface the other HSW365 products as complementary—not as unrelated distractions:

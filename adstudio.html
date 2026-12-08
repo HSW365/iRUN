@@ -187,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="payrow"><div><p class="t">Cash App</p><p class="h">$hsw365</p></div><a class="btn p sm" href="https://cash.app/$hsw365" target="_blank" rel="noopener">Pay with Cash App</a></div>
       <div class="payrow"><div><p class="t">Zelle</p><p class="h">856-796-8081</p></div><span class="t">elvintorressr@gmail.com</span></div>
     </div>
-    <p class="note">Put your business name in the payment note. Work starts when payment lands. Questions: hsw365media@gmail.com</p>
+    <p class="note">Put your business name in the payment note. Work starts when payment lands. Questions: info@hsw365.net</p>
   </div>
   <form id="f">
     <label>Package<select name="pkg" id="pkg">
@@ -212,7 +212,7 @@ document.querySelectorAll('.clip video').forEach(v=>{
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
   const body=`Package: ${d.pkg}\nName: ${d.name}\nEmail: ${d.email}\nBrand: ${d.biz}\nPromoting: ${d.kind}\nLink: ${d.link}\n\n${d.notes}`;
-  location.href=`mailto:hsw365media@gmail.com?subject=${encodeURIComponent('Ad Studio order: '+d.biz+' / '+d.pkg)}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:info@hsw365.net?subject=${encodeURIComponent('Ad Studio order: '+d.biz+' / '+d.pkg)}&body=${encodeURIComponent(body)}`;
 });
 </script>
 <script src="owner-login.js" defer></script>

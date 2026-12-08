@@ -45,7 +45,7 @@
       <p class="msg" id="om" role="alert"></p>
       <button class="btn btn-acc" id="ob" style="width:100%">Continue to Zelle</button>
     </form>
-    <p id="closed" class="lede" hidden>Orders open soon. Email <a class="tlink" href="mailto:hsw365media@gmail.com">hsw365media@gmail.com</a> to get a spot first.</p>
+    <p id="closed" class="lede" hidden>Orders open soon. Email <a class="tlink" href="mailto:info@hsw365.net">info@hsw365.net</a> to get a spot first.</p>
   </div>
 </section>
 <section class="box" id="mine" hidden>
@@ -69,7 +69,7 @@
 </section>
 <section class="box" id="admin" hidden><h2>Orders</h2><div id="packs"></div></section>
 </main>
-<footer><div class="wrap" style="padding:32px 0"><p class="small"><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; hsw365media@gmail.com &middot; &copy; 2026 HSW365 Media LLC</p></div></footer>
+<footer><div class="wrap" style="padding:32px 0"><p class="small"><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; info@hsw365.net &middot; &copy; 2026 HSW365 Media LLC</p></div></footer>
 <script>
 (function () {
   var API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-face";
@@ -93,7 +93,7 @@
   function view() {
     call({ a: "view", p: p, k: k }).then(function (d) {
       var s = d.pack.status, paid = s === "paid";
-      $("status").textContent = paid ? d.pack.left + " of " + d.pack.videos + " videos left." : s === "sent" ? "Thanks. We are confirming your payment." : s === "rejected" ? "We could not find that payment. Email hsw365media@gmail.com." : "Send your payment to start.";
+      $("status").textContent = paid ? d.pack.left + " of " + d.pack.videos + " videos left." : s === "sent" ? "Thanks. We are confirming your payment." : s === "rejected" ? "We could not find that payment. Email info@hsw365.net." : "Send your payment to start.";
       $("pay").hidden = s !== "pending"; $("mk").hidden = !paid || d.pack.left < 1;
       if (d.zelle) $("payinfo").innerHTML = "Zelle <b>$" + (d.pack.cents / 100).toFixed(2) + "</b> to <b>" + esc(d.zelle.phone || d.zelle.email) + "</b>" + (d.zelle.name ? " (" + esc(d.zelle.name) + ")" : "") + "<br>Memo: <b>" + esc(d.pack.ref) + "</b>";
       var html = d.jobs.map(function (j) {
