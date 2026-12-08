@@ -21,5 +21,14 @@
     "AIAutomation",
     "Entrepreneurship",
     "BusinessGrowth"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-08T16:07:07.190582Z",
+      "platform": "instagram",
+      "status": "posted",
+      "error": null,
+      "external_id": "17919005976471952"
+    }
   ]
 }
