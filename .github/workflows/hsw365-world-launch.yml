@@ -1,0 +1,101 @@
+name: HSW365 founder launch (Dec 8)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hsw365-world-launch.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: irun
+  cancel-in-progress: false
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+      - name: Publish only the two approved founder scripts
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, traceback, urllib.parse
+          sys.path.insert(0, "engine")
+          import accounts, content_queue, db, run
+          if not db.enabled():
+              sys.exit("Missing server-side database credentials; no posts attempted.")
+          acct = accounts.get("hoodstar365")
+          if not acct.get("enabled") or acct.get("type") != "owner":
+              sys.exit("Owner account not enabled; no posts attempted.")
+          product = dict(next(p for p in acct["products"] if p["id"] == "website-elite"))
+          product["cta"] = {"spoken": "Explore HSW365.net", "screen": ["DISCOVER HSW365", "HSW365.NET"], "caption": "Explore HSW365.net."}
+          product["link"] = "https://hsw365.net"
+          jobs = [
+              ("instagram", "00000000-20261208-world-01-founder.json"),
+              ("youtube", "00000000-20261208-world-06-founder-short.json"),
+          ]
+          failed = False
+          for platform, filename in jobs:
+              path = pathlib.Path("content/queue") / filename
+              if not path.exists():
+                  print(f"{platform}: queue item no longer pending; skipped")
+                  continue
+              try:
+                  item = json.loads(path.read_text())
+                  if item.get("account") != acct["id"] or item.get("platform") != platform or item.get("product") != product["id"]:
+                      raise ValueError("Unexpected queue item")
+                  if item.get("attempts"):
+                      raise RuntimeError("Previous attempt exists; verify remotely before retrying")
+                  hook = urllib.parse.quote(item["beats"][0], safe="")
+                  previous = db.select("irun_posts", f"account=eq.hoodstar365&platform=eq.{platform}&hook=eq.{hook}&status=eq.posted&select=id&limit=1")
+                  if previous:
+                      print(f"{platform}: matching post already recorded; skipped")
+                      continue
+                  login = acct.get("youtube_account", acct["id"]) if platform == "youtube" else acct["id"]
+                  ok, why = accounts.connected(login, platform)
+                  if platform not in acct["platforms"] or not ok:
+                      raise RuntimeError(f"Publishing unavailable: {why}")
+                  row = run.make_one(acct, product, platform, "live", "out", (str(path), item, content_queue._clean(item)))
+                  if row.get("status") != "posted":
+                      raise RuntimeError("Platform did not confirm a post")
+                  print(f"{platform}: platform accepted post; external id: {row.get('external_id')}")
+              except Exception:
+                  traceback.print_exc()
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PY
+      - name: Save queue progress
+        if: always()
+        run: |
+          git config user.name "iRun"
+          git config user.email "hsw365media@gmail.com"
+          git add content/queue/ content/posted/ content/failed/ || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "iRun founder launch queue progress [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: founder-launch
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 14
