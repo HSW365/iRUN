@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Photoshoot: Headshots, Outfits, Backgrounds | iRun by HSW365</title>
+<meta name="description" content="One selfie in, pro photos out. AI headshots, outfit swaps, background changer, hairstyles and retouching in seconds. No studio, no shoot.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/photoshoot.html">
+<meta property="og:title" content="AI Photoshoot | iRun">
+<meta property="og:description" content="One selfie becomes a full photoshoot.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/photoshoot.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hsw365.github.io/iRUN/assets/ads/built/klipit-gta6-face-face-face.jpg">
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{border:1.5px solid var(--line2);background:var(--card);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}.chip.on{border-color:var(--acc);color:var(--acc)}.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.grid4 img{width:100%;border-radius:12px;border:1px solid var(--line)}.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0 40px}.caps div{border:1.5px solid var(--line2);border-radius:12px;padding:16px;background:var(--card)}.caps b{display:block;margin-bottom:4px}
+.hero h1{font-size:clamp(56px,8vw,118px)}.hero h1 span{color:var(--acc);display:block}
+.box{max-width:640px;margin:0 auto;padding:48px 0}
+.f{display:block;margin:16px 0 0;font-weight:600}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;background:var(--card);border:1.5px solid var(--line2);border-radius:3px;padding:13px;font-weight:400}
+.f textarea{min-height:120px}.f input[type=checkbox]{display:inline;width:auto;margin-right:8px}.f input[type=color]{height:52px;padding:4px}
+.msg{margin-top:14px;color:var(--bad);min-height:1.6em}
+.job{border-top:1px solid var(--line);padding:18px 0}
+.brandbar{padding:20px 0;border-bottom:1px solid var(--line);font:900 30px var(--disp)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="brandbar"><div class="wrap"><a href="index.html">iRun</a> <span class="small">by HSW365</span></div></header>
+<main class="wrap">
+<section id="sales">
+  <div class="hero">
+    <div><h1>One selfie.<span>A whole photoshoot.</span></h1>
+      <p class="lede">Pro headshots, new outfits, any background, new hairstyles and clean retouching. No studio, no photographer, no wardrobe change.</p>
+      <p class="lede" id="price" style="margin:18px 0"></p>
+      <a class="btn btn-acc" href="#order">Get my photos</a></div>
+    <div class="caps" style="grid-template-columns:1fr 1fr">
+      <div><b>Headshots</b>Corporate, LinkedIn, editorial</div><div><b>Outfits</b>Suit, streetwear, formal</div>
+      <div><b>Backgrounds</b>Studio, city, beach, stage</div><div><b>Hairstyles</b>Fade, braids, waves, bob</div>
+      <div><b>Retouch</b>Eyebags, glow, sharpen</div><div><b>Holiday</b>Snow, tree, New Year</div>
+    </div>
+  </div>
+  <div class="box" id="order">
+    <h2>Order</h2>
+    <form id="of">
+      <label class="f">Your name<input id="name" maxlength="80" autocomplete="name" required></label>
+      <label class="f">Email<input id="email" type="email" maxlength="254" autocomplete="email" required></label>
+      <p class="msg" id="om" role="alert"></p>
+      <button class="btn btn-acc" id="ob" style="width:100%">Continue to Zelle</button>
+    </form>
+    <p id="closed" class="lede" hidden>Orders open soon. Email <a class="tlink" href="mailto:info@hsw365.net">info@hsw365.net</a> to get a spot first.</p>
+  </div>
+</section>
+<section class="box" id="mine" hidden>
+  <h2>Your photos</h2>
+  <p class="lede" id="status"></p>
+  <p class="small">Bookmark this page. It is your private link.</p>
+  <div id="pay" hidden><p id="payinfo" style="margin:18px 0"></p><button class="btn btn-acc" id="sent">I sent it</button></div>
+  <form id="mk" hidden>
+    <label class="f">Your photo (clear, face visible)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <label class="f"><input id="consent" type="checkbox">This photo is me, or someone who gave me permission</label>
+    <div class="f">What do you want?<div class="chips" id="modes"></div></div>
+    <div class="f">Pick a look<div class="chips" id="looks"></div></div>
+    <label class="f" id="cw" hidden>Describe it<input id="custom" maxlength="120" placeholder="red varsity jacket, city rooftop"></label>
+    <p class="msg" id="mm" role="alert"></p>
+    <button class="btn btn-acc" id="mb" style="width:100%">Make my photos</button>
+    <p class="small" style="margin-top:10px">You get 2 versions of each. Usually ready within the hour. Photos are labeled as made with AI.</p>
+  </form>
+  <div id="jobs"></div>
+</section>
+<section class="box" id="admin" hidden><h2>Orders</h2><div id="packs"></div></section>
+</main>
+<footer><div class="wrap" style="padding:32px 0"><p class="small"><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; info@hsw365.net &middot; &copy; 2026 HSW365 Media LLC</p></div></footer>
+<script>
+(function () {
+  var API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-photo";
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var q = new URLSearchParams(location.search), p = q.get("p"), k = q.get("k");
+  var owner = (location.hash.match(/key=([A-Za-z0-9_-]+)/) || [])[1];
+  var MODES = {
+    headshot: ["Headshot", {corporate: "Corporate", linkedin: "LinkedIn", creative: "Creative", editorial: "Editorial", street: "Street", dating: "Natural"}],
+    outfit: ["Outfit", {suit: "Suit", streetwear: "Streetwear", leather: "Leather jacket", athletic: "Athletic", formal: "Formal", army: "Army dress"}],
+    background: ["Background", {studio: "Studio", city: "City", beach: "Beach", office: "Office", night: "Neon night", stage: "Stage"}],
+    hairstyle: ["Hairstyle", {fade: "Fade", braids: "Braids", waves: "Waves", bob: "Bob", buzz: "Buzz", curls: "Curls"}],
+    retouch: ["Retouch", {fresh: "Rested look", glow: "Glow", sharp: "Sharpen"}],
+    holiday: ["Holiday", {snow: "Snow", tree: "Tree", newyear: "New Year"}],
+    custom: ["Custom", {}]
+  };
+  var mode = "headshot", look = "corporate";
+  function drawLooks() {
+    var l = MODES[mode][1], ks = Object.keys(l);
+    if (ks.indexOf(look) < 0) look = ks[0] || "";
+    $("looks").innerHTML = ks.map(function (x) { return '<span class="chip' + (x === look ? " on" : "") + '" data-l="' + x + '">' + esc(l[x]) + "</span>"; }).join("");
+    $("looks").parentNode.hidden = mode === "custom"; $("cw").hidden = mode !== "custom";
+  }
+  function drawModes() {
+    $("modes").innerHTML = Object.keys(MODES).map(function (x) { return '<span class="chip' + (x === mode ? " on" : "") + '" data-m="' + x + '">' + MODES[x][0] + "</span>"; }).join("");
+    drawLooks();
+  }
+  $("modes").onclick = function (e) { if (e.target.dataset.m) { mode = e.target.dataset.m; drawModes(); } };
+  $("looks").onclick = function (e) { if (e.target.dataset.l) { look = e.target.dataset.l; drawLooks(); } };
+  drawModes();
+  function call(b) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
+      .then(function (r) { return r.json(); }).then(function (d) { if (d.error) throw new Error(d.error); return d; });
+  }
+  function admin(extra) {
+    call(Object.assign({ a: "admin", owner: owner }, extra)).then(function (d) {
+      $("packs").innerHTML = d.packs.map(function (x) {
+        return '<div class="job"><b>' + esc(x.name) + '</b> ' + esc(x.email) + '<br>$' + (x.amount_cents / 100).toFixed(2) + ' &middot; ' + esc(x.ref) + ' &middot; ' + esc(x.status) +
+          (x.status === "pending" || x.status === "sent" ? '<br><button class="btn btn-sm btn-acc" data-a="confirm" data-p="' + x.id + '">Received</button> <button class="btn btn-sm btn-line" data-a="reject" data-p="' + x.id + '">Not received</button>' : "") + "</div>";
+      }).join("") || "<p>No orders yet.</p>";
+    }).catch(function (e) { $("packs").textContent = e.message; });
+  }
+  var drawn = "";
+  function view() {
+    call({ a: "view", p: p, k: k }).then(function (d) {
+      var s = d.pack.status, paid = s === "paid";
+      $("status").textContent = paid ? d.pack.left + " of " + d.pack.photos + " photos left." : s === "sent" ? "Thanks. We are confirming your payment." : s === "rejected" ? "We could not find that payment. Email info@hsw365.net." : "Send your payment to start.";
+      $("pay").hidden = s !== "pending"; $("mk").hidden = !paid || d.pack.left < 1;
+      if (d.zelle) $("payinfo").innerHTML = "Zelle <b>$" + (d.pack.cents / 100).toFixed(2) + "</b> to <b>" + esc(d.zelle.phone || d.zelle.email) + "</b>" + (d.zelle.name ? " (" + esc(d.zelle.name) + ")" : "") + "<br>Memo: <b>" + esc(d.pack.ref) + "</b>";
+      var html = d.jobs.map(function (j) {
+        var t = { queued: "In line", rendering: "Working", done: "Ready", failed: "Failed" }[j.status];
+        var m = MODES[j.mode] ? MODES[j.mode][0] : j.mode;
+        return '<div class="job"><b>' + t + "</b> &middot; " + esc(m) + (j.choice ? " &middot; " + esc(MODES[j.mode] && MODES[j.mode][1][j.choice] || j.choice) : "") +
+          (j.error ? "<p>" + esc(j.error) + "</p>" : "") +
+          (j.result_urls ? '<div class="grid4">' + j.result_urls.map(function (u) { return '<a href="' + esc(u) + '?download=photo.jpg"><img loading="lazy" src="' + esc(u) + '" alt="AI photo"></a>'; }).join("") + "</div>" : "") + "</div>";
+      }).join("");
+      if (html !== drawn) { drawn = html; $("jobs").innerHTML = html; }
+    }).catch(function (e) { $("status").textContent = e.message; });
+  }
+  if (p && k) {
+    $("sales").hidden = true; $("mine").hidden = false; view(); setInterval(view, 30000);
+    $("sent").onclick = function () { call({ a: "sent", p: p, k: k }).then(view); };
+    $("mk").onsubmit = function (e) {
+      e.preventDefault(); var f = $("photo").files[0], b = $("mb"); b.disabled = true; $("mm").textContent = "";
+      var up = !f ? Promise.reject(new Error("Choose a photo.")) : !$("consent").checked ? Promise.reject(new Error("Check the permission box first.")) :
+        call({ a: "upload", p: p, k: k, type: f.type, size: f.size }).then(function (u) {
+          return fetch(u.url, { method: "PUT", headers: { "Content-Type": f.type }, body: f }).then(function (r) { if (!r.ok) throw new Error("Upload failed. Try again."); return u.path; });
+        });
+      up.then(function (path) {
+        return call({ a: "create", p: p, k: k, photo_path: path, consent: $("consent").checked, mode: mode, choice: mode === "custom" ? $("custom").value : look });
+      }).then(function () { $("mk").reset(); drawModes(); view(); }).catch(function (x) { $("mm").textContent = x.message; }).then(function () { b.disabled = false; });
+    };
+  } else {
+    if (owner) {
+      $("admin").hidden = false; admin();
+      $("packs").onclick = function (e) { var t = e.target.dataset; if (t.a && confirm(t.a === "confirm" ? "Confirm you received this payment?" : "Mark as not received?")) admin({ a: t.a, p: t.p }); };
+    }
+    call({ a: "info" }).then(function (d) {
+      if (d.open) $("price").textContent = "$" + (d.cents / 100).toFixed(0) + " for " + d.photos + " photos. No subscription.";
+      $("of").hidden = !(d.open || owner); $("closed").hidden = d.open || !!owner;
+    }).catch(function () { $("of").hidden = true; $("closed").hidden = false; });
+    $("of").onsubmit = function (e) {
+      e.preventDefault(); $("ob").disabled = true; $("om").textContent = "";
+      call({ a: "order", name: $("name").value, email: $("email").value, owner: owner }).then(function (d) { location.href = "photoshoot.html?p=" + d.p + "&k=" + d.k; })
+        .catch(function (x) { $("om").textContent = x.message; $("ob").disabled = false; });
+    };
+  }
+})();
+</script>
+</body>
+</html>
