@@ -1,10 +1,10 @@
-[0;93m2026-12-08 06:39:05.493766599 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-09 04:27:40.720827370 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 [narrator:kokoro] vo1.wav  Your neck ages first.
 [narrator:kokoro] vo2.wav  And most routines skip it.
 [narrator:kokoro] vo3.wav  Light, warmth and vibration.
 [narrator:kokoro] vo4.wav  A few minutes a day.
 [narrator:kokoro] vo5.wav  H S W three sixty five SCULPT. Scan to get yours.
-[hoodstar365/instagram] posted 18109624697634802
+[hoodstar365/instagram] posted 18160774684589010
 {
   "product": "HSW365 SCULPT \u2014 LED Neck & Jawline Device",
   "price": 21.99,
