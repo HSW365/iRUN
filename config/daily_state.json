@@ -1,11 +1,11 @@
 {
-  "cursor": 0,
+  "cursor": 1,
   "used": {
     "calltwin": [
-      "answers",
       "captures",
       "alerts",
-      "followup"
+      "followup",
+      "answers"
     ],
     "klipit": [
       "formats",
@@ -89,23 +89,16 @@
     ]
   },
   "voices": [
-    "en-US-AvaMultilingualNeural",
     "en-US-AndrewMultilingualNeural",
     "en-GB-RyanNeural",
     "en-US-EricNeural",
     "en-US-JennyNeural",
     "en-IE-ConnorNeural",
     "en-GB-SoniaNeural",
-    "en-US-AvaMultilingualNeural"
+    "en-US-AvaMultilingualNeural",
+    "en-US-EricNeural"
   ],
   "log": [
-    {
-      "at": "2026-11-20T22:03Z",
-      "app": "irun",
-      "cap": "daily",
-      "voice": "en-US-ChristopherNeural",
-      "posted": true
-    },
     {
       "at": "2026-11-20T23:58Z",
       "app": "flipit",
@@ -517,6 +510,13 @@
       "app": "captureitlive",
       "cap": "fill",
       "voice": "en-US-AvaMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-09T01:48Z",
+      "app": "calltwin",
+      "cap": "answers",
+      "voice": "en-US-EricNeural",
       "posted": true
     }
   ]
