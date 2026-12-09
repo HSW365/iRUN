@@ -1,5 +1,5 @@
 {
-  "cursor": 15,
+  "cursor": 0,
   "used": {
     "calltwin": [
       "answers",
@@ -83,29 +83,22 @@
       "no-algo"
     ],
     "captureitlive": [
-      "fill",
       "keep",
-      "community"
+      "community",
+      "fill"
     ]
   },
   "voices": [
-    "en-IE-ConnorNeural",
     "en-US-AvaMultilingualNeural",
     "en-US-AndrewMultilingualNeural",
     "en-GB-RyanNeural",
     "en-US-EricNeural",
     "en-US-JennyNeural",
     "en-IE-ConnorNeural",
-    "en-GB-SoniaNeural"
+    "en-GB-SoniaNeural",
+    "en-US-AvaMultilingualNeural"
   ],
   "log": [
-    {
-      "at": "2026-11-20T04:00Z",
-      "app": "shopteam",
-      "cap": "daily-ad",
-      "voice": "en-US-EricNeural",
-      "posted": true
-    },
     {
       "at": "2026-11-20T22:03Z",
       "app": "irun",
@@ -517,6 +510,13 @@
       "app": "speekzone",
       "cap": "no-algo",
       "voice": "en-GB-SoniaNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-09T00:29Z",
+      "app": "captureitlive",
+      "cap": "fill",
+      "voice": "en-US-AvaMultilingualNeural",
       "posted": true
     }
   ]
