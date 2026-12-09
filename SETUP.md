@@ -73,6 +73,14 @@ With just these, **Actions > iRun autopilot > Run workflow** (mode `draft`) make
 4. On your PC, set those two values as environment variables, then run `python engine/tiktok_auth.py`. Approve the login with @hsw365media and paste the code it shows you. Save the printed token as `TIKTOK_REFRESH_TOKEN`.
 5. **Important:** TikTok only lets an app post **publicly** after it passes TikTok's app audit, which you submit in the developer portal. Until then, TikTok forces every post to "Only me". iRun detects this and logs it.
 
+## 3b. Facebook (Page Reels)
+1. In your Meta app (developers.facebook.com) add the **Facebook Login** product. Under Valid OAuth Redirect URIs add `https://hsw365.github.io/iRUN/callback.html`.
+2. Set `FB_APP_ID` and `FB_APP_SECRET` on your PC, then run `python engine/facebook_auth.py --account hoodstar365`. Approve with the admin of the Page, paste the code. With the Supabase variables set the login is saved; otherwise add the printed `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN` as GitHub secrets.
+3. Facebook gets the 2pm and 6pm ET slots next to Instagram and YouTube Shorts. Posts go to the Page, as Reels.
+
+## 3c. YouTube
+Create an OAuth client in Google Cloud (YouTube Data API v3), add `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET`, then run `python engine/youtube_auth.py --account hoodstar365`.
+
 ## 3. Instagram
 1. @hsw365media must be a **Professional** (Business or Creator) account.
 2. Go to developers.facebook.com, create an app (type Business), and add **Instagram > API setup with Instagram login**. Add @hsw365media and generate a token. Permissions: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_messages`, `instagram_business_manage_comments`.

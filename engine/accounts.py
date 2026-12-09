@@ -97,4 +97,11 @@ def connected(account_id, platform):
         if st.get("refresh_value") or (account_id == YT_MAIN and os.environ.get("YOUTUBE_REFRESH_TOKEN")):
             return True, "connected"
         return False, f"YouTube login not connected for @{account_id} (run engine/youtube_auth.py --account {account_id})"
+    if platform == "facebook":
+        st = _stored("facebook", account_id) or {}
+        if st.get("value") and st.get("refresh_value"):
+            return True, "connected"
+        if account_id == LEAD and os.environ.get("FACEBOOK_PAGE_TOKEN") and os.environ.get("FACEBOOK_PAGE_ID"):
+            return True, "connected"
+        return False, f"Facebook Page login not connected for @{account_id} (run engine/facebook_auth.py --account {account_id})"
     return False, f"unknown platform {platform}"
