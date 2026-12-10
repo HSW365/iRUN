@@ -283,7 +283,7 @@ label.f input:focus,label.f select:focus{outline:none;border-color:var(--acc);bo
       var vids = j.videos || [];
       if (vids.length) {
         h += '<div class="mono" style="color:var(--mut)">Episodes filmed</div><div class="vids">' + vids.map(function (v) {
-          return '<div class="vid ' + (v.aspect === "16:9" ? "v169" : "v916") + '"><video controls preload="none" playsinline poster="' + esc(v.poster) + '" src="' + esc(v.url) + '"></video><div><span>Ep ' + v.n + " · " + esc(v.aspect) + '</span><a href="' + esc(v.url) + '" download>Download</a></div></div>';
+          return '<div class="vid ' + (v.aspect === "16:9" ? "v169" : "v916") + '"><video controls preload="metadata" playsinline' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' src="' + esc(v.url) + '#t=0.8"></video><div><span>Ep ' + v.n + " · " + esc(v.aspect) + '</span><a href="' + esc(v.url) + '" download>Download</a></div></div>';
         }).join("") + "</div>";
       }
       var ids = Object.keys(cast);

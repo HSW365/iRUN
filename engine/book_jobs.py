@@ -46,6 +46,20 @@ def reap():
         set_job(j["id"], status=back, progress="Restarting after an interrupted run")
 
 
+def deliver(src):
+    """Upload-ready copy: H.264 high, capped bitrate so a minute-long episode stays well under 50 MB."""
+    import subprocess
+    out = src.rsplit(".", 1)[0] + "-web.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+                    "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-profile:v", "high",
+                    "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
+    if os.path.getsize(out) > 48 * 1048576:  # very long episode: one more pass at a lower cap
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-c:v", "libx264", "-preset", "medium",
+                        "-crf", "24", "-maxrate", "3M", "-bufsize", "6M", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                        "-b:a", "128k", "-movflags", "+faststart", out], check=True)
+    return out
+
+
 def write_series(plan, sdir):
     os.makedirs(sdir, exist_ok=True)
     json.dump(plan["cast"], open(os.path.join(sdir, "cast.json"), "w"), indent=2)
@@ -113,8 +127,8 @@ def render_job(job, work):
             out = os.path.join(work, f"ep{n:02d}-{asp.replace(':', 'x')}.mp4")
             rep = movie.build(slug, n, out, os.path.join(work, "w"), sdir)
             key = f"book/{jid}/{uuid.uuid4().hex[:12]}-ep{n:02d}-{asp.replace(':', 'x')}"
-            url = db.upload_public(out, key + ".mp4", "video/mp4")
-            poster = db.upload_public(out.rsplit(".", 1)[0] + ".jpg", key + ".jpg", "image/jpeg")
+            url = db.upload_public(deliver(out), key + ".mp4", "video/mp4")
+            poster = None  # the media bucket takes video only; the studio shows the video's first frame
             ep = next(e for e in plan["episodes"] if e["n"] == n)
             videos = [v for v in videos if not (v["n"] == n and v["aspect"] == asp)]
             videos.append({"n": n, "title": ep["title"], "aspect": asp, "url": url, "poster": poster,
