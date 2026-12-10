@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06060a">
+<title>iRun Product Ads | Paste a Shopify product link, get 12 high-converting ads</title>
+<meta name="description" content="Paste your Shopify product link. iRun reads the name, price and images and builds 12 scroll-stopping ads with captions, hashtags and a scan-to-buy QR in minutes. Built by HSW365 Media.">
+<meta property="og:title" content="iRun Product Ads: paste a link, get 12 ads">
+<meta property="og:description" content="Shopify product link in, 12 ready-to-post ads out. Captions, hashtags and scan-to-buy QR included.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/productads.html">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#06060a;--panel:#101018;--line:#22222f;--text:#f4f4f8;--muted:#8b8ba2;--g1:#5cff9d;--g2:#22d3ee;--g3:#a855f7;--grad:linear-gradient(92deg,#5cff9d,#22d3ee 48%,#a855f7)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 80px}
+.brand{font:900 15px 'Barlow Condensed';letter-spacing:.2em;color:var(--muted)}.brand b{background:var(--grad);-webkit-background-clip:text;color:transparent}
+h1{font:900 clamp(44px,8vw,92px)/.9 'Barlow Condensed';text-transform:uppercase;margin:22px 0 10px}
+h1 span{background:var(--grad);-webkit-background-clip:text;color:transparent;font-style:italic}
+p.sub{color:var(--muted);font-size:17px;max-width:620px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px}
+input,textarea{width:100%;background:#0a0a10;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px;font:15px Inter}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:15px 20px;font:800 15px Inter;cursor:pointer}
+.go{background:var(--g1);color:#04210f;width:100%;margin-top:14px}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+#status{color:var(--g2);font-size:14px;margin-top:10px;min-height:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.ad{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ad canvas{width:100%;display:block}.ad .cap{padding:12px;font-size:13px;color:var(--muted);white-space:pre-wrap}
+.ad .act{display:flex;gap:8px;padding:0 12px 12px}.ad .act button{flex:1;padding:10px;font-size:13px}
+.bar{display:none;gap:10px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="brand"><b>iRUN</b> · PRODUCT ADS · HSW365 MEDIA</div>
+<h1>Paste a link.<br><span>Get 12 ads.</span></h1>
+<p class="sub">Drop any Shopify product link. iRun reads the name, price and images, then builds 12 ready-to-post ads in different looks, with captions, hashtags and a scan-to-buy QR.</p>
+
+<div class="card">
+  <label>Product link</label>
+  <input id="url" placeholder="yourstore.com/products/your-product" autocomplete="off">
+  <button class="go" id="imp">Import product &amp; build ads</button>
+  <div id="status"></div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--muted)">Add manually / edit details</summary>
+    <div class="row"><div><label>Product name</label><input id="name"></div><div><label>Price</label><input id="price" placeholder="$49.99"></div></div>
+    <label>Store / brand name</label><input id="store">
+    <label>Image URL (or upload)</label><input id="img"><input type="file" id="file" accept="image/*" style="margin-top:8px">
+    <label>One line about it</label><textarea id="desc" rows="2"></textarea>
+    <button class="go ghost" id="build">Build ads</button>
+  </details>
+</div>
+
+<div class="bar" id="bar"><button class="go" style="width:auto" id="zip">Download all 12 (ZIP)</button><button class="ghost" id="more">+12 new ads</button></div>
+<div id="grid"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);let P=null,IMG=null,seed=0;
+const status=t=>$('#status').textContent=t;
+function norm(u){u=u.trim();if(!/^https?:/.test(u))u='https://'+u;return u.split('?')[0].replace(/\/$/,'')}
+async function importProduct(){
+  const u=norm($('#url').value);if(!u.includes('/products/')){status('Use a product link: …/products/name');return}
+  status('Reading product…');
+  try{
+    const r=await fetch(u+'.js');if(!r.ok)throw 0;const j=await r.json();
+    const host=new URL(u).hostname.replace(/^www\./,'');
+    P={name:j.title,price:'$'+(j.price/100).toFixed(2),compare:j.compare_at_price>j.price?'$'+(j.compare_at_price/100).toFixed(2):'',
+       img:(j.featured_image||j.images?.[0]||'').replace(/^\/\//,'https://'),store:(j.vendor||host).toUpperCase(),
+       desc:(j.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().split('. ')[0].slice(0,110),url:u};
+    ['name','price','img','store','desc'].forEach(k=>$('#'+k).value=P[k]);
+    await loadImg(P.img);build();
+  }catch(e){status('Could not read that store automatically — open "Add manually", fill in, and hit Build.');document.querySelector('details').open=true}
+}
+function loadImg(src){return new Promise(res=>{if(!src){IMG=null;return res()}const i=new Image();i.crossOrigin='anonymous';
+  i.onload=()=>{IMG=i;res()};i.onerror=()=>{IMG=null;res()};i.src=src.includes('cdn.shopify')?src.replace(/(\.\w+)(\?|$)/,'_1080x$1$2'):src})}
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>IMG=i;i.src=URL.createObjectURL(f)};
+$('#imp').onclick=importProduct;$('#url').onkeydown=e=>{if(e.key==='Enter')importProduct()};
+$('#build').onclick=async()=>{P={name:$('#name').value||'Your Product',price:$('#price').value,compare:'',img:$('#img').value,store:($('#store').value||'').toUpperCase(),desc:$('#desc').value,url:$('#url').value?norm($('#url').value):'https://hsw365.net'};if(!IMG&&P.img)await loadImg(P.img);build()};
+$('#more').onclick=()=>{seed+=12;build()};
+
+const HOOKS=["Stop scrolling.","POV: you finally found it","Everyone's asking where I got this","This sold out twice","You need this","Made for you","The upgrade you didn't know you needed","Rated 5 stars for a reason","Treat yourself today","Your new favorite thing","Don't sleep on this","Before it's gone","Why didn't I get this sooner","Small price. Big flex.","This changes everything","Gift it. Keep it.","As seen on your feed","Main character energy","The one everybody wants","Worth every penny","Real quality. Real fast.","Built different","Your sign to grab it","Tap. Scan. Yours."];
+const CTA=["Shop now","Get yours","Grab it today","Order now","Claim yours","Buy now"];
+const STY=[
+ {bg:['#06060a','#1a0b2e'],ac:'#5cff9d',lay:'hero'},{bg:['#fff6ec','#ffe1c7'],ac:'#ff5a1f',lay:'split',dark:1},
+ {bg:['#0b1d3a','#081124'],ac:'#22d3ee',lay:'frame'},{bg:['#111','#000'],ac:'#ffe14d',lay:'slam'},
+ {bg:['#f4f1ff','#ddd6ff'],ac:'#7c3aed',lay:'hero',dark:1},{bg:['#1b0a0f','#3a0d1a'],ac:'#ff2d78',lay:'split'},
+ {bg:['#eaf7ef','#c9f0d8'],ac:'#0f8a4b',lay:'frame',dark:1},{bg:['#0a0a0a','#202020'],ac:'#ff7a00',lay:'slam'},
+ {bg:['#fdfbf7','#efe7da'],ac:'#111111',lay:'quote',dark:1},{bg:['#001a17','#00332c'],ac:'#5cffd6',lay:'quote'},
+ {bg:['#2a0845','#6441a5'],ac:'#ffd166',lay:'frame'},{bg:['#ffffff','#f1f1f1'],ac:'#e11d48',lay:'slam',dark:1}];
+function wrapT(c,t,x,y,w,lh,max=4){const ws=t.split(' ');let l='',n=0;for(const v of ws){const tt=l?l+' '+v:v;if(c.measureText(tt).width>w&&l){c.fillText(l,x,y);y+=lh;l=v;if(++n>=max-1)break}else l=tt}c.fillText(l,x,y);return y}
+function cover(c,img,x,y,w,h,r=0){c.save();if(r){c.beginPath();c.roundRect(x,y,w,h,r);c.clip()}
+ if(img){const s=Math.max(w/img.width,h/img.height);c.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s)}
+ else{c.fillStyle='#ffffff22';c.fillRect(x,y,w,h)}c.restore()}
+function qr(url){return new QRious({value:url,size:220,level:'M',padding:8}).canvas}
+function draw(i){
+ const s=STY[i%12],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const fg=s.dark?'#0b0b10':'#fff',hook=HOOKS[(i+seed)%HOOKS.length],cta=CTA[(i+seed)%CTA.length];
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,s.bg[0]);g.addColorStop(1,s.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle=fg;c.textBaseline='alphabetic';
+ if(s.lay==='hero'){cover(c,IMG,0,0,W,860);const gg=c.createLinearGradient(0,600,0,870);gg.addColorStop(0,'#0000');gg.addColorStop(1,s.bg[0]);c.fillStyle=gg;c.fillRect(0,600,W,270);
+  c.fillStyle=fg;c.font="900 italic 104px 'Barlow Condensed'";wrapT(c,hook.toUpperCase(),60,960,W-120,96,2);}
+ if(s.lay==='split'){cover(c,IMG,W/2,0,W/2,H);c.fillStyle=fg;c.font="900 96px 'Barlow Condensed'";wrapT(c,hook.toUpperCase(),56,200,W/2-90,92,5);}
+ if(s.lay==='frame'){c.fillStyle=fg;c.font="900 88px 'Barlow Condensed'";wrapT(c,hook.toUpperCase(),70,150,W-140,84,2);
+  c.shadowColor=s.ac;c.shadowBlur=60;c.fillStyle='#000';c.beginPath();c.roundRect(110,280,W-220,720,36);c.fill();c.shadowBlur=0;cover(c,IMG,110,280,W-220,720,36);}
+ if(s.lay==='slam'){cover(c,IMG,0,0,W,H);c.fillStyle=s.dark?'#ffffffcc':'#000000aa';c.fillRect(0,0,W,H);
+  c.fillStyle=fg;c.font="900 150px 'Barlow Condensed'";const w=hook.toUpperCase().split(' ');let y=330;
+  w.slice(0,5).forEach((x,k)=>{c.fillStyle=k%2?s.ac:fg;c.fillText(x,70,y);y+=140})}
+ if(s.lay==='quote'){c.fillStyle=s.ac;c.font="900 220px Georgia";c.fillText('“',60,230);c.fillStyle=fg;c.font="800 64px Inter";
+  wrapT(c,P.desc||('Honestly the best '+P.name.toLowerCase()+' I have ever bought.'),70,320,W-140,78,4);
+  c.font="600 34px Inter";c.fillStyle=s.ac;c.fillText('★★★★★  Verified buyer',70,690);cover(c,IMG,70,740,520,360,26);}
+ // product + price strip
+ c.fillStyle=fg;c.font="800 44px Inter";wrapT(c,P.name,60,H-170,W-380,50,2);
+ c.fillStyle=s.ac;c.beginPath();c.roundRect(60,H-110,330,76,38);c.fill();
+ c.fillStyle=s.dark&&s.ac!=='#111111'?'#fff':(s.ac==='#111111'?'#fff':'#0b0b10');c.font="800 34px Inter";c.fillText((cta+'  '+(P.price||'')).trim(),90,H-60);
+ if(P.compare){c.fillStyle=fg;c.globalAlpha=.6;c.font="600 30px Inter";c.fillText(P.compare,410,H-60);c.globalAlpha=1}
+ const q=qr(P.url);c.fillStyle='#fff';c.beginPath();c.roundRect(W-270,H-300,220,250,20);c.fill();c.drawImage(q,W-262,H-292,204,204);
+ c.fillStyle='#0b0b10';c.font="800 22px Inter";c.textAlign='center';c.fillText('SCAN TO BUY',W-160,H-68);c.textAlign='left';
+ if(P.store){c.fillStyle=fg;c.globalAlpha=.8;c.font="900 30px 'Barlow Condensed'";c.fillText(P.store,60,62);c.globalAlpha=1}
+ const tag=P.name.replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,22);
+ const cap=`${hook} ✨\n${P.name}${P.price?' — '+P.price:''}\n${cta} 👉 ${P.url}\n\n#${tag} #shopsmall #musthave #tiktokmademebuyit #giftideas #smallbusiness #${(P.store||'shop').replace(/\W/g,'').toLowerCase()}`;
+ return {cv,cap};
+}
+let ADS=[];
+async function build(){await document.fonts.ready;status('Building 12 ads…');const gr=$('#grid');gr.innerHTML='';ADS=[];
+ for(let i=0;i<12;i++){const a=draw(i);ADS.push(a);const d=document.createElement('div');d.className='ad';d.appendChild(a.cv);
+  d.insertAdjacentHTML('beforeend',`<div class="cap"></div><div class="act"><button class="ghost dl">Download</button><button class="ghost cp">Copy caption</button></div>`);
+  d.querySelector('.cap').textContent=a.cap;
+  d.querySelector('.dl').onclick=()=>save(a.cv,`ad-${i+1}.png`);d.querySelector('.cp').onclick=e=>{navigator.clipboard.writeText(a.cap);e.target.textContent='Copied'};
+  gr.appendChild(d)}
+ $('#bar').style.display='flex';status(IMG?'12 ads ready.':'12 ads ready (no product image loaded — upload one under "Add manually" for best results).')}
+function save(cv,n){try{const a=document.createElement('a');a.download=n;a.href=cv.toDataURL('image/png');a.click()}catch(e){status('Image blocked by store — upload the photo under "Add manually".')}}
+$('#zip').onclick=async()=>{const z=new JSZip();try{ADS.forEach((a,i)=>{z.file(`ad-${i+1}.png`,a.cv.toDataURL('image/png').split(',')[1],{base64:true});z.file(`ad-${i+1}-caption.txt`,a.cap)});
+ const b=await z.generateAsync({type:'blob'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='irun-product-ads.zip';l.click()}catch(e){status('Image blocked by store — upload the photo under "Add manually".')}};
+const q=new URLSearchParams(location.search).get('url');if(q){$('#url').value=q;importProduct()}
+</script>
+</body></html>
