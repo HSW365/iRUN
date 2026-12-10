@@ -23,8 +23,9 @@ def get(path, tok, **p):
 def main():
     if not CFG.get("enabled"):
         return print("auto-reply off")
-    tok = instagram.access_token()
-    uid = str(instagram.user_id(tok))
+    acct = CFG.get("account", "hoodstar365")
+    tok = instagram.access_token(acct)
+    uid = str(instagram.user_id(tok, acct))
     me = get("me", tok, fields="username").get("username", "")
     seeding = not state.get("seeded")  # first run: mark old comments seen, don't spam history
     sent = 0
