@@ -1,0 +1,40 @@
+name: iRun auto-reply (IG)
+
+# ManyChat-style auto-replies on Instagram, every 10 minutes, forever. Edit messages in config/autoreply.json.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-autoreply
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Reply
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python engine/autoreply.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add config/autoreply_state.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "iRun: auto-reply state [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
