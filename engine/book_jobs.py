@@ -80,9 +80,12 @@ def adapt_job(job, work):
     set_job(jid, plan=plan, progress="Casting: one portrait per character")
     write_series(plan, sdir)
     try:
-        plan["refs"] = movie.cast_refs(sdir, cast, None, os.path.join(work, "refs"))
+        movie.cast_refs(sdir, cast, None, os.path.join(work, "refs"))
     except Exception as e:  # noqa: BLE001  portraits are a preview; filming makes its own if this fails
-        print("[book-jobs] cast portraits skipped:", str(e)[:200])
+        print("[book-jobs] cast portraits stopped:", str(e)[:200])
+    rp = os.path.join(sdir, "refs.json")
+    if os.path.exists(rp):
+        plan["refs"] = json.load(open(rp))
     if job.get("render_eps"):  # episodes picked up front: go straight to filming
         set_job(jid, plan=plan, status="render_queued", error=None,
                 progress=f"Script ready: {len(eps)} episodes. Filming {len(job['render_eps'])} now.")

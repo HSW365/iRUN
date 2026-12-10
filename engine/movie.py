@@ -160,7 +160,7 @@ def media_job(kind, prompt, params, out, timeout=1500):
     return None
 
 
-FREE_WAITS = [10, 20, 35, 50, 70]
+FREE_WAITS = [8, 15, 25, 40, 60, 90, 120]  # the free tier queues and refuses bursts; be patient
 
 
 def free_image(prompt, w, h, seed, out):
@@ -315,9 +315,13 @@ def cast_refs(series_dir, cast, ids=None, work="."):
         prompt = (f"Casting headshot photo of an actor playing {desc}. Front facing, neutral expression, head and"
                   f" shoulders, soft key light, plain dark grey studio background, photorealistic, 85mm, sharp focus,"
                   f" no text")
-        if FREE:
+        if FREE:  # free mode: portraits are a casting preview; filming locks faces by description + seed
             out = os.path.join(work, f"ref_{cid}.jpg")
-            refs[cid] = free_image(prompt, 768, 768, char_seed(cid), out)
+            try:
+                refs[cid] = free_image(prompt, 768, 768, char_seed(cid), out)
+            except Exception as e:  # noqa: BLE001
+                log("cast ref (free) skipped", cid, str(e)[:120])
+                continue
             json.dump(refs, open(refs_path, "w"), indent=2)
             log("cast ref (free)", cid)
             continue
@@ -851,7 +855,7 @@ def build(series, n, out, work, sdir=None):
             rec["error"] = str(e)[:300]
             return i, None, None, rec
 
-    with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_MOVIE_PARALLEL", "2" if FREE else "4"))) as ex:
+    with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_MOVIE_PARALLEL", "1" if FREE else "4"))) as ex:
         results = sorted(ex.map(one, enumerate(ep["shots"])), key=lambda r: r[0])
 
     parts, vo_at, t = [], [], 0.0
