@@ -10,8 +10,12 @@ Per shot:
 Episode: graded 1080x1920 cut, cold open -> title card -> scenes -> end card (next episode + QR), score bed
 (IRUN_MOVIE_SCORE_MODEL) ducked under dialogue and narration, burned subtitles for spoken lines.
 
-All generation goes through Pollinations (POLLINATIONS_TOKEN). Results are cached in the work dir and the
-server joins identical requests, so a re-run doesn't pay twice.
+With POLLINATIONS_TOKEN set, generation goes through the keyed Pollinations API (real moving footage, lip-synced
+dialogue). Without it the engine runs in FREE mode: free FLUX stills locked to each character's description and seed,
+eased camera moves (push, pull, pan, tilt, handheld drift), every spoken line voiced by a per-character open-source
+Kokoro voice, narrator and score. Nothing paid is called in free mode. Results are cached in the work dir.
+
+IRUN_MOVIE_ASPECT=16:9 (or --aspect 16:9) renders widescreen 1920x1080 instead of vertical 1080x1920.
 
   python engine/movie.py hoodlum-soldier 2 out/ep02.mp4 [--work work/]
 Writes the mp4, a poster jpg next to it, and <out>.json (shot log: models used, fallbacks, cost estimate).
@@ -37,7 +41,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 API = "https://gen.pollinations.ai"
 MEDIA = "https://media.pollinations.ai"
-W, H, FPS = 1080, 1920, 30
+FPS = 30
+ASPECT = os.environ.get("IRUN_MOVIE_ASPECT", "9:16")
+W, H = (1920, 1080) if ASPECT == "16:9" else (1080, 1920)
+FREE = (not (os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY"))
+        or os.environ.get("IRUN_MOVIE_FREE") == "1")
+FREE_IMAGE_MODEL = os.environ.get("IRUN_FREE_IMAGE_MODEL", "flux")
 IMAGE_MODEL = os.environ.get("IRUN_MOVIE_IMAGE_MODEL", "google/gemini-nano-banana-2.1")
 TALK_MODEL = os.environ.get("IRUN_MOVIE_TALK_MODEL", "google/veo-3.1-fast")
 BROLL_MODEL = os.environ.get("IRUN_MOVIE_BROLL_MODEL", "bytedance/seedance-1-pro-fast")
@@ -59,6 +68,24 @@ def log(*a):
     print("[movie]", *a, flush=True)
 
 
+def set_aspect(a):
+    """9:16 (vertical, default) or 16:9 (widescreen)."""
+    global ASPECT, W, H
+    ASPECT = "16:9" if a in ("16:9", "wide", "widescreen") else "9:16"
+    W, H = (1920, 1080) if ASPECT == "16:9" else (1080, 1920)
+
+
+def wide():
+    return ASPECT == "16:9"
+
+
+def look(cast):
+    lk = cast.get("look", "")
+    if wide():
+        lk = re.sub(r"vertical 9:16 frame", "widescreen 2.39:1 anamorphic composition in a 16:9 frame", lk)
+    return lk
+
+
 def _key():
     k = os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY")
     if not k:
@@ -75,6 +102,8 @@ def _h(*parts):
 
 
 def balance():
+    if FREE:
+        return {"mode": "free"}
     try:
         r = requests.get(f"{API}/account/balance", headers=_auth(), timeout=30)
         return r.json()
@@ -131,6 +160,54 @@ def media_job(kind, prompt, params, out, timeout=1500):
     return None
 
 
+FREE_WAITS = [10, 20, 35, 50, 70]
+
+
+def free_image(prompt, w, h, seed, out):
+    """Free FLUX still (no key). Returns the image URL (stable for the same prompt, size and seed)."""
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt[:1700], safe='')}"
+    params = {"width": w, "height": h, "seed": seed, "nologo": "true", "private": "true", "enhance": "false",
+              "model": FREE_IMAGE_MODEL}
+    full = url + "?" + urllib.parse.urlencode(params)
+    if os.path.exists(out) and os.path.getsize(out) > 5000:
+        return full
+    if os.environ.get("IRUN_MOVIE_FAKE_IMAGES") == "1":  # offline tests: a graded gradient plate
+        _fake_plate(out, w, h, seed)
+        return full
+    err = None
+    for k, wait in enumerate(FREE_WAITS):
+        try:
+            r = requests.get(url, params=params, timeout=180)
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image") and len(r.content) > 5000:
+                from io import BytesIO
+                Image.open(BytesIO(r.content)).convert("RGB").save(out, "JPEG", quality=94)
+                return full
+            err = f"HTTP {r.status_code}"
+        except Exception as e:  # noqa: BLE001
+            err = str(e)[:160]
+        time.sleep(wait)
+    raise RuntimeError(f"free image failed: {err}")
+
+
+def _fake_plate(out, w, h, seed):
+    import random
+    rnd = random.Random(seed)
+    a = tuple(rnd.randint(10, 90) for _ in range(3))
+    b = tuple(rnd.randint(90, 200) for _ in range(3))
+    im = Image.new("RGB", (w, h), a)
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        t = y / h
+        d.line((0, y, w, y), fill=tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)))
+    d.ellipse((w * 0.3, h * 0.3, w * 0.7, h * 0.6), fill=tuple(255 - c for c in a))
+    im.save(out, "JPEG", quality=90)
+
+
+def gen_size():
+    """Free FLUX works best around one megapixel; ffmpeg upscales to the delivery size."""
+    return (1344, 768) if wide() else (768, 1344)
+
+
 def _link(r):
     m = re.search(r"<(https://media\.pollinations\.ai/[^>]+)>", r.headers.get("Link", ""))
     return m.group(1) if m else None
@@ -185,10 +262,10 @@ def frame_prompt(shot, cast):
     g = cast["grades"][shot["g"]]
     p = f"Cinematic film still from the prestige drama {cast['film']}. {shot['v']}."
     if people:
-        p += f" Characters: {people}. Keep each character's face exactly like their reference photo."
+        p += f" Characters: {people}." + ("" if FREE else " Keep each character's face exactly like their reference photo.")
     for line in wardrobe_lines(shot, cast):
         p += " " + line
-    p += f" {g}. {cast['look']}. Photorealistic, real actors, no text, no captions, no watermark, no logos."
+    p += f" {g}. {look(cast)}. Photorealistic, real actors, no text, no captions, no watermark, no logos."
     return p
 
 
@@ -211,7 +288,7 @@ def wardrobe_lines(shot, cast):
 
 def motion_prompt(shot, cast, talk):
     g = cast["grades"][shot["g"]]
-    p = f"{shot['v']}. Realistic cinematic movement, natural acting, subtle handheld camera. {g}. {cast['look']}."
+    p = f"{shot['v']}. Realistic cinematic movement, natural acting, subtle handheld camera. {g}. {look(cast)}."
     if talk:
         lines = speakers(shot["s"], cast)
         said = " ".join(
@@ -238,6 +315,12 @@ def cast_refs(series_dir, cast, ids=None, work="."):
         prompt = (f"Casting headshot photo of an actor playing {desc}. Front facing, neutral expression, head and"
                   f" shoulders, soft key light, plain dark grey studio background, photorealistic, 85mm, sharp focus,"
                   f" no text")
+        if FREE:
+            out = os.path.join(work, f"ref_{cid}.jpg")
+            refs[cid] = free_image(prompt, 768, 768, char_seed(cid), out)
+            json.dump(refs, open(refs_path, "w"), indent=2)
+            log("cast ref (free)", cid)
+            continue
         params = {"model": IMAGE_MODEL, "width": 1024, "height": 1024, "seed": 365}
         base = cast.get("same_person", {}).get(cid)  # e.g. every older Ali is the teen Ali, aged
         if base:
@@ -255,10 +338,21 @@ def cast_refs(series_dir, cast, ids=None, work="."):
     return refs
 
 
+def char_seed(cid):
+    """One seed per character: the same seed with the same description keeps a face steady across free shots."""
+    return int(_h("cast", cid), 16) % 1_000_000
+
+
 def make_frame(shot, cast, refs, work, seed):
     prompt = frame_prompt(shot, cast)
-    out = os.path.join(work, f"frame_{_h(prompt, IMAGE_MODEL, seed)}.jpg")
-    params = {"model": IMAGE_MODEL, "width": 1080, "height": 1920, "aspectRatio": "9:16", "seed": seed}
+    if FREE:
+        cs = shot.get("c") or []
+        s2 = char_seed(cs[0]) if cs else seed
+        gw, gh = gen_size()
+        out = os.path.join(work, f"frame_{_h(prompt, 'free', s2, gw, gh)}.jpg")
+        return out, free_image(prompt, gw, gh, s2, out)
+    out = os.path.join(work, f"frame_{_h(prompt, IMAGE_MODEL, seed, ASPECT)}.jpg")
+    params = {"model": IMAGE_MODEL, "width": W, "height": H, "aspectRatio": ASPECT, "seed": seed}
     wd = cast.get("wardrobe", {})
     tees = [wd[w]["url"] for w in dict.fromkeys(shot.get("w", {}).values()) if w in wd]
     imgs = (tees + [refs[c] for c in shot.get("c", []) if c in refs])[:int(cast.get("max_refs", 4))]
@@ -274,6 +368,8 @@ def make_frame(shot, cast, refs, work, seed):
 
 
 def make_clip(shot, cast, frame_url, work, seed, dur):
+    if FREE:  # free mode animates the still with camera moves in render_shot
+        return None, None, []
     talk = shot["t"] == "talk"
     prompt = motion_prompt(shot, cast, talk)
     models = [TALK_MODEL if talk else BROLL_MODEL] + FALLBACK_VIDEO
@@ -282,7 +378,7 @@ def make_clip(shot, cast, frame_url, work, seed, dur):
         d = dur
         if m == TALK_MODEL and talk:
             d = next((x for x in TALK_DURS if x >= dur), TALK_DURS[-1])
-        params = {"model": m, "image": frame_url, "duration": int(math.ceil(d)), "aspectRatio": "9:16",
+        params = {"model": m, "image": frame_url, "duration": int(math.ceil(d)), "aspectRatio": ASPECT,
                   "resolution": "720p", "seed": seed}
         if talk or m == TALK_MODEL:
             params["audio"] = "true"
@@ -310,6 +406,49 @@ def narrate(lines, outdir):
     return {t: os.path.join(outdir, f"n_{_h(t)}.wav") for t in lines}
 
 
+MALE_VOICES = ["am_michael", "am_adam", "am_eric", "am_liam", "bm_george", "am_puck", "bm_lewis", "am_fenrir"]
+FEMALE_VOICES = ["af_heart", "af_bella", "af_nicole", "af_sarah", "af_nova", "bf_emma", "af_river", "bf_isabella"]
+FEMALE_WORDS = re.compile(r"\b(woman|women|girl|mother|mom|sister|daughter|wife|grandmother|grandma|aunt|she|her|"
+                          r"lady|female|latina|niece|queen|actress)\b", re.I)
+
+
+def voice_for(who, cast):
+    """A steady Kokoro voice per character (cast.json "voices" overrides)."""
+    base = who.split("(")[0].strip()
+    if cast.get("voices", {}).get(base):
+        return cast["voices"][base]
+    desc = cast["cast"].get(base, base)
+    pool = FEMALE_VOICES if FEMALE_WORDS.search(desc) else MALE_VOICES
+    return pool[int(_h("voice", base), 16) % len(pool)]
+
+
+def dialogue(shot, cast, work):
+    """Free mode: speak a talk shot's lines with each character's own voice. Returns a wav or None."""
+    lines = [(w, t) for w, t in speakers(shot["s"], cast) if t]
+    if not lines:
+        return None
+    out = os.path.join(work, f"dlg_{_h(lines)}.wav")
+    if os.path.exists(out):
+        return out
+    try:
+        import numpy as np
+        import soundfile as sf
+        import narrator
+        k = narrator._kokoro()
+    except Exception as e:  # noqa: BLE001
+        log("dialogue voices unavailable (subtitles only):", e)
+        return None
+    parts, sr = [], 24000
+    for who, text in lines:
+        a, sr = k.create(text, voice=voice_for(who, cast), speed=1.0, lang="en-us")
+        parts += [a, np.zeros(int(sr * 0.28), dtype=a.dtype)]
+    raw = out + ".raw.wav"
+    sf.write(raw, np.concatenate(parts), sr)
+    narrator._ffmpeg(raw, narrator.POLISH, out)
+    os.remove(raw)
+    return out
+
+
 def make_score(ep, total, work):
     mood = {1: "dark tense urban", 6: "war tension, pounding", 9: "war tension, dread", 10: "tragic, war",
             11: "grief, solemn", 12: "lonely, cold", 14: "haunted, nightmares"}
@@ -317,6 +456,10 @@ def make_score(ep, total, work):
     prompt = ep.get("score") or (f"Cinematic orchestral film score for a prestige drama, {m}. Low strings, deep piano notes, subtle"
               f" pulsing percussion, slow build, no vocals, no lyrics.")
     out = os.path.join(work, f"score_{ep['n']}_{int(total)}.mp3")
+    if FREE:
+        raise_free = True
+    else:
+        raise_free = False
     if os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("IRUN_SCORE") == "elevenlabs":
         try:
             import elevenlabs as EL
@@ -326,16 +469,69 @@ def make_score(ep, total, work):
         except Exception as e:  # noqa: BLE001
             log("ElevenLabs score failed, trying Pollinations:", e)
     try:
+        if raise_free:
+            raise RuntimeError("free mode")
         media_job("audio", prompt, {"model": SCORE_MODEL, "duration": int(min(180, total + 4)), "seed": ep["n"]}, out)
         return out
     except Exception as e:  # noqa: BLE001
-        log("score fallback (synth drone):", e)
-        out = os.path.join(work, f"score_{ep['n']}.wav")
-        sh(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-            f"sine=f=55:d={total+4},volume=0.35", "-f", "lavfi", "-i", f"sine=f=82.4:d={total+4},volume=0.2",
-            "-f", "lavfi", "-i", f"anoisesrc=d={total+4}:c=brown:a=0.02",
-            "-filter_complex", "amix=inputs=3,lowpass=f=900,tremolo=f=0.15:d=0.4", "-ar", "48000", out])
+        log("score: free original pad score", "" if raise_free else e)
+        out = os.path.join(work, f"score_{ep['n']}_{int(total)}.wav")
+        free_score(total + 4, out, ep["n"])
         return out
+
+
+def free_score(seconds, out, seed=1):
+    """Original cinematic bed, generated locally: minor-key string pads, low piano pulse, heartbeat sub, swell."""
+    import numpy as np
+    sr = 48000
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
+    roots = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
+    k = seed % 4
+    roots = roots[k:] + roots[:k]
+    bar = 4 * 60 / 72.0
+    pad = np.zeros(n)
+    piano = np.zeros(n)
+    for i in range(int(seconds / bar) + 1):
+        a, b = int(i * bar * sr), min(n, int((i + 1) * bar * sr))
+        if a >= n:
+            break
+        tt = t[a:b] - t[a]
+        env = np.minimum(1, tt / 1.2) * np.minimum(1, (bar - tt) / 0.8 + 0.05)
+        for m in roots[i % 4]:
+            f = 440 * 2 ** ((m - 69) / 12)
+            for det in (-0.12, 0.0, 0.13):
+                pad[a:b] += env * np.sin(2 * np.pi * f * (1 + det / 100) * tt) * 0.06
+            pad[a:b] += env * np.sin(2 * np.pi * f / 2 * tt) * 0.05
+        for q in range(4):  # low piano note each beat
+            s0 = a + int(q * bar / 4 * sr)
+            if s0 >= b:
+                break
+            f = 440 * 2 ** ((roots[i % 4][q % 3] - 12 - 69) / 12)
+            ln = min(b - s0, int(1.6 * sr))
+            tq = np.arange(ln) / sr
+            piano[s0:s0 + ln] += np.exp(-tq * 2.6) * (np.sin(2 * np.pi * f * tq) + 0.35 * np.sin(4 * np.pi * f * tq)) * 0.11
+    beat = 60 / 72.0
+    sub = np.zeros(n)
+    for j in range(int(seconds / beat)):
+        for off, amp in ((0, 0.5), (0.22, 0.32)):
+            s0 = int((j * beat + off) * sr)
+            ln = min(n - s0, int(0.35 * sr))
+            if ln <= 0:
+                continue
+            tq = np.arange(ln) / sr
+            sub[s0:s0 + ln] += amp * np.exp(-tq * 11) * np.sin(2 * np.pi * (48 + 30 * np.exp(-tq * 30)) * tq)
+    swell = np.clip(t / max(1, seconds * 0.85), 0, 1) ** 2
+    mix = pad * (0.7 + 0.6 * swell) + piano + sub * (0.25 + 0.5 * swell)
+    mix = np.tanh(mix * 1.6) * 0.6
+    st = np.stack([mix, np.roll(mix, int(0.011 * sr))], axis=1)
+    raw = out + ".raw.wav"
+    import soundfile as sf
+    sf.write(raw, st.astype("float32"), sr)
+    sh(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+        "aecho=0.7:0.6:60|110:0.25|0.18,lowpass=f=7000,afade=t=in:d=2", "-ar", "48000", out])
+    os.remove(raw)
+    return out
 
 
 # ---------------------------------------------------------------- text overlays
@@ -369,12 +565,13 @@ def overlay_png(path, sub=None, loc=None):
     d = ImageDraw.Draw(im)
     if loc:
         f = F("SpaceMono-Bold.ttf", 34)
-        d.text((72, 260), loc, font=f, fill=(245, 246, 250, 235), stroke_width=2, stroke_fill=(0, 0, 0, 160))
-        d.rectangle((72, 312, 72 + 90, 316), fill=RED + (255,))
+        ly = int(H * 0.135) if not wide() else 120
+        d.text((72, ly), loc, font=f, fill=(245, 246, 250, 235), stroke_width=2, stroke_fill=(0, 0, 0, 160))
+        d.rectangle((72, ly + 52, 72 + 90, ly + 56), fill=RED + (255,))
     if sub:
         f = F("BarlowCondensed-SemiBold.ttf", 58)
-        lines = wrap(sub, f, W - 180)
-        y = H - 430 - (len(lines) - 1) * 66
+        lines = wrap(sub, f, min(W - 180, 1400))
+        y = (H - 430 if not wide() else H - 190) - (len(lines) - 1) * 66
         for ln in lines:
             tw = d.textlength(ln, font=f)
             d.text(((W - tw) / 2, y), ln, font=f, fill=(255, 255, 255, 255), stroke_width=4,
@@ -398,6 +595,8 @@ def wrap(text, font, maxw):
 
 
 def title_card(path, cast, ep):
+    if wide():
+        return title_card_wide(path, cast, ep)
     im = Image.new("RGB", (W, H), (6, 6, 9))
     glow = Image.new("RGB", (W, H), (0, 0, 0))
     ImageDraw.Draw(glow).ellipse((-200, 640, W + 200, 1300),
@@ -417,7 +616,50 @@ def title_card(path, cast, ep):
     im.save(path)
 
 
+def title_card_wide(path, cast, ep):
+    im = Image.new("RGB", (W, H), (6, 6, 9))
+    glow = Image.new("RGB", (W, H), (0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((W * 0.15, H * 0.2, W * 0.85, H * 0.85), fill=tuple(int(c * 0.35) for c in accent(cast)))
+    im = Image.blend(im, glow.filter(ImageFilter.GaussianBlur(180)), 0.85)
+    d = ImageDraw.Draw(im)
+    size = 190
+    big = F("BarlowCondensed-ExtraBold.ttf", size)
+    film = cast["film"]
+    while d.textlength(film, font=big) > W - 240 and size > 90:
+        size -= 10
+        big = F("BarlowCondensed-ExtraBold.ttf", size)
+    tw = d.textlength(film, font=big)
+    d.text(((W - tw) / 2, H * 0.36), film, font=big, fill=(245, 246, 250), stroke_width=3, stroke_fill=(0, 0, 0))
+    small = F("SpaceMono-Bold.ttf", 34)
+    line = (f"{cast['series']}  /  " if cast.get("series") else "") + f"EPISODE {ep['n']}  /  {ep['title'].upper()}"
+    tw = d.textlength(line, font=small)
+    d.text(((W - tw) / 2, H * 0.36 + size + 30), line, font=small, fill=(220, 220, 228))
+    d.rectangle((W / 2 - 60, H * 0.36 + size + 90, W / 2 + 60, H * 0.36 + size + 94), fill=accent(cast))
+    im.save(path)
+
+
+def end_card_wide(path, cast, ep, follow, link):
+    import qr
+    im = Image.new("RGB", (W, H), (6, 6, 9))
+    d = ImageDraw.Draw(im)
+    big = F("BarlowCondensed-ExtraBold.ttf", 130)
+    d.text((140, 220), cast["film"], font=big, fill=(245, 246, 250), stroke_width=2, stroke_fill=accent(cast))
+    mid = F("BarlowCondensed-SemiBold.ttf", 60)
+    sm = F("SpaceMono-Bold.ttf", 30)
+    nxt = (f"EPISODE {ep['n'] + 1}: {ep['next'].upper()}" if ep.get("next") else "THE END")
+    d.text((140, 400), nxt, font=mid, fill=(245, 246, 250))
+    d.text((140, 480), "NEXT EPISODE SOON" if ep.get("next") else "THANK YOU FOR WATCHING", font=sm, fill=accent(cast))
+    d.text((140, 620), follow, font=mid, fill=(230, 230, 236))
+    d.text((140, 700), "TURN NEGATIVE INTO POSITIVE", font=sm, fill=(160, 160, 172))
+    d.text((140, 900), cast.get("credit", "FROM THE SCREENPLAY BY ELVIN TORRES SR."), font=sm, fill=(141, 140, 156))
+    card = qr.card(link, size=420, label=cast.get("qr_label", "SCAN TO FOLLOW"))
+    im.paste(card, (W - 140 - card.width, (H - card.height) // 2), card if card.mode == "RGBA" else None)
+    im.save(path)
+
+
 def end_card(path, cast, ep, follow, link):
+    if wide():
+        return end_card_wide(path, cast, ep, follow, link)
     if cast.get("shop"):
         return shop_end_card(path, cast, ep)
     import qr
@@ -431,14 +673,14 @@ def end_card(path, cast, ep, follow, link):
     sm = F("SpaceMono-Bold.ttf", 34)
     mid = F("BarlowCondensed-SemiBold.ttf", 64)
     nxt = (f"EPISODE {ep['n'] + 1}: {ep['next'].upper()}" if ep.get("next") else "THE END")
-    sub = "IN 48 HOURS" if ep.get("next") else "THANK YOU FOR WATCHING"
+    sub = cast.get("next_note", "IN 48 HOURS") if ep.get("next") else "THANK YOU FOR WATCHING"
     for txt, f, y, col in ((nxt, mid, 640, (245, 246, 250)), (sub, sm, 730, RED)):
         tw = d.textlength(txt, font=f)
         d.text(((W - tw) / 2, y), txt, font=f, fill=col)
-    card = qr.card(link, size=420, label="SCAN TO FOLLOW")
+    card = qr.card(link, size=420, label=cast.get("qr_label", "SCAN TO FOLLOW"))
     im.paste(card, ((W - card.width) // 2, 860), card if card.mode == "RGBA" else None)
     for txt, y in ((follow, 1340), ("TURN NEGATIVE INTO POSITIVE", 1410),
-                   ("FROM THE SCREENPLAY BY ELVIN TORRES SR.", 1640)):
+                   (cast.get("credit", "FROM THE SCREENPLAY BY ELVIN TORRES SR."), 1640)):
         f = mid if y == 1340 else sm
         tw = d.textlength(txt, font=f)
         d.text(((W - tw) / 2, y), txt, font=f, fill=(230, 230, 236) if y != 1640 else (141, 140, 156))
@@ -510,12 +752,41 @@ def wav_dur(p):
         return w.getnframes() / w.getframerate()
 
 
-def render_shot(src, out, dur, grade, ovs, still=False):
-    """One graded 1080x1920 shot with its audio (or silence); ovs = [(png, start, end)] burned in."""
+MOVES = ("push", "pan_r", "pull", "tilt_up", "pan_l", "push_hard")
+
+
+def camera_move(move, dur):
+    """Eased camera move on a still (input pre-scaled 2x so the move is smooth, not jittery)."""
+    n = max(2, int(dur * FPS))
+    t = f"(on/{n})"
+    e = f"({t}*{t}*(3-2*{t}))"  # smoothstep ease in/out
+    drift_x = "+6*sin(on/23)"   # slow handheld drift
+    drift_y = "+5*cos(on/29)"
+    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    z, x, y = "1.0", cx, cy
+    if move == "push":
+        z = f"1.0+0.10*{e}"
+    elif move == "push_hard":
+        z = f"1.02+0.16*{e}"
+    elif move == "pull":
+        z = f"1.14-0.11*{e}"
+    elif move == "pan_r":
+        z, x = "1.12", f"(iw-iw/zoom)*(0.1+0.8*{e})"
+    elif move == "pan_l":
+        z, x = "1.12", f"(iw-iw/zoom)*(0.9-0.8*{e})"
+    elif move == "tilt_up":
+        z, y = "1.12", f"(ih-ih/zoom)*(0.85-0.7*{e})"
+    return (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+            f"zoompan=z='{z}':d=1:x='{x}{drift_x}':y='{y}{drift_y}':s={W}x{H}:fps={FPS},")
+
+
+def render_shot(src, out, dur, grade, ovs, still=False, move="push", audio=None):
+    """One graded shot with its audio (or silence); ovs = [(png, start, end)] burned in.
+    still: animate the image with a camera move. audio: a wav to lay under the shot (free-mode dialogue)."""
     vin = (["-loop", "1", "-t", f"{dur:.3f}", "-i", src] if still else ["-i", src])
-    zoom = ("zoompan=z='min(1.0+0.0009*on,1.12)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,"
-            if still else "")
-    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{zoom}fps={FPS},"
+    zoom = camera_move(move, dur) if still else ""
+    pre = "" if still else f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+    vf = (f"[0:v]{pre}{zoom}fps={FPS},"
           f"tpad=stop_mode=clone:stop_duration=3,trim=0:{dur:.3f},setpts=PTS-STARTPTS,{GRADE[grade]},"
           f"noise=alls=7:allf=t,vignette=PI/4.5,format=yuv420p[v0]")
     ov_in = []
@@ -525,7 +796,11 @@ def render_shot(src, out, dur, grade, ovs, still=False):
                f"fade=t=out:st={max(a + 0.4, b - 0.3):.3f}:d=0.25:alpha=1[o{k}];[v{k-1}][o{k}]overlay=0:0[v{k}]")
     vf += f";[v{len(ovs)}]format=yuv420p[vo]"
     aud = (not still) and has_audio(src)
-    if aud:
+    if audio:
+        ov_in += ["-i", audio]
+        af = (f";[{len(ovs) + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=250|250,apad,"
+              f"atrim=0:{dur:.3f}[a]")
+    elif aud:
         af = f";[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur:.3f},afade=t=in:d=0.08,afade=t=out:st={max(0, dur-0.15):.3f}:d=0.15[a]"
     else:
         af = f";anullsrc=r=48000:cl=stereo,atrim=0:{dur:.3f}[a]"
@@ -543,13 +818,14 @@ def card_clip(png, out, dur):
 
 
 # ---------------------------------------------------------------- episode
-def build(series, n, out, work):
-    sdir = os.path.join(ROOT, "content", "movie", series)
+def build(series, n, out, work, sdir=None):
+    sdir = sdir or os.path.join(ROOT, "content", "movie", series)
     cast = json.load(open(os.path.join(sdir, "cast.json")))
     ep = next(e for e in json.load(open(os.path.join(sdir, "episodes.json")))["episodes"] if e["n"] == n)
-    work = os.path.join(work, f"{series}-ep{n:02d}")
+    work = os.path.join(work, f"{series}-ep{n:02d}-{ASPECT.replace(':', 'x')}")
     os.makedirs(work, exist_ok=True)
-    report = {"series": series, "episode": n, "title": ep["title"], "balance_start": balance(), "shots": []}
+    report = {"series": series, "episode": n, "title": ep["title"], "aspect": ASPECT,
+              "mode": "free" if FREE else "full", "balance_start": balance(), "shots": []}
     log(f"EPISODE {n}: {ep['title']}  balance:", report["balance_start"])
 
     ids = sorted({c for s in ep["shots"] for c in s.get("c", [])})
@@ -575,7 +851,7 @@ def build(series, n, out, work):
             rec["error"] = str(e)[:300]
             return i, None, None, rec
 
-    with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_MOVIE_PARALLEL", "4"))) as ex:
+    with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_MOVIE_PARALLEL", "2" if FREE else "4"))) as ex:
         results = sorted(ex.map(one, enumerate(ep["shots"])), key=lambda r: r[0])
 
     parts, vo_at, t = [], [], 0.0
@@ -588,6 +864,9 @@ def build(series, n, out, work):
         dur = float(s["d"])
         if clip and s["t"] == "talk":
             dur = max(dur, min(probe_dur(clip), 8.0))  # never cut a spoken line short
+        spoken = dialogue(s, cast, work) if (not clip and s["t"] == "talk") else None
+        if spoken:
+            dur = max(dur, min(wav_dur(spoken) + 0.7, 12.0))
         ovs = []
         if cast.get("brand"):
             bp = os.path.join(work, "brand.png")
@@ -608,7 +887,8 @@ def build(series, n, out, work):
                 overlay_png(ovs[-1][0], sub=ln)
                 a = b
         p = os.path.join(work, f"shot_{i:02d}.mp4")
-        render_shot(clip or fpath, p, dur, s["g"], ovs, still=clip is None)
+        move = s.get("cam") or ("push_hard" if i == 0 else MOVES[i % len(MOVES)])
+        render_shot(clip or fpath, p, dur, s["g"], ovs, still=clip is None, move=move, audio=spoken)
         if s["t"] == "vo":
             vo_at.append((t + 0.35, vo[s["s"]]))
         parts.append(p)
@@ -621,10 +901,14 @@ def build(series, n, out, work):
             parts.append(tp)
             title_at = t
             t += 2.8
-    acct = json.load(open(os.path.join(ROOT, "config", "series.json")))
-    ser = next((x for x in acct["series"] if x["id"] == series), {})
+    try:
+        acct = json.load(open(os.path.join(ROOT, "config", "series.json")))
+        ser = next((x for x in acct["series"] if x["id"] == series), {})
+    except (OSError, ValueError):
+        ser = {}
     epng = os.path.join(work, "end.png")
-    end_card(epng, cast, ep, "FOLLOW @HOODSTAR365", ser.get("link", "https://www.instagram.com/hoodstar365/"))
+    end_card(epng, cast, ep, cast.get("follow", "FOLLOW @HOODSTAR365"),
+             cast.get("link") or ser.get("link", "https://www.instagram.com/hoodstar365/"))
     ep_end = os.path.join(work, "end.mp4")
     card_clip(epng, ep_end, 4.5)
     parts.append(ep_end)
@@ -674,9 +958,13 @@ if __name__ == "__main__":
     ap.add_argument("out", nargs="?")
     ap.add_argument("--work", default=os.path.join(ROOT, "work"))
     ap.add_argument("--refs-only", action="store_true", help="generate the cast reference portraits and stop")
+    ap.add_argument("--aspect", default=None, help="9:16 (default) or 16:9")
+    ap.add_argument("--dir", default=None, help="series folder (default content/movie/<series>)")
     a = ap.parse_args()
+    if a.aspect:
+        set_aspect(a.aspect)
     if a.refs_only:
         sd = os.path.join(ROOT, "content", "movie", a.series)
         print(json.dumps(cast_refs(sd, json.load(open(os.path.join(sd, "cast.json"))), None, a.work), indent=2))
     else:
-        build(a.series, a.episode, a.out, a.work)
+        build(a.series, a.episode, a.out, a.work, a.dir)

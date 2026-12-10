@@ -1,0 +1,56 @@
+name: iRun Book to Movie (studio jobs, never posts)
+
+# Works irun_book_jobs from the Book to Movie studio (books.html): reads + adapts a queued book, or films queued
+# episodes (a few per run). Idle runs exit in seconds. Finished videos are only saved for review; nothing is posted.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: irun-book-jobs
+  cancel-in-progress: false
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      IRUN_BUCKET: irun-media
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      IRUN_NARRATOR: kokoro
+      IRUN_QUIET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Anything to do?
+        id: peek
+        run: |
+          if [ -z "$SUPABASE_SERVICE_KEY" ]; then echo "n=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "n=$(python engine/book_jobs.py --peek)" >> "$GITHUB_OUTPUT"
+      - if: steps.peek.outputs.n != '0'
+        name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils
+          pip install -q pillow segno numpy kokoro-onnx soundfile pypdf
+      - if: steps.peek.outputs.n != '0'
+        name: Voice models
+        uses: actions/cache@v4
+        with:
+          path: assets/voice/models
+          key: kokoro-v1.0
+      - if: steps.peek.outputs.n != '0'
+        run: |
+          mkdir -p assets/voice/models && cd assets/voice/models
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+      - if: steps.peek.outputs.n != '0'
+        name: Work one job
+        run: python engine/book_jobs.py
