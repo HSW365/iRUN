@@ -1,5 +1,5 @@
 {
-  "cursor": 5,
+  "cursor": 6,
   "used": {
     "calltwin": [
       "captures",
@@ -31,10 +31,10 @@
       "daily"
     ],
     "flipit": [
-      "mao",
       "risk",
       "buyers",
-      "preservation"
+      "preservation",
+      "mao"
     ],
     "studio": [
       "tune",
@@ -89,23 +89,16 @@
     ]
   },
   "voices": [
-    "en-IE-ConnorNeural",
     "en-GB-SoniaNeural",
     "en-US-AvaMultilingualNeural",
     "en-US-EricNeural",
     "en-US-JennyNeural",
     "en-IE-ConnorNeural",
     "en-GB-SoniaNeural",
-    "en-US-AndrewMultilingualNeural"
+    "en-US-AndrewMultilingualNeural",
+    "en-US-GuyNeural"
   ],
   "log": [
-    {
-      "at": "2026-11-22T03:02Z",
-      "app": "nil",
-      "cap": "profile",
-      "voice": "en-IE-ConnorNeural",
-      "posted": true
-    },
     {
       "at": "2026-11-22T20:37Z",
       "app": "friendy",
@@ -517,6 +510,13 @@
       "app": "irun",
       "cap": "daily",
       "voice": "en-US-AndrewMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-10T04:50Z",
+      "app": "flipit",
+      "cap": "mao",
+      "voice": "en-US-GuyNeural",
       "posted": true
     }
   ]
