@@ -1,5 +1,5 @@
 {
-  "cursor": 8,
+  "cursor": 9,
   "used": {
     "calltwin": [
       "captures",
@@ -47,9 +47,9 @@
       "plans"
     ],
     "operator": [
-      "posts",
       "report",
-      "website-in"
+      "website-in",
+      "posts"
     ],
     "nil": [
       "profile",
@@ -89,23 +89,16 @@
     ]
   },
   "voices": [
-    "en-US-EricNeural",
     "en-US-JennyNeural",
     "en-IE-ConnorNeural",
     "en-GB-SoniaNeural",
     "en-US-AndrewMultilingualNeural",
     "en-US-GuyNeural",
     "en-GB-RyanNeural",
-    "en-US-BrianMultilingualNeural"
+    "en-US-BrianMultilingualNeural",
+    "en-AU-WilliamMultilingualNeural"
   ],
   "log": [
-    {
-      "at": "2026-11-23T03:44Z",
-      "app": "stream",
-      "cap": "golive",
-      "voice": "en-US-AvaMultilingualNeural",
-      "posted": true
-    },
     {
       "at": "2026-11-24T01:22Z",
       "app": "dispute365",
@@ -517,6 +510,13 @@
       "app": "estimate",
       "cap": "plans",
       "voice": "en-US-BrianMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-10T09:14Z",
+      "app": "operator",
+      "cap": "posts",
+      "voice": "en-AU-WilliamMultilingualNeural",
       "posted": true
     }
   ]
