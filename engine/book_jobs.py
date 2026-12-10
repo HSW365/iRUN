@@ -83,8 +83,12 @@ def adapt_job(job, work):
         plan["refs"] = movie.cast_refs(sdir, cast, None, os.path.join(work, "refs"))
     except Exception as e:  # noqa: BLE001  portraits are a preview; filming makes its own if this fails
         print("[book-jobs] cast portraits skipped:", str(e)[:200])
-    set_job(jid, plan=plan, status="ready", error=None,
-            progress=f"Script ready: {len(eps)} episodes. Pick the ones to film.")
+    if job.get("render_eps"):  # episodes picked up front: go straight to filming
+        set_job(jid, plan=plan, status="render_queued", error=None,
+                progress=f"Script ready: {len(eps)} episodes. Filming {len(job['render_eps'])} now.")
+    else:
+        set_job(jid, plan=plan, status="ready", error=None,
+                progress=f"Script ready: {len(eps)} episodes. Pick the ones to film.")
     print("[book-jobs] adapted", jid[:8], len(eps), "episodes")
 
 
