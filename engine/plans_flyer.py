@@ -14,6 +14,7 @@ HF = os.path.join(ROOT, "assets", "hsw", "fonts")
 IF = os.path.join(ROOT, "assets", "fonts")
 OUT = os.path.join(ROOT, "assets", "flyers")
 HOST = os.path.join(OUT, "src", "irun-host.jpg")
+LOGO = os.path.join(OUT, "src", "hsw365media-logo.png")  # HSW365 Media shield, goes on every flyer
 LINK = "https://hsw365.github.io/iRUN/#apply"
 
 CREAM = (246, 239, 233)
@@ -86,6 +87,20 @@ def brand(img, x, y, s=1.0):
     d.rounded_rectangle((x, y, x + m, y + m), int(16 * s), fill=RED)
     d.text((x + m / 2, y + m / 2 + 2), "i", font=F("ie", int(44 * s)), fill=WHITE, anchor="mm")
     d.text((x + m + int(18 * s), y + m / 2), "iRun", font=F("ie", int(46 * s)), fill=INK, anchor="lm")
+
+
+def logo_tile(img, right, top, h):
+    """HSW365 Media logo as its own black tile, top-right corner lockup."""
+    lg = Image.open(LOGO).convert("RGB")
+    pad = int(h * 0.09)
+    ih = h - 2 * pad
+    iw = int(lg.width * ih / lg.height)
+    lg = lg.resize((iw, ih), Image.LANCZOS)
+    w = iw + 2 * pad
+    box = (right - w, top, right, top + h)
+    shadow(img, box, int(h * 0.16), blur=16, off=(0, 10), alpha=60)
+    ImageDraw.Draw(img).rounded_rectangle(box, int(h * 0.16), fill=(0, 0, 0))
+    img.paste(lg, (right - w + pad, top + pad))
 
 
 def plan_card(img, box, p, featured, s=1.0):
@@ -164,7 +179,8 @@ def story():
     d = ImageDraw.Draw(img)
     M = 64
     brand(img, M, 70)
-    d.text((W - M, 102), "BY HSW365 MEDIA", font=F("ib", 22), fill=GREY, anchor="rm")
+    logo_tile(img, W - M, 44, 128)
+    d = ImageDraw.Draw(img)
     hf = F("x", 150)
     d.text((M - 4, 170), "YOUR SOCIALS.", font=hf, fill=INK)
     d.text((M - 4, 170 + 140), "POSTED FOR YOU.", font=hf, fill=RED)
@@ -200,7 +216,8 @@ def feed():
     d = ImageDraw.Draw(img)
     M = 56
     brand(img, M, 52, s=0.85)
-    d.text((W - M, 79), "BY HSW365 MEDIA", font=F("ib", 20), fill=GREY, anchor="rm")
+    logo_tile(img, W - M, 30, 104)
+    d = ImageDraw.Draw(img)
     hf = F("x", 118)
     d.text((M - 3, 128), "YOUR SOCIALS.", font=hf, fill=INK)
     d.text((M - 3, 128 + 110), "POSTED FOR YOU.", font=hf, fill=RED)
