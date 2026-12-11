@@ -1,5 +1,5 @@
 {
-  "cursor": 12,
+  "cursor": 13,
   "used": {
     "calltwin": [
       "captures",
@@ -68,9 +68,9 @@
       "apps"
     ],
     "stream": [
-      "upload",
       "first",
-      "golive"
+      "golive",
+      "upload"
     ],
     "dispute365": [
       "letters",
@@ -89,23 +89,16 @@
     ]
   },
   "voices": [
-    "en-US-AndrewMultilingualNeural",
     "en-US-GuyNeural",
     "en-GB-RyanNeural",
     "en-US-BrianMultilingualNeural",
     "en-AU-WilliamMultilingualNeural",
     "en-US-AndrewMultilingualNeural",
     "en-US-AriaNeural",
-    "en-GB-RyanNeural"
+    "en-GB-RyanNeural",
+    "en-US-BrianMultilingualNeural"
   ],
   "log": [
-    {
-      "at": "2026-11-24T23:22Z",
-      "app": "calltwin",
-      "cap": "captures",
-      "voice": "en-US-BrianMultilingualNeural",
-      "posted": true
-    },
     {
       "at": "2026-11-25T02:12Z",
       "app": "klipit",
@@ -517,6 +510,13 @@
       "app": "affiliate",
       "cap": "apps",
       "voice": "en-GB-RyanNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-11T08:02Z",
+      "app": "stream",
+      "cap": "upload",
+      "voice": "en-US-BrianMultilingualNeural",
       "posted": true
     }
   ]
