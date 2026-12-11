@@ -1,0 +1,10 @@
+# GitHub Pages build settings. Big media that only the posting engine uses (posts go out from Supabase
+# storage, not from this site) stays out of the published site so it fits under Pages' 1 GB limit.
+exclude:
+  - assets/ads/built
+  - assets/ads/promo
+  - content/shots
+  - engine
+  - notebooks
+  - tests
+  - requirements.txt
