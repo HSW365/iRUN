@@ -643,6 +643,8 @@ class Trailer:
             self.traffic(arr, t)
         if k not in ("end", "flash") and not (k == "slam" and g.get("panel")):
             for v in self.vo:
+                if self.hook is not None and v["at"] < self.hook_dur:
+                    continue   # the hook caption already carries the opening line; don't print it twice
                 if v["layer"] is not None and v["at"] - 0.05 <= t < v["at"] + v["len"] + 0.15:
                     a = clamp((t - v["at"] + 0.05) * 8) * clamp((v["at"] + v["len"] + 0.15 - t) * 8)
                     self.comp(arr, v["layer"], W / 2, v.get("y", 1580), 1.0, a)
