@@ -1,12 +1,4 @@
-[narrator:kokoro] vo1.wav  He came home from the Army.
-[narrator:kokoro] vo2.wav  Then the gates closed behind him.
-[narrator:kokoro] vo3.wav  Soldier to convict.
-[narrator:kokoro] vo4.wav  The story keeps going.
-[narrator:kokoro] vo5.wav  Soldier 2 Convict, by Elvin Torres Sr. Scan to read it.
+{"video": "out/book-hoodlum-soldier-ad.mp4", "seconds": 21.049999999999997}
 {"video": "out/book-soldier-2-convict-ad.mp4", "seconds": 21.049999999999997}
-[narrator:kokoro] vo1.wav  Every journey starts with one step.
-[narrator:kokoro] vo2.wav  Pack light. Keep moving.
-[narrator:kokoro] vo3.wav  Every road teaches you something.
-[narrator:kokoro] vo4.wav  Go see where it takes you.
-[narrator:kokoro] vo5.wav  Max Journey, by Elvin Torres Sr. Scan to read it.
+{"video": "out/book-ride-out-ad.mp4", "seconds": 21.049999999999997}
 {"video": "out/book-max-journey-ad.mp4", "seconds": 21.049999999999997}
