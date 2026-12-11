@@ -1,0 +1,50 @@
+name: iRun talking-head ads (render for review, never posts)
+
+# Renders content/ads/*-talkinghead.json (BrightLoop-style talking head + built-for end card + QR) and saves the MP4s
+# to the talkinghead-ads-out branch for review. Nothing is posted anywhere.
+on:
+  push:
+    paths:
+      - "content/ads/*-talkinghead.json"
+      - "engine/talkinghead_ad.py"
+      - ".github/workflows/talkinghead-ads.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-talkinghead-ads
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow numpy segno faster-whisper
+      - name: Render
+        run: |
+          mkdir -p out
+          for f in content/ads/*-talkinghead.json; do
+            n=$(basename "$f" .json)
+            python engine/make_ad.py "$f" "out/$n.mp4"
+          done
+          ls -la out
+      - name: Save to talkinghead-ads-out
+        run: |
+          git config user.name "iRun"
+          git config user.email "noreply@anthropic.com"
+          mkdir -p /tmp/keep && cp out/*.mp4 /tmp/keep/
+          git fetch origin talkinghead-ads-out || true
+          if git rev-parse --verify origin/talkinghead-ads-out >/dev/null 2>&1; then git checkout -B talkinghead-ads-out origin/talkinghead-ads-out; else git checkout --orphan talkinghead-ads-out; git rm -rqf .; fi
+          cp /tmp/keep/*.mp4 .
+          git add *.mp4
+          git commit -qm "Talking-head ads render ${GITHUB_SHA::7}" || echo "no change"
+          git push -q origin talkinghead-ads-out

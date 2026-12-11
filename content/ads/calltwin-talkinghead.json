@@ -1,0 +1,32 @@
+{
+ "kind": "talkinghead",
+ "name": "CallTwin talking head",
+ "link": "https://hsw365.github.io/calltwin/signup.html",
+ "clip": "assets/ads/talkinghead/calltwin.mp4",
+ "pill": "For plumbing & HVAC shops \u00b7 10+ calls a week",
+ "caption_style": "stroke",
+ "trim": [
+  0.0,
+  8.0
+ ],
+ "card": {
+  "brand": "CallTwin",
+  "mark": "C",
+  "promise": "The AI receptionist for the trades",
+  "built_for": [
+   "Plumbing, HVAC, electrical and roofing shops",
+   "Owners who miss calls on the job",
+   "10+ new-customer calls a week"
+  ],
+  "not_for": "call centers, cold callers or shops that never miss a call",
+  "cta": "Get CallTwin  \u00b7  14 days free",
+  "bg": "#EEEDE8",
+  "ink": "#0b0d12",
+  "acc": "#22d3ee",
+  "pill_bg": "#0b1626",
+  "mark_ink": "#0b0d12",
+  "seconds": 4.0
+ },
+ "clip_url": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/9TXrQKdM0J2Abi2mWOk7/CojqOdizG7KUxcFRRmJJ/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-fast_Vertical%209%3A16%20t_2026-12-11T14%3A27%3A10.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-fast_Vertical%25209%253A16%2520t_2026-12-11T14%253A27%253A10.mp4&Expires=1797008400&KeyName=assets-cdn-key-1&Signature=vc2vjZcQLVH8GaIcfiAMleczF0U=",
+ "script": "Plumbers, every call you miss while you're on a job goes to the next guy. CallTwin answers it and texts you the job."
+}

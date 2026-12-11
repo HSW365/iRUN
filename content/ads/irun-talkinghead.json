@@ -1,0 +1,32 @@
+{
+ "kind": "talkinghead",
+ "name": "iRun talking head",
+ "link": "https://hsw365.github.io/iRUN/#apply",
+ "clip": "assets/ads/talkinghead/irun.mp4",
+ "pill": "For local brands with no time to film",
+ "caption_style": "box",
+ "trim": [
+  0.0,
+  8.0
+ ],
+ "card": {
+  "brand": "iRun",
+  "mark": "i",
+  "promise": "Done-for-you videos. Six a day.",
+  "built_for": [
+   "Local businesses and online stores",
+   "Owners with no time to film or edit",
+   "Brands with something people search for"
+  ],
+  "not_for": "personal vlogs, one-off stunts or brands with nothing to sell yet",
+  "cta": "Apply for a spot  \u00b7  free",
+  "bg": "#F6EFE9",
+  "ink": "#140b0b",
+  "acc": "#ef4444",
+  "pill_bg": "#1a0f12",
+  "mark_ink": "#ffffff",
+  "seconds": 4.0
+ },
+ "clip_url": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/JybEbQ1AJFVX8pdGslAy/GQjo4zRVveE6qdo0cEnM/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-fast_Vertical%209%3A16%20t_2026-12-11T14%3A27%3A18.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-fast_Vertical%25209%253A16%2520t_2026-12-11T14%253A27%253A18.mp4&Expires=1797008400&KeyName=assets-cdn-key-1&Signature=kUXgVZiJ1-9h9XNJCpm3R5QQlRY=",
+ "script": "Your business should post every day. iRun writes, voices, edits and posts six videos a day. You just sell."
+}

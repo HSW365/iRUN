@@ -23,6 +23,10 @@ def main(spec_path, out_path):
         import trailer
         print(json.dumps({"out": out_path, "seconds": trailer.build(spec, out_path)}))
         return
+    if spec.get("kind") == "talkinghead":  # BrightLoop-style talking head + built-for end card (engine/talkinghead_ad.py)
+        import talkinghead_ad
+        print(json.dumps({"out": talkinghead_ad.build(spec, out_path)}))
+        return
     if spec.get("kind") == "caption":  # lo-fi POV caption-box ad (engine/caption_ad.py)
         import caption_ad
         print(json.dumps({"out": out_path, "seconds": caption_ad.build(spec, out_path)}))

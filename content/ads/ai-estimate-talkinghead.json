@@ -1,0 +1,33 @@
+{
+ "kind": "talkinghead",
+ "name": "AI Estimate talking head",
+ "link": "https://hsw365-ai-estimate.onrender.com/app.html?signup=1",
+ "clip": "assets/ads/talkinghead/ai-estimate.mp4",
+ "pill": "For contractors \u00b7 10+ estimates a month",
+ "caption_style": "box",
+ "trim": [
+  0.0,
+  8.0
+ ],
+ "card": {
+  "brand": "AI Estimate",
+  "mark": "E",
+  "promise": "Photos in. A priced estimate out in about a minute.",
+  "built_for": [
+   "Contractors writing 10+ estimates a month",
+   "Trades that quote from a walk-through",
+   "Owners who keep their own prices"
+  ],
+  "not_for": "homeowners, blueprint takeoffs or anyone who wants AI to set the price",
+  "cta": "Try 3 estimates free  \u00b7  no card",
+  "bg": "#0c0d14",
+  "ink": "#0b0d12",
+  "acc": "#7c5cff",
+  "pill_bg": "#7c5cff",
+  "mark_ink": "#ffffff",
+  "seconds": 4.0,
+  "cta_ink": "#ffffff"
+ },
+ "clip_url": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/jIZzzlG4BA7jHof04snT/MfXIPm9KRLJ2Ibz2JCC0/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-fast_Vertical%209%3A16%20s_2026-12-11T14%3A27%3A07.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-fast_Vertical%25209%253A16%2520s_2026-12-11T14%253A27%253A07.mp4&Expires=1797008400&KeyName=assets-cdn-key-1&Signature=Q9thGqnozRz_Zr6smeWYJrgFTtA=",
+ "script": "Stop writing estimates at midnight. Snap the photos, talk through the job, and get a priced estimate in about a minute."
+}
