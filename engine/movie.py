@@ -937,7 +937,7 @@ def build(series, n, out, work, sdir=None):
             vo_at.append((t + 0.35, vo[s["s"]]))
         parts.append(p)
         t += dur
-        if i == 0:  # title card after the cold open
+        if i == int(ep.get("title_after", 0)):  # title card after the cold open (script may place it later)
             tpng = os.path.join(work, "title.png")
             title_card(tpng, cast, ep)
             tp = os.path.join(work, "title.mp4")
