@@ -9,12 +9,14 @@ API = "https://open.tiktokapis.com/v2"
 
 
 def access_token(account=accounts.MAIN):
-    ck, cs = os.environ["TIKTOK_CLIENT_KEY"], os.environ["TIKTOK_CLIENT_SECRET"]
+    ck, cs = accounts.tiktok_keys()
+    if not (ck and cs):
+        raise RuntimeError("TikTok app keys missing (save them on tiktok.html)")
     name = accounts.token_name("tiktok", account)
     stored = db.get_token(name) if db.enabled() else None
     refresh = (stored or {}).get("refresh_value") or (os.environ.get("TIKTOK_REFRESH_TOKEN") if account == accounts.MAIN else None)
     if not refresh:
-        raise RuntimeError(f"No TikTok refresh token for @{account}. Run engine/tiktok_auth.py --account {account} once.")
+        raise RuntimeError(f"No TikTok refresh token for @{account}. Connect it on tiktok.html.")
     r = requests.post(
         f"{API}/oauth/token/",
         headers={"Content-Type": "application/x-www-form-urlencoded"},

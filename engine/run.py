@@ -437,6 +437,8 @@ def main():
     scheduled = not (a.platform or a.product or a.idea or a.account)
     for acct in accts:
         pfs = [p for p in wanted if p in acct["platforms"]]
+        if scheduled:  # don't render TikTok drafts nobody can post: skip it until the login is connected (tiktok.html)
+            pfs = [p for p in pfs if p != "tiktok" or accounts.connected(acct["id"], p)[0]]
         if acct.get("type") == "company" and scheduled:
             # Operator companies post on their plan's slots, and only to platforms whose login is connected
             if slot_hour(now.hour) not in acct.get("hours", []):

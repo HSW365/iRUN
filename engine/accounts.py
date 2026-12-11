@@ -74,15 +74,28 @@ def _stored(platform, account_id):
         return None
 
 
+def tiktok_keys():
+    """(client_key, client_secret): GitHub secrets first, else the keys saved on tiktok.html (irun_settings)."""
+    ck, cs = os.environ.get("TIKTOK_CLIENT_KEY", ""), os.environ.get("TIKTOK_CLIENT_SECRET", "")
+    if (not ck or not cs) and db.enabled():
+        try:
+            rows = db.select("irun_settings", "key=in.(tiktok_client_key,tiktok_client_secret)&select=key,value")
+            got = {r["key"]: r["value"] for r in rows}
+            ck, cs = ck or got.get("tiktok_client_key", ""), cs or got.get("tiktok_client_secret", "")
+        except Exception:
+            pass
+    return ck, cs
+
+
 def connected(account_id, platform):
     """(ok, reason). True only when this account can actually publish to this platform."""
     if platform == "tiktok":
-        if not (os.environ.get("TIKTOK_CLIENT_KEY") and os.environ.get("TIKTOK_CLIENT_SECRET")):
-            return False, "TikTok app keys missing (TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET)"
+        if not all(tiktok_keys()):
+            return False, "TikTok app keys missing (save them on tiktok.html)"
         st = _stored("tiktok", account_id) or {}
         if st.get("refresh_value") or (account_id == MAIN and os.environ.get("TIKTOK_REFRESH_TOKEN")):
             return True, "connected"
-        return False, f"TikTok login not connected for @{account_id} (run engine/tiktok_auth.py --account {account_id})"
+        return False, f"TikTok login not connected for @{account_id} (connect it on tiktok.html)"
     if platform == "instagram":
         if not db.enabled():
             return False, "Instagram needs SUPABASE_SERVICE_KEY (videos must be hosted at a public URL)"

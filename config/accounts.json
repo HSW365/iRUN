@@ -8,6 +8,7 @@
       "type": "owner",
       "enabled": true,
       "platforms": [
+        "tiktok",
         "instagram",
         "youtube"
       ],
