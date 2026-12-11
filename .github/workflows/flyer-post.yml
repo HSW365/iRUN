@@ -39,6 +39,7 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IRUN_BUCKET: site  # irun-media only takes video/mp4; flyers are JPEG
         run: |
           pip install -q requests pillow
           python engine/post_flyer.py
