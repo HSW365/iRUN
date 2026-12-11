@@ -26,8 +26,11 @@
   "pill_bg": "#7c5cff",
   "mark_ink": "#ffffff",
   "seconds": 4.0,
-  "cta_ink": "#ffffff"
+  "cta_ink": "#ffffff",
+  "top_bg": "#16182a",
+  "top_ink": "#b3a4ff"
  },
  "clip_url": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/jIZzzlG4BA7jHof04snT/MfXIPm9KRLJ2Ibz2JCC0/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-fast_Vertical%209%3A16%20s_2026-12-11T14%3A27%3A07.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-fast_Vertical%25209%253A16%2520s_2026-12-11T14%253A27%253A07.mp4&Expires=1797008400&KeyName=assets-cdn-key-1&Signature=Q9thGqnozRz_Zr6smeWYJrgFTtA=",
- "script": "Stop writing estimates at midnight. Snap the photos, talk through the job, and get a priced estimate in about a minute."
+ "script": "Stop writing estimates at midnight. Snap the photos, talk through the job, and get a priced estimate in about a minute.",
+ "fix": {}
 }

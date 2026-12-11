@@ -218,12 +218,15 @@ def build(spec, out_path):
     acc = c.get("acc", "#22d3ee")
     # 1) talking segment: scale/crop to 1080x1920, pill on top, word captions
     pill = os.path.join(work, "pill.png")
-    pill_png(spec["pill"], acc, c.get("pill_bg", "#0b1626"), pill)
+    pill_png(spec["pill"], c.get("top_ink", acc), c.get("top_bg", c.get("pill_bg", "#0b1626")), pill)
     inputs = ["-ss", f"{t0}", "-t", f"{t1 - t0}", "-i", clip, "-i", pill]
     flt = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}[v0]",
            "[v0][1:v]overlay=0:150[v1]"]
     last = "v1"
     caps = spec.get("captions") or chunk(word_times(clip, spec.get("script", "")))
+    for a, b in (spec.get("fix") or {}).items():  # brand names the speech model splits ("Call Twin" -> "CallTwin")
+        for cp in caps:
+            cp[2] = cp[2].replace(a, b)
     print("[talkinghead] captions:", json.dumps(caps))
     for i, (a, b, txt) in enumerate(caps):
         p = os.path.join(work, f"cap{i}.png")
