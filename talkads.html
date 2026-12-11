@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talking Ads: Real-Person UGC Ads with Captions and App Cards | iRun by HSW365</title>
+<meta name="description" content="Film yourself on your phone. iRun adds word-by-word captions, animated app cards, your brand and a countdown, then exports a vertical ad ready for Instagram, TikTok and YouTube Shorts. Free.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/talkads.html">
+<meta property="og:title" content="Talking Ads | iRun">
+<meta property="og:description" content="Phone clip in. Scroll-stopping founder ad out.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/talkads.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+.brandbar{padding:20px 0;border-bottom:1px solid var(--line);font:900 30px var(--disp)}
+.hero{padding:48px 0 24px}.hero h1{font-size:clamp(48px,7vw,104px)}.hero h1 span{color:var(--acc);display:block}
+.studio{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;padding:24px 0 56px}
+.f{display:block;margin:14px 0 0;font-weight:600}
+.f input,.f textarea,.f select{display:block;width:100%;margin-top:6px;background:var(--card);border:1.5px solid var(--line2);border-radius:3px;padding:11px;font-weight:400;color:inherit}
+.f textarea{min-height:110px}
+.card{border:1.5px solid var(--line2);border-radius:12px;padding:14px;background:var(--card);margin-top:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#cv{width:100%;max-width:380px;aspect-ratio:9/16;border-radius:18px;background:#111;display:block}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.small{opacity:.7;font-size:14px}
+#status{margin-top:10px;min-height:1.5em}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0 40px}.caps div{border:1.5px solid var(--line2);border-radius:12px;padding:16px;background:var(--card)}.caps b{display:block;margin-bottom:4px}
+.match{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+@media(max-width:900px){.studio{grid-template-columns:1fr}#cv{margin:0 auto}}
+</style>
+</head>
+<body>
+<header class="brandbar"><div class="wrap"><a href="index.html">iRun</a> <span class="small">by HSW365</span></div></header>
+<main class="wrap">
+<section class="hero">
+  <h1>Film it on your phone.<span>Post it like a brand.</span></h1>
+  <p class="lede">Real person, real street, real talk. iRun adds word-by-word captions, animated app cards, your handle and a countdown, then gives you a vertical ad ready to post.</p>
+</section>
+<div class="caps">
+  <div><b>Word-by-word captions</b>Big, bold, synced to your clip</div>
+  <div><b>App cards</b>Profile, message sent, double opt-in, "thousands of others"</div>
+  <div><b>Brand + countdown</b>Your handle top left, timer top right</div>
+  <div><b>QR end card</b>Straight to your sign-up page</div>
+</div>
+
+<section class="studio" id="studio">
+  <div>
+    <label class="f">1. Your clip (vertical phone video)<input type="file" id="vid" accept="video/*"></label>
+    <div class="row">
+      <label class="f">Brand / handle<input id="brand" value="hsw365.net"></label>
+      <label class="f">Accent color<input id="acc" type="color" value="#22d3ee"></label>
+    </div>
+    <label class="f">2. What you say (the script, word for word)
+      <textarea id="script">You're never going to get customers by cold emailing strangers. iRun runs your content, your posts and your leads while you sleep. It's super curated. Thousands of others are already growing. Scan the code and start free.</textarea></label>
+    <p class="small">Captions spread across the clip automatically. Use the offset slider if they run early or late.</p>
+    <label class="f">Caption timing offset (seconds): <b id="offv">0</b><input id="off" type="range" min="-3" max="3" step="0.1" value="0"></label>
+
+    <div class="f">3. App cards</div>
+    <div id="cards"></div>
+    <div class="btns"><button class="btn" id="addCard" type="button">+ Add card</button></div>
+
+    <div class="row">
+      <label class="f">End card call to action<input id="cta" value="Start free today"></label>
+      <label class="f">QR link (your sign-up page)<input id="qr" value="https://hsw365.github.io/iRUN/app.html?signup=1"></label>
+    </div>
+  </div>
+  <div>
+    <canvas id="cv" width="1080" height="1920"></canvas>
+    <div class="btns">
+      <button class="btn" id="play" type="button">Preview</button>
+      <button class="btn btn-acc" id="rec" type="button">Export ad</button>
+    </div>
+    <div id="status" class="small"></div>
+  </div>
+</section>
+
+<section id="intros" style="padding:24px 0 72px;border-top:1px solid var(--line)">
+  <h2>Warm Intros</h2>
+  <p class="lede">Stop cold-emailing strangers. Add the people you want to meet and the people who want to meet you. iRun only connects you when both sides say yes.</p>
+  <div class="row">
+    <label class="f">Name<input id="pn"></label>
+    <label class="f">Role and company<input id="pr" placeholder="Founder, Fintech"></label>
+    <label class="f">Email<input id="pe" type="email"></label>
+  </div>
+  <label class="f">Why you should meet<input id="pw" placeholder="Needs a booking agent for 2027 tour"></label>
+  <div class="btns"><button class="btn btn-acc" id="addP" type="button">Add to my intros</button></div>
+  <div id="plist" style="margin-top:18px"></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d'),W=1080,H=1920;
+const video=document.createElement('video');video.playsInline=true;video.crossOrigin='anonymous';
+let cards=[
+ {type:'sent',t:0.5,d:3,a:'To: Customers',b:'Quick question about your workflow'},
+ {type:'profile',t:9,d:4,a:'Elena Kovac',b:'Founder · Fintech'},
+ {type:'optin',t:11,d:3,a:'Elena Kovac',b:''},
+ {type:'crowd',t:15,d:4,a:'Thousands of others',b:'Sara Novak — found our first 3 customers'}
+];
+const LABELS={sent:'Message sent',profile:'Profile card',optin:'Double opt-in',crowd:'Thousands of others',headline:'Big headline'};
+function renderCards(){
+ $('cards').innerHTML=cards.map((c,i)=>`<div class="card"><div class="row">
+ <select data-i="${i}" data-k="type">${Object.keys(LABELS).map(k=>`<option value="${k}" ${k==c.type?'selected':''}>${LABELS[k]}</option>`).join('')}</select>
+ <input data-i="${i}" data-k="t" type="number" step="0.1" value="${c.t}" title="Start (s)">
+ <input data-i="${i}" data-k="d" type="number" step="0.1" value="${c.d}" title="Length (s)">
+ <button class="btn" data-del="${i}" type="button">✕</button></div>
+ <div class="row" style="margin-top:8px"><input data-i="${i}" data-k="a" value="${c.a}" placeholder="Title"><input data-i="${i}" data-k="b" value="${c.b}" placeholder="Detail"></div></div>`).join('');
+}
+$('cards').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const k=e.target.dataset.k;cards[i][k]=(k=='t'||k=='d')?+e.target.value:e.target.value;draw();});
+$('cards').addEventListener('click',e=>{if(e.target.dataset.del!=null){cards.splice(+e.target.dataset.del,1);renderCards();draw();}});
+$('addCard').onclick=()=>{cards.push({type:'headline',t:2,d:3,a:'Super curated.',b:''});renderCards();};
+$('off').oninput=()=>{$('offv').textContent=$('off').value;draw();};
+['brand','acc','script','cta','qr'].forEach(id=>$(id).addEventListener('input',()=>{qrImg=null;draw();}));
+$('vid').onchange=e=>{const f=e.target.files[0];if(!f)return;video.src=URL.createObjectURL(f);video.onloadeddata=()=>{video.currentTime=0.01;setTimeout(draw,200);};};
+
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r);}
+function ease(p){return 1-Math.pow(1-Math.min(Math.max(p,0),1),3);}
+function dur(){return video.duration&&isFinite(video.duration)?video.duration:20;}
+let qrImg=null;
+function qr(){if(qrImg)return qrImg;const q=qrcode(0,'M');q.addData($('qr').value||'https://hsw365.net');q.make();const n=q.getModuleCount(),s=12,c=document.createElement('canvas');c.width=c.height=(n+4)*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+2)*s,(r+2)*s,s,s);return qrImg=c;}
+function avatar(x,y,r,seed){const hues=[20,200,280,340,40,160];cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=`hsl(${hues[seed%6]},45%,55%)`;cx.fill();cx.strokeStyle='#fff';cx.lineWidth=5;cx.stroke();cx.fillStyle='#fff';cx.font=`800 ${r}px system-ui`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('ABCDEFGHJKLMNPRSTVW'[seed%19],x,y+2);cx.restore();}
+function initials(n){return (n||'?').split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();}
+
+function drawCard(c,p){
+ const a=ease(p),y0=300-(1-a)*60;cx.save();cx.globalAlpha=a;const x=70,w=W-140,acc=$('acc').value;
+ cx.shadowColor='rgba(0,0,0,.25)';cx.shadowBlur=30;
+ if(c.type=='sent'){rr(x,y0,w,130,28);cx.fillStyle='#fff';cx.fill();cx.shadowBlur=0;cx.fillStyle='#111';cx.font='800 40px system-ui';cx.fillText(c.a,x+120,y0+58);cx.fillStyle='#777';cx.font='500 30px system-ui';cx.fillText(c.b,x+120,y0+100);rr(x+28,y0+35,64,60,14);cx.fillStyle='#eef';cx.fill();cx.fillStyle='#556';cx.font='700 34px system-ui';cx.fillText('✉',x+42,y0+77);rr(x+w-140,y0+42,110,46,23);cx.fillStyle='#e8eaf0';cx.fill();cx.fillStyle='#556';cx.font='700 26px system-ui';cx.fillText('Sent',x+w-115,y0+74);}
+ else if(c.type=='profile'||c.type=='optin'){const h=c.type=='optin'?520:330;rr(x,y0,w,h,36);cx.fillStyle='rgba(255,255,255,.28)';cx.fill();cx.shadowBlur=0;cx.fillStyle='#fff';cx.font='900 74px system-ui';cx.fillText('Super curated.',x+36,y0+96);rr(x+28,y0+130,w-56,170,24);cx.fillStyle='#fff';cx.fill();avatar(x+110,y0+215,56,(c.a||'x').length);cx.fillStyle='#111';cx.font='800 42px system-ui';cx.fillText(c.a,x+190,y0+200);cx.fillStyle='#666';cx.font='500 30px system-ui';cx.fillText(c.b||'Founder',x+190,y0+245);
+  if(c.type=='optin'){rr(x+28,y0+320,w-56,170,24);cx.fillStyle='#fff';cx.fill();cx.fillStyle='#888';cx.font='700 24px system-ui';cx.fillText('DOUBLE OPT-IN',x+56,y0+360);[['You want to meet',0],[(c.a||'They')+' wants to meet',1]].forEach(([t,i])=>{const yy=y0+410+i*56,on=ease((p*4)-i*.6);cx.fillStyle='#111';cx.font='600 32px system-ui';cx.fillText(t,x+56,yy);rr(x+w-150,yy-30,84,44,22);cx.fillStyle=on>.5?acc:'#ccc';cx.fill();cx.beginPath();cx.arc(x+w-150+22+on*40,yy-8,17,0,7);cx.fillStyle='#fff';cx.fill();});}}
+ else if(c.type=='crowd'){rr(x,y0,560,70,35);cx.fillStyle='#fff';cx.fill();cx.shadowBlur=0;cx.fillStyle='#111';cx.font='800 34px system-ui';cx.fillText(c.a,x+30,y0+47);for(let i=0;i<7;i++)avatar(x+50+i*62,y0+140,40,i);rr(x+500,y0+110,300,60,30);cx.fillStyle='#fff';cx.fill();cx.fillStyle='#111';cx.font='700 28px system-ui';cx.fillText('+ thousands more',x+525,y0+150);rr(x,y0+200,w,120,26);cx.fillStyle='#fff';cx.fill();cx.fillStyle='#111';cx.font='600 32px system-ui';cx.fillText(c.b,x+40,y0+272);}
+ else{cx.shadowBlur=20;cx.fillStyle='#fff';cx.font='900 110px system-ui';cx.textAlign='center';cx.fillText(c.a,W/2,y0+120);cx.fillStyle=acc;cx.fillRect(W/2-120,y0+160,240*a,12);}
+ cx.restore();
+}
+
+function draw(){
+ const t=video.currentTime||0,D=dur();
+ cx.fillStyle='#0b0b0f';cx.fillRect(0,0,W,H);
+ if(video.videoWidth){const s=Math.max(W/video.videoWidth,H/video.videoHeight),vw=video.videoWidth*s,vh=video.videoHeight*s;cx.drawImage(video,(W-vw)/2,(H-vh)/2,vw,vh);}
+ else{cx.fillStyle='#555';cx.font='600 44px system-ui';cx.textAlign='center';cx.fillText('Upload your clip',W/2,H/2);cx.textAlign='left';}
+ const g=cx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,260);
+ cx.fillStyle='#fff';cx.font='600 52px system-ui';cx.textAlign='left';cx.fillText($('brand').value,50,110);
+ const left=Math.max(0,Math.ceil(D-t));cx.textAlign='right';cx.font='700 40px ui-monospace,monospace';cx.fillText('0:'+String(left).padStart(2,'0'),W-50,108);cx.textAlign='left';
+ const endT=D-3.2;
+ if(t<endT){
+  cards.forEach(c=>{if(t>=c.t&&t<c.t+c.d){const p=Math.min((t-c.t)/.35,1,(c.t+c.d-t)/.3);drawCard(c,p);}});
+  const words=$('script').value.trim().split(/\s+/).filter(Boolean),span=Math.max(endT-0.3,1),ct=t-(+$('off').value);
+  const i=Math.floor(ct/span*words.length);
+  if(i>=0&&i<words.length){const st=Math.floor(i/3)*3,chunk=words.slice(st,st+3);let fs=84;const full=chunk.join(' ');do{cx.font=`800 ${fs}px system-ui`;fs-=4;}while(cx.measureText(full).width>W-120&&fs>40);let x=W/2-cx.measureText(full).width/2;cx.textAlign='left';cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=18;chunk.forEach((w,k)=>{cx.fillStyle=st+k<=i?'#fff':'rgba(255,255,255,.45)';cx.fillText(w,x,H*0.62);x+=cx.measureText(w+' ').width;});cx.shadowBlur=0;}
+ }else{
+  const p=ease((t-endT)/.5);cx.fillStyle=`rgba(0,0,0,${.7*p})`;cx.fillRect(0,0,W,H);cx.globalAlpha=p;const q=qr(),s=520;rr(W/2-s/2-20,640,s+40,s+40,30);cx.fillStyle='#fff';cx.fill();cx.drawImage(q,W/2-s/2,660,s,s);cx.fillStyle='#fff';cx.textAlign='center';cx.font='900 88px system-ui';cx.fillText($('cta').value,W/2,520);cx.fillStyle=$('acc').value;cx.font='800 48px system-ui';cx.fillText('Scan to sign up · '+$('brand').value,W/2,1320);cx.textAlign='left';cx.globalAlpha=1;
+ }
+}
+function loop(){draw();if(!video.paused&&!video.ended)requestAnimationFrame(loop);}
+$('play').onclick=()=>{if(!video.src){$('status').textContent='Upload your clip first.';return;}video.currentTime=0;video.muted=false;video.play();loop();};
+$('rec').onclick=async()=>{
+ if(!video.src){$('status').textContent='Upload your clip first.';return;}
+ const stream=cv.captureStream(30);
+ try{const ac=new AudioContext(),src=ac.createMediaElementSource(video),dst=ac.createMediaStreamDestination();src.connect(dst);src.connect(ac.destination);dst.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));}catch(e){}
+ const mime=['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6}),parts=[];
+ rec.ondataavailable=e=>parts.push(e.data);
+ rec.onstop=()=>{const b=new Blob(parts,{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='irun-talking-ad.'+(mime.includes('mp4')?'mp4':'webm');a.click();$('status').textContent='Done. Your ad downloaded — post it through iRun.';};
+ $('status').textContent='Recording… let it play to the end.';
+ video.currentTime=0;video.onended=()=>setTimeout(()=>rec.stop(),300);rec.start();await video.play();loop();
+};
+
+// Warm Intros — double opt-in
+const KEY='irun_intros';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=l=>{try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}};
+function renderP(){const l=load();$('plist').innerHTML=l.length?l.map((p,i)=>`<div class="match"><div><b>${p.n}</b> <span class="small">${p.r}</span><br><span class="small">${p.w}</span></div><div class="row" style="flex:0 0 auto;gap:8px">
+ <label class="small"><input type="checkbox" data-i="${i}" data-k="me" ${p.me?'checked':''}> I want to meet</label>
+ <label class="small"><input type="checkbox" data-i="${i}" data-k="them" ${p.them?'checked':''}> They said yes</label>
+ ${p.me&&p.them&&p.e?`<a class="btn btn-acc" href="mailto:${encodeURIComponent(p.e)}?subject=${encodeURIComponent('Intro: '+p.n+' x HSW365')}&body=${encodeURIComponent('Hi '+p.n.split(' ')[0]+',\n\nWe both said yes to meeting — '+p.w+'. When works for a quick call this week?\n\nElvin Torres Sr.\nhsw365.net')}">Send intro</a>`:''}
+ <button class="btn" data-del="${i}" type="button">✕</button></div></div>`).join(''):'<p class="small">No intros yet.</p>';}
+$('plist').addEventListener('change',e=>{const l=load(),i=e.target.dataset.i;if(i==null)return;l[i][e.target.dataset.k]=e.target.checked;save(l);renderP();});
+$('plist').addEventListener('click',e=>{if(e.target.dataset.del!=null){const l=load();l.splice(+e.target.dataset.del,1);save(l);renderP();}});
+$('addP').onclick=()=>{if(!$('pn').value)return;const l=load();l.push({n:$('pn').value,r:$('pr').value,e:$('pe').value,w:$('pw').value,me:false,them:false});save(l);['pn','pr','pe','pw'].forEach(x=>$(x).value='');renderP();};
+renderCards();renderP();draw();
+</script>
+</body>
+</html>
