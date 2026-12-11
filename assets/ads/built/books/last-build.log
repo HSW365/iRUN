@@ -1,35 +1,12 @@
-[0;93m2026-12-11 19:53:45.145077042 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Christmas on the block.
-[narrator:kokoro] vo2.wav  Grandma's kitchen. The barbershop. A soldier coming home.
-[narrator:kokoro] vo3.wav  Twenty-four holiday scenes to color.
-[narrator:kokoro] vo4.wav  For the kids, the teens and the grown folks.
-[narrator:kokoro] vo5.wav  Christmas on the Block. Scan the code.
-{"video": "out/book-christmas-on-the-block-ad.mp4", "seconds": 21.049999999999997}
-[0;93m2026-12-11 19:58:31.114989214 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Newark. The streets had a plan for him.
-[narrator:kokoro] vo2.wav  The judge gave him a choice. The Army.
-[narrator:kokoro] vo3.wav  He survived the streets. He endured the war.
-[narrator:kokoro] vo4.wav  Now he's facing himself.
-[narrator:kokoro] vo5.wav  Hoodlum Soldier. A true story. Scan to read it.
-{"video": "out/book-hoodlum-soldier-ad.mp4", "seconds": 21.049999999999997}
-[0;93m2026-12-11 20:02:52.610189924 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Cancer. Loss. Silence.
-[narrator:kokoro] vo2.wav  One man asked God the hardest question.
-[narrator:kokoro] vo3.wav  And the answer came back.
-[narrator:kokoro] vo4.wav  You are not your scars. You are not forgotten.
-[narrator:kokoro] vo5.wav  God, Who Am I? Scan to read it.
-{"video": "out/book-god-who-am-i-ad.mp4", "seconds": 21.049999999999997}
-[0;93m2026-12-11 20:06:51.748853855 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Some nights you drive just to think.
-[narrator:kokoro] vo2.wav  Every road out of the block has a price.
-[narrator:kokoro] vo3.wav  Choose your road.
-[narrator:kokoro] vo4.wav  Ride it out till the sun comes up.
-[narrator:kokoro] vo5.wav  Ride Out, by Elvin Torres Sr. Scan to read it.
-{"video": "out/book-ride-out-ad.mp4", "seconds": 21.049999999999997}
-[0;93m2026-12-11 20:10:25.763319242 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Some seasons, it just keeps raining.
-[narrator:kokoro] vo2.wav  You get up anyway. You open the blinds.
-[narrator:kokoro] vo3.wav  Better days are coming.
-[narrator:kokoro] vo4.wav  Turn negative into positive.
-[narrator:kokoro] vo5.wav  Better Days, by Elvin Torres Sr. Scan to read it.
-{"video": "out/book-better-days-ad.mp4", "seconds": 21.049999999999997}
+[narrator:kokoro] vo1.wav  He came home from the Army.
+[narrator:kokoro] vo2.wav  Then the gates closed behind him.
+[narrator:kokoro] vo3.wav  Soldier to convict.
+[narrator:kokoro] vo4.wav  The story keeps going.
+[narrator:kokoro] vo5.wav  Soldier 2 Convict, by Elvin Torres Sr. Scan to read it.
+{"video": "out/book-soldier-2-convict-ad.mp4", "seconds": 21.049999999999997}
+[narrator:kokoro] vo1.wav  Every journey starts with one step.
+[narrator:kokoro] vo2.wav  Pack light. Keep moving.
+[narrator:kokoro] vo3.wav  Every road teaches you something.
+[narrator:kokoro] vo4.wav  Go see where it takes you.
+[narrator:kokoro] vo5.wav  Max Journey, by Elvin Torres Sr. Scan to read it.
+{"video": "out/book-max-journey-ad.mp4", "seconds": 21.049999999999997}
