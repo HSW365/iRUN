@@ -367,8 +367,10 @@ def maxjourney(fmt):
     TEAL, AMBER, SAND = (10, 44, 52), (255, 166, 77), (250, 240, 226)
     img = fit(shot(slug, "mj_road"), W, H, 0.55)
     img = shade(img, TEAL, 0, 250, 0.5)
-    topfade = Image.new("RGB", (W, H), TEAL)
-    img = Image.composite(topfade, img, grad(W, H, 170, 0, 0.0).transpose(Image.FLIP_TOP_BOTTOM).point(lambda v: 0 if v < 150 else int((v - 150) * 1.6)))
+    tm = Image.new("L", (1, H))
+    for yy in range(H):
+        tm.putpixel((0, yy), int(190 * max(0.0, 1 - yy / (H * 0.22)) ** 1.4))
+    img = Image.composite(Image.new("RGB", (W, H), TEAL), img, tm.resize((W, H)))
     d = ImageDraw.Draw(img)
     logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
     fm = F("Inter-ExtraBold.otf", 26)
@@ -377,8 +379,8 @@ def maxjourney(fmt):
     fj = F("Oswald.ttf", 120 if fmt == "story" else 92, "Medium")
     ty = int(H * (0.50 if fmt == "story" else 0.40))
     d.text((50, ty), "Max", font=ft, fill=SAND)
-    spaced(d, (60, ty + int(ft.size * 1.02)), "JOURNEY", fj, AMBER, 18)
-    y = ty + int(ft.size * 1.02) + int(fj.size * 1.5)
+    spaced(d, (60, ty + int(ft.size * 1.1)), "JOURNEY", fj, AMBER, 18)
+    y = ty + int(ft.size * 1.1) + int(fj.size * 1.5)
     fs = F("Inter-SemiBold.otf", 40 if fmt == "story" else 32)
     for line in wrap(d, "Every road teaches you something. A new book from the author of Hoodlum Soldier.", fs, W - 120):
         d.text((60, y), line, font=fs, fill=SAND); y += fs.size + 12
