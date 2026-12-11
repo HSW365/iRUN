@@ -129,6 +129,13 @@ def photo_card(img, src, box, radius=28, border=0, border_col=WHITE, rot=0):
     img.paste(card, (x0 - border, y0 - border), card)
 
 
+def cover_card(img, slug, x, y, h, rot=0, anchor="right"):
+    """The author's real cover as a tilted card with a soft shadow. x is the right edge (anchor right) or left edge."""
+    cv = Image.open(os.path.join(ROOT, "assets", "books", f"{slug}-cover.jpg")).convert("RGB")
+    w = int(cv.width * h / cv.height)
+    photo_card(img, cv, ((x - w) if anchor == "right" else x, y, x if anchor == "right" else x + w, y + h), radius=10, border=6, rot=rot)
+
+
 # ---------------------------------------------------------------- books
 def christmas(fmt):
     """Snow-white and candy-red holiday editorial: hero block party, the coloring page pinned like a gift tag."""
@@ -182,10 +189,12 @@ def hoodlum(fmt):
     img.paste(top, (0, 0))
     d = ImageDraw.Draw(img)
     d.line((W // 2, 0, W // 2, int(ph * 0.7)), fill=RUST, width=6)
+    cover_card(img, slug, W - 60, 200 if fmt == "story" else 160, 560 if fmt == "story" else 360, rot=-4)
+    d = ImageDraw.Draw(img)
     logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
     fm = F("SpaceMono-Bold.ttf", 26)
     spaced(d, (56, 70), "THE STREETS", fm, BONE, 4)
-    spaced(d, (W // 2 + 30, 70 + (120 if fmt == "story" else 110)), "THE WAR", fm, BONE, 4)
+    spaced(d, (W // 2 + 30, 70), "THE WAR", fm, BONE, 4)
     ft = F("Anton-Regular.ttf", 230 if fmt == "story" else 190)
     ty = ph - (500 if fmt == "story" else 420)
     d.text((48, ty), "HOODLUM", font=ft, fill=BONE)
@@ -251,7 +260,7 @@ def ride(fmt):
     """Night road, tail-light rose, a speed streak through the title. Condensed, fast, cinematic."""
     slug, W, H = "ride-out", 1080, (1920 if fmt == "story" else 1350)
     INK, ROSE, CHROME = (8, 8, 14), (244, 63, 94), (230, 232, 240)
-    img = shade(fit(shot(slug, "ro_car"), W, H, 0.42), INK, 20, 250, 0.42)
+    img = shade(fit(shot(slug, "ro_bike_city"), W, H, 0.45), INK, 20, 250, 0.42)
     d = ImageDraw.Draw(img)
     # tail-light streaks
     st = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
@@ -259,6 +268,7 @@ def ride(fmt):
     for k, (yy, a) in enumerate([(0, 200), (26, 120), (58, 70)]):
         sd.rectangle((0, base_y + yy, W, base_y + yy + 8 - k * 2), fill=ROSE + (a,))
     st = st.filter(ImageFilter.GaussianBlur(5)); img.paste(st, (0, 0), st)
+    cover_card(img, slug, W - 60, 190 if fmt == "story" else 150, 540 if fmt == "story" else 330, rot=-4)
     d = ImageDraw.Draw(img)
     logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
     fm = F("Oswald.ttf", 32, "Medium")
@@ -269,7 +279,7 @@ def ride(fmt):
     d.text((44, base_y + 30), "OUT", font=ft, fill=ROSE)
     y = base_y + 30 + int(ft.size * 1.2)
     fs = F("Inter-SemiBold.otf", 40 if fmt == "story" else 32)
-    for line in wrap(d, "Some nights you drive just to think. Every road out of the block has a price.", fs, W - 120):
+    for line in wrap(d, "Cops in the mirror. Nowhere to go but forward.", fs, W - 120):
         d.text((60, y), line, font=fs, fill=CHROME); y += fs.size + 12
     qs = 270 if fmt == "story" else 190
     qy = H - qs - (90 if fmt == "story" else 40)
@@ -331,6 +341,7 @@ def soldier2(fmt):
         bd.rectangle((x, 0, x + 9, ph), fill=(10, 14, 20, 150))
     bars = Image.composite(bars, Image.new("RGBA", (W, ph), (0, 0, 0, 0)), grad(W, ph, 255, 0, 0.35))
     img.paste(bars, (0, 0), bars)
+    cover_card(img, slug, 60, 150 if fmt == "story" else 130, 440 if fmt == "story" else 300, rot=3, anchor="left")
     d = ImageDraw.Draw(img)
     logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
     fm = F("SpaceMono-Bold.ttf", 26)
@@ -344,7 +355,7 @@ def soldier2(fmt):
     d.text((52, ty + int(ft.size * 0.84)), "CONVICT", font=ft, fill=BONE)
     y = ty + int(ft.size * 0.84) + ft.size + 4
     fs = F("Inter-SemiBold.otf", 40 if fmt == "story" else 32)
-    for line in wrap(d, "From the uniform to the cell. The story keeps going.", fs, W - 112):
+    for line in wrap(d, "He served his country. Then he served time.", fs, W - 112):
         d.text((56, y), line, font=fs, fill=BONE); y += fs.size + 12
     y += 16
     fl = F("Inter-ExtraBold.otf", 27)
@@ -365,24 +376,25 @@ def maxjourney(fmt):
     """Open road at golden hour, deep teal sky, a warm serif title. Calm and wide, built for a journey book."""
     slug, W, H = "max-journey", 1080, (1920 if fmt == "story" else 1350)
     TEAL, AMBER, SAND = (10, 44, 52), (255, 166, 77), (250, 240, 226)
-    img = fit(shot(slug, "mj_road"), W, H, 0.55)
+    img = fit(shot(slug, "mx_block"), W, H, 0.5)
     img = shade(img, TEAL, 0, 250, 0.5)
     tm = Image.new("L", (1, H))
     for yy in range(H):
         tm.putpixel((0, yy), int(190 * max(0.0, 1 - yy / (H * 0.22)) ** 1.4))
     img = Image.composite(Image.new("RGB", (W, H), TEAL), img, tm.resize((W, H)))
+    cover_card(img, slug, W - 60, 190 if fmt == "story" else 150, 560 if fmt == "story" else 340, rot=-4)
     d = ImageDraw.Draw(img)
     logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
     fm = F("Inter-ExtraBold.otf", 26)
     spaced(d, (58, 66), "ELVIN TORRES SR.", fm, AMBER, 6)
     ft = F("DMSerifDisplay-Regular.ttf", 300 if fmt == "story" else 230)
     fj = F("Oswald.ttf", 120 if fmt == "story" else 92, "Medium")
-    ty = int(H * (0.50 if fmt == "story" else 0.40))
-    d.text((50, ty), "Max", font=ft, fill=SAND)
+    ty = int(H * (0.46 if fmt == "story" else 0.40))
+    d.text((50, ty), "Max\u2019s", font=ft, fill=SAND)
     spaced(d, (60, ty + int(ft.size * 1.1)), "JOURNEY", fj, AMBER, 18)
     y = ty + int(ft.size * 1.1) + int(fj.size * 1.5)
     fs = F("Inter-SemiBold.otf", 40 if fmt == "story" else 32)
-    for line in wrap(d, "Every road teaches you something. A new book from the author of Hoodlum Soldier.", fs, W - 120):
+    for line in wrap(d, "Every kid on the block has a story. This is Max\u2019s. A new book from the author of Hoodlum Soldier.", fs, W - 120):
         d.text((60, y), line, font=fs, fill=SAND); y += fs.size + 12
     qs = 260 if fmt == "story" else 180
     qy = H - qs - (90 if fmt == "story" else 40)
