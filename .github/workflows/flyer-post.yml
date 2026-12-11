@@ -1,0 +1,49 @@
+name: iRun flyer posts
+
+# Posts flyers listed in config/flyer_posts.json once their time comes (feed photo or Instagram Story).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/flyer_posts.json"
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-flyers
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything due?
+        id: due
+        run: |
+          N=$(jq --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '[.[] | select((.done|not) and .at <= $now)] | length' config/flyer_posts.json)
+          echo "n=$N" >> "$GITHUB_OUTPUT"; echo "due: $N"
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.n != '0'
+        with:
+          python-version: "3.12"
+      - name: Post
+        if: steps.due.outputs.n != '0'
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          pip install -q requests pillow
+          python engine/post_flyer.py
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add config/flyer_posts.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "iRun: flyer post status [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

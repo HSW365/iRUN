@@ -71,3 +71,31 @@ def publish(video_url, caption, account=accounts.MAIN, collaborators=(), first_c
     if collab:
         out["collaborators"] = collab
     return out
+
+
+def publish_image(image_url, caption="", account=accounts.MAIN, story=False):
+    """Post a JPEG flyer: a feed photo post, or (story=True) an Instagram Story. Stories take no caption."""
+    tok = access_token(account)
+    uid = user_id(tok, account)
+    data = {"image_url": image_url, "access_token": tok}
+    if story:
+        data["media_type"] = "STORIES"
+    else:
+        data["caption"] = caption[:2200]
+    c = requests.post(f"{GRAPH}/{uid}/media", timeout=60, data=data).json()
+    if "id" not in c:
+        raise RuntimeError(f"IG container failed: {c}")
+    cid = c["id"]
+    for _ in range(30):
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=30).json()
+        code = st.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"IG processing failed: {st}")
+        time.sleep(4)
+    p = requests.post(f"{GRAPH}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60).json()
+    if "id" not in p:
+        raise RuntimeError(f"IG publish failed: {p}")
+    link = requests.get(f"{GRAPH}/{p['id']}", params={"fields": "permalink", "access_token": tok}, timeout=30).json()
+    return {"post_id": p["id"], "permalink": link.get("permalink")}
