@@ -8,7 +8,7 @@
  "end_style": "book",
  "duck": 0.55,
  "vo_captions": true,
- "title_dur": 1.4,
+ "title_dur": 1.0,
  "end_dur": 4.6,
  "accent": "#F43F5E",
  "title": "RIDE OUT",
@@ -30,8 +30,9 @@
   "exag": 0.55
  },
  "open": {
-  "shot": "ro_car",
-  "cy": 0.45,
+  "shot": "ro_bike_city",
+  "impact": "RIDE",
+  "cy": 0.5,
   "zoom": [
    1.0,
    1.14
@@ -40,7 +41,7 @@
  },
  "scenes": [
   {
-   "shot": "ro_rearview",
+   "shot": "ro_bike_mirror",
    "cy": 0.45,
    "zoom": [
     1.05,
@@ -49,8 +50,8 @@
    "dur": 1.6
   },
   {
-   "shot": "ro_corner",
-   "cy": 0.45,
+   "shot": "ro_bike_lean",
+   "cy": 0.5,
    "zoom": [
     1.02,
     1.14
@@ -58,8 +59,8 @@
    "dur": 1.6
   },
   {
-   "shot": "ro_highway",
-   "cy": 0.5,
+   "shot": "ro_corner",
+   "cy": 0.45,
    "zoom": [
     1.04,
     1.16
@@ -70,56 +71,57 @@
  "slams": [
   {
    "word": "RIDE",
-   "shot": "ro_car",
-   "cy": 0.45,
+   "shot": "ro_bike_city",
+   "cy": 0.5,
    "dur": 1.0
   },
   {
    "word": "IT",
-   "shot": "ro_corner",
+   "shot": "ro_bike_mirror",
    "cy": 0.45,
    "dur": 1.0
   },
   {
    "word": "OUT",
-   "shot": "ro_highway",
+   "shot": "ro_bike_lean",
    "cy": 0.5,
    "dur": 1.0
   }
  ],
  "callback": {
-  "shot": "ro_car",
+  "shot": "cover",
   "zoom": [
-   1.14,
+   1.12,
    1.0
   ],
-  "dur": 1.2
+  "cy": 0.48,
+  "dur": 1.6
  },
  "payoff": [
   {
-   "shot": "ro_highway",
+   "shot": "ro_bike_lean",
    "cy": 0.5,
    "dur": 1.4
   },
   {
-   "shot": "ro_sunrise",
+   "shot": "ro_bike_dawn",
    "warm": true,
-   "cy": 0.45,
+   "cy": 0.5,
    "dur": 2.0
   }
  ],
  "vo_lines": [
   [
    0.3,
-   "Some nights you drive just to think."
+   "Some nights you ride just to think."
   ],
   [
    3.9,
-   "Every road out of the block has a price."
+   "Lights in the mirror. No looking back."
   ],
   [
    8.8,
-   "Choose your road."
+   "Every road out of the block has a price."
   ],
   [
    12.9,
@@ -135,7 +137,7 @@
    "RIDE",
    "OUT"
   ],
-  "tagline": "Survival. Choices. The long road home.",
+  "tagline": "Cops in the mirror. Nowhere to go but forward.",
   "author": "BY ELVIN TORRES SR.",
   "badge": "ON AMAZON",
   "cta": "SCAN TO READ IT",
@@ -143,18 +145,23 @@
    "FROM THE AUTHOR OF",
    "HOODLUM SOLDIER"
   ],
-  "fine": "Dramatization. AI-generated visuals and voice.",
-  "link": "https://www.amazon.com/dp/B0C9YTYTCB"
+  "fine": "Dramatization. AI-generated visuals and voice, including people shown. Cover by the author.",
+  "link": "https://www.amazon.com/dp/B0C9YTYTCB",
+  "cover": "assets/books/ride-out-cover.jpg"
  },
- "caption": "Some nights you drive just to think. Ride Out, from the author of Hoodlum Soldier.\n\nScan the QR or search Ride Out Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "caption": "Cops in the mirror. Nowhere to go but forward. \ud83c\udfcd\ufe0f\n\nRide Out, from the author of Hoodlum Soldier.\n\n\ud83d\udcf2 Scan the QR or search \"Ride Out Elvin Torres Sr.\" on Amazon.\n\ud83d\udcac Tag your riding partner.\n\ud83d\udd16 Save it for your next read.\n\nDramatization. AI-generated visuals and voice, including people shown. Cover by the author.",
  "hashtags": [
   "rideout",
+  "bikelife",
   "urbanfiction",
-  "truestory",
   "bookstagram",
   "booktok",
   "newjersey",
   "elvintorressr",
   "hoodstar365"
- ]
+ ],
+ "hook": {
+  "text": "Cops in the mirror. Nowhere to go but forward.",
+  "dur": 2.4
+ }
 }

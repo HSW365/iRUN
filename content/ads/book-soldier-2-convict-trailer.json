@@ -8,7 +8,7 @@
  "end_style": "book",
  "duck": 0.55,
  "vo_captions": true,
- "title_dur": 1.4,
+ "title_dur": 1.0,
  "end_dur": 4.6,
  "accent": "#FF6A13",
  "title": "SOLDIER 2 CONVICT",
@@ -31,6 +31,7 @@
  },
  "open": {
   "shot": "s2_gate",
+  "impact": "LOCKED",
   "cy": 0.45,
   "zoom": [
    1.0,
@@ -88,12 +89,13 @@
   }
  ],
  "callback": {
-  "shot": "s2_letter",
+  "shot": "cover",
   "zoom": [
-   1.14,
+   1.12,
    1.0
   ],
-  "dur": 1.2
+  "cy": 0.48,
+  "dur": 1.6
  },
  "payoff": [
   {
@@ -111,11 +113,11 @@
  "vo_lines": [
   [
    0.3,
-   "He came home from the Army."
+   "He served his country."
   ],
   [
    3.9,
-   "Then the gates closed behind him."
+   "Then he served time."
   ],
   [
    8.8,
@@ -135,7 +137,7 @@
    "SOLDIER 2",
    "CONVICT"
   ],
-  "tagline": "From the uniform to the cell. The story keeps going.",
+  "tagline": "He served his country. Then he served time.",
   "author": "BY ELVIN TORRES SR.",
   "badge": "BOOK 2 \u00b7 ON AMAZON",
   "cta": "SCAN TO READ IT",
@@ -143,18 +145,23 @@
    "THE SEQUEL TO",
    "HOODLUM SOLDIER"
   ],
-  "fine": "Dramatization. AI-generated visuals and voice, including people shown.",
-  "link": "https://www.amazon.com/dp/B0C7J9CXQK"
+  "fine": "Dramatization. AI-generated visuals and voice, including people shown. Cover by the author.",
+  "link": "https://www.amazon.com/dp/B0C7J9CXQK",
+  "cover": "assets/books/soldier-2-convict-cover.jpg"
  },
- "caption": "From the uniform to the cell. Soldier 2 Convict, the sequel to Hoodlum Soldier.\n\nScan the QR or search Soldier 2 Convict Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice, including people shown.",
+ "caption": "He served his country. Then he served time. \u26d3\ufe0f\n\nSoldier 2 Convict is the sequel to Hoodlum Soldier. From the uniform to the cell, the story keeps going.\n\n\ud83d\udcf2 Scan the QR or search \"Soldier 2 Convict Elvin Torres Sr.\" on Amazon.\n\ud83d\udcac Read book one? Drop a \ud83d\udd25\n\ud83d\udd16 Save it for your next read.\n\nDramatization. AI-generated visuals and voice, including people shown. Cover by the author.",
  "hashtags": [
   "soldier2convict",
   "hoodlumsoldier",
-  "urbanfiction",
   "truestory",
+  "urbanfiction",
   "veteranauthor",
   "bookstagram",
-  "elvintorressr",
+  "booktok",
   "hoodstar365"
- ]
+ ],
+ "hook": {
+  "text": "He served his country. Then he served time.",
+  "dur": 2.3
+ }
 }

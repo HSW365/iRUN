@@ -38,6 +38,7 @@ Style (all optional; defaults give the original look). Every ad should pick its 
   "end_style": "center" | "poster"                   end card layout
   "bug": {"text": "KLIPIT", "pos": "tl"|"tr"|"bl"}   small brand mark burned into every frame before the end card
   "logo": "assets/flyers/src/hsw365media-logo.png"   HSW365 Media logo tile, top-right on every frame and on the end card
+  "hook": {"text": "...", "dur": 2.2, "y": 470}       scroll-stopping caption over the first seconds (black on white boxes)
   "end_style": "book"                                 book one-sheet: the real cover (end.cover) or the title, author line,
                                                      QR straight to the book's Amazon page (end.link), end.author / end.badge
   "score": {"shift": 3, "tempo": 1.2}                semitones to transpose the synthesized score, beat-rate multiplier
@@ -220,6 +221,17 @@ class Trailer:
             ImageDraw.Draw(tile).rounded_rectangle((0, 0, tile.width - 1, tile.height - 1), radius=18, fill=(8, 8, 10, 235))
             tile.alpha_composite(lg, (14, 14)); self.logo = tile
         self.impact = {g["impact"]: self.stamp_word(g["impact"]) for g in self.segs if g.get("impact")}
+        self.hook = None
+        hk = self.s.get("hook")
+        if hk and hk.get("text"):     # scroll-stopping hook caption: black words on white boxes, first ~2s
+            f_h = FI("Inter-ExtraBold.otf", 66); lines = _wrap(hk["text"], f_h, W * 0.8)
+            lh = 96; ww = int(max(f_h.getlength(ln) for ln in lines) + 64)
+            lay = Image.new("RGBA", (ww, lh * len(lines) + 10), (0, 0, 0, 0)); hd = ImageDraw.Draw(lay)
+            for n_, ln in enumerate(lines):
+                lw = f_h.getlength(ln) + 56; x0 = (ww - lw) / 2; y0 = n_ * lh
+                hd.rounded_rectangle((x0, y0, x0 + lw, y0 + lh - 8), radius=18, fill=(255, 255, 255, 250))
+                hd.text((x0 + 28, y0 + 8), ln, font=f_h, fill=(12, 12, 16, 255))
+            self.hook = lay; self.hook_dur = float(hk.get("dur", 2.2)); self.hook_y = float(hk.get("y", 470))
         self.f_sub = FI("Inter-SemiBold.otf", 52)
         self.end = self.end_layer()
         self.vo = []
@@ -639,6 +651,9 @@ class Trailer:
             bx = 70 + bw / 2 if pos in ("tl", "bl") else W - 70 - bw / 2; by = 110 if pos in ("tl", "tr") else H - 110
             self.comp(arr, self.bug_dot, bx - self.bug.width / 2 - 8, by, 1.0, 0.95)
             self.comp(arr, self.bug, bx + 18, by, 1.0, 0.92)
+        if self.hook is not None and t < self.hook_dur:
+            self.comp(arr, self.hook, W / 2, self.hook_y, 1.14 - 0.14 * ease(t / 0.16),
+                      clamp(t / 0.06) * clamp((self.hook_dur - t) / 0.18))
         if self.logo is not None and k not in ("end", "flash"):
             self.comp(arr, self.logo, W - 60 - self.logo.width / 2, 70 + self.logo.height / 2, 0.82, 0.9)
         cs = self.s.get("cut_style", "flash")

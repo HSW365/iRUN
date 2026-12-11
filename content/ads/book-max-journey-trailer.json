@@ -8,10 +8,10 @@
  "end_style": "book",
  "duck": 0.55,
  "vo_captions": true,
- "title_dur": 1.4,
+ "title_dur": 1.0,
  "end_dur": 4.6,
  "accent": "#FFA64D",
- "title": "MAX JOURNEY",
+ "title": "MAX'S JOURNEY",
  "presents": "ELVIN TORRES SR.",
  "title_style": "clean",
  "slam_style": "ghost",
@@ -30,7 +30,7 @@
   "exag": 0.45
  },
  "open": {
-  "shot": "mj_road",
+  "shot": "mx_stoop",
   "cy": 0.55,
   "zoom": [
    1.0,
@@ -40,7 +40,7 @@
  },
  "scenes": [
   {
-   "shot": "mj_pack",
+   "shot": "mx_block",
    "cy": 0.5,
    "zoom": [
     1.04,
@@ -49,8 +49,8 @@
    "dur": 1.6
   },
   {
-   "shot": "mj_window",
-   "cy": 0.45,
+   "shot": "mx_sneakers",
+   "cy": 0.55,
    "zoom": [
     1.02,
     1.14
@@ -58,7 +58,7 @@
    "dur": 1.6
   },
   {
-   "shot": "mj_map",
+   "shot": "mx_window",
    "cy": 0.5,
    "zoom": [
     1.04,
@@ -69,40 +69,41 @@
  ],
  "slams": [
   {
-   "word": "EVERY",
-   "shot": "mj_pack",
+   "word": "ONE",
+   "shot": "mx_block",
    "cy": 0.5,
    "dur": 1.0
   },
   {
-   "word": "ROAD",
-   "shot": "mj_road",
+   "word": "BIG",
+   "shot": "mx_sneakers",
    "cy": 0.55,
    "dur": 1.0
   },
   {
-   "word": "TEACHES",
-   "shot": "mj_window",
-   "cy": 0.45,
+   "word": "JOURNEY",
+   "shot": "mx_window",
+   "cy": 0.5,
    "dur": 1.0
   }
  ],
  "callback": {
-  "shot": "mj_door",
+  "shot": "cover",
   "zoom": [
-   1.14,
+   1.12,
    1.0
   ],
-  "dur": 1.2
+  "cy": 0.48,
+  "dur": 1.6
  },
  "payoff": [
   {
-   "shot": "mj_map",
-   "cy": 0.5,
+   "shot": "mx_stoop",
+   "cy": 0.55,
    "dur": 1.4
   },
   {
-   "shot": "mj_ridge",
+   "shot": "mx_window",
    "warm": true,
    "cy": 0.5,
    "dur": 2.0
@@ -111,31 +112,31 @@
  "vo_lines": [
   [
    0.3,
-   "Every journey starts with one step."
+   "Every kid on the block has a story."
   ],
   [
    3.9,
-   "Pack light. Keep moving."
+   "This one belongs to Max."
   ],
   [
    8.8,
-   "Every road teaches you something."
+   "One stoop. One book. One big journey."
   ],
   [
    12.9,
-   "Go see where it takes you."
+   "It starts right outside your door."
   ],
   [
    16.8,
-   "Max Journey, by Elvin Torres Sr. Scan to read it."
+   "Max's Journey, by Elvin Torres Sr. Scan to read it."
   ]
  ],
  "end": {
   "wordmark": [
-   "MAX",
+   "MAX'S",
    "JOURNEY"
   ],
-  "tagline": "Every road teaches you something.",
+  "tagline": "Every kid on the block has a story.",
   "author": "BY ELVIN TORRES SR.",
   "badge": "ON AMAZON",
   "cta": "SCAN TO READ IT",
@@ -143,17 +144,23 @@
    "FROM THE AUTHOR OF",
    "HOODLUM SOLDIER"
   ],
-  "fine": "Dramatization. AI-generated visuals and voice.",
-  "link": "https://www.amazon.com/stores/author/B0C62M5556"
+  "fine": "Dramatization. AI-generated visuals and voice. Cover by the author.",
+  "link": "https://www.amazon.com/stores/author/B0C62M5556",
+  "cover": "assets/books/max-journey-cover.jpg"
  },
- "caption": "Every road teaches you something. Max Journey, from the author of Hoodlum Soldier.\n\nScan the QR or search Max Journey Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "caption": "Every kid on the block has a story. This is Max's. \ud83d\udcda\n\nMax's Journey, a new book by Elvin Torres Sr., author of Hoodlum Soldier.\n\n\ud83d\udcf2 Scan the QR or search \"Max's Journey Elvin Torres Sr.\" on Amazon.\n\ud83d\udcac Tag a parent or teacher who'd love this.\n\ud83d\udd16 Save it for story time.\n\nDramatization. AI-generated visuals and voice. Cover by the author.",
  "hashtags": [
-  "maxjourney",
-  "newbook",
+  "maxsjourney",
+  "kidsbooks",
+  "childrensbooks",
   "bookstagram",
-  "readersofinstagram",
+  "readingwithkids",
   "indieauthor",
   "elvintorressr",
   "hoodstar365"
- ]
+ ],
+ "hook": {
+  "text": "Every kid on the block has a story. This is Max's.",
+  "dur": 2.5
+ }
 }

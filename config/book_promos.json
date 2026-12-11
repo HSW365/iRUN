@@ -1,7 +1,9 @@
 {
  "specs": [
+  "content/ads/book-hoodlum-soldier-trailer.json",
   "content/ads/book-soldier-2-convict-trailer.json",
+  "content/ads/book-ride-out-trailer.json",
   "content/ads/book-max-journey-trailer.json"
  ],
- "note": "Book trailer specs to render (build only, never posts). His books: Hoodlum Soldier, Soldier 2 Convict, Ride Out, Max Journey (Hoodlum Soldier and Ride Out already built Dec 11)."
+ "note": "His four books (Hoodlum Soldier, Soldier 2 Convict, Ride Out, Max's Journey) with his real covers and hook captions. Build only, never posts."
 }
