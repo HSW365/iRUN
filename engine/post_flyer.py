@@ -1,6 +1,7 @@
 """Scheduled flyer posts. config/flyer_posts.json holds a list of posts:
   {"id": "...", "image": "assets/flyers/x.png", "kind": "feed" | "story", "account": "hoodstar365",
    "caption": "...", "at": "2026-12-12T00:30:00Z", "done": false}
+or a scheduled Reel: {"id": "...", "video": "assets/ads/built/x.mp4", "kind": "reel", "caption": "...", "at": "...", "done": false}
 Every item whose time has come is posted once to Instagram (feed photo or Story) and marked done with its post id.
 Run by .github/workflows/flyer-post.yml on a push to the file and every 15 minutes.
 """
@@ -31,12 +32,17 @@ def main():
         if at > now:
             print(f"{it['id']}: waits until {it['at']}")
             continue
-        jpg = os.path.join("/tmp", f"{it['id']}.jpg")
-        Image.open(os.path.join(ROOT, it["image"])).convert("RGB").save(jpg, "JPEG", quality=92)
-        url = db.upload_public(jpg, f"flyers/{it['id']}.jpg", content_type="image/jpeg")
         try:
-            res = instagram.publish_image(url, it.get("caption", ""), account=it.get("account", "hoodstar365"),
-                                          story=it.get("kind") == "story")
+            if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
+                url = db.upload_public(os.path.join(ROOT, it["video"]), f"{it.get('account', 'hoodstar365')}/ads/{it['id']}.mp4",
+                                       "video/mp4", bucket="irun-media")
+                res = instagram.publish(url, it.get("caption", ""), account=it.get("account", "hoodstar365"))
+            else:
+                jpg = os.path.join("/tmp", f"{it['id']}.jpg")
+                Image.open(os.path.join(ROOT, it["image"])).convert("RGB").save(jpg, "JPEG", quality=92)
+                url = db.upload_public(jpg, f"flyers/{it['id']}.jpg", content_type="image/jpeg")
+                res = instagram.publish_image(url, it.get("caption", ""), account=it.get("account", "hoodstar365"),
+                                              story=it.get("kind") == "story")
             it.update(done=True, posted_at=now.isoformat(), **res)
             print(f"{it['id']}: posted {res}")
         except Exception as e:  # keep the item open so the next run tries again, at most 3 times

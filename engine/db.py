@@ -64,12 +64,13 @@ def set_token(name, value, refresh_value=None, expires_at=None):
     insert("irun_tokens", row, upsert_on="name")
 
 
-def upload_public(local_path, object_name, content_type="video/mp4"):
+def upload_public(local_path, object_name, content_type="video/mp4", bucket=None):
+    bucket = bucket or BUCKET
     with open(local_path, "rb") as f:
         r = requests.post(
-            f"{URL}/storage/v1/object/{BUCKET}/{object_name}",
+            f"{URL}/storage/v1/object/{bucket}/{object_name}",
             headers={"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": content_type, "x-upsert": "true"},
             data=f, timeout=300,
         )
     r.raise_for_status()
-    return f"{URL}/storage/v1/object/public/{BUCKET}/{object_name}"
+    return f"{URL}/storage/v1/object/public/{bucket}/{object_name}"
