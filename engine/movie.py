@@ -189,6 +189,23 @@ def free_image(prompt, w, h, seed, out):
     raise RuntimeError(f"free image failed: {err}")
 
 
+def fetch(url, out):
+    """Download supplied footage, narration or score once (shots may carry "clip", "vo_url"; episodes "score_url")."""
+    if os.path.exists(out) and os.path.getsize(out) > 1000:
+        return out
+    for attempt in range(4):
+        try:
+            r = requests.get(url, timeout=600)
+            if r.ok and len(r.content) > 1000:
+                open(out, "wb").write(r.content)
+                return out
+            err = f"HTTP {r.status_code}"
+        except Exception as e:  # noqa: BLE001
+            err = str(e)[:120]
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"download failed: {err}")
+
+
 def _fake_plate(out, w, h, seed):
     import random
     rnd = random.Random(seed)
@@ -460,6 +477,11 @@ def make_score(ep, total, work):
     prompt = ep.get("score") or (f"Cinematic orchestral film score for a prestige drama, {m}. Low strings, deep piano notes, subtle"
               f" pulsing percussion, slow build, no vocals, no lyrics.")
     out = os.path.join(work, f"score_{ep['n']}_{int(total)}.mp3")
+    if ep.get("score_url"):
+        try:
+            return fetch(ep["score_url"], out)
+        except Exception as e:  # noqa: BLE001
+            log("supplied score failed:", e)
     if FREE:
         raise_free = True
     else:
@@ -751,6 +773,10 @@ def has_audio(p):
     return "audio" in sh(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", p])
 
 
+def audio_dur(p):
+    return wav_dur(p) if p.endswith(".wav") else probe_dur(p)
+
+
 def wav_dur(p):
     with wave.open(p) as w:
         return w.getnframes() / w.getframerate()
@@ -833,18 +859,30 @@ def build(series, n, out, work, sdir=None):
     log(f"EPISODE {n}: {ep['title']}  balance:", report["balance_start"])
 
     ids = sorted({c for s in ep["shots"] for c in s.get("c", [])})
-    refs = cast_refs(sdir, cast, ids, work)
-    vo = narrate([s["s"] for s in ep["shots"] if s["t"] == "vo"], work)
+    ids = [c for c in ids if any(c in x.get("c", []) and not x.get("clip") for x in ep["shots"])]
+    refs = cast_refs(sdir, cast, ids, work) if ids else {}
+    vo = narrate([s["s"] for s in ep["shots"] if s["t"] == "vo" and not s.get("vo_url")], work)
+    for k, s in enumerate(ep["shots"]):
+        if s["t"] == "vo" and s.get("vo_url"):
+            vo[s["s"]] = fetch(s["vo_url"], os.path.join(work, f"vo_{_h(s['vo_url'])}.mp3"))
 
     # timing: vo shots must hold the whole narration line
     for s in ep["shots"]:
-        if s["t"] == "vo":
-            s["d"] = min(10, max(s["d"], math.ceil(wav_dur(vo[s["s"]]) + 0.9)))
+        if s["t"] == "vo" and not s.get("clip"):
+            s["d"] = min(10, max(s["d"], math.ceil(audio_dur(vo[s["s"]]) + 0.9)))
 
     def one(i_s):
         i, s = i_s
         seed = int(_h(series, n, i), 16) % 2_000_000_000
         rec = {"i": i, "t": s["t"], "v": s["v"][:80]}
+        if s.get("clip"):  # real footage supplied for this shot (e.g. filmed in ElevenLabs / Veo)
+            try:
+                p = fetch(s["clip"], os.path.join(work, f"supplied_{_h(s['clip'])}.mp4"))
+                rec.update(model=s.get("model", "supplied"))
+                return i, p, p, rec
+            except Exception as e:  # noqa: BLE001
+                rec["error"] = str(e)[:300]
+                return i, None, None, rec
         try:
             fpath, furl = make_frame(s, cast, refs, work, seed)
             rec["frame"] = furl
@@ -866,7 +904,9 @@ def build(series, n, out, work, sdir=None):
             log("shot", i, "FAILED", rec.get("error"))
             continue
         dur = float(s["d"])
-        if clip and s["t"] == "talk":
+        if clip and s.get("clip"):
+            dur = min(probe_dur(clip), float(s.get("max_d", 10)))
+        elif clip and s["t"] == "talk":
             dur = max(dur, min(probe_dur(clip), 8.0))  # never cut a spoken line short
         spoken = dialogue(s, cast, work) if (not clip and s["t"] == "talk") else None
         if spoken:
@@ -948,8 +988,10 @@ def build(series, n, out, work, sdir=None):
     sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(1.5, total/2):.2f}", "-i", out, "-frames:v", "1", "-q:v", "3",
         poster])
     report.update(duration=round(probe_dur(out), 2), balance_end=balance(),
-                  stills=[r["i"] for r in report["shots"] if r.get("model") == "still"],
+                  stills=[r["i"] for r in report["shots"] if r.get("model") in ("still", None) and not r.get("error")],
                   failed=[r["i"] for r in report["shots"] if r.get("error")])
+    if all(x.get("clip") for x in ep["shots"]):
+        report["mode"] = "live-action"
     json.dump(report, open(out.rsplit(".", 1)[0] + ".json", "w"), indent=2)
     log("done", out, report["duration"], "s  stills:", report["stills"], "failed:", report["failed"])
     return report
