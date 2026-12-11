@@ -1,0 +1,159 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-max-journey",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#FFA64D",
+ "title": "MAX JOURNEY",
+ "presents": "ELVIN TORRES SR.",
+ "title_style": "clean",
+ "slam_style": "ghost",
+ "cut_style": "dip",
+ "score": {
+  "shift": 2,
+  "tempo": 1.0
+ },
+ "narrator": {
+  "blend": {
+   "am_echo": 0.55,
+   "am_liam": 0.45
+  },
+  "tone": "warm",
+  "speed": 0.97,
+  "exag": 0.45
+ },
+ "open": {
+  "shot": "mj_road",
+  "cy": 0.55,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "mj_pack",
+   "cy": 0.5,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "mj_window",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "mj_map",
+   "cy": 0.5,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "EVERY",
+   "shot": "mj_pack",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "ROAD",
+   "shot": "mj_road",
+   "cy": 0.55,
+   "dur": 1.0
+  },
+  {
+   "word": "TEACHES",
+   "shot": "mj_window",
+   "cy": 0.45,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "mj_door",
+  "zoom": [
+   1.14,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "mj_map",
+   "cy": 0.5,
+   "dur": 1.4
+  },
+  {
+   "shot": "mj_ridge",
+   "warm": true,
+   "cy": 0.5,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Every journey starts with one step."
+  ],
+  [
+   3.9,
+   "Pack light. Keep moving."
+  ],
+  [
+   8.8,
+   "Every road teaches you something."
+  ],
+  [
+   12.9,
+   "Go see where it takes you."
+  ],
+  [
+   16.8,
+   "Max Journey, by Elvin Torres Sr. Scan to read it."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "MAX",
+   "JOURNEY"
+  ],
+  "tagline": "Every road teaches you something.",
+  "author": "BY ELVIN TORRES SR.",
+  "badge": "ON AMAZON",
+  "cta": "SCAN TO READ IT",
+  "lines": [
+   "FROM THE AUTHOR OF",
+   "HOODLUM SOLDIER"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://www.amazon.com/stores/author/B0C62M5556"
+ },
+ "caption": "Every road teaches you something. Max Journey, from the author of Hoodlum Soldier.\n\nScan the QR or search Max Journey Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "maxjourney",
+  "newbook",
+  "bookstagram",
+  "readersofinstagram",
+  "indieauthor",
+  "elvintorressr",
+  "hoodstar365"
+ ]
+}

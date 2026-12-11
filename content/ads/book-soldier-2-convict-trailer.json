@@ -1,0 +1,160 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-soldier-2-convict",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#FF6A13",
+ "title": "SOLDIER 2 CONVICT",
+ "presents": "ELVIN TORRES SR.",
+ "title_style": "photo",
+ "slam_style": "block",
+ "cut_style": "flash",
+ "score": {
+  "shift": -2,
+  "tempo": 0.96
+ },
+ "narrator": {
+  "blend": {
+   "am_michael": 0.6,
+   "bm_lewis": 0.4
+  },
+  "tone": "deep",
+  "speed": 0.92,
+  "exag": 0.5
+ },
+ "open": {
+  "shot": "s2_gate",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.14
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "s2_cell",
+   "cy": 0.4,
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "s2_tags",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.16
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "s2_yard",
+   "cy": 0.5,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "SOLDIER",
+   "shot": "s2_tags",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "2",
+   "shot": "s2_cell",
+   "cy": 0.4,
+   "dur": 1.0
+  },
+  {
+   "word": "CONVICT",
+   "shot": "s2_gate",
+   "cy": 0.45,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "s2_letter",
+  "zoom": [
+   1.14,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "s2_yard",
+   "cy": 0.5,
+   "dur": 1.4
+  },
+  {
+   "shot": "s2_release",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "He came home from the Army."
+  ],
+  [
+   3.9,
+   "Then the gates closed behind him."
+  ],
+  [
+   8.8,
+   "Soldier to convict."
+  ],
+  [
+   12.9,
+   "The story keeps going."
+  ],
+  [
+   16.8,
+   "Soldier 2 Convict, by Elvin Torres Sr. Scan to read it."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "SOLDIER 2",
+   "CONVICT"
+  ],
+  "tagline": "From the uniform to the cell. The story keeps going.",
+  "author": "BY ELVIN TORRES SR.",
+  "badge": "BOOK 2 \u00b7 ON AMAZON",
+  "cta": "SCAN TO READ IT",
+  "lines": [
+   "THE SEQUEL TO",
+   "HOODLUM SOLDIER"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice, including people shown.",
+  "link": "https://www.amazon.com/dp/B0C7J9CXQK"
+ },
+ "caption": "From the uniform to the cell. Soldier 2 Convict, the sequel to Hoodlum Soldier.\n\nScan the QR or search Soldier 2 Convict Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice, including people shown.",
+ "hashtags": [
+  "soldier2convict",
+  "hoodlumsoldier",
+  "urbanfiction",
+  "truestory",
+  "veteranauthor",
+  "bookstagram",
+  "elvintorressr",
+  "hoodstar365"
+ ]
+}

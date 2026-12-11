@@ -318,8 +318,87 @@ def better(fmt):
     return img
 
 
-BOOKS = {"christmas-on-the-block": christmas, "hoodlum-soldier": hoodlum, "god-who-am-i": god,
-         "ride-out": ride, "better-days": better}
+def soldier2(fmt):
+    """Steel and safety orange: the cell photo behind thin bars, a giant orange 2 splitting SOLDIER from CONVICT."""
+    slug, W, H = "soldier-2-convict", 1080, (1920 if fmt == "story" else 1350)
+    STEEL, ORANGE, BONE = (14, 20, 28), (255, 106, 19), (232, 236, 240)
+    ph = int(H * (0.62 if fmt == "story" else 0.58))
+    img = Image.new("RGB", (W, H), STEEL)
+    top = shade(fit(shot(slug, "s2_cell"), W, ph, 0.4), STEEL, 0, 255, 0.45)
+    img.paste(top, (0, 0))
+    bars = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); bd = ImageDraw.Draw(bars)
+    for x in range(70, W, 120):
+        bd.rectangle((x, 0, x + 9, ph), fill=(10, 14, 20, 150))
+    bars = Image.composite(bars, Image.new("RGBA", (W, ph), (0, 0, 0, 0)), grad(W, ph, 255, 0, 0.35))
+    img.paste(bars, (0, 0), bars)
+    d = ImageDraw.Draw(img)
+    logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
+    fm = F("SpaceMono-Bold.ttf", 26)
+    spaced(d, (56, 70), "THE SEQUEL TO HOODLUM SOLDIER", fm, BONE, 3)
+    ft = F("BebasNeue-Regular.ttf", 250 if fmt == "story" else 200)
+    f2 = F("BebasNeue-Regular.ttf", 560 if fmt == "story" else 440)
+    ty = ph - (330 if fmt == "story" else 270)
+    two_w = d.textlength("2", font=f2)
+    d.text((W - 56 - two_w, ty - int(f2.size * 0.42)), "2", font=f2, fill=ORANGE)
+    d.text((52, ty), "SOLDIER", font=ft, fill=BONE)
+    d.text((52, ty + int(ft.size * 0.84)), "CONVICT", font=ft, fill=BONE)
+    y = ty + int(ft.size * 0.84) + ft.size + 4
+    fs = F("Inter-SemiBold.otf", 40 if fmt == "story" else 32)
+    for line in wrap(d, "From the uniform to the cell. The story keeps going.", fs, W - 112):
+        d.text((56, y), line, font=fs, fill=BONE); y += fs.size + 12
+    y += 16
+    fl = F("Inter-ExtraBold.otf", 27)
+    pill(d, 56, y, "BOOK 2", fl, ORANGE, (20, 10, 4), spacing=3)
+    qs = 280 if fmt == "story" else 200
+    qy = H - qs - (90 if fmt == "story" else 40)
+    qr_tile(img, W - 56 - qs, qy, qs, "https://www.amazon.com/dp/B0C7J9CXQK", dark="#0e141c", radius=18)
+    d = ImageDraw.Draw(img)
+    fc = F("BebasNeue-Regular.ttf", 110 if fmt == "story" else 80)
+    d.text((56, qy + 4), "SCAN TO", font=fc, fill=BONE)
+    d.text((56, qy + 4 + int(fc.size * 0.9)), "READ IT", font=fc, fill=ORANGE)
+    fa = F("SpaceMono-Bold.ttf", 26 if fmt == "story" else 22)
+    spaced(d, (58, qy + 20 + int(fc.size * 1.9)), "BY ELVIN TORRES SR. · ON AMAZON", fa, (180, 190, 200), 1)
+    return img
+
+
+def maxjourney(fmt):
+    """Open road at golden hour, deep teal sky, a warm serif title. Calm and wide, built for a journey book."""
+    slug, W, H = "max-journey", 1080, (1920 if fmt == "story" else 1350)
+    TEAL, AMBER, SAND = (10, 44, 52), (255, 166, 77), (250, 240, 226)
+    img = fit(shot(slug, "mj_road"), W, H, 0.55)
+    img = shade(img, TEAL, 0, 250, 0.5)
+    topfade = Image.new("RGB", (W, H), TEAL)
+    img = Image.composite(topfade, img, grad(W, H, 170, 0, 0.0).transpose(Image.FLIP_TOP_BOTTOM).point(lambda v: 0 if v < 150 else int((v - 150) * 1.6)))
+    d = ImageDraw.Draw(img)
+    logo_tile(img, W - 48, 48, 96 if fmt == "story" else 84)
+    fm = F("Inter-ExtraBold.otf", 26)
+    spaced(d, (58, 66), "ELVIN TORRES SR.", fm, AMBER, 6)
+    ft = F("DMSerifDisplay-Regular.ttf", 300 if fmt == "story" else 230)
+    fj = F("Oswald.ttf", 120 if fmt == "story" else 92, "Medium")
+    ty = int(H * (0.50 if fmt == "story" else 0.40))
+    d.text((50, ty), "Max", font=ft, fill=SAND)
+    spaced(d, (60, ty + int(ft.size * 1.02)), "JOURNEY", fj, AMBER, 18)
+    y = ty + int(ft.size * 1.02) + int(fj.size * 1.5)
+    fs = F("Inter-SemiBold.otf", 40 if fmt == "story" else 32)
+    for line in wrap(d, "Every road teaches you something. A new book from the author of Hoodlum Soldier.", fs, W - 120):
+        d.text((60, y), line, font=fs, fill=SAND); y += fs.size + 12
+    qs = 260 if fmt == "story" else 180
+    qy = H - qs - (90 if fmt == "story" else 40)
+    qr_tile(img, 60, qy, qs, MAX_JOURNEY_LINK, dark="#0a2c34", radius=22)
+    d = ImageDraw.Draw(img)
+    fc = F("DMSerifDisplay-Regular.ttf", 84 if fmt == "story" else 62)
+    d.text((60 + qs + 40, qy + 6), "Scan to read it", font=fc, fill=SAND)
+    fa = F("Inter-ExtraBold.otf", 28 if fmt == "story" else 24)
+    spaced(d, (62 + qs + 40, qy + 30 + fc.size), "ON AMAZON", fa, AMBER, 4)
+    return img
+
+
+# Max Journey's own Amazon page wasn't found in search; the QR opens his author store until he gives the link.
+MAX_JOURNEY_LINK = AUTHOR_STORE
+
+
+BOOKS = {"hoodlum-soldier": hoodlum, "soldier-2-convict": soldier2, "ride-out": ride, "max-journey": maxjourney}
+# Not his books (set aside Dec 11 on his word): christmas, god, better are kept only as layouts.
 
 
 def build(only=None):
