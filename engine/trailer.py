@@ -385,7 +385,7 @@ class Trailer:
     def _end_book(self, e, lay, d, wm):
         """Book one-sheet: real cover with a soft shadow (or the title set big), author, QR to the book's Amazon page."""
         import segno
-        mx = 80; y = 230
+        mx = 80; y = 230 if e.get("cover") else 470
         if self.logo is not None:
             big = self.logo.resize((int(self.logo.width * 1.25), int(self.logo.height * 1.25)), Image.LANCZOS)
             lay.alpha_composite(big, (W - mx - big.width, 70))
@@ -417,7 +417,7 @@ class Trailer:
         f_auth = FB(MONO, 32); t = e.get("author", "").upper()
         if t:
             d.text(((W - f_auth.getlength(t)) / 2, y), t, font=f_auth, fill=(235, 235, 240, 255)); y += 70
-        buf = io.BytesIO(); size, pad = 340, 24; qy = max(y + 10, 1300)
+        buf = io.BytesIO(); size, pad = 340, 24; qy = max(y + 10, 1300) if e.get("cover") else y + 50
         segno.make(e["link"], error="h").save(buf, kind="png", scale=20, border=0, dark="#0a0a0f", light="#ffffff")
         code = Image.open(buf).convert("RGBA").resize((size - 2 * pad, size - 2 * pad), Image.NEAREST)
         q = Image.new("RGBA", (size, size), (0, 0, 0, 0)); qd = ImageDraw.Draw(q)

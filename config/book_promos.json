@@ -1,4 +1,10 @@
 {
- "specs": [],
+ "specs": [
+  "content/ads/book-christmas-on-the-block-trailer.json",
+  "content/ads/book-hoodlum-soldier-trailer.json",
+  "content/ads/book-god-who-am-i-trailer.json",
+  "content/ads/book-ride-out-trailer.json",
+  "content/ads/book-better-days-trailer.json"
+ ],
  "note": "Book trailer specs to render (build only, never posts)."
 }

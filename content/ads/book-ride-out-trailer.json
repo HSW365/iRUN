@@ -1,0 +1,160 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-ride-out",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#F43F5E",
+ "title": "RIDE OUT",
+ "presents": "ELVIN TORRES SR.",
+ "title_style": "wipe",
+ "slam_style": "neon",
+ "cut_style": "glitch",
+ "score": {
+  "shift": 1,
+  "tempo": 1.12
+ },
+ "narrator": {
+  "blend": {
+   "am_fenrir": 0.6,
+   "am_adam": 0.4
+  },
+  "tone": "deep",
+  "speed": 0.95,
+  "exag": 0.55
+ },
+ "open": {
+  "shot": "ro_car",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.14
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "ro_rearview",
+   "cy": 0.45,
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "ro_corner",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "ro_highway",
+   "cy": 0.5,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "RIDE",
+   "shot": "ro_car",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "IT",
+   "shot": "ro_corner",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "OUT",
+   "shot": "ro_highway",
+   "cy": 0.5,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "ro_car",
+  "zoom": [
+   1.14,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "ro_highway",
+   "cy": 0.5,
+   "dur": 1.4
+  },
+  {
+   "shot": "ro_sunrise",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Some nights you drive just to think."
+  ],
+  [
+   3.9,
+   "Every road out of the block has a price."
+  ],
+  [
+   8.8,
+   "Choose your road."
+  ],
+  [
+   12.9,
+   "Ride it out till the sun comes up."
+  ],
+  [
+   16.8,
+   "Ride Out, by Elvin Torres Sr. Scan to read it."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "RIDE",
+   "OUT"
+  ],
+  "tagline": "Survival. Choices. The long road home.",
+  "author": "BY ELVIN TORRES SR.",
+  "badge": "ON AMAZON",
+  "cta": "SCAN TO READ IT",
+  "lines": [
+   "FROM THE AUTHOR OF",
+   "HOODLUM SOLDIER"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://www.amazon.com/dp/B0C9YTYTCB"
+ },
+ "caption": "Some nights you drive just to think. Ride Out, from the author of Hoodlum Soldier.\n\nScan the QR or search Ride Out Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "rideout",
+  "urbanfiction",
+  "truestory",
+  "bookstagram",
+  "booktok",
+  "newjersey",
+  "elvintorressr",
+  "hoodstar365"
+ ]
+}

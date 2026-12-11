@@ -1,0 +1,159 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-better-days",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#FB923C",
+ "title": "BETTER DAYS",
+ "presents": "ELVIN TORRES SR.",
+ "title_style": "clean",
+ "slam_style": "block",
+ "cut_style": "flash",
+ "score": {
+  "shift": 3,
+  "tempo": 0.95
+ },
+ "narrator": {
+  "blend": {
+   "am_eric": 0.6,
+   "am_liam": 0.4
+  },
+  "tone": "warm",
+  "speed": 0.95,
+  "exag": 0.45
+ },
+ "open": {
+  "shot": "bd_rain",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "bd_window",
+   "cy": 0.4,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "bd_walk",
+   "cy": 0.5,
+   "zoom": [
+    1.02,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "bd_court",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "BETTER",
+   "shot": "bd_window",
+   "cy": 0.4,
+   "dur": 1.0
+  },
+  {
+   "word": "DAYS",
+   "shot": "bd_walk",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "AHEAD",
+   "shot": "bd_court",
+   "cy": 0.45,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "bd_rain",
+  "zoom": [
+   1.12,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "bd_court",
+   "cy": 0.45,
+   "dur": 1.4
+  },
+  {
+   "shot": "bd_cookout",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Some seasons, it just keeps raining."
+  ],
+  [
+   3.9,
+   "You get up anyway. You open the blinds."
+  ],
+  [
+   8.8,
+   "Better days are coming."
+  ],
+  [
+   12.9,
+   "Turn negative into positive."
+  ],
+  [
+   16.8,
+   "Better Days, by Elvin Torres Sr. Scan to read it."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "BETTER",
+   "DAYS"
+  ],
+  "tagline": "Turn negative into positive.",
+  "author": "BY ELVIN TORRES SR.",
+  "badge": "ON AMAZON",
+  "cta": "SCAN TO READ IT",
+  "lines": [
+   "FROM THE AUTHOR OF",
+   "HOODLUM SOLDIER"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://www.amazon.com/stores/author/B0C62M5556"
+ },
+ "caption": "Some seasons it just keeps raining. You get up anyway. Better Days, from the author of Hoodlum Soldier. Turn negative into positive.\n\nScan the QR or search Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "betterdays",
+  "motivation",
+  "turnnegativeintopositive",
+  "bookstagram",
+  "selfhelpbooks",
+  "elvintorressr",
+  "hoodstar365"
+ ]
+}

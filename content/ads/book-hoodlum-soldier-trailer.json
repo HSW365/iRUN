@@ -1,0 +1,162 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-hoodlum-soldier",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#E4572E",
+ "title": "HOODLUM SOLDIER",
+ "presents": "BASED ON A TRUE STORY",
+ "title_style": "smoke",
+ "slam_style": "stamp",
+ "cut_style": "whip",
+ "score": {
+  "shift": -2,
+  "tempo": 1.05
+ },
+ "narrator": {
+  "blend": {
+   "am_onyx": 0.6,
+   "bm_george": 0.4
+  },
+  "tone": "deep",
+  "speed": 0.92,
+  "exag": 0.55
+ },
+ "open": {
+  "shot": "hs_street",
+  "impact": "NEWARK",
+  "cy": 0.42,
+  "zoom": [
+   1.0,
+   1.14
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "hs_court",
+   "cy": 0.4,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "hs_bootcamp",
+   "cy": 0.42,
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "hs_desert",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.14
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "STREETS",
+   "shot": "hs_street",
+   "cy": 0.42,
+   "dur": 1.0
+  },
+  {
+   "word": "WAR",
+   "shot": "hs_desert",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "HIMSELF",
+   "shot": "hs_mirror",
+   "cy": 0.4,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "hs_street",
+  "impact": "SURVIVED",
+  "zoom": [
+   1.14,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "hs_mirror",
+   "cy": 0.4,
+   "dur": 1.4
+  },
+  {
+   "shot": "hs_home",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Newark. The streets had a plan for him."
+  ],
+  [
+   3.9,
+   "The judge gave him a choice. The Army."
+  ],
+  [
+   8.8,
+   "He survived the streets. He endured the war."
+  ],
+  [
+   12.9,
+   "Now he's facing himself."
+  ],
+  [
+   16.8,
+   "Hoodlum Soldier. A true story. Scan to read it."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "HOODLUM",
+   "SOLDIER"
+  ],
+  "author": "BY ELVIN TORRES SR. \u00b7 U.S. ARMY VETERAN",
+  "badge": "NOW ON AMAZON",
+  "cta": "SCAN TO READ IT",
+  "lines": [
+   "A TRUE STORY",
+   "NEWARK TO THE ARMY"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://www.amazon.com/dp/B0BW2SXK5H",
+  "tagline": "He survived the streets. He endured the war. Now he's facing himself."
+ },
+ "caption": "He survived the streets. He endured the war. Now he's facing himself.\n\nHoodlum Soldier is my story: Newark, a courtroom, the U.S. Army, and the fight that came after. Scan the QR or search Hoodlum Soldier Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "hoodlumsoldier",
+  "memoir",
+  "veteran",
+  "truestory",
+  "booktok",
+  "bookstagram",
+  "newark",
+  "hoodstar365"
+ ]
+}

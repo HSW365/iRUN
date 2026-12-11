@@ -1,0 +1,159 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-god-who-am-i",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#22D3EE",
+ "title": "GOD, WHO AM I?",
+ "presents": "A SPIRITUAL MEMOIR BY ELVIN TORRES SR.",
+ "title_style": "photo",
+ "slam_style": "ghost",
+ "cut_style": "dip",
+ "score": {
+  "shift": -4,
+  "tempo": 0.85
+ },
+ "narrator": {
+  "blend": {
+   "am_michael": 0.7,
+   "am_echo": 0.3
+  },
+  "tone": "warm",
+  "speed": 0.88,
+  "exag": 0.4
+ },
+ "open": {
+  "shot": "gw_hospital",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.1
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "gw_mirror",
+   "cy": 0.4,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "gw_daughter",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.12
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "gw_prayer",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "YOU",
+   "shot": "gw_prayer",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "ARE",
+   "shot": "gw_journal",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "MINE",
+   "shot": "gw_dawn",
+   "cy": 0.4,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "gw_hospital",
+  "zoom": [
+   1.1,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "gw_journal",
+   "cy": 0.5,
+   "dur": 1.4
+  },
+  {
+   "shot": "gw_dawn",
+   "warm": true,
+   "cy": 0.4,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Cancer. Loss. Silence."
+  ],
+  [
+   3.9,
+   "One man asked God the hardest question."
+  ],
+  [
+   8.8,
+   "And the answer came back."
+  ],
+  [
+   12.9,
+   "You are not your scars. You are not forgotten."
+  ],
+  [
+   16.8,
+   "God, Who Am I? Scan to read it."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "GOD,",
+   "WHO AM I?"
+  ],
+  "tagline": "A raw, honest spiritual memoir in twelve chapters, with a guided reflection journal.",
+  "author": "BY ELVIN TORRES SR.",
+  "badge": "ON AMAZON",
+  "cta": "SCAN TO READ IT",
+  "lines": [
+   "FAITH \u00b7 SURVIVAL \u00b7 PURPOSE"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://www.amazon.com/stores/author/B0C62M5556"
+ },
+ "caption": "Cancer. Loss. Silence. Then one question: God, who am I?\n\nGod, Who Am I? is my spiritual memoir, twelve chapters of honest prayer, my daughter, and finding faith again, with a guided reflection journal. For anyone waiting on a miracle that hasn't come yet.\n\nScan the QR or search Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "faith",
+  "spiritualmemoir",
+  "cancersurvivor",
+  "survivor",
+  "bookstagram",
+  "faithjourney",
+  "elvintorressr",
+  "hoodstar365"
+ ]
+}

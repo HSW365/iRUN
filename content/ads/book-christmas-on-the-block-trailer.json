@@ -1,0 +1,159 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "books",
+ "platform": "instagram",
+ "shots_dir": "content/shots/book-christmas-on-the-block",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.6,
+ "accent": "#E8443A",
+ "title": "CHRISTMAS ON THE BLOCK",
+ "presents": "A COLORING BOOK BY ELVIN TORRES SR.",
+ "title_style": "smoke",
+ "slam_style": "block",
+ "cut_style": "dip",
+ "score": {
+  "shift": 5,
+  "tempo": 0.92
+ },
+ "narrator": {
+  "blend": {
+   "af_heart": 0.6,
+   "af_bella": 0.4
+  },
+  "tone": "bright",
+  "speed": 0.95,
+  "exag": 0.45
+ },
+ "open": {
+  "shot": "cb_open",
+  "cy": 0.5,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "cb_family",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "cb_barber",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "cb_soldier",
+   "cy": 0.45,
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "COLOR",
+   "shot": "cb_hands",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "THE",
+   "shot": "cb_family",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "BLOCK",
+   "shot": "cb_tree",
+   "cy": 0.45,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "cb_open",
+  "zoom": [
+   1.12,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "cb_hands",
+   "cy": 0.5,
+   "dur": 1.4
+  },
+  {
+   "shot": "cb_tree",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Christmas on the block."
+  ],
+  [
+   3.9,
+   "Grandma's kitchen. The barbershop. A soldier coming home."
+  ],
+  [
+   8.8,
+   "Twenty-four holiday scenes to color."
+  ],
+  [
+   12.9,
+   "For the kids, the teens and the grown folks."
+  ],
+  [
+   16.8,
+   "Christmas on the Block. Scan the code."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "CHRISTMAS",
+   "ON THE BLOCK"
+  ],
+  "tagline": "24 holiday scenes from the neighborhood. One picture per page.",
+  "author": "BY ELVIN TORRES SR.",
+  "badge": "COLORING BOOK",
+  "cta": "SCAN TO SHOP ON AMAZON",
+  "lines": [
+   "KIDS \u00b7 TEENS \u00b7 ADULTS",
+   "STOCKING STUFFER"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://www.amazon.com/stores/author/B0C62M5556"
+ },
+ "caption": "Christmas on the Block: 24 holiday scenes from the neighborhood to color. Grandma's kitchen, the barbershop at Christmas, a soldier coming home, the block party around the tree. One picture per page, for kids, teens and adults.\n\nScan the QR or search Elvin Torres Sr. on Amazon.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "christmascoloringbook",
+  "coloringbook",
+  "stockingstuffer",
+  "blackowned",
+  "christmasgifts",
+  "elvintorressr",
+  "hoodstar365"
+ ]
+}
