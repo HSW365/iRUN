@@ -1,5 +1,5 @@
 {
- "_note": "Shot lists for the 25-episode Hoodlum Soldier AI series, adapted from Elvin's screenplay episodes. t=talk: characters say the line on camera (lip-synced, generated with audio). t=vo: Ali's older narrator voice over the shot. t=act: picture and sound only. c=cast ids in frame (first = main subject). g=grade from cast.json. s for talk uses 'id: line | id: line'. d=seconds. loc=location super typed on screen. Dec 11 2026: every line checked against Elvin's 106-page screenplay (Hoodlum_Soldier_Full_Screenplay.pdf) and set word for word; invented narration removed; ep1 now runs the script's opening through the TITLE CARD at boot camp (title_after = index of the shot the title card follows).",
+ "_note": "Shot lists for the 25-episode Hoodlum Soldier AI series, adapted from Elvin's screenplay episodes. t=talk: characters say the line on camera (lip-synced, generated with audio). t=vo: Ali's older narrator voice over the shot. t=act: picture and sound only. c=cast ids in frame (first = main subject). g=grade from cast.json. s for talk uses 'id: line | id: line'. d=seconds. loc=location super typed on screen. Dec 11 2026: every line checked against Elvin's 106-page screenplay (Hoodlum_Soldier_Full_Screenplay.pdf) and set word for word; invented narration removed; ep1 runs Newark to the courtroom nod; ep2 opens at boot camp with the script's TITLE CARD after Ali steps off the bus (title_after = index of the shot the title card follows).",
  "episodes": [
   {
    "n": 1,
@@ -86,7 +86,15 @@
      "s": "judge: You got two options, son. Prison. Or the U.S. Army. You choose.",
      "v": "the judge leans forward over the bench in a wood-paneled courtroom, window light, speaking directly down to the defendant",
      "d": 8
-    },
+    }
+   ],
+   "title_after": 8
+  },
+  {
+   "n": 2,
+   "title": "Y'all Mine Now",
+   "next": "The Mud",
+   "shots": [
     {
      "t": "act",
      "c": [
@@ -128,15 +136,7 @@
      "s": "This ain't redemption. It's war. And war don't care where you from.",
      "v": "wide shot of rows of recruits standing at attention on a parade field under a hard white sky, flag snapping",
      "d": 6
-    }
-   ],
-   "title_after": 12
-  },
-  {
-   "n": 2,
-   "title": "Y'all Mine Now",
-   "next": "The Mud",
-   "shots": [
+    },
     {
      "t": "act",
      "c": [
@@ -181,7 +181,8 @@
      "v": "dog tags swaying gently from a bunk rail in the moonlight",
      "d": 3
     }
-   ]
+   ],
+   "title_after": 2
   },
   {
    "n": 3,
