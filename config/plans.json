@@ -137,5 +137,44 @@
       ],
       "interval": "year"
     }
+  },
+  "content_engine": {
+    "_note": "iRun Content Engine (done-for-you social). Each plan caps posts per month; HSW365 sets up the accounts. Runs on iRun's team of almost 30 AI agents.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "cents": 9900,
+        "interval": "month",
+        "posts_per_month": 30,
+        "per_day": 1,
+        "platforms": [
+          "instagram",
+          "tiktok"
+        ]
+      },
+      "growth": {
+        "name": "Growth",
+        "cents": 20000,
+        "interval": "month",
+        "posts_per_month": 90,
+        "per_day": 3,
+        "platforms": [
+          "instagram",
+          "tiktok"
+        ]
+      },
+      "year": {
+        "name": "Full Year",
+        "cents": 200000,
+        "interval": "one_time",
+        "term_months": 12,
+        "posts_per_month": 180,
+        "per_day": 6,
+        "platforms": [
+          "instagram",
+          "tiktok"
+        ]
+      }
+    }
   }
 }
