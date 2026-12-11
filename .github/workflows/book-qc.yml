@@ -1,0 +1,36 @@
+name: iRun Book to Movie QC sheet (private review aid)
+
+# Builds a frame contact sheet of a studio job's newest video so it can be checked before review.
+# Input is the job id only; the video address is read from Supabase. The sheet is a short-lived artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "irun_book_jobs id"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      JOB: ${{ inputs.job }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Contact sheet
+        run: |
+          [[ "$JOB" =~ ^[0-9a-f-]{36}$ ]] || { echo "bad id"; exit 1; }
+          url=$(curl -s "$SUPABASE_URL/rest/v1/irun_book_jobs?id=eq.$JOB&select=videos" -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" | python3 -c "import json,sys;v=json.load(sys.stdin)[0]['videos'];print(v[-1]['url'] if v else '')")
+          [ -n "$url" ] || { echo "no video yet"; exit 1; }
+          mkdir -p qc && curl -s -o qc/v.mp4 "$url"
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of compact qc/v.mp4 | tee qc/info.txt
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 qc/v.mp4)
+          ffmpeg -v error -i qc/v.mp4 -vf "fps=24/$d,scale=270:-2,tile=8x3" -frames:v 1 qc/sheet.jpg
+          ffmpeg -v error -i qc/v.mp4 -af "volumedetect,ebur128=peak=true" -f null - 2>&1 | grep -E "mean_volume|max_volume|I:|LRA:" | tee -a qc/info.txt || true
+          rm qc/v.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: qc, path: qc/, retention-days: 1}
