@@ -34,7 +34,7 @@ jobs:
           mkdir -p out
           for f in content/ads/*-talkinghead.json; do
             n=$(basename "$f" .json)
-            python engine/make_ad.py "$f" "out/$n.mp4"
+            python engine/talkinghead_ad.py "$f" "out/$n.mp4"
           done
           ls -la out
       - name: Save to talkinghead-ads-out
