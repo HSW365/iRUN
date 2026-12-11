@@ -37,6 +37,9 @@ Style (all optional; defaults give the original look). Every ad should pick its 
   "cut_style": "flash" | "glitch" | "dip" | "whip"   what happens on every cut
   "end_style": "center" | "poster"                   end card layout
   "bug": {"text": "KLIPIT", "pos": "tl"|"tr"|"bl"}   small brand mark burned into every frame before the end card
+  "logo": "assets/flyers/src/hsw365media-logo.png"   HSW365 Media logo tile, top-right on every frame and on the end card
+  "end_style": "book"                                 book one-sheet: the real cover (end.cover) or the title, author line,
+                                                     QR straight to the book's Amazon page (end.link), end.author / end.badge
   "score": {"shift": 3, "tempo": 1.2}                semitones to transpose the synthesized score, beat-rate multiplier
   "presents": "A KLIPIT FILM"                        line above the title
   "narrator": {"blend": {"bm_george": .65, "bm_daniel": .35}, "tone": "deep"|"bright", "speed": .92, "exag": .5}
@@ -209,6 +212,13 @@ class Trailer:
             self.bug = self.text(bug["text"].upper(), FB(XB, 56), fill=WHITE + (255,), glow=0, spacing=12)
             dot = Image.new("RGBA", (30, 30), (0, 0, 0, 0)); ImageDraw.Draw(dot).ellipse((2, 2, 28, 28), fill=self.acc + (255,))
             self.bug_dot = dot
+        self.logo = None
+        if self.s.get("logo"):
+            lg = Image.open(os.path.join(ROOT, self.s["logo"])).convert("RGBA")
+            lh = 118; lg = lg.resize((int(lg.width * lh / lg.height), lh), Image.LANCZOS)
+            tile = Image.new("RGBA", (lg.width + 28, lh + 28), (0, 0, 0, 0))
+            ImageDraw.Draw(tile).rounded_rectangle((0, 0, tile.width - 1, tile.height - 1), radius=18, fill=(8, 8, 10, 235))
+            tile.alpha_composite(lg, (14, 14)); self.logo = tile
         self.impact = {g["impact"]: self.stamp_word(g["impact"]) for g in self.segs if g.get("impact")}
         self.f_sub = FI("Inter-SemiBold.otf", 52)
         self.end = self.end_layer()
@@ -308,6 +318,8 @@ class Trailer:
         wm = e.get("wordmark") or [self.s["title"].upper(), ""]
         if self.s.get("end_style") == "poster":
             return self._end_poster(e, lay, d, wm)
+        if self.s.get("end_style") == "book":
+            return self._end_book(e, lay, d, wm)
         f_end = FB(XB, 168)
         while f_end.size > 80 and f_end.getlength("".join(wm)) > W * 0.88:
             f_end = FB(XB, f_end.size - 8)
@@ -368,6 +380,61 @@ class Trailer:
         for k, line in enumerate(_wrap(e.get("fine", ""), f_tiny, W - 2 * mx)[:2]):
             d.text((mx, 1690 + k * 34), line, font=f_tiny, fill=(110, 110, 124, 255))
         d.text((mx, 1770), "HSW365 MEDIA", font=f_small, fill=(150, 150, 162, 255))
+        return lay
+
+    def _end_book(self, e, lay, d, wm):
+        """Book one-sheet: real cover with a soft shadow (or the title set big), author, QR to the book's Amazon page."""
+        import segno
+        mx = 80; y = 230
+        if self.logo is not None:
+            big = self.logo.resize((int(self.logo.width * 1.25), int(self.logo.height * 1.25)), Image.LANCZOS)
+            lay.alpha_composite(big, (W - mx - big.width, 70))
+        if e.get("badge"):
+            fb = FB(MONO, 30); t = e["badge"].upper(); bw = fb.getlength(t) + 44
+            d.rounded_rectangle((mx, 92, mx + bw, 150), radius=29, fill=self.acc + (255,))
+            d.text((mx + 22, 104), t, font=fb, fill=(10, 10, 14, 255))
+        if e.get("cover"):
+            cv = Image.open(os.path.join(ROOT, e["cover"])).convert("RGBA")
+            ch = 900; cv = cv.resize((int(cv.width * ch / cv.height), ch), Image.LANCZOS)
+            sh = Image.new("RGBA", (cv.width + 120, ch + 120), (0, 0, 0, 0))
+            ImageDraw.Draw(sh).rectangle((60, 75, 60 + cv.width, 75 + ch), fill=(0, 0, 0, 200))
+            sh = sh.filter(ImageFilter.GaussianBlur(26)); cx = (W - cv.width) // 2
+            lay.alpha_composite(sh, (cx - 60, y - 60)); lay.alpha_composite(cv, (cx, y))
+            y += ch + 40
+        else:
+            f_end = FB(XB, 210)
+            for line in wm:
+                if not line: continue
+                while f_end.size > 90 and f_end.getlength(line) > W - 2 * mx:
+                    f_end = FB(XB, f_end.size - 8)
+            for k, line in enumerate([l for l in wm if l]):
+                d.text(((W - f_end.getlength(line)) / 2, y), line, font=f_end, fill=(WHITE if k == 0 else self.acc) + (255,))
+                y += f_end.size + 6
+            f_tagl = FB(SB, 60); y += 20
+            for line in _wrap(e.get("tagline", ""), f_tagl, W - 2 * mx)[:3]:
+                d.text(((W - f_tagl.getlength(line)) / 2, y), line, font=f_tagl, fill=(226, 226, 232, 255)); y += 70
+            y += 30
+        f_auth = FB(MONO, 32); t = e.get("author", "").upper()
+        if t:
+            d.text(((W - f_auth.getlength(t)) / 2, y), t, font=f_auth, fill=(235, 235, 240, 255)); y += 70
+        buf = io.BytesIO(); size, pad = 340, 24; qy = max(y + 10, 1300)
+        segno.make(e["link"], error="h").save(buf, kind="png", scale=20, border=0, dark="#0a0a0f", light="#ffffff")
+        code = Image.open(buf).convert("RGBA").resize((size - 2 * pad, size - 2 * pad), Image.NEAREST)
+        q = Image.new("RGBA", (size, size), (0, 0, 0, 0)); qd = ImageDraw.Draw(q)
+        qd.rounded_rectangle((0, 0, size - 1, size - 1), radius=26, fill=(255, 255, 255, 255)); q.alpha_composite(code, (pad, pad))
+        lay.alpha_composite(q, (mx, qy))
+        f_cta = FB(XB, 66); cx0 = mx + size + 40; ly = qy + 20
+        for line in _wrap(e.get("cta", "SCAN TO BUY").upper(), f_cta, W - cx0 - 50)[:3]:
+            d.text((cx0, ly), line, font=f_cta, fill=self.acc + (255,)); ly += 74
+        f_small = FB(MONO, 26)
+        for t in e.get("lines", [])[:3]:
+            fs = f_small
+            while fs.size > 16 and fs.getlength(t) > W - cx0 - 40:
+                fs = FB(MONO, fs.size - 2)
+            d.text((cx0, ly + 10), t, font=fs, fill=(WHITE + (255,))); ly += 44
+        f_tiny = FI("Inter-Medium.otf", 24)
+        for k, line in enumerate(_wrap(e.get("fine", ""), f_tiny, W - 2 * mx)[:2]):
+            d.text((mx, 1760 + k * 32), line, font=f_tiny, fill=(130, 130, 144, 255))
         return lay
 
     # ---------- drawing ----------
@@ -572,6 +639,8 @@ class Trailer:
             bx = 70 + bw / 2 if pos in ("tl", "bl") else W - 70 - bw / 2; by = 110 if pos in ("tl", "tr") else H - 110
             self.comp(arr, self.bug_dot, bx - self.bug.width / 2 - 8, by, 1.0, 0.95)
             self.comp(arr, self.bug, bx + 18, by, 1.0, 0.92)
+        if self.logo is not None and k not in ("end", "flash"):
+            self.comp(arr, self.logo, W - 60 - self.logo.width / 2, 70 + self.logo.height / 2, 0.82, 0.9)
         cs = self.s.get("cut_style", "flash")
         for c in self.cuts:
             d_ = t - c

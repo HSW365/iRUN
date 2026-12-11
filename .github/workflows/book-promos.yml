@@ -1,0 +1,89 @@
+name: iRun book promos
+
+# Pulls the book promo scene photos listed in config/book_shots.json, then renders every trailer spec in
+# config/book_promos.json (build only: nothing is posted). Shots, voice and MP4s are committed back.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/book_shots.json"
+      - "config/book_promos.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-book-promos
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      IRUN_NARRATOR: kokoro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Pull shots
+        run: |
+          pip install -q pillow
+          python - <<'PY'
+          import json, os, subprocess
+          from PIL import Image
+          cfg = json.load(open("config/book_shots.json"))
+          for path, url in cfg["shots"].items():
+              if os.path.exists(path):
+                  print("cached", path); continue
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              tmp = path + ".png"
+              r = subprocess.run(["curl", "-sSfL", "--retry", "3", "-o", tmp, url])
+              if r.returncode:
+                  print("FAILED", path); continue
+              Image.open(tmp).convert("RGB").save(path, "JPEG", quality=94); os.remove(tmp)
+              print("got", path)
+          PY
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add content/shots
+          git diff --cached --quiet || git commit -qm "iRun: book promo shots [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 7; done
+      - name: Any specs?
+        id: n
+        run: echo "n=$(jq '.specs | length' config/book_promos.json)" >> "$GITHUB_OUTPUT"
+      - name: Install
+        if: steps.n.outputs.n != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli fonts-inter
+          pip install -q -r requirements.txt kokoro-onnx soundfile
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts faster-whisper
+      - name: Narrator model
+        if: steps.n.outputs.n != '0'
+        uses: actions/cache@v4
+        with: {path: assets/voice/models, key: kokoro-v1.0}
+      - name: Narrator voice models (Chatterbox + Whisper)
+        if: steps.n.outputs.n != '0'
+        uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: hf-chatterbox-whisper-v1}
+      - name: Render
+        if: steps.n.outputs.n != '0'
+        run: |
+          mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
+          mkdir -p out
+          for SPEC in $(jq -r '.specs[]' config/book_promos.json); do
+            echo "== $SPEC"
+            python engine/trailer_job.py "$SPEC" --out out 2>&1 | tee -a out-build.log || echo "FAILED $SPEC" | tee -a out-build.log
+          done
+      - name: Keep the ads
+        if: always() && steps.n.outputs.n != '0'
+        run: |
+          mkdir -p assets/ads/built/books
+          cp out/*-ad.mp4 assets/ads/built/books/ 2>/dev/null || true
+          cp out-build.log assets/ads/built/books/last-build.log 2>/dev/null || true
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add assets/ads/built/books content/shots assets/voice 2>/dev/null || true
+          git reset -q assets/voice/models 2>/dev/null || true
+          git diff --cached --quiet || git commit -qm "iRun: book promo ads [skip ci]"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((RANDOM % 15 + 5)); done
