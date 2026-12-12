@@ -81,6 +81,7 @@ def fetch_images(urls, work):
             im = ImageOps.exif_transpose(im).convert("RGB")
             if min(im.size) < 240:
                 continue
+            im.info["shot"] = "/admaker/shots/" in u  # a phone screenshot of the page, not a product photo
             out.append(im)
         except Exception as e:  # noqa: BLE001
             log("image skipped", u[:80], str(e)[:80])
@@ -93,30 +94,36 @@ def cover(im, w, h):
 
 def plate(im, accent, style):
     """A vertical frame for any photo. Tall photos fill the frame; wide or square ones float as a card on a
-    blurred, darkened copy of themselves so nothing gets cropped off."""
+    blurred, darkened copy of themselves so nothing gets cropped off. Page screenshots sit in a phone frame."""
     ar = im.height / im.width
-    if ar >= 1.45:
+    shot = bool(im.info.get("shot"))
+    if ar >= 1.45 and not shot:
         return cover(im, W + 160, H + 280)
     bg = cover(im, (W + 160) // 4, (H + 280) // 4).filter(ImageFilter.GaussianBlur(14)).resize((W + 160, H + 280))
-    bg = Image.blend(bg, Image.new("RGB", bg.size, (8, 8, 12)), 0.55 if style != "luxe" else 0.4)
+    bg = Image.blend(bg, Image.new("RGB", bg.size, (8, 8, 12)), 0.62 if shot else 0.55 if style != "luxe" else 0.4)
+    maxh = H * (0.60 if shot else 0.52)
     cw = W - 120
     ch = int(cw * ar)
-    if ch > H * 0.52:
-        ch = int(H * 0.52)
+    if ch > maxh:
+        ch = int(maxh)
         cw = int(ch / ar)
     card = im.resize((cw, ch), Image.LANCZOS)
+    rad = 46 if shot else 34
     mask = Image.new("L", (cw, ch), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=34, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=rad, fill=255)
+    x, y = (bg.width - cw) // 2, int(bg.height * (0.40 if shot else 0.38) - ch / 2)
     sh = Image.new("RGBA", bg.size, (0, 0, 0, 0))
-    x, y = (bg.width - cw) // 2, int(bg.height * 0.38 - ch / 2)
-    ImageDraw.Draw(sh).rounded_rectangle((x - 6, y + 26, x + cw + 6, y + ch + 46), radius=40, fill=(0, 0, 0, 170))
+    ImageDraw.Draw(sh).rounded_rectangle((x - 6, y + 26, x + cw + 6, y + ch + 46), radius=rad + 6, fill=(0, 0, 0, 170))
     sh = sh.filter(ImageFilter.GaussianBlur(28))
     out = bg.convert("RGBA")
     out.alpha_composite(sh)
-    if style == "bold":
+    if shot or style == "bold":
         glow = Image.new("RGBA", bg.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).rounded_rectangle((x - 14, y - 14, x + cw + 14, y + ch + 14), radius=46, outline=accent + (255,), width=6)
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(3)))
+        b = 16 if shot else 14
+        ImageDraw.Draw(glow).rounded_rectangle((x - b - 10, y - b - 10, x + cw + b + 10, y + ch + b + 10), radius=rad + b + 8, outline=accent + (200,), width=8)
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10)))
+        if shot:  # phone bezel
+            ImageDraw.Draw(out).rounded_rectangle((x - b, y - b, x + cw + b, y + ch + b), radius=rad + b, fill=(14, 14, 18, 255))
     out.paste(card, (x, y), mask)
     return out.convert("RGB")
 
