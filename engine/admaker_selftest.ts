@@ -11,13 +11,13 @@ const styles = (Deno.args[1] || "ugc,bold,luxe").split(",");
 if (!link) throw new Error("Pass a link");
 
 const product: any = await scan(link);
-const kit: any = tidyBrief(await brief(product, "", Deno.env.get("ANTHROPIC_API_KEY") ?? "", Deno.env.get("IRUN_MODEL") ?? "claude-sonnet-4-5"), product);
+const kit: any = tidyBrief(await brief(product, "", Deno.env.get("ANTHROPIC_API_KEY") ?? "", Deno.env.get("IRUN_MODEL") ?? "claude-sonnet-5-5"), product);
 delete product.text;
 const r = await fetch(`${URL_}/rest/v1/irun_ad_projects`, { method: "POST", headers: h, body: JSON.stringify({ url: product.url, notes: "self-test", product, brief: kit }) });
 if (!r.ok) throw new Error(`project insert: ${r.status} ${await r.text()}`);
 const project = (await r.json())[0];
 console.log(JSON.stringify({ project: project.id, title: product.title, brand: kit.brand, price: product.price, images: product.images.length, ai: kit.ai,
-  hooks: (kit.angles ?? []).map((a: any) => a.hook), statics: (kit.statics ?? []).length, carousel: (kit.carousel ?? []).length }, null, 1));
+  hooks: (kit.angles ?? []).map((a: any) => a.hook), ai_error: kit.ai_error, model: kit.model, statics: (kit.statics ?? []).length, carousel: (kit.carousel ?? []).length }, null, 1));
 for (const v of kit.videos.filter((x: any) => styles.includes(x.style))) {
   const spec = videoSpec(project, v);
   const q = await fetch(`${URL_}/rest/v1/irun_ad_creatives`, { method: "POST", headers: h,

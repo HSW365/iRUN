@@ -9,7 +9,7 @@ import { brief, clean, safeUrl, scan, STYLES, tidyBrief, UA, videoSpec } from ".
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const AI_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
-const MODEL = Deno.env.get("IRUN_MODEL") ?? "claude-sonnet-4-5";
+const MODEL = Deno.env.get("IRUN_MODEL") ?? "claude-sonnet-5-5";
 const META = { token: Deno.env.get("META_ADS_TOKEN") ?? "", account: Deno.env.get("META_AD_ACCOUNT_ID") ?? "",
   page: Deno.env.get("META_PAGE_ID") ?? "", ig: Deno.env.get("META_IG_ACTOR_ID") ?? "" };
 const GRAPH = "https://graph.facebook.com/v21.0";

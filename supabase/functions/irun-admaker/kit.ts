@@ -90,7 +90,13 @@ export async function scan(raw: string) {
     out.text = clean(decode(body.replace(/<[^>]+>/g, " ")), 6000);
     if (!out.price) { const p = out.text.match(/\$\s?(\d{1,4}(?:[.,]\d{2})?)/); if (p) out.price = p[1]; }
   }
-  out.images = [...new Set(out.images.filter((s: string) => /^https?:\/\//.test(s)))].slice(0, 12);
+  const seen = new Set<string>();
+  out.images = out.images.map((s: string) => s.replace(/^http:\/\//, "https://")).filter((s: string) => {
+    if (!/^https:\/\//.test(s)) return false;
+    const key = (s.split("?")[0].split("/").pop() || s).toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  }).slice(0, 12);
   return out;
 }
 
@@ -117,44 +123,57 @@ Return ONLY one JSON object, no prose, with exactly these keys:
 Every "say" array has the same length as its "lines". Write brand names how they are said aloud in "say".`;
 
 export function fallbackBrief(p: any, notes: string) {
-  const brand = p.brand || p.title || "Your brand";
-  const name = p.title || brand;
-  const offer = p.price ? `${p.currency === "USD" || !p.currency ? "$" : ""}${p.price}` : "";
-  const ben = (p.headings ?? []).filter((h: string) => h.split(" ").length <= 7).slice(0, 4);
-  while (ben.length < 4) ben.push(["Made to work fast", "Simple from day one", "Built for real results", "Ready when you are"][ben.length]);
+  const JUNK = /cart|item|menu|log ?in|sign ?in|search|cookie|newsletter|subscribe|more from|you may also|review|shipping|return|account|footer|share|related|recently|quantity|skip to|close|loading/i;
+  const shortName = (t: string) => clean(String(t || "").split(/ [—|–-] /).slice(-1)[0].replace(/\([^)]*\)/g, ""), 48) || clean(t, 48);
+  const brand = clean(p.brand, 40) || shortName(p.title) || "Your brand";
+  const name = shortName(p.title) || brand;
+  const offer = p.price ? `${p.currency && p.currency !== "USD" ? p.currency + " " : "$"}${p.price}` : "";
+  const sentences = String(p.description || notes || "").split(/(?<=[.!?])\s+|\s[•·|]\s/).map((x: string) => clean(x.replace(/[.!?]$/, ""), 80))
+    .filter((x: string) => x && x.split(" ").length >= 3 && !JUNK.test(x));
+  const ben = [...sentences.filter((x: string) => x.split(" ").length <= 8),
+    ...(p.headings ?? []).filter((h: string) => h.split(" ").length <= 7 && h.split(" ").length >= 2 && !JUNK.test(h))]
+    .filter((x: string, i: number, a: string[]) => a.indexOf(x) === i).slice(0, 4);
+  for (const x of ["Made to last", "Easy to get started", "Built for real results", "Ready when you are"]) if (ben.length < 4) ben.push(x);
   return {
-    brand, product: name, one_liner: clean(p.description || notes, 90), audience: "People who need " + name,
-    pains: ["Wasting time", "Paying too much", "Results that never show up"], benefits: ben, offer, cta: "Get started",
+    brand, product: name, one_liner: clean(sentences[0] || p.description || notes, 90), audience: "People who need " + name,
+    pains: [], benefits: ben, offer, cta: "Get started",
     accent: p.colors?.[0] || "#22d3ee",
-    angles: [{ name: "Problem", hook: `Still doing it the hard way?` }, { name: "Desire", hook: `This is what ${name} feels like` }, { name: "How it works", hook: "Here's how it works" }, { name: "Offer", hook: offer ? `${name} for ${offer}` : `Try ${name} today` }],
-    statics: ["hero", "split", "problem", "stack", "offer"].map((layout, i) => ({ layout, headline: [name, `Why people pick ${brand}`, "Still doing it the hard way?", "Everything you need", offer ? `Only ${offer}` : "Start today"][i], sub: clean(p.description || notes, 90), bullets: ben.slice(0, 3), badge: i === 4 ? "Limited" : "New", cta: "Get started" })),
-    carousel: [{ title: name, body: clean(p.description || notes, 110) }, { title: "The problem", body: "Most people waste hours and money on tools that never deliver." }, { title: "How it works", body: ben.slice(0, 2).join(". ") }, { title: "What you get", body: ben.join(" · ") }, { title: "Get started", body: offer ? `${offer}. Scan or tap the link.` : "Scan or tap the link to start." }],
+    angles: [{ name: "Story", hook: `Meet ${name}` }, { name: "Desire", hook: ben[0] }, { name: "How it works", hook: "Here's how it works" }, { name: "Offer", hook: offer ? `${name} for ${offer}` : `Try ${name} today` }],
+    statics: ["hero", "split", "problem", "stack", "offer"].map((layout, i) => ({ layout, headline: [name, `Why people pick ${brand}`, ben[0], `Meet ${name}`, offer ? offer : "Start today"][i], sub: clean(sentences[0] || p.description || notes, 90), bullets: ben.slice(0, 3), badge: i === 4 ? "Limited" : "New", cta: "Get started" })),
+    carousel: [{ title: name, body: clean(sentences.slice(0, 2).join(". ") || p.description || notes, 110) }, { title: "Why it matters", body: clean(sentences[2] || sentences[1] || ben[0], 110) }, { title: "How it works", body: ben.slice(0, 2).join(". ") }, { title: "What you get", body: ben.join(" · ") }, { title: "Get started", body: offer ? `${offer}. Scan or tap the link.` : "Scan or tap the link to start." }],
     videos: [
-      { style: "ugc", title: name, lines: ["I almost didn't try this", `Then I found ${name}`, ben[0], ben[1], "Honestly wish I started sooner"], say: [], cta: "Scan to try it" },
-      { style: "bold", title: name, lines: ["Stop guessing", ben[0], ben[1], ben[2], `This is ${brand}`], say: [], cta: "Start today" },
+      { style: "ugc", title: name, lines: [`Okay, ${name}`, ben[0], ben[1], ben[2], offer ? `And it's ${offer}` : "Link's below"], say: [], cta: "Scan to get yours" },
+      { style: "bold", title: name, lines: [name, ben[0], ben[1], ben[2], `This is ${brand}`], say: [], cta: "Get yours today" },
       { style: "luxe", title: name, lines: [`Introducing ${name}`, ben[0], ben[1], "Made for people who expect more"], say: [], cta: "Discover more" },
     ],
-    caption: `${name}. ${ben.slice(0, 2).join(". ")}.\nTap the link to get started.`, hashtags: ["smallbusiness", "newproduct", "musthave", "shopsmall", "entrepreneur", "marketing", "growth", "hsw365"],
+    caption: `${name}. ${ben.slice(0, 2).join(". ")}.\nTap the link to get yours.`, hashtags: [brand.replace(/[^a-z0-9]/gi, "").toLowerCase(), "shopsmall", "newdrop", "smallbusiness", "hsw365"],
   };
 }
 
-export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "claude-sonnet-4-5") {
-  if (!AI_KEY) return { ...fallbackBrief(p, notes), ai: false };
+export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "claude-sonnet-5-5") {
+  if (!AI_KEY) return { ...fallbackBrief(p, notes), ai: false, ai_error: "no key" };
   const facts = JSON.stringify({ url: p.url, title: p.title, brand: p.brand, price: p.price, compare_at: p.compare_at, currency: p.currency,
     type: p.type, description: p.description, headings: p.headings, page_text: (p.text || "").slice(0, 4500), owner_notes: notes });
-  for (const model of [MODEL, "claude-sonnet-4-5"]) {
+  const errors: string[] = [];
+  for (const model of [...new Set([MODEL, "claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-4-5"])]) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST", headers: { "x-api-key": AI_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model, max_tokens: 4000, system: SYSTEM, messages: [{ role: "user", content: "Write the ad kit for this page:\n" + facts }] }),
       signal: AbortSignal.timeout(90000),
-    }).catch(() => null);
-    if (!r?.ok) continue;
-    const res = await r.json();
+    }).catch((e) => { errors.push(`${model}: ${e}`); return null; });
+    if (!r) continue;
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      errors.push(`${model}: HTTP ${r.status} ${res?.error?.message ?? ""}`.slice(0, 200));
+      if (r.status === 401 || r.status === 403) break;
+      continue;
+    }
     const text = (res.content ?? []).filter((x: any) => x.type === "text").map((x: any) => x.text).join("");
     const s = text.indexOf("{"), e = text.lastIndexOf("}");
-    try { return { ...JSON.parse(text.slice(s, e + 1)), ai: true }; } catch { /* try next */ }
+    try { return { ...JSON.parse(text.slice(s, e + 1)), ai: true, model }; } catch { errors.push(`${model}: bad JSON`); }
   }
-  return { ...fallbackBrief(p, notes), ai: false };
+  console.error("ad kit AI failed", errors.join(" | "));
+  return { ...fallbackBrief(p, notes), ai: false, ai_error: errors.join(" | ").slice(0, 400) };
 }
 
 export function tidyBrief(b: any, p: any) {
