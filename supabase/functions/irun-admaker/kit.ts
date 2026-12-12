@@ -158,6 +158,15 @@ export function fallbackBrief(p: any, notes: string) {
   };
 }
 
+function parseKit(text: string) {
+  const t = text.replace(/```(?:json)?/gi, "");
+  const s = t.indexOf("{"), e = t.lastIndexOf("}");
+  if (s < 0 || e <= s) return null;
+  const body = t.slice(s, e + 1);
+  for (const x of [body, body.replace(/,\s*([}\]])/g, "$1")]) { try { return JSON.parse(x); } catch { /* try the next repair */ } }
+  return null;
+}
+
 export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "claude-sonnet-5-5") {
   const facts = JSON.stringify({ url: p.url, title: p.title, brand: p.brand, price: p.price, compare_at: p.compare_at, currency: p.currency,
     type: p.type, description: p.description, headings: p.headings, page_text: (p.text || "").slice(0, 4500), owner_notes: notes });
@@ -176,27 +185,24 @@ export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "clau
       continue;
     }
     const text = (res.content ?? []).filter((x: any) => x.type === "text").map((x: any) => x.text).join("");
-    const s = text.indexOf("{"), e = text.lastIndexOf("}");
-    try { return { ...JSON.parse(text.slice(s, e + 1)), ai: true, model }; } catch { errors.push(`${model}: bad JSON`); }
+    const kit = parseKit(text);
+    if (kit) return { ...kit, ai: true, model };
+    errors.push(`${model}: bad JSON`);
   }
   // Free fallback (Pollinations text, OpenAI-compatible): keeps the ad kit AI-written when Claude credits run out.
   const POLL = (globalThis as any).Deno?.env?.get?.("POLLINATIONS_TOKEN") ?? "";
-  for (const model of ["openai", "openai-large", "mistral"]) {
+  for (const model of ["openai", "openai", "openai-fast", "openai", "gemini", "deepseek"]) {
     const r = await fetch("https://text.pollinations.ai/openai", {
       method: "POST", headers: { "content-type": "application/json", ...(POLL ? { authorization: `Bearer ${POLL}` } : {}) },
-      body: JSON.stringify({ model, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: "Write the ad kit for this page:\n" + facts }], response_format: { type: "json_object" }, private: true }),
+      body: JSON.stringify({ model, messages: [{ role: "system", content: SYSTEM + "\nKeep every string short. Output compact JSON only." }, { role: "user", content: "Write the ad kit for this page:\n" + facts }], response_format: { type: "json_object" }, private: true, seed: Math.floor(Math.random() * 1e6) }),
       signal: AbortSignal.timeout(90000),
     }).catch((e) => { errors.push(`free ${model}: ${e}`); return null; });
     if (!r) continue;
     const res = await r.json().catch(() => ({}));
-    if (!r.ok) { errors.push(`free ${model}: HTTP ${r.status}`); continue; }
-    const text = String(res?.choices?.[0]?.message?.content ?? "");
-    const s = text.indexOf("{"), e = text.lastIndexOf("}");
-    try {
-      const kit = JSON.parse(text.slice(s, e + 1));
-      if (Array.isArray(kit.videos) && Array.isArray(kit.statics)) return { ...kit, ai: true, model: `free:${model}`, ai_note: errors.join(" | ").slice(0, 300) };
-      errors.push(`free ${model}: incomplete kit`);
-    } catch { errors.push(`free ${model}: bad JSON`); }
+    if (!r.ok) { errors.push(`free ${model}: HTTP ${r.status}`); if (r.status === 429) await new Promise((ok) => setTimeout(ok, 4000)); continue; }
+    const kit = parseKit(String(res?.choices?.[0]?.message?.content ?? ""));
+    if (kit && Array.isArray(kit.videos) && Array.isArray(kit.statics)) return { ...kit, ai: true, model: `free:${model}`, ai_note: errors.join(" | ").slice(0, 300) };
+    errors.push(`free ${model}: ${kit ? "incomplete kit" : "bad JSON"}`);
   }
   console.error("ad kit AI failed", errors.join(" | "));
   return { ...fallbackBrief(p, notes), ai: false, ai_error: errors.join(" | ").slice(0, 400) };
