@@ -117,7 +117,7 @@ Return ONLY one JSON object, no prose, with exactly these keys:
 {
  "brand": "brand or business name", "product": "product/service name", "one_liner": "what it is in <=12 words",
  "audience": "who buys it, specific", "pains": ["3 real pains"], "benefits": ["4 concrete benefits, <=7 words each"],
- "offer": "the offer/price line or empty", "cta": "2-4 word CTA", "accent": "#hex brand-fitting accent color",
+ "offer": "short offer or price line, <=8 words, or empty", "cta": "2-4 word CTA", "accent": "#hex brand-fitting accent color",
  "angles": [{"name": "angle name", "hook": "scroll-stopping hook <=9 words"}] (4 items: problem, desire, proof-of-how-it-works, urgency/offer),
  "statics": [{"layout": "hero|split|problem|stack|offer", "headline": "<=7 words", "sub": "<=14 words", "bullets": ["<=5 words" x3], "badge": "<=3 words", "cta": "<=3 words"}] (5 items, one per layout, in that order),
  "carousel": [{"title": "<=6 words", "body": "<=18 words"}] (5 slides: hook, problem, how it works, what you get, CTA),

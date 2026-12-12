@@ -45,8 +45,49 @@ def stats_due():
     return [r for r in rows if (r.get("stats") or {}).get("at", "") < cut and (r.get("post") or {}).get("post_id")]
 
 
+def needs_shots():
+    rows = db.select("irun_ad_projects", "url=not.is.null&select=id,url,product&order=created_at.desc&limit=15")
+    return [r for r in rows if not (r.get("product") or {}).get("images") and not (r.get("product") or {}).get("shots_done")]
+
+
+def shots(project):
+    """No product photos on the page (common for apps and service sites): screenshot the page on a phone-sized
+    screen so the ads show the real site. Saved to irun-ads and added to the project's photos."""
+    from playwright.sync_api import sync_playwright
+    pid, url = project["id"], project["url"]
+    product = dict(project.get("product") or {})
+    urls = []
+    work = tempfile.mkdtemp(prefix="admaker-shots-")
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            pg = b.new_page(viewport={"width": 390, "height": 760}, device_scale_factor=3, is_mobile=True, has_touch=True,
+                            user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+                                       "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+            pg.goto(url, wait_until="networkidle", timeout=45000)
+            pg.wait_for_timeout(1500)
+            height = pg.evaluate("document.documentElement.scrollHeight")
+            for i, y in enumerate(range(0, min(height, 760 * 4), 760)):
+                pg.evaluate(f"window.scrollTo(0, {y})")
+                pg.wait_for_timeout(700)
+                f = os.path.join(work, f"shot{i}.jpg")
+                pg.screenshot(path=f, type="jpeg", quality=90)
+                urls.append(db.upload_public(f, f"admaker/shots/{pid}-{i}.jpg", "image/jpeg", bucket=BUCKET))
+            b.close()
+    except Exception as e:  # noqa: BLE001
+        log("screenshots failed", url, str(e)[:200])
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    product["images"] = urls
+    product["shots_done"] = True
+    product["shots"] = bool(urls)
+    db.update("irun_ad_projects", {"id": pid}, {"product": product, "updated_at": iso()})
+    log("screenshots", pid, len(urls))
+    return urls
+
+
 def peek():
-    q = len(db.select(T, "status=eq.queued&select=id&limit=20"))
+    q = len(db.select(T, "status=eq.queued&select=id&limit=20")) + len(needs_shots())
     p = len(db.select(T, "post_status=eq.requested&status=eq.ready&select=id&limit=20"))
     return q + p + (1 if stats_due() else 0)
 
@@ -72,6 +113,9 @@ def render(row):
     try:
         spec = dict(row["spec"])
         spec["id"] = cid
+        if not spec.get("images"):  # take the page screenshots when the product had no photos
+            p = db.select("irun_ad_projects", f"id=eq.{row['project_id']}&select=product")
+            spec["images"] = ((p[0]["product"] or {}).get("images") or [])[:8] if p else []
         out = os.path.join(work, f"{cid}.mp4")
         res = admaker_video.build(spec, out, work)
         set_(cid, progress="Uploading")
@@ -183,6 +227,8 @@ def main():
         print(peek())
         return
     reap()
+    for p in needs_shots()[:3]:
+        shots(p)
     q = f"id=eq.{a.id}&status=in.(queued,failed)" if a.id else f"status=eq.queued&order=created_at.asc&limit={a.max}"
     for row in db.select(T, q + "&select=*"):
         render(row)

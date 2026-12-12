@@ -320,7 +320,17 @@ footer img{width:40px;height:34px;border-radius:7px;object-fit:cover}
     msg($("buildMsg"), "Opening...");
     call({ a: "view", project_id: id }).then(function (r) { if (r.error) { msg($("buildMsg"), r.error, true); return; } msg($("buildMsg"), ""); setProject(r.project, r.creatives); });
   }
-  function refresh() { if (!S.project) return Promise.resolve(); return call({ a: "view", project_id: S.project.id }).then(function (r) { if (!r.error) { S.project = r.project; S.creatives = r.creatives; renderVideos(); if (!$("work").querySelector('[data-p="launch"]').hidden) renderLaunch(); } }); }
+  function refresh() {
+    if (!S.project) return Promise.resolve();
+    return call({ a: "view", project_id: S.project.id }).then(function (r) {
+      if (r.error) return;
+      var had = S.photos.length; S.project = r.project; S.creatives = r.creatives;
+      var imgs = (r.project.product && r.project.product.images) || [];
+      if (imgs.length !== had) { S.photos = imgs; renderThumbs(); }
+      renderVideos(); if (!$("work").querySelector('[data-p="launch"]').hidden) renderLaunch();
+    });
+  }
+  function waitingShots() { var p = S.project && S.project.product; return !!(p && S.project.url && !(p.images || []).length && !p.shots_done); }
 
   function setProject(p, cs) {
     S.project = p; S.creatives = cs; S.photos = (p.product && p.product.images) || []; S.off = {}; S.imgs = {};
@@ -339,7 +349,7 @@ footer img{width:40px;height:34px;border-radius:7px;object-fit:cover}
   }
   function photos() { return S.photos.filter(function (u) { return !S.off[u]; }); }
   function renderThumbs() {
-    $("thumbs").innerHTML = S.photos.map(function (u, i) { return '<img data-i="' + i + '" class="' + (S.off[u] ? "" : "on") + '" src="' + proxy(u) + '" alt="Product photo ' + (i + 1) + '" loading="lazy">'; }).join("") || '<span class="note">No photos found. Upload a few with your next kit.</span>';
+    $("thumbs").innerHTML = S.photos.map(function (u, i) { return '<img data-i="' + i + '" class="' + (S.off[u] ? "" : "on") + '" src="' + proxy(u) + '" alt="Product photo ' + (i + 1) + '" loading="lazy">'; }).join("") || '<span class="note">' + (waitingShots() ? "No photos on that page, so iRun is taking phone screenshots of it for your ads. They show up here in a few minutes." : "No photos found. Upload a few with your next kit.") + "</span>";
     $("thumbs").querySelectorAll("img").forEach(function (im) { im.onclick = function () { var u = S.photos[im.dataset.i]; S.off[u] = !S.off[u]; im.classList.toggle("on", !S.off[u]); }; });
   }
   $("copyCap").onclick = function () { navigator.clipboard && navigator.clipboard.writeText($("caption").value); this.textContent = "Copied"; };
@@ -440,7 +450,7 @@ footer img{width:40px;height:34px;border-radius:7px;object-fit:cover}
       d.querySelectorAll("[data-a]").forEach(function (b) { b.onclick = function () { if (b.dataset.a === "delete" && !confirm("Delete this video?")) return; b.disabled = true; call({ a: b.dataset.a, id: c.id }).then(refresh); }; });
     });
   }
-  setInterval(function () { if (S.project && S.creatives.some(function (c) { return /queued|rendering/.test(c.status) || c.post_status === "requested"; })) refresh(); }, 20000);
+  setInterval(function () { if (S.project && (waitingShots() || S.creatives.some(function (c) { return /queued|rendering/.test(c.status) || c.post_status === "requested"; }))) refresh(); }, 20000);
 
   // ---------- launch ----------
   function metaTag() { var t = $("metaTag"); if (!t) return; t.textContent = S.status.meta ? "Meta connected" : "Meta not connected"; t.className = "tag " + (S.status.meta ? "ok" : "warn"); $("metaHelp").hidden = !!S.status.meta; }

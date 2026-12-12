@@ -51,6 +51,7 @@ jobs:
           TEST_URL: ${{ inputs.selftest }}
           TEST_STYLES: ${{ inputs.styles || 'ugc,bold,luxe' }}
         run: |
+          if [ -z "$TEST_URL" ] && [ "$(jq -r '.scan // true' config/admaker_selftest.json)" = "false" ]; then echo "no scan this time"; exit 0; fi
           if [ -z "$TEST_URL" ]; then TEST_URL=$(jq -r .url config/admaker_selftest.json); TEST_STYLES=$(jq -r '.styles // "ugc,bold,luxe"' config/admaker_selftest.json); TEST_SIGNUP=$(jq -r '.signup // ""' config/admaker_selftest.json); fi
           deno run --allow-net --allow-env engine/admaker_selftest.ts "$TEST_URL" "$TEST_STYLES" "${TEST_SIGNUP:-}"
       - name: Anything to do?
@@ -62,7 +63,8 @@ jobs:
         name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q pillow segno numpy kokoro-onnx soundfile
+          pip install -q pillow segno numpy kokoro-onnx soundfile playwright
+          python -m playwright install --with-deps chromium > /dev/null
       - if: steps.peek.outputs.n != '0'
         name: Voice models
         uses: actions/cache@v4

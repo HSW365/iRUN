@@ -16,6 +16,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -129,10 +130,18 @@ def fallback_plate(spec, accent, i):
     arr = np.repeat(col[:, None, :], W + 160, axis=1).astype(np.uint8)
     im = Image.fromarray(arr, "RGB")
     d = ImageDraw.Draw(im)
-    name = (spec.get("product") or spec.get("brand") or "").upper()[:22]
-    f = font("BarlowCondensed-ExtraBold.ttf", 150)
-    tw = d.textlength(name, font=f)
-    d.text(((im.width - tw) / 2, im.height * 0.36), name, font=f, fill=(255, 255, 255))
+    name = (spec.get("product") or spec.get("brand") or "").upper()
+    px = 170
+    while px > 60:
+        f = font("BarlowCondensed-ExtraBold.ttf", px)
+        ls = wrap(d, name, f, W - 200)
+        if len(ls) <= 3:
+            break
+        px -= 10
+    y = im.height * 0.42 - len(ls) * px * 0.48
+    for l_ in ls:
+        d.text(((im.width - d.textlength(l_, font=f)) / 2, y), l_, font=f, fill=(255, 255, 255))
+        y += px * 0.96
     return im
 
 
@@ -359,9 +368,12 @@ def end_card(spec, accent, style, bgimg):
             d.text(((W - d.textlength(line, font=f1)) / 2, y), line, font=f1, fill=(255, 255, 255))
             y += 140 if style == "bold" else 118
         y += 10
-    if spec.get("offer"):
+    offer = re.split(r"[;.]\s|\s[-|]\s", spec.get("offer") or "")[0].strip()
+    if len(offer) > 46:
+        offer = offer[:46].rsplit(" ", 1)[0].rstrip(",;:")
+    if offer:
         f2 = font("Inter-Bold.otf", 54)
-        for line in wrap(d, spec["offer"], f2, W - 180)[:2]:
+        for line in wrap(d, offer, f2, W - 180)[:2]:
             d.text(((W - d.textlength(line, font=f2)) / 2, y), line, font=f2, fill=accent)
             y += 70
     y += 30
