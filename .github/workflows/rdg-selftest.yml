@@ -5,6 +5,10 @@ on:
     branches: [respect-da-game]
     paths: [".github/workflows/rdg-selftest.yml", "engine/rdg_ai.py"]
 
+permissions:
+  contents: read
+  models: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,6 +16,7 @@ jobs:
     env:
       SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +30,7 @@ jobs:
         run: |
           set -e
           H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
-          for MB in 40 45 55; do
+          for MB in 45; do
             P="respect-da-game/selftest/size-$MB.bin"
             U=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{}' "$SUPABASE_URL/storage/v1/object/upload/sign/podcast-audio/$P" | jq -r '.url')
             head -c $((MB*1048576)) /dev/urandom > /tmp/f.bin

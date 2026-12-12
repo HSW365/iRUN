@@ -14,6 +14,10 @@ concurrency:
   group: rdg-ai
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  models: read
+
 jobs:
   prep:
     runs-on: ubuntu-latest
@@ -21,6 +25,7 @@ jobs:
     env:
       SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +34,7 @@ jobs:
       - name: Anything to prep?
         id: n
         run: |
-          N=$(curl -s "$SUPABASE_URL/rest/v1/rdg_episodes?status=eq.ready&ai_status=eq.todo&select=id" \
+          N=$(curl -s "$SUPABASE_URL/rest/v1/rdg_episodes?status=in.(ready,processing)&ai_status=eq.todo&select=id" \
             -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" | jq 'length' 2>/dev/null || echo 0)
           echo "n=${N:-0}" >> "$GITHUB_OUTPUT"; echo "to prep: $N"
       - name: Install

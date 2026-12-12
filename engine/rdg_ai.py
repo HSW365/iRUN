@@ -84,7 +84,7 @@ def _json(text):
 
 
 def write_title(user):
-    """Claude first (a few models, in case one isn't on this key), then the free writer iRun's agents use."""
+    """Claude first (a few models, in case one isn't on this key), then free GitHub Models."""
     errs = []
     key = os.environ.get("ANTHROPIC_API_KEY")
     if key:
@@ -109,15 +109,20 @@ def write_title(user):
             errs.append(f"{model}: HTTP {r.status_code} {msg}"[:200])
             if r.status_code in (401, 403) or "credit" in msg.lower() or "billing" in msg.lower():
                 break
-    for model in ("openai", "openai-fast", "gemini"):
-        try:
-            r = requests.post("https://text.pollinations.ai/openai", timeout=120, headers={"content-type": "application/json"},
-                              json={"model": model, "private": True, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]})
-            if r.ok:
-                return _json(r.json()["choices"][0]["message"]["content"])
-            errs.append(f"free {model}: HTTP {r.status_code}")
-        except Exception as e:  # noqa: BLE001
-            errs.append(f"free {model}: {e}"[:200])
+    # Free fallback: GitHub Models, with the workflow's own token (needs `permissions: models: read`).
+    gh = os.environ.get("GITHUB_TOKEN")
+    if gh:
+        for model in ("openai/gpt-4.1-mini", "openai/gpt-4o-mini"):
+            try:
+                r = requests.post("https://models.github.ai/inference/chat/completions", timeout=120,
+                                  headers={"Authorization": f"Bearer {gh}", "content-type": "application/json"},
+                                  json={"model": model, "max_tokens": 600,
+                                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]})
+                if r.ok:
+                    return _json(r.json()["choices"][0]["message"]["content"])
+                errs.append(f"github {model}: HTTP {r.status_code} {r.text[:120]}")
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"github {model}: {e}"[:200])
     print("  title writers:", " | ".join(errs))
     raise RuntimeError(errs[-1] if errs else "no title writer")
 
