@@ -4,7 +4,7 @@ name: iRun podcast promo
 # (engine/podcast_flyer.py) and every trailer spec in config/podcast_promos.json. Build only: nothing is posted.
 on:
   push:
-    branches: [main, respect-da-game]
+    branches: [respect-da-game]
     paths:
       - "config/podcast_shots.json"
       - "config/podcast_promos.json"
