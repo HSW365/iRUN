@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>AI Ad Maker: Link to Video and Image Ads | iRun HSW365</title>
+<meta name="description" content="iRun AI Ad Maker turns any product or website link into video ads, static ads and carousels, then posts to Instagram or launches on Meta. Try it free.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/admaker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iRun by HSW365 Media">
+<meta property="og:title" content="iRun AI Ad Maker: paste a link, get ads that sell">
+<meta property="og:description" content="Product link in. Video ads, static ads, carousels, captions and a ready Meta campaign out. Built by HSW365 Media.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/admaker.html">
+<meta property="og:image" content="https://hsw365.github.io/iRUN/assets/brand/hsw365media-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iRun AI Ad Maker by HSW365 Media">
+<meta name="twitter:description" content="Paste a link. Get video ads, static ads and carousels that sell, then post or launch on Meta.">
+<meta name="twitter:image" content="https://hsw365.github.io/iRUN/assets/brand/hsw365media-logo.jpg">
+<link rel="icon" href="assets/brand/hsw365media-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"iRun AI Ad Maker","applicationCategory":"BusinessApplication","operatingSystem":"Web",
+  "url":"https://hsw365.github.io/iRUN/admaker.html","description":"Turn any product or website link into video ads, static image ads and carousels, then post to Instagram or launch a Meta campaign.",
+  "publisher":{"@type":"Organization","name":"HSW365 Media LLC","email":"hsw365media@gmail.com","sameAs":["https://www.instagram.com/hoodstar365/","https://www.instagram.com/hsw365media/"]}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What is an AI ad maker?","acceptedAnswer":{"@type":"Answer","text":"An AI ad maker reads your product or website and writes and designs the ads for you: hooks, scripts, video ads, static ads and carousels sized for Instagram, Facebook, TikTok and YouTube."}},
+  {"@type":"Question","name":"What do I need to start?","acceptedAnswer":{"@type":"Answer","text":"A link to your product, store or website. No link? Describe what you sell in a sentence and upload a few photos."}},
+  {"@type":"Question","name":"Can iRun run my ads on Facebook and Instagram?","acceptedAnswer":{"@type":"Answer","text":"Yes. iRun posts ads to Instagram, and once your Meta ad account is connected it builds the campaign with your budget, location, age and gender targeting. Campaigns start paused, so nothing spends until you switch them on."}},
+  {"@type":"Question","name":"Do the ads use real photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. iRun uses your own product photos, so every ad shows exactly what you sell, with a narrator, captions and a scan-to-sign-up QR code."}}]}
+]}
+</script>
+<style>
+:root{--bg:#0a0a0f;--p1:#111119;--p2:#16161f;--line:#24242f;--text:#f4f4f8;--muted:#8d8da3;--cy:#22d3ee;--vi:#a855f7;--rd:#ef4444;--yl:#fbbf24;--grad:linear-gradient(92deg,#22d3ee,#a855f7)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(168,85,247,.14),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(34,211,238,.10),transparent 60%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--cy)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.top{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.mark img{width:46px;height:39px;border-radius:9px;object-fit:cover}
+.mark span{font:800 14px 'Barlow Condensed';letter-spacing:.22em;color:var(--muted)}.mark b{color:var(--text)}
+.nav{display:flex;gap:16px;flex-wrap:wrap}.nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600}.nav a:hover{color:var(--text)}
+.hero{padding:46px 0 18px;display:grid;grid-template-columns:1.25fr .9fr;gap:34px;align-items:center}
+h1{font:900 clamp(46px,7.4vw,96px)/.88 'Barlow Condensed';text-transform:uppercase;margin:0 0 16px;letter-spacing:-.005em}
+h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lead{color:#b9b9cc;font-size:18px;max-width:600px;margin:0 0 22px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#c9c9da;background:rgba(255,255,255,.02)}
+.frame{position:relative;border-radius:26px;padding:12px;background:linear-gradient(160deg,rgba(34,211,238,.4),rgba(168,85,247,.35));box-shadow:0 30px 90px rgba(34,211,238,.15)}
+.frame .in{border-radius:18px;background:#07070b;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.frame .tile{aspect-ratio:9/16;border-radius:12px;background:linear-gradient(180deg,#1b1b27,#0d0d14);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;border:1px solid var(--line);font:900 17px/1 'Barlow Condensed';text-transform:uppercase}
+.frame .tile:nth-child(2){background:linear-gradient(180deg,#0e2730,#0a0a10)}.frame .tile:nth-child(3){background:linear-gradient(180deg,#24122f,#0a0a10)}
+.frame .tile i{font:600 10px Inter;color:var(--muted);font-style:normal;margin-top:6px;text-transform:none}
+h2{font:900 clamp(30px,4.2vw,46px)/.95 'Barlow Condensed';text-transform:uppercase;margin:0 0 14px}
+h3{font:800 20px/1.1 'Barlow Condensed';letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+.step{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{font:700 12px 'Space Mono';color:var(--cy)}.step h3{margin:8px 0 6px}.step p{margin:0;color:var(--muted);font-size:13.5px}
+.panel{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.lock{text-align:center;padding:40px 22px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 6px;font-weight:600;letter-spacing:.02em}
+input,textarea,select{width:100%;background:#09090e;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;font:15px Inter;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{border:0;border-radius:12px;padding:13px 18px;font:800 14px Inter;cursor:pointer;color:var(--text);background:#1d1d29;transition:.15s}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:default}
+.go{background:var(--grad);color:#06060a}.ghost{background:transparent;border:1px solid var(--line)}.danger{background:transparent;border:1px solid #5b1f24;color:#ff8a94}
+.sm{padding:9px 12px;font-size:12.5px;border-radius:10px}
+.msg{min-height:20px;margin-top:10px;font-size:13.5px;color:var(--cy)}.msg.err{color:#ff7a85}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 4px}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13px}
+.tabs button.on{background:#f4f4f8;color:#0a0a0f;border-color:#f4f4f8}
+.tabs .num{font:700 11px 'Space Mono';margin-right:6px;opacity:.7}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.kit{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.kv{font-size:14px;color:#d7d7e4}.kv b{color:var(--muted);font-weight:600;font-size:12px;display:block;margin-top:10px;letter-spacing:.04em;text-transform:uppercase}
+.hooks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.hook{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#0b0b11}.hook small{display:block;color:var(--muted);font-size:11px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}.thumbs img.on{border-color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.ad{background:#0b0b11;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ad canvas,.ad video,.ad img.pv{width:100%;display:block;background:#050508}
+.ad .meta{padding:10px 12px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ad .act{display:flex;gap:6px;padding:0 10px 12px;flex-wrap:wrap}.ad .act button{flex:1;min-width:70px}
+.tag{font:700 10.5px 'Space Mono';letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:#1b1b26;color:#c7c7d8;text-transform:uppercase}
+.tag.ok{background:rgba(34,211,238,.14);color:var(--cy)}.tag.warn{background:rgba(251,191,36,.14);color:var(--yl)}.tag.bad{background:rgba(239,68,68,.16);color:#ff8a94}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.vcard{background:#0b0b11;border:1px solid var(--line);border-radius:16px;padding:14px}
+.vcard textarea{font-size:13.5px;min-height:150px}
+.sizes{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.sizes button{border-radius:0;background:transparent;color:var(--muted);padding:8px 12px;font-size:12.5px}.sizes button.on{background:#f4f4f8;color:#0a0a0f}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:12px}
+td.n{font-family:'Space Mono';text-align:right}th.n{text-align:right}
+.chk{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#0b0b11}
+.chk input{width:auto}.chk img{width:46px;height:46px;object-fit:cover;border-radius:8px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}
+.note{font-size:13px;color:var(--muted)}
+.proj{display:flex;gap:8px;align-items:center}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);margin:8px 0 0}
+footer{margin-top:50px;color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{width:40px;height:34px;border-radius:7px;object-fit:cover}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero,.kit{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr}.frame{max-width:420px}}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="index.html"><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media logo" width="46" height="39"><span><b>iRUN</b> · AD MAKER</span></a>
+    <nav class="nav" aria-label="iRun"><a href="index.html">iRun</a><a href="productads.html">Product Ads</a><a href="talkads.html">Talking Ads</a><a href="shopteam.html">Shopify stores</a><a href="#faq">FAQ</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>AI Ad Maker:<br><em>paste a link,</em><br>get ads that sell</h1>
+      <p class="lead">iRun reads your product page or website and builds the whole ad kit: hooks, video ads with a narrator, static ads, carousels and captions, all with your real photos. Post to Instagram in a tap, or launch a Facebook and Instagram campaign with your own budget and audience.</p>
+      <div class="pills"><span class="pill">Video ads with a narrator</span><span class="pill">Static ads in 3 sizes</span><span class="pill">Instagram carousels</span><span class="pill">Meta campaign setup</span><span class="pill">Results per ad</span></div>
+    </div>
+    <div class="frame" aria-hidden="true"><div class="in"><div class="tile">Real phone feel<i>UGC captions</i></div><div class="tile">Kinetic type<i>Bold agency cut</i></div><div class="tile">Premium<i>Luxe slow push</i></div></div></div>
+  </section>
+
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Drop your link</h3><p>Product, store, app or website. iRun pulls the name, price, photos and what makes it worth buying.</p></div>
+    <div class="step"><b>02</b><h3>Get the ad kit</h3><p>Four hooks, five static ads, a five-slide carousel and three video ads, each with its own look and voice.</p></div>
+    <div class="step"><b>03</b><h3>Launch</h3><p>Post to Instagram, download for TikTok and YouTube, or set up a Meta campaign with budget and targeting.</p></div>
+    <div class="step"><b>04</b><h3>See what works</h3><p>Views, reach, likes, saves and shares per ad, plus spend and clicks for Meta campaigns.</p></div>
+  </div>
+
+  <!-- Owner studio -->
+  <div id="locked" class="panel lock" hidden>
+    <h2>Ad Maker studio</h2>
+    <p class="note">Sign in with your owner PIN to make ads.</p>
+    <button class="go" onclick="window.HSW_OWNER_OPEN&&HSW_OWNER_OPEN()">Owner login</button>
+  </div>
+
+  <main id="studio" hidden>
+    <div class="panel">
+      <div class="bar"><h2 style="margin:0">New ad kit</h2><span class="sp"></span>
+        <div class="proj"><select id="projects" aria-label="Your ad kits" style="min-width:240px"><option value="">Your ad kits</option></select></div></div>
+      <div class="row">
+        <div><label for="url">Product, store or website link</label><input id="url" placeholder="https://yourstore.com/products/your-product" autocomplete="off" inputmode="url"></div>
+        <div><label for="signup">Where the QR and ads send people (optional)</label><input id="signup" placeholder="Sign-up, checkout or booking link" autocomplete="off" inputmode="url"></div>
+      </div>
+      <label for="notes">Anything iRun should know (optional, or describe it if you have no link)</label>
+      <textarea id="notes" rows="2" placeholder="Who it's for, the offer, the vibe"></textarea>
+      <label for="photos">Your own photos (optional)</label>
+      <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <div class="bar" style="margin-top:14px"><button class="go" id="build">Build my ad kit</button><span class="note" id="aiNote"></span></div>
+      <div class="msg" id="buildMsg" role="status"></div>
+    </div>
+
+    <section id="work" hidden>
+      <div class="tabs" role="tablist">
+        <button class="on" data-t="kit"><span class="num">01</span>Ad kit</button>
+        <button data-t="static"><span class="num">02</span>Static ads</button>
+        <button data-t="carousel"><span class="num">03</span>Carousel</button>
+        <button data-t="video"><span class="num">04</span>Video ads</button>
+        <button data-t="launch"><span class="num">05</span>Launch</button>
+        <button data-t="results"><span class="num">06</span>Results</button>
+      </div>
+
+      <div class="panel" data-p="kit">
+        <div class="kit">
+          <div class="kv" id="kitInfo"></div>
+          <div>
+            <h3>Hooks</h3><div class="hooks" id="hooks"></div>
+            <h3 style="margin-top:18px">Photos</h3><p class="note" style="margin:0">Tap to turn a photo on or off for your ads.</p><div class="thumbs" id="thumbs"></div>
+            <h3 style="margin-top:18px">Caption</h3>
+            <textarea id="caption" rows="5"></textarea>
+            <div class="bar" style="margin-top:8px"><button class="ghost sm" id="copyCap">Copy caption</button><button class="ghost sm" id="saveCap">Save caption</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-p="static" hidden>
+        <div class="bar"><h3 style="margin:0">Static ads</h3><span class="sp"></span>
+          <div class="sizes" id="sizes"><button data-s="1:1" class="on">1:1 Feed</button><button data-s="4:5">4:5 Feed</button><button data-s="9:16">9:16 Story</button></div>
+          <button class="ghost sm" id="zipStatic">Download all</button></div>
+        <div class="grid" id="statics"></div>
+      </div>
+
+      <div class="panel" data-p="carousel" hidden>
+        <div class="bar"><h3 style="margin:0">Instagram carousel</h3><span class="sp"></span><button class="ghost sm" id="zipCar">Download slides</button><button class="go sm" id="saveCar">Save to Launch</button></div>
+        <div class="grid" id="slides"></div>
+        <div class="msg" id="carMsg"></div>
+      </div>
+
+      <div class="panel" data-p="video" hidden>
+        <div class="bar"><h3 style="margin:0">Video ads</h3><span class="sp"></span><span class="note">Each one gets its own look and narrator. Edit the lines, then render.</span></div>
+        <div class="vids" id="vscripts"></div>
+        <h3 style="margin-top:22px">Rendered videos</h3>
+        <div class="grid" id="videos"></div>
+      </div>
+
+      <div class="panel" data-p="launch" hidden>
+        <h3>Your saved ads</h3>
+        <p class="note" style="margin-top:0">Post to Instagram (@hoodstar365) one at a time, or tick ads for a Meta campaign. Download any ad for TikTok, YouTube or LinkedIn.</p>
+        <div class="grid" id="ready"></div>
+        <div class="panel" style="background:#0b0b11">
+          <div class="bar"><h3 style="margin:0">Facebook and Instagram campaign</h3><span class="sp"></span><span class="tag" id="metaTag">Checking</span></div>
+          <div class="row3">
+            <div><label for="obj">Goal</label><select id="obj"><option value="traffic">Traffic to your link</option><option value="awareness">Reach and awareness</option><option value="engagement">Engagement</option></select></div>
+            <div><label for="btype">Budget</label><select id="btype"><option value="daily">Daily budget</option><option value="lifetime">Total budget</option></select></div>
+            <div><label for="budget">Amount (USD)</label><input id="budget" type="number" min="1" step="1" value="10"></div>
+          </div>
+          <div class="row3">
+            <div><label for="days">Days (total budget)</label><input id="days" type="number" min="1" max="90" value="7"></div>
+            <div><label for="amin">Age from</label><input id="amin" type="number" min="18" max="65" value="21"></div>
+            <div><label for="amax">Age to</label><input id="amax" type="number" min="18" max="65" value="55"></div>
+          </div>
+          <div class="row3">
+            <div><label for="gender">Gender</label><select id="gender"><option value="all">Everyone</option><option value="women">Women</option><option value="men">Men</option></select></div>
+            <div><label for="countries">Countries</label><input id="countries" value="US" placeholder="US, CA"></div>
+            <div><label for="zips">ZIP codes (optional)</label><input id="zips" placeholder="08360, 08361"></div>
+          </div>
+          <label>Ads in this campaign</label><div class="picks" id="picks"></div>
+          <div class="bar" style="margin-top:14px"><button class="ghost" id="savePlan">Save campaign</button><button class="go" id="launchMeta">Create on Meta (paused)</button><button class="ghost" id="metaOn" hidden>Switch on spending</button><button class="ghost" id="metaOff" hidden>Pause</button></div>
+          <div class="msg" id="planMsg"></div>
+          <p class="note" id="metaHelp" hidden>To create campaigns from here, iRun needs your Meta ad account. Add these secrets to the irun-admaker function in Supabase: META_ADS_TOKEN (a system user token with ads_management), META_AD_ACCOUNT_ID and META_PAGE_ID (optional META_IG_ACTOR_ID). Your plan is saved either way.</p>
+        </div>
+      </div>
+
+      <div class="panel" data-p="results" hidden>
+        <div class="bar"><h3 style="margin:0">Results</h3><span class="sp"></span><button class="ghost sm" id="refreshRes">Refresh</button></div>
+        <div style="overflow:auto"><table id="resTable"></table></div>
+        <h3 style="margin-top:22px" id="metaResH" hidden>Meta campaign</h3>
+        <div style="overflow:auto"><table id="metaTable"></table></div>
+        <p class="note">Instagram stats refresh every few hours.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel faq" id="faq">
+    <h2>AI ad maker questions</h2>
+    <details><summary>What is an AI ad maker?</summary><p>An AI ad maker reads your product or website and writes and designs the ads for you: hooks, scripts, video ads, static ads and carousels sized for Instagram, Facebook, TikTok and YouTube.</p></details>
+    <details><summary>What do I need to start?</summary><p>A link to your product, store or website. No link? Describe what you sell in a sentence and upload a few photos.</p></details>
+    <details><summary>Can iRun run my ads on Facebook and Instagram?</summary><p>Yes. iRun posts ads to Instagram, and once your Meta ad account is connected it builds the campaign with your budget, location, age and gender targeting. Campaigns start paused, so nothing spends until you switch them on.</p></details>
+    <details><summary>Do the ads use real photos?</summary><p>Yes. iRun uses your own product photos, so every ad shows exactly what you sell, with a narrator, captions and a scan-to-sign-up QR code. Want more? See <a href="productads.html">Product Ads</a> and <a href="talkads.html">Talking Ads</a>.</p></details>
+  </section>
+
+  <footer><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media" width="40" height="34" loading="lazy"><span>iRun by HSW365 Media LLC · hsw365media@gmail.com</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</div>
+
+<script>window.HSW_OWNER_STAY = true;</script>
+<script src="owner-login.js"></script>
+<script>
+(function () {
+  var API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-admaker";
+  var LOGO = "assets/brand/hsw365media-logo.jpg";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var token = function () { try { return localStorage.getItem("hsw_owner") || ""; } catch (e) { return ""; } };
+  var S = { project: null, creatives: [], size: "1:1", photos: [], off: {}, imgs: {}, status: {}, metaRows: [] };
+
+  function call(body) {
+    body.token = token();
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (r.status === 401) showLock(); return j; }); })
+      .catch(function () { return { error: "No connection. Try again." }; });
+  }
+  function msg(el, text, err) { el.textContent = text || ""; el.classList.toggle("err", !!err); }
+  function showLock() { $("locked").hidden = false; $("studio").hidden = true; }
+  function showStudio() {
+    $("locked").hidden = true; $("studio").hidden = false;
+    call({ a: "status" }).then(function (s) { S.status = s || {}; $("aiNote").textContent = s && s.ai === false ? "Writing mode: templates (add the AI key to unlock full copywriting)" : ""; metaTag(); });
+    loadProjects();
+  }
+  function loadProjects(sel) {
+    call({ a: "list" }).then(function (r) {
+      var o = '<option value="">Your ad kits</option>';
+      (r.projects || []).forEach(function (p) { o += '<option value="' + p.id + '">' + esc((p.name || p.url || "Ad kit").slice(0, 60)) + " · " + new Date(p.created_at).toLocaleDateString() + "</option>"; });
+      $("projects").innerHTML = o; if (sel) $("projects").value = sel;
+    });
+  }
+  $("projects").onchange = function () { if (this.value) open(this.value); };
+
+  // ---------- tabs ----------
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      document.querySelectorAll("[data-p]").forEach(function (p) { p.hidden = p.dataset.p !== b.dataset.t; });
+      if (b.dataset.t === "static") drawStatics();
+      if (b.dataset.t === "carousel") drawSlides();
+      if (b.dataset.t === "launch") renderLaunch();
+      if (b.dataset.t === "results") renderResults(true);
+    };
+  });
+
+  // ---------- build ----------
+  function upload(file, kind) {
+    return call({ a: "upload", type: file.type, size: file.size, kind: kind }).then(function (u) {
+      if (u.error) throw new Error(u.error);
+      return fetch(u.url, { method: "PUT", headers: { "Content-Type": file.type }, body: file }).then(function (r) { if (!r.ok) throw new Error("Upload failed. Try again."); return u.public; });
+    });
+  }
+  $("build").onclick = function () {
+    var btn = this, m = $("buildMsg");
+    var url = $("url").value.trim(), notes = $("notes").value.trim();
+    if (!url && notes.length < 12) { msg(m, "Paste a link, or describe what you sell.", true); return; }
+    btn.disabled = true;
+    var files = Array.prototype.slice.call($("photos").files || [], 0, 8);
+    var steps = ["Reading your page", "Finding photos and price", "Writing hooks and scripts", "Designing your ads"], i = 0;
+    msg(m, steps[0] + "..."); var tick = setInterval(function () { i = Math.min(i + 1, steps.length - 1); msg(m, steps[i] + "..."); }, 4500);
+    Promise.all(files.map(function (f) { return upload(f, "photo"); })).then(function (imgs) {
+      return call({ a: "scan", url: url, notes: notes, signup: $("signup").value.trim(), images: imgs });
+    }).then(function (r) {
+      clearInterval(tick); btn.disabled = false;
+      if (r.error) { msg(m, r.error, true); return; }
+      msg(m, "Your ad kit is ready."); setProject(r.project, r.creatives || []); loadProjects(r.project.id);
+    }).catch(function (e) { clearInterval(tick); btn.disabled = false; msg(m, e.message || "Try again.", true); });
+  };
+
+  function open(id) {
+    msg($("buildMsg"), "Opening...");
+    call({ a: "view", project_id: id }).then(function (r) { if (r.error) { msg($("buildMsg"), r.error, true); return; } msg($("buildMsg"), ""); setProject(r.project, r.creatives); });
+  }
+  function refresh() { if (!S.project) return Promise.resolve(); return call({ a: "view", project_id: S.project.id }).then(function (r) { if (!r.error) { S.project = r.project; S.creatives = r.creatives; renderVideos(); if (!$("work").querySelector('[data-p="launch"]').hidden) renderLaunch(); } }); }
+
+  function setProject(p, cs) {
+    S.project = p; S.creatives = cs; S.photos = (p.product && p.product.images) || []; S.off = {}; S.imgs = {};
+    $("work").hidden = false;
+    var b = p.brief || {};
+    $("kitInfo").innerHTML = '<h2 style="margin-bottom:6px">' + esc(b.product || p.product.title || "Your product") + "</h2>" +
+      '<div class="note">' + esc(b.brand || "") + (p.url ? ' · <a href="' + esc(p.url) + '" target="_blank" rel="noopener">page</a>' : "") + "</div>" +
+      "<b>What it is</b>" + esc(b.one_liner || "") + "<b>Who buys it</b>" + esc(b.audience || "") +
+      "<b>Their pains</b>" + esc((b.pains || []).join(" · ")) + "<b>Benefits</b>" + esc((b.benefits || []).join(" · ")) +
+      (b.offer ? "<b>Offer</b>" + esc(b.offer) : "") + "<b>Ads send people to</b>" + esc(b.signup || p.url || "");
+    $("hooks").innerHTML = (b.angles || []).map(function (a) { return '<div class="hook"><small>' + esc(a.name) + "</small>" + esc(a.hook) + "</div>"; }).join("");
+    $("caption").value = [b.caption || "", (b.hashtags || []).map(function (h) { return "#" + String(h).replace(/^#/, ""); }).join(" ")].filter(Boolean).join("\n\n");
+    renderThumbs(); renderScripts(); renderVideos();
+    document.querySelector('.tabs button[data-t="kit"]').click();
+    $("work").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function photos() { return S.photos.filter(function (u) { return !S.off[u]; }); }
+  function renderThumbs() {
+    $("thumbs").innerHTML = S.photos.map(function (u, i) { return '<img data-i="' + i + '" class="' + (S.off[u] ? "" : "on") + '" src="' + proxy(u) + '" alt="Product photo ' + (i + 1) + '" loading="lazy">'; }).join("") || '<span class="note">No photos found. Upload a few with your next kit.</span>';
+    $("thumbs").querySelectorAll("img").forEach(function (im) { im.onclick = function () { var u = S.photos[im.dataset.i]; S.off[u] = !S.off[u]; im.classList.toggle("on", !S.off[u]); }; });
+  }
+  $("copyCap").onclick = function () { navigator.clipboard && navigator.clipboard.writeText($("caption").value); this.textContent = "Copied"; };
+  $("saveCap").onclick = function () {
+    var t = $("caption").value, parts = t.split(/\n\n(?=#)/), btn = this;
+    var tags = (parts[1] || "").split(/\s+/).filter(Boolean).map(function (h) { return h.replace(/^#/, ""); });
+    call({ a: "update_brief", project_id: S.project.id, brief: { caption: parts[0], hashtags: tags } }).then(function (r) { btn.textContent = r.error ? "Try again" : "Saved"; S.project.brief.caption = parts[0]; S.project.brief.hashtags = tags; });
+  };
+
+  // ---------- canvas helpers ----------
+  function proxy(u) { return /\/object\/public\/irun-ads\//.test(u) ? u : API + "?img=" + encodeURIComponent(u) + "&t=" + encodeURIComponent(token()); }
+  function loadImg(u) {
+    if (S.imgs[u]) return S.imgs[u];
+    S.imgs[u] = new Promise(function (res) { var im = new Image(); im.crossOrigin = "anonymous"; im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = u === LOGO ? LOGO : proxy(u); });
+    return S.imgs[u];
+  }
+  function fontsReady() { return Promise.all(["900 40px 'Barlow Condensed'", "800 40px Inter", "600 20px Inter", "700 20px 'Space Mono'"].map(function (f) { return document.fonts.load(f); })); }
+  function hex(h, a) { h = (h || "#22d3ee").replace("#", ""); var n = parseInt(h, 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + (a == null ? 1 : a) + ")"; }
+  function lum(h) { h = (h || "#22d3ee").replace("#", ""); var n = parseInt(h, 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
+  function cover(c, im, x, y, w, h, fy) {
+    if (!im) { var g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, "#1a1a26"); g.addColorStop(1, "#08080d"); c.fillStyle = g; c.fillRect(x, y, w, h); return; }
+    var s = Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s;
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(im, x + (w - iw) / 2, y + (h - ih) * (fy == null ? 0.45 : fy), iw, ih); c.restore();
+  }
+  function contain(c, im, x, y, w, h, r, shadow) {
+    if (!im) return;
+    var s = Math.min(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s, ix = x + (w - iw) / 2, iy = y + (h - ih) / 2;
+    c.save(); if (shadow) { c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 60; c.shadowOffsetY = 24; }
+    rr(c, ix, iy, iw, ih, r || 0); c.fillStyle = "#000"; c.fill(); c.restore();
+    c.save(); rr(c, ix, iy, iw, ih, r || 0); c.clip(); c.drawImage(im, ix, iy, iw, ih); c.restore();
+    return { x: ix, y: iy, w: iw, h: ih };
+  }
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function lines(c, text, maxw) {
+    var out = [], cur = ""; String(text || "").split(/\s+/).forEach(function (w) { var t = cur ? cur + " " + w : w; if (c.measureText(t).width <= maxw || !cur) cur = t; else { out.push(cur); cur = w; } }); if (cur) out.push(cur); return out;
+  }
+  function fit(c, text, maxw, maxh, big, weight, fam, lh, maxLines) {
+    var px = big, ls;
+    for (; px > 24; px -= 4) { c.font = weight + " " + px + "px " + fam; ls = lines(c, text, maxw); if (ls.length <= (maxLines || 4) && ls.length * px * lh <= maxh) break; }
+    return { px: px, lines: ls };
+  }
+  function draw(c, f, x, y, align, color, lh) { c.textAlign = align || "left"; c.fillStyle = color || "#fff"; f.lines.forEach(function (l, i) { c.fillText(l, x, y + f.px * (i + 1) * (lh || 1) - f.px * 0.18); }); return y + f.lines.length * f.px * (lh || 1); }
+  function pill(c, text, x, y, bg, fg, px, align) {
+    c.font = "800 " + px + "px Inter"; var w = c.measureText(text).width + px * 1.7, h = px * 2.1; if (align === "center") x -= w / 2; if (align === "right") x -= w;
+    rr(c, x, y, w, h, h / 2); c.fillStyle = bg; c.fill(); c.fillStyle = fg; c.textAlign = "left"; c.fillText(text, x + px * 0.85, y + px * 1.43); return { w: w, h: h };
+  }
+  function qr(c, url, x, y, s) {
+    if (!url || !window.QRious) return; var q = new QRious({ value: url, size: s * 2, level: "H", background: "#ffffff", foreground: "#0a0a0f" });
+    rr(c, x - s * 0.08, y - s * 0.08, s * 1.16, s * 1.16, s * 0.1); c.fillStyle = "#fff"; c.fill(); c.drawImage(q.canvas, x, y, s, s);
+  }
+  function logo(c, lg, x, y, h) { if (!lg) return; var w = h * lg.width / lg.height; c.save(); rr(c, x, y, w, h, h * 0.16); c.clip(); c.drawImage(lg, x, y, w, h); c.restore(); }
+  function dims(size) { return size === "4:5" ? [1080, 1350] : size === "9:16" ? [1080, 1920] : [1080, 1080]; }
+
+  // ---------- static ads ----------
+  var LAYOUTS = {
+    hero: function (c, W, H, d, im, lg) {
+      cover(c, im, 0, 0, W, H);
+      var g = c.createLinearGradient(0, H * 0.32, 0, H); g.addColorStop(0, "rgba(6,6,10,0)"); g.addColorStop(0.55, "rgba(6,6,10,.82)"); g.addColorStop(1, "rgba(6,6,10,.97)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      if (d.badge) pill(c, d.badge.toUpperCase(), 60, 60, d.acc, d.ink, 26);
+      logo(c, lg, W - 60 - 110, 52, 94);
+      var ty = H * (H > 1500 ? 0.56 : 0.47);
+      var f = fit(c, d.headline.toUpperCase(), W - 120, H * 0.26, 150, "900", "'Barlow Condensed'", 0.92, 3);
+      var y = draw(c, f, 60, ty, "left", "#fff", 0.92);
+      c.font = "500 34px Inter"; var s = { px: 34, lines: lines(c, d.sub, W - 380).slice(0, 3) }; c.font = "500 34px Inter"; y = draw(c, s, 60, y + 18, "left", "rgba(255,255,255,.86)", 1.32);
+      pill(c, d.cta.toUpperCase(), 60, Math.min(y + 34, H - 150), d.acc, d.ink, 32);
+      qr(c, d.link, W - 60 - 180, H - 60 - 180, 180);
+    },
+    split: function (c, W, H, d, im, lg) {
+      var ph = Math.round(H * 0.56); cover(c, im, 0, 0, W, ph);
+      c.fillStyle = "#0b0b11"; c.fillRect(0, ph, W, H - ph); c.fillStyle = d.acc; c.fillRect(0, ph, W, 10);
+      logo(c, lg, 52, 48, 90);
+      var f = fit(c, d.headline.toUpperCase(), W - 120, (H - ph) * 0.34, 120, "900", "'Barlow Condensed'", 0.94, 2);
+      var y = draw(c, f, 60, ph + 50, "left", "#fff", 0.94) + 26;
+      c.font = "600 34px Inter";
+      d.bullets.slice(0, 3).forEach(function (b) { c.fillStyle = d.acc; c.beginPath(); c.arc(78, y + 22, 16, 0, 7); c.fill(); c.strokeStyle = d.ink; c.lineWidth = 5; c.beginPath(); c.moveTo(70, y + 22); c.lineTo(76, y + 29); c.lineTo(87, y + 15); c.stroke(); c.fillStyle = "#e9e9f2"; c.textAlign = "left"; c.fillText(b, 112, y + 34); y += 58; });
+      pill(c, d.cta.toUpperCase(), 60, Math.min(y + 24, H - 120), d.acc, d.ink, 30);
+      qr(c, d.link, W - 60 - 150, H - 60 - 150, 150);
+    },
+    problem: function (c, W, H, d, im, lg) {
+      c.fillStyle = "#08080d"; c.fillRect(0, 0, W, H);
+      var g = c.createRadialGradient(W * 0.5, H * 0.65, 50, W * 0.5, H * 0.65, W * 0.9); g.addColorStop(0, hex(d.accHex, 0.28)); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      logo(c, lg, W / 2 - 52, 50, 88);
+      var f = fit(c, d.headline, W - 140, H * 0.22, 120, "900", "'Barlow Condensed'", 0.95, 3);
+      var y = draw(c, f, W / 2, 170, "center", "#fff", 0.95);
+      c.fillStyle = d.acc; c.fillRect(W / 2 - 70, y + 16, 140, 8);
+      var top = y + 60, bottom = H - 210;
+      contain(c, im, 90, top, W - 180, bottom - top, 28, true);
+      c.font = "500 32px Inter"; c.fillStyle = "rgba(255,255,255,.85)"; c.textAlign = "center"; c.fillText(lines(c, d.sub, W - 160)[0] || "", W / 2, H - 140);
+      pill(c, d.cta.toUpperCase(), W / 2, H - 112, d.acc, d.ink, 30, "center");
+    },
+    stack: function (c, W, H, d, im, lg) {
+      c.save(); c.filter = "blur(36px) brightness(.38)"; cover(c, im, -80, -80, W + 160, H + 160); c.restore();
+      c.fillStyle = "rgba(8,8,12,.35)"; c.fillRect(0, 0, W, H);
+      logo(c, lg, 52, 48, 86);
+      var f = fit(c, d.headline.toUpperCase(), W - 140, H * 0.16, 110, "900", "'Barlow Condensed'", 0.94, 2);
+      var y = draw(c, f, W / 2, 150, "center", "#fff", 0.94);
+      var bh = H * (H > 1500 ? 0.46 : 0.40); contain(c, im, 120, y + 40, W - 240, bh, 30, true);
+      var py = y + 40 + bh + 40, x = 60;
+      c.font = "700 28px Inter";
+      var ws = d.bullets.slice(0, 3).map(function (b) { return c.measureText(b).width + 52; }), tot = ws.reduce(function (a, b) { return a + b; }, 0) + 20 * (ws.length - 1);
+      if (tot <= W - 120) { x = (W - tot) / 2; d.bullets.slice(0, 3).forEach(function (b, i) { pill(c, b, x, py, "rgba(255,255,255,.12)", "#fff", 28); x += ws[i] + 20; }); py += 90; }
+      else { d.bullets.slice(0, 3).forEach(function (b) { pill(c, b, W / 2, py, "rgba(255,255,255,.12)", "#fff", 28, "center"); py += 78; }); py += 12; }
+      pill(c, d.cta.toUpperCase(), W / 2, Math.min(py, H - 110), d.acc, d.ink, 32, "center");
+    },
+    offer: function (c, W, H, d, im, lg) {
+      var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, hex(d.accHex, 1)); g.addColorStop(1, "#0a0a0f"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(0, 0, W, H);
+      logo(c, lg, W - 60 - 104, 50, 88);
+      if (d.badge) pill(c, d.badge.toUpperCase(), 60, 60, "#0a0a0f", "#fff", 26);
+      var big = d.offer || d.headline;
+      var f = fit(c, big.toUpperCase(), W - 120, H * 0.24, 190, "900", "'Barlow Condensed'", 0.9, 2);
+      var y = draw(c, f, 60, 150, "left", "#fff", 0.9);
+      c.font = "600 34px Inter"; var s = { px: 34, lines: lines(c, d.offer ? d.headline : d.sub, W - 140).slice(0, 2) }; y = draw(c, s, 60, y + 14, "left", "rgba(255,255,255,.9)", 1.3);
+      contain(c, im, 140, y + 40, W - 280, H - y - 250, 26, true);
+      pill(c, d.cta.toUpperCase(), 60, H - 130, "#fff", "#0a0a0f", 32);
+      qr(c, d.link, W - 60 - 150, H - 60 - 150, 150);
+    }
+  };
+  function adData(st, b) {
+    var acc = b.accent || "#22d3ee";
+    return { headline: st.headline || b.product || "", sub: st.sub || b.one_liner || "", bullets: (st.bullets && st.bullets.length ? st.bullets : b.benefits || []).slice(0, 3),
+      badge: st.badge || "", cta: st.cta || b.cta || "Get started", offer: st.layout === "offer" ? (b.offer || "") : "", acc: acc, accHex: acc, ink: lum(acc) > 0.55 ? "#0a0a0f" : "#ffffff", link: b.signup || S.project.url };
+  }
+  function renderStatic(st, i, size) {
+    var dm = dims(size), cv = document.createElement("canvas"); cv.width = dm[0]; cv.height = dm[1];
+    var ps = photos(); var u = ps.length ? ps[(i + (st._shift || 0)) % ps.length] : null;
+    return Promise.all([u ? loadImg(u) : null, loadImg(LOGO), fontsReady()]).then(function (r) {
+      var c = cv.getContext("2d"); (LAYOUTS[st.layout] || LAYOUTS.hero)(c, dm[0], dm[1], adData(st, S.project.brief), r[0], r[1]); return cv;
+    });
+  }
+  function drawStatics() {
+    var b = S.project.brief, list = (b.statics || []).slice(0, 6);
+    var box = $("statics"); box.innerHTML = "";
+    list.forEach(function (st, i) {
+      var card = document.createElement("div"); card.className = "ad";
+      card.innerHTML = '<div class="pv"></div><div class="meta"><span>' + esc(st.layout) + " · " + S.size + '</span><span class="tag" data-s></span></div><div class="act"><button class="ghost sm" data-a="swap">New photo</button><button class="ghost sm" data-a="dl">Download</button><button class="go sm" data-a="save">Save</button></div>';
+      box.appendChild(card);
+      var paint = function () { return renderStatic(st, i, S.size).then(function (cv) { var pv = card.querySelector(".pv"); pv.innerHTML = ""; pv.appendChild(cv); return cv; }); };
+      paint();
+      card.querySelector('[data-a="swap"]').onclick = function () { st._shift = (st._shift || 0) + 1; paint(); };
+      card.querySelector('[data-a="dl"]').onclick = function () { var cv = card.querySelector("canvas"); var a = document.createElement("a"); a.download = slug() + "-" + st.layout + "-" + S.size.replace(":", "x") + ".jpg"; a.href = cv.toDataURL("image/jpeg", 0.93); a.click(); };
+      card.querySelector('[data-a="save"]').onclick = function () {
+        var btn = this, tag = card.querySelector("[data-s]"); btn.disabled = true; tag.textContent = "Saving";
+        blob(card.querySelector("canvas")).then(function (bl) { return upload(new File([bl], "ad.jpg", { type: "image/jpeg" }), "creative"); })
+          .then(function (url) { return call({ a: "save", project_id: S.project.id, kind: "image", media_url: url, format: S.size, style: st.layout, spec: { headline: st.headline } }); })
+          .then(function (r) { btn.disabled = false; if (r.error) { tag.textContent = "Try again"; return; } tag.textContent = "Saved"; tag.className = "tag ok"; S.creatives.push(r.creative); })
+          .catch(function () { btn.disabled = false; tag.textContent = "Try again"; });
+      };
+    });
+  }
+  function blob(cv) { return new Promise(function (res) { cv.toBlob(res, "image/jpeg", 0.93); }); }
+  function slug() { return String((S.project.brief && S.project.brief.product) || "ad").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "ad"; }
+  $("sizes").querySelectorAll("button").forEach(function (b) { b.onclick = function () { S.size = b.dataset.s; $("sizes").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); drawStatics(); }; });
+  function zipCanvases(cvs, names, name) {
+    if (!window.JSZip) return; var z = new JSZip();
+    return Promise.all(cvs.map(blob)).then(function (bs) { bs.forEach(function (b, i) { z.file(names[i], b); }); return z.generateAsync({ type: "blob" }); })
+      .then(function (zb) { var a = document.createElement("a"); a.href = URL.createObjectURL(zb); a.download = name; a.click(); });
+  }
+  $("zipStatic").onclick = function () { var cvs = Array.prototype.slice.call($("statics").querySelectorAll("canvas")); zipCanvases(cvs, cvs.map(function (_, i) { return slug() + "-" + (i + 1) + "-" + S.size.replace(":", "x") + ".jpg"; }), slug() + "-static-ads.zip"); };
+
+  // ---------- carousel ----------
+  function renderSlide(sl, i, n) {
+    var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var b = S.project.brief, acc = b.accent || "#22d3ee", ink = lum(acc) > 0.55 ? "#0a0a0f" : "#fff", ps = photos();
+    return Promise.all([ps.length ? loadImg(ps[i % ps.length]) : null, loadImg(LOGO), fontsReady()]).then(function (r) {
+      var c = cv.getContext("2d"), im = r[0], lg = r[1];
+      if (i === 0) {
+        cover(c, im, 0, 0, W, H); var g = c.createLinearGradient(0, H * 0.35, 0, H); g.addColorStop(0, "rgba(6,6,10,0)"); g.addColorStop(1, "rgba(6,6,10,.95)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        logo(c, lg, 56, 52, 90);
+        var f = fit(c, sl.title.toUpperCase(), W - 120, 420, 170, "900", "'Barlow Condensed'", 0.9, 3); var y = draw(c, f, 60, H - 160 - f.lines.length * f.px * 0.9, "left", "#fff", 0.9);
+        c.font = "700 30px 'Space Mono'"; c.fillStyle = acc; c.textAlign = "left"; c.fillText("SWIPE  >", 60, H - 80);
+      } else if (i === n - 1) {
+        var g2 = c.createLinearGradient(0, 0, W, H); g2.addColorStop(0, hex(acc, 0.9)); g2.addColorStop(1, "#0a0a0f"); c.fillStyle = g2; c.fillRect(0, 0, W, H);
+        logo(c, lg, W / 2 - 70, 90, 118);
+        var f3 = fit(c, sl.title.toUpperCase(), W - 140, 300, 150, "900", "'Barlow Condensed'", 0.92, 2); var y3 = draw(c, f3, W / 2, 270, "center", "#fff", 0.92);
+        c.font = "500 36px Inter"; var s3 = { px: 36, lines: lines(c, sl.body, W - 200).slice(0, 3) }; y3 = draw(c, s3, W / 2, y3 + 20, "center", "rgba(255,255,255,.9)", 1.3);
+        qr(c, b.signup || S.project.url, W / 2 - 160, y3 + 60, 320);
+        pill(c, (b.cta || "Get started").toUpperCase(), W / 2, Math.min(y3 + 440, H - 130), "#fff", "#0a0a0f", 34, "center");
+      } else {
+        c.fillStyle = "#0b0b11"; c.fillRect(0, 0, W, H);
+        c.font = "700 30px 'Space Mono'"; c.fillStyle = acc; c.textAlign = "left"; c.fillText(("0" + (i + 1)).slice(-2) + " / " + ("0" + n).slice(-2), 60, 100);
+        logo(c, lg, W - 60 - 96, 52, 80);
+        var f2 = fit(c, sl.title.toUpperCase(), W - 120, 260, 130, "900", "'Barlow Condensed'", 0.92, 2); var y2 = draw(c, f2, 60, 150, "left", "#fff", 0.92);
+        c.fillStyle = acc; c.fillRect(60, y2 + 14, 120, 8);
+        c.font = "500 38px Inter"; var s2 = { px: 38, lines: lines(c, sl.body, W - 120).slice(0, 4) }; y2 = draw(c, s2, 60, y2 + 50, "left", "rgba(255,255,255,.88)", 1.32);
+        contain(c, im, 60, y2 + 40, W - 120, H - y2 - 100, 26, true);
+      }
+      return cv;
+    });
+  }
+  function drawSlides() {
+    var sl = (S.project.brief.carousel || []).slice(0, 8), box = $("slides"); box.innerHTML = "";
+    Promise.all(sl.map(function (s, i) { return renderSlide(s, i, sl.length); })).then(function (cvs) {
+      cvs.forEach(function (cv, i) { var d = document.createElement("div"); d.className = "ad"; d.appendChild(cv); d.insertAdjacentHTML("beforeend", '<div class="meta"><span>Slide ' + (i + 1) + "</span></div>"); box.appendChild(d); });
+    });
+  }
+  $("zipCar").onclick = function () { var cvs = Array.prototype.slice.call($("slides").querySelectorAll("canvas")); zipCanvases(cvs, cvs.map(function (_, i) { return slug() + "-slide-" + (i + 1) + ".jpg"; }), slug() + "-carousel.zip"); };
+  $("saveCar").onclick = function () {
+    var btn = this, m = $("carMsg"), cvs = Array.prototype.slice.call($("slides").querySelectorAll("canvas")); if (!cvs.length) return;
+    btn.disabled = true; msg(m, "Saving slides...");
+    Promise.all(cvs.map(function (cv) { return blob(cv).then(function (bl) { return upload(new File([bl], "slide.jpg", { type: "image/jpeg" }), "creative"); }); }))
+      .then(function (urls) { return call({ a: "save", project_id: S.project.id, kind: "carousel", media: urls, format: "4:5", style: "carousel" }); })
+      .then(function (r) { btn.disabled = false; if (r.error) { msg(m, r.error, true); return; } S.creatives.push(r.creative); msg(m, "Saved. Post it from Launch."); })
+      .catch(function (e) { btn.disabled = false; msg(m, e.message || "Try again.", true); });
+  };
+
+  // ---------- video ads ----------
+  var VOICES = [["am_michael", "Michael (warm male)"], ["af_heart", "Heart (bright female)"], ["am_fenrir", "Fenrir (deep male)"], ["af_bella", "Bella (smooth female)"], ["bm_george", "George (British male)"], ["af_nicole", "Nicole (soft female)"], ["am_puck", "Puck (upbeat male)"], ["bf_emma", "Emma (British female)"]];
+  var LOOK = { ugc: "Real phone feel", bold: "Bold kinetic", luxe: "Luxe premium" };
+  function renderScripts() {
+    var vs = S.project.brief.videos || [], box = $("vscripts");
+    box.innerHTML = vs.map(function (v, i) {
+      return '<div class="vcard" data-i="' + i + '"><div class="bar"><h3 style="margin:0">' + esc(LOOK[v.style] || v.style) + '</h3><span class="sp"></span><span class="tag">' + esc(v.style) + "</span></div>" +
+        '<label>On-screen lines (one per line)</label><textarea data-f="lines">' + esc((v.lines || []).join("\n")) + "</textarea>" +
+        '<label>What the narrator says (one per line)</label><textarea data-f="say" style="min-height:110px">' + esc((v.say || []).join("\n")) + "</textarea>" +
+        '<div class="row"><div><label>End card CTA</label><input data-f="cta" value="' + esc(v.cta || "") + '"></div><div><label>Narrator</label><select data-f="voice">' +
+        VOICES.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v.voice ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></div></div>" +
+        '<button class="go" style="width:100%;margin-top:12px" data-a="render">Render this video</button><div class="msg" data-m></div></div>';
+    }).join("");
+    box.querySelectorAll(".vcard").forEach(function (card) {
+      card.querySelector('[data-a="render"]').onclick = function () {
+        var v = vs[card.dataset.i], btn = this, m = card.querySelector("[data-m]");
+        var val = function (f) { return card.querySelector('[data-f="' + f + '"]').value; };
+        var ls = val("lines").split("\n").map(function (s) { return s.trim(); }).filter(Boolean), say = val("say").split("\n").map(function (s) { return s.trim(); });
+        btn.disabled = true; msg(m, "Queuing...");
+        call({ a: "render", project_id: S.project.id, video: { style: v.style, title: v.title, lines: ls, say: say, cta: val("cta"), voice: val("voice"), images: photos() } }).then(function (r) {
+          btn.disabled = false; if (r.error) { msg(m, r.error, true); return; }
+          msg(m, "Rendering. It shows below in a few minutes."); S.creatives.push(r.creative); renderVideos();
+        });
+      };
+    });
+  }
+  function renderVideos() {
+    var vs = S.creatives.filter(function (c) { return c.kind === "video"; }), box = $("videos");
+    box.innerHTML = vs.length ? "" : '<span class="note">Rendered videos show here.</span>';
+    vs.forEach(function (c) {
+      var st = c.status === "ready" ? '<span class="tag ok">Ready</span>' : c.status === "failed" ? '<span class="tag bad">Failed</span>' : '<span class="tag warn">' + esc(c.status) + "</span>";
+      var d = document.createElement("div"); d.className = "ad";
+      d.innerHTML = (c.media_url ? '<video src="' + esc(c.media_url) + '" poster="' + esc(c.poster_url || "") + '" controls playsinline preload="none"></video>' : '<div style="aspect-ratio:9/16;display:grid;place-items:center;color:var(--muted);font-size:13px;padding:20px;text-align:center">' + esc(c.progress || "Waiting for the renderer") + "</div>") +
+        '<div class="meta"><span>' + esc(LOOK[c.style] || c.style) + (c.meta && c.meta.seconds ? " · " + Math.round(c.meta.seconds) + "s" : "") + "</span>" + st + "</div>" +
+        '<div class="act">' + (c.media_url ? '<a class="ghost sm" style="flex:1;text-align:center;padding:9px;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:12.5px" href="' + esc(c.media_url) + '" download target="_blank" rel="noopener">Download</a>' : "") +
+        (c.status === "failed" ? '<button class="ghost sm" data-a="retry">Try again</button>' : "") + '<button class="danger sm" data-a="delete">Delete</button></div>';
+      box.appendChild(d);
+      d.querySelectorAll("[data-a]").forEach(function (b) { b.onclick = function () { if (b.dataset.a === "delete" && !confirm("Delete this video?")) return; b.disabled = true; call({ a: b.dataset.a, id: c.id }).then(refresh); }; });
+    });
+  }
+  setInterval(function () { if (S.project && S.creatives.some(function (c) { return /queued|rendering/.test(c.status) || c.post_status === "requested"; })) refresh(); }, 20000);
+
+  // ---------- launch ----------
+  function metaTag() { var t = $("metaTag"); if (!t) return; t.textContent = S.status.meta ? "Meta connected" : "Meta not connected"; t.className = "tag " + (S.status.meta ? "ok" : "warn"); $("metaHelp").hidden = !!S.status.meta; }
+  function thumbOf(c) { return c.poster_url || c.media_url || ""; }
+  function kindName(c) { return c.kind === "video" ? (LOOK[c.style] || "Video") + " video" : c.kind === "carousel" ? "Carousel" : "Static " + (c.style || "") + " " + c.format; }
+  function renderLaunch() {
+    var ready = S.creatives.filter(function (c) { return c.status === "ready"; }), box = $("ready");
+    box.innerHTML = ready.length ? "" : '<span class="note">Save a static ad, a carousel or render a video first.</span>';
+    ready.forEach(function (c) {
+      var ps = c.post_status, d = document.createElement("div"); d.className = "ad";
+      var tag = ps === "posted" ? '<a class="tag ok" href="' + esc(c.post.permalink || "#") + '" target="_blank" rel="noopener">Posted</a>' : ps === "requested" ? '<span class="tag warn">Posting</span>' : ps === "failed" ? '<span class="tag bad">Post failed</span>' : '<span class="tag">Not posted</span>';
+      d.innerHTML = (c.kind === "video" ? '<video src="' + esc(c.media_url) + '" poster="' + esc(c.poster_url || "") + '" controls playsinline preload="none"></video>' : '<img class="pv" src="' + esc(thumbOf(c)) + '" alt="' + esc(kindName(c)) + '" loading="lazy">') +
+        '<div class="meta"><span>' + esc(kindName(c)) + "</span>" + tag + "</div>" +
+        '<div class="act">' + (ps === "none" || ps === "failed" ? '<button class="go sm" data-a="post">Post to Instagram</button>' : "") + (ps === "requested" ? '<button class="ghost sm" data-a="unpost">Cancel post</button>' : "") +
+        (c.kind !== "video" ? '<button class="ghost sm" data-a="dl">Download</button>' : "") + '<button class="danger sm" data-a="delete">Delete</button></div>';
+      box.appendChild(d);
+      d.querySelectorAll("[data-a]").forEach(function (b) {
+        b.onclick = function () {
+          var a = b.dataset.a;
+          if (a === "dl") { (c.media && c.media.length ? c.media : [c.media_url]).forEach(function (u) { window.open(u, "_blank", "noopener"); }); return; }
+          if (a === "post" && !confirm("Post this " + kindName(c).toLowerCase() + " to Instagram @hoodstar365 with your caption? It goes public.")) return;
+          if (a === "delete" && !confirm("Delete this ad?")) return;
+          b.disabled = true;
+          call({ a: a === "post" && ps === "failed" ? "retry" : a, id: c.id, caption: $("caption").value }).then(function (r) { if (r.error) alert(r.error); refresh(); });
+        };
+      });
+    });
+    var plan = (S.project.campaign && S.project.campaign.plan) || {};
+    var chosen = plan.creatives || [];
+    $("picks").innerHTML = ready.map(function (c) { return '<label class="chk"><input type="checkbox" value="' + c.id + '"' + (chosen.indexOf(c.id) > -1 ? " checked" : "") + '><img src="' + esc(thumbOf(c)) + '" alt="" loading="lazy"><span style="font-size:13px">' + esc(kindName(c)) + "</span></label>"; }).join("") || '<span class="note">No saved ads yet.</span>';
+    if (plan.objective) { $("obj").value = plan.objective; $("btype").value = plan.budget_type; $("budget").value = plan.budget; $("days").value = plan.days; $("amin").value = plan.age_min; $("amax").value = plan.age_max; $("gender").value = plan.gender; $("countries").value = (plan.countries || []).join(", "); $("zips").value = (plan.zips || []).join(", "); }
+    var m = S.project.campaign && S.project.campaign.meta;
+    $("launchMeta").hidden = !!(m && m.campaign_id); $("metaOn").hidden = !(m && m.campaign_id && m.status !== "ACTIVE"); $("metaOff").hidden = !(m && m.status === "ACTIVE");
+    if (m && m.campaign_id) msg($("planMsg"), "On Meta: " + (m.status === "ACTIVE" ? "running" : "paused") + ". Campaign " + m.campaign_id + ".");
+    metaTag();
+  }
+  function planBody() {
+    var list = function (s) { return s.split(/[\s,]+/).filter(Boolean); };
+    return { objective: $("obj").value, budget_type: $("btype").value, budget: Number($("budget").value), days: Number($("days").value), age_min: Number($("amin").value), age_max: Number($("amax").value), gender: $("gender").value,
+      countries: list($("countries").value), zips: list($("zips").value), creatives: Array.prototype.map.call($("picks").querySelectorAll("input:checked"), function (x) { return x.value; }) };
+  }
+  $("savePlan").onclick = function () {
+    var p = planBody(), m = $("planMsg");
+    call({ a: "campaign", project_id: S.project.id, plan: p }).then(function (r) {
+      if (r.error) { msg(m, r.error, true); return; } S.project.campaign = r.campaign; var pl = r.campaign.plan;
+      msg(m, "Saved: " + pl.objective + ", $" + pl.budget + (pl.budget_type === "daily" ? " a day" : " total over " + pl.days + " days") + ", ages " + pl.age_min + "-" + pl.age_max + ", " + pl.creatives.length + " ad" + (pl.creatives.length === 1 ? "" : "s") + ".");
+    });
+  };
+  $("launchMeta").onclick = function () {
+    var m = $("planMsg"), btn = this;
+    if (!S.status.meta) { msg(m, "Connect your Meta ad account first. Your campaign plan is saved.", true); $("metaHelp").hidden = false; return; }
+    if (!confirm("Create this campaign on Meta? It is created paused, so nothing spends until you switch it on.")) return;
+    btn.disabled = true; msg(m, "Creating on Meta...");
+    call({ a: "campaign", project_id: S.project.id, plan: planBody() }).then(function () { return call({ a: "launch", project_id: S.project.id }); }).then(function (r) {
+      btn.disabled = false; if (r.error) { msg(m, r.error, true); return; } S.project.campaign = r.campaign; renderLaunch();
+    });
+  };
+  $("metaOn").onclick = function () {
+    var pl = (S.project.campaign && S.project.campaign.plan) || {};
+    var typed = prompt("This starts spending $" + pl.budget + (pl.budget_type === "daily" ? " a day" : " total") + " on your Meta ad account. Type START to switch it on.");
+    if (typed !== "START") return;
+    call({ a: "activate", project_id: S.project.id, on: true, confirm: typed }).then(function (r) { if (r.error) { msg($("planMsg"), r.error, true); return; } S.project.campaign = r.campaign; renderLaunch(); });
+  };
+  $("metaOff").onclick = function () { call({ a: "activate", project_id: S.project.id, on: false }).then(function (r) { if (r.error) { msg($("planMsg"), r.error, true); return; } S.project.campaign = r.campaign; renderLaunch(); }); };
+
+  // ---------- results ----------
+  function renderResults(fetchMeta) {
+    var rows = S.creatives.filter(function (c) { return c.status === "ready"; });
+    var n = function (v) { return v == null ? "-" : Number(v).toLocaleString(); };
+    $("resTable").innerHTML = "<tr><th>Ad</th><th>Instagram</th><th class=n>Views</th><th class=n>Reach</th><th class=n>Likes</th><th class=n>Comments</th><th class=n>Saves</th><th class=n>Shares</th></tr>" +
+      (rows.map(function (c) { var s = c.stats || {}; return "<tr><td>" + esc(kindName(c)) + "</td><td>" + (c.post_status === "posted" ? '<a href="' + esc(c.post.permalink || "#") + '" target="_blank" rel="noopener">View post</a>' : esc(c.post_status === "none" ? "Not posted" : c.post_status)) + "</td><td class=n>" + n(s.views) + "</td><td class=n>" + n(s.reach) + "</td><td class=n>" + n(s.likes) + "</td><td class=n>" + n(s.comments) + "</td><td class=n>" + n(s.saved) + "</td><td class=n>" + n(s.shares) + "</td></tr>"; }).join("") || '<tr><td colspan="8" class="note">No ads yet.</td></tr>');
+    var m = S.project.campaign && S.project.campaign.meta;
+    $("metaResH").hidden = !(m && m.campaign_id);
+    if (fetchMeta && m && m.campaign_id) call({ a: "meta_stats", project_id: S.project.id }).then(function (r) {
+      $("metaTable").innerHTML = "<tr><th>Ad</th><th class=n>Spend</th><th class=n>Impressions</th><th class=n>Reach</th><th class=n>Clicks</th><th class=n>CTR</th><th class=n>CPC</th></tr>" +
+        ((r.rows || []).map(function (x) { return "<tr><td>" + esc(x.ad_name) + "</td><td class=n>$" + esc(x.spend) + "</td><td class=n>" + n(x.impressions) + "</td><td class=n>" + n(x.reach) + "</td><td class=n>" + n(x.clicks) + "</td><td class=n>" + Number(x.ctr || 0).toFixed(2) + "%</td><td class=n>$" + Number(x.cpc || 0).toFixed(2) + "</td></tr>"; }).join("") || '<tr><td colspan="7" class="note">No spend yet.</td></tr>');
+    });
+  }
+  $("refreshRes").onclick = function () { refresh().then(function () { renderResults(true); }); };
+
+  window.addEventListener("hsw-owner", function (e) { if (e.detail && e.detail.owner) showStudio(); else showLock(); });
+  if (token()) showStudio(); else showLock();
+})();
+</script>
+</body>
+</html>
