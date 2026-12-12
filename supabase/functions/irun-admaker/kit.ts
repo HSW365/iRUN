@@ -134,7 +134,7 @@ export function fallbackBrief(p: any, notes: string) {
   const JUNK = /cart|item|menu|log ?in|sign ?in|search|cookie|newsletter|subscribe|more from|you may also|review|shipping|return|account|footer|share|related|recently|quantity|skip to|close|loading/i;
   const shortName = (t: string) => clean(String(t || "").split(/ [—|–-] /).slice(-1)[0].replace(/\([^)]*\)/g, ""), 48) || clean(t, 48);
   const brand = clean(p.brand, 40) || shortName(p.title) || "Your brand";
-  const name = shortName(p.title) || brand;
+  const name = shortName(p.title).replace(/^the /i, "") || brand;
   const offer = p.price ? `${p.currency && p.currency !== "USD" ? p.currency + " " : "$"}${p.price}` : "";
   const sentences = String(p.description || notes || "").split(/(?<=[.!?])\s+|\s[•·|]\s/).map((x: string) => clean(x.replace(/[.!?]$/, ""), 80))
     .filter((x: string) => x && x.split(" ").length >= 3 && !JUNK.test(x));
@@ -150,7 +150,7 @@ export function fallbackBrief(p: any, notes: string) {
     statics: ["hero", "split", "problem", "stack", "offer"].map((layout, i) => ({ layout, headline: [name, `Why people pick ${brand}`, ben[0], `Meet ${name}`, offer ? offer : "Start today"][i], sub: clean(sentences[0] || p.description || notes, 90), bullets: ben.slice(0, 3), badge: i === 4 ? "Limited" : "New", cta: "Get started" })),
     carousel: [{ title: name, body: clean(sentences.slice(0, 2).join(". ") || p.description || notes, 110) }, { title: "Why it matters", body: clean(sentences[2] || sentences[1] || ben[0], 110) }, { title: "How it works", body: ben.slice(0, 2).join(". ") }, { title: "What you get", body: ben.join(" · ") }, { title: "Get started", body: offer ? `${offer}. Scan or tap the link.` : "Scan or tap the link to start." }],
     videos: [
-      { style: "ugc", title: name, lines: [`Okay, ${name}`, ben[0], ben[1], ben[2], offer ? `And it's ${offer}` : "Link's below"], say: [], cta: "Scan to get yours" },
+      { style: "ugc", title: name, lines: [name, ben[0], ben[1], ben[2], offer ? `And it's ${offer}` : "Link's below"], say: [], cta: "Scan to get yours" },
       { style: "bold", title: name, lines: [name, ben[0], ben[1], ben[2], `This is ${brand}`], say: [], cta: "Get yours today" },
       { style: "luxe", title: name, lines: [`Introducing ${name}`, ben[0], ben[1], "Made for people who expect more"], say: [], cta: "Discover more" },
     ],
@@ -180,12 +180,33 @@ export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "clau
     const s = text.indexOf("{"), e = text.lastIndexOf("}");
     try { return { ...JSON.parse(text.slice(s, e + 1)), ai: true, model }; } catch { errors.push(`${model}: bad JSON`); }
   }
+  // Free fallback (Pollinations text, OpenAI-compatible): keeps the ad kit AI-written when Claude credits run out.
+  const POLL = (globalThis as any).Deno?.env?.get?.("POLLINATIONS_TOKEN") ?? "";
+  for (const model of ["openai", "openai-large", "mistral"]) {
+    const r = await fetch("https://text.pollinations.ai/openai", {
+      method: "POST", headers: { "content-type": "application/json", ...(POLL ? { authorization: `Bearer ${POLL}` } : {}) },
+      body: JSON.stringify({ model, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: "Write the ad kit for this page:\n" + facts }], response_format: { type: "json_object" }, private: true }),
+      signal: AbortSignal.timeout(90000),
+    }).catch((e) => { errors.push(`free ${model}: ${e}`); return null; });
+    if (!r) continue;
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok) { errors.push(`free ${model}: HTTP ${r.status}`); continue; }
+    const text = String(res?.choices?.[0]?.message?.content ?? "");
+    const s = text.indexOf("{"), e = text.lastIndexOf("}");
+    try {
+      const kit = JSON.parse(text.slice(s, e + 1));
+      if (Array.isArray(kit.videos) && Array.isArray(kit.statics)) return { ...kit, ai: true, model: `free:${model}`, ai_note: errors.join(" | ").slice(0, 300) };
+      errors.push(`free ${model}: incomplete kit`);
+    } catch { errors.push(`free ${model}: bad JSON`); }
+  }
   console.error("ad kit AI failed", errors.join(" | "));
   return { ...fallbackBrief(p, notes), ai: false, ai_error: errors.join(" | ").slice(0, 400) };
 }
 
 export function tidyBrief(b: any, p: any) {
   b.accent = /^#[0-9a-f]{6}$/i.test(b.accent) ? b.accent : "#22d3ee";
+  const n = parseInt(b.accent.slice(1), 16), lum = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+  if (lum < 0.28) b.accent = "#22d3ee"; // a near-black accent disappears on the dark ad backgrounds
   const r = Math.floor(Math.random() * VOICES.length); // each video gets a different narrator
   b.videos = (Array.isArray(b.videos) ? b.videos : []).filter((v: any) => STYLES.includes(v?.style)).map((v: any, i: number) => {
     const lines = (v.lines ?? []).map((l: string) => clean(l, 60)).filter(Boolean).slice(0, 6);
