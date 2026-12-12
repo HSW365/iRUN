@@ -1,5 +1,5 @@
 {
-  "cursor": 3,
+  "cursor": 4,
   "used": {
     "calltwin": [
       "alerts",
@@ -19,10 +19,10 @@
       "books"
     ],
     "shopteam": [
-      "brand",
       "checkout",
       "no-install",
-      "daily-ad"
+      "daily-ad",
+      "brand"
     ],
     "irun": [
       "script",
@@ -89,23 +89,16 @@
     ]
   },
   "voices": [
-    "en-GB-RyanNeural",
     "en-US-BrianMultilingualNeural",
     "en-AU-WilliamMultilingualNeural",
     "en-US-GuyNeural",
     "en-US-AriaNeural",
     "en-US-ChristopherNeural",
     "en-US-BrianMultilingualNeural",
-    "en-AU-WilliamMultilingualNeural"
+    "en-AU-WilliamMultilingualNeural",
+    "en-GB-RyanNeural"
   ],
   "log": [
-    {
-      "at": "2026-11-27T01:42Z",
-      "app": "estimate",
-      "cap": "plans",
-      "voice": "en-GB-SoniaNeural",
-      "posted": true
-    },
     {
       "at": "2026-11-27T04:59Z",
       "app": "operator",
@@ -517,6 +510,13 @@
       "app": "queenee",
       "cap": "books",
       "voice": "en-AU-WilliamMultilingualNeural",
+      "posted": true
+    },
+    {
+      "at": "2026-12-12T09:24Z",
+      "app": "shopteam",
+      "cap": "brand",
+      "voice": "en-GB-RyanNeural",
       "posted": true
     }
   ]
