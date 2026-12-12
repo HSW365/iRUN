@@ -27,6 +27,6 @@ jobs:
       - name: Keep the result
         run: |
           git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
-          git add content/ads/newark-holiday/out
+          git add -f content/ads/newark-holiday/built
           git diff --cached --quiet || git commit -m "iRun promo cut: New Ark holiday special [skip ci]"
           git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -1,6 +1,6 @@
 {
  "name": "newark-holiday-special",
- "out_dir": "content/ads/newark-holiday/out",
+ "out_dir": "content/ads/newark-holiday/built",
  "scenes": [
   {
    "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/LtMkKLnfaS9maKC9GIak/gwZW6G5wpGiOM2xDhv4f/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-lite_Vertical%20handhe_2026-12-12T13%3A34%3A47.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-lite_Vertical%2520handhe_2026-12-12T13%253A34%253A47.mp4&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=S8cUvgYBqvNNLJ4j9kuMFonw8wY=",
