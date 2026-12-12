@@ -98,5 +98,32 @@
   "caption": "",
   "at": "2026-12-14T23:35:00Z",
   "done": false
+ },
+ {
+  "id": "newark-holiday-reel-20261212",
+  "video": "assets/ads/built/newark/newark-holiday-special.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Cold snap on Christmas Eve? Your heat can't take the holiday off.\n\nNew Ark Plumbing, Heating & Air Conditioning has a holiday special on plumbing, heating and AC across North Jersey. Calls answered 24/7.\n\n\ud83d\udcde 888-206-7491\n\ud83d\udcf2 Scan the QR or book at ark-hvac.com\n\nDramatization. AI-generated visuals and voice.\n\n#plumber #hvac #heatingrepair #northjersey #phillipsburgnj #newjersey #holidayspecial",
+  "at": "2026-12-12T14:20:00Z",
+  "done": false
+ },
+ {
+  "id": "newark-holiday-feed-20261212",
+  "image": "assets/flyers/newark/newark-holiday-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "Cold snap on Christmas Eve? Your heat can't take the holiday off.\n\nNew Ark Plumbing, Heating & Air Conditioning has a holiday special on plumbing, heating and AC across North Jersey. Calls answered 24/7.\n\n\ud83d\udcde 888-206-7491\n\ud83d\udcf2 Scan the QR or book at ark-hvac.com\n\nDramatization. AI-generated visuals and voice.\n\n#plumber #hvac #heatingrepair #northjersey #phillipsburgnj #newjersey #holidayspecial",
+  "at": "2026-12-12T14:20:00Z",
+  "done": false
+ },
+ {
+  "id": "newark-holiday-story-20261212",
+  "image": "assets/flyers/newark/newark-holiday-story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "",
+  "at": "2026-12-12T14:20:00Z",
+  "done": false
  }
 ]
