@@ -159,11 +159,10 @@ export function fallbackBrief(p: any, notes: string) {
 }
 
 export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "claude-sonnet-5-5") {
-  if (!AI_KEY) return { ...fallbackBrief(p, notes), ai: false, ai_error: "no key" };
   const facts = JSON.stringify({ url: p.url, title: p.title, brand: p.brand, price: p.price, compare_at: p.compare_at, currency: p.currency,
     type: p.type, description: p.description, headings: p.headings, page_text: (p.text || "").slice(0, 4500), owner_notes: notes });
   const errors: string[] = [];
-  for (const model of [...new Set([MODEL, "claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-4-5"])]) {
+  for (const model of AI_KEY ? [...new Set([MODEL, "claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-4-5"])] : []) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST", headers: { "x-api-key": AI_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model, max_tokens: 4000, system: SYSTEM, messages: [{ role: "user", content: "Write the ad kit for this page:\n" + facts }] }),

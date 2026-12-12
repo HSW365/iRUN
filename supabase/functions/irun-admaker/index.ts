@@ -17,6 +17,11 @@ const BUCKET = "irun-ads";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 const now = () => new Date().toISOString();
+// Wake the GitHub runner right away (otherwise its 10-minute schedule picks the work up).
+async function dispatch() {
+  const tok = Deno.env.get("GH_DISPATCH_TOKEN");
+  if (tok) await fetch("https://api.github.com/repos/HSW365/iRUN/dispatches", { method: "POST", headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github+json", "user-agent": "irun-admaker" }, body: JSON.stringify({ event_type: "irun-admaker" }) }).catch(() => null);
+}
 
 async function pinSession(token: string) {
   const [exp, sig] = token.split(".");
@@ -119,7 +124,7 @@ Deno.serve(async (req) => {
   if (!(await isOwner(String(b.token ?? ""), String(b.owner ?? "")))) return json({ error: "Sign in with your owner PIN first." }, 401);
 
   try {
-    if (b.a === "status") return json({ ai: !!AI_KEY, meta: !!(META.token && META.account && META.page) });
+    if (b.a === "status") return json({ ai: true, meta: !!(META.token && META.account && META.page) });
 
     if (b.a === "list") {
       const { data: projects } = await db.from("irun_ad_projects").select("id,url,product,brief,status,created_at").order("created_at", { ascending: false }).limit(40);
@@ -137,6 +142,7 @@ Deno.serve(async (req) => {
       delete product.text;
       const { data, error } = await db.from("irun_ad_projects").insert({ url: product.url || null, notes, product, brief: kit }).select("*").single();
       if (error) throw new Error(error.message);
+      if (!product.images.length && product.url) await dispatch(); // runner takes phone screenshots of the page
       return json({ project: data, creatives: [] });
     }
 
@@ -182,8 +188,7 @@ Deno.serve(async (req) => {
         const { data: active } = await db.from("irun_ad_creatives").select("id").eq("kind", "video").in("status", ["queued", "rendering"]);
         if ((active ?? []).length >= 6) return json({ error: "6 videos are already rendering. Start more when one finishes." }, 409);
         const { data } = await db.from("irun_ad_creatives").insert({ project_id: pid, kind: "video", format: "9:16", style: v.style, spec, status: "queued", progress: "Waiting for the renderer" }).select("*").single();
-        const tok = Deno.env.get("GH_DISPATCH_TOKEN");
-        if (tok) await fetch("https://api.github.com/repos/HSW365/iRUN/dispatches", { method: "POST", headers: { authorization: `Bearer ${tok}`, accept: "application/vnd.github+json", "user-agent": "irun-admaker" }, body: JSON.stringify({ event_type: "irun-admaker" }) }).catch(() => null);
+        await dispatch();
         return json({ creative: data });
       }
 
