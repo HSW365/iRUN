@@ -16,3 +16,10 @@ Missing metrics stay unknown; incomplete rows are excluded. Default minimum is t
 
 ## Status and next phase
 Existing engine handles rendering, TikTok/Instagram/YouTube posting and configured Instagram lead routing. This PR adds campaign seeds, audience-first writer guidance and an offline metrics ranker. Automated metrics ingestion, scheduling optimization, Facebook/LinkedIn publishing, web funnel instrumentation and supporter CRM are not implemented by this PR. Do not imply they are live. Validate production credentials and publishing permissions separately.
+
+## TikTok organic growth intelligence
+The read-only collector uses TikTok Display API with the existing authorized iRUN account. Request approval for Display API and scopes video.list and user.info.stats; then reauthorize the account with those scopes (retaining posting scopes). No password is requested. Run separately from publishing jobs to avoid refresh-token rotation races:
+    python engine/tiktok_growth.py --account hoodstar365 --out /private/path/hoodstar365-tiktok.json
+Use a private output directory outside the repository. The collector ranks public videos by shares per 1,000 views and compares follower totals against the previous snapshot. First snapshot has no growth delta. It cannot read demographics or per-post follower conversion. Compare equal-age posts; use creator analytics for demographics. No automatic follow/like/comment activity. Manual execution until secure scheduling is configured.
+Test: python -m unittest discover -s tests -p test_tiktok_growth.py
+Official references: https://developers.tiktok.com/docs/en/tiktok-api-v2-video-list/ and https://developers.tiktok.com/docs/en/tiktok-api-v2-get-user-info/.
