@@ -186,11 +186,12 @@ export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "clau
 
 export function tidyBrief(b: any, p: any) {
   b.accent = /^#[0-9a-f]{6}$/i.test(b.accent) ? b.accent : "#22d3ee";
+  const r = Math.floor(Math.random() * VOICES.length); // each video gets a different narrator
   b.videos = (Array.isArray(b.videos) ? b.videos : []).filter((v: any) => STYLES.includes(v?.style)).map((v: any, i: number) => {
     const lines = (v.lines ?? []).map((l: string) => clean(l, 60)).filter(Boolean).slice(0, 6);
     const say = (v.say ?? []).map((l: string) => clean(l, 160));
     return { style: v.style, title: clean(v.title, 40), lines, say: lines.map((l: string, k: number) => say[k] || l), cta: clean(v.cta, 40) || "Scan to start",
-      voice: VOICES[(i * 3 + Math.floor(Math.random() * VOICES.length)) % VOICES.length] };
+      voice: VOICES[(r + i * 3) % VOICES.length] };
   });
   b.signup = p.checkout || p.url;
   return b;
