@@ -13,6 +13,8 @@ p{color:var(--text2)}.spin{display:inline-block;width:18px;height:18px;border:2p
   <div id="ig" hidden><h1>Connecting Instagram</h1><p id="ig-m"><span class="spin"></span>Finishing your login. This takes a few seconds.</p><p id="ig-a" hidden><a class="btn btn-acc btn-sm" href="instagram.html">Try again</a></p></div>
   <!-- TikTok login started on tiktok.html: the code is exchanged server side. -->
   <div id="tt" hidden><h1>Connecting TikTok</h1><p id="tt-m"><span class="spin"></span>Finishing your TikTok login. This takes a few seconds.</p><p id="tt-a" hidden><a class="btn btn-acc btn-sm" href="tiktok.html">Back to iRun TikTok</a></p></div>
+  <!-- Pinterest login started on pinterest.html: the code is exchanged server side. -->
+  <div id="pn" hidden><h1>Connecting Pinterest</h1><p id="pn-m"><span class="spin"></span>Finishing your Pinterest login. This takes a few seconds.</p><p id="pn-a" hidden><a class="btn btn-acc btn-sm" href="pinterest.html">Back to iRun Pinterest</a></p></div>
   <!-- Older PC-script logins: copy the code into the iRun setup window. -->
   <div id="code-box" hidden><h1>iRun Connect</h1><p id="m">Copy this code and paste it into the iRun setup window.</p><code id="code"></code>
   <button class="btn btn-acc btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('code').textContent)">Copy code</button></div>
@@ -35,6 +37,20 @@ p{color:var(--text2)}.spin{display:inline-block;width:18px;height:18px;border:2p
       const j = await r.json();
       if (!r.ok || j.error) return fail(j.error || "TikTok login failed.");
       location.replace("tiktok.html?connected=" + encodeURIComponent(j.account || "") + (j.display_name ? "&name=" + encodeURIComponent(j.display_name) : ""));
+    } catch { fail("Could not reach iRun. Check your connection and try again."); }
+    return;
+  }
+
+  if (state.startsWith("pn.")) {
+    document.getElementById("pn").hidden = false;
+    const m = document.getElementById("pn-m"), back = document.getElementById("pn-a");
+    const fail = (t) => { m.textContent = t; back.hidden = false; };
+    if (!code) return fail(err ? "Pinterest login was cancelled: " + err : "Pinterest did not send a login code.");
+    try {
+      const r = await fetch("https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-pin-auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "exchange", code, state }) });
+      const j = await r.json();
+      if (!r.ok || j.error) return fail(j.error || "Pinterest login failed.");
+      location.replace("pinterest.html?connected=" + encodeURIComponent(j.account || "") + (j.username ? "&name=" + encodeURIComponent(j.username) : ""));
     } catch { fail("Could not reach iRun. Check your connection and try again."); }
     return;
   }

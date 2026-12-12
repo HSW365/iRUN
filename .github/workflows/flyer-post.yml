@@ -1,6 +1,7 @@
 name: iRun flyer posts
 
-# Posts flyers listed in config/flyer_posts.json once their time comes (feed photo or Instagram Story).
+# Posts flyers listed in config/flyer_posts.json once their time comes (feed photo, Instagram Story or Reel),
+# and as a Pinterest Pin when the item has a "pinterest" block.
 on:
   push:
     branches: [main]
@@ -26,7 +27,7 @@ jobs:
       - name: Anything due?
         id: due
         run: |
-          N=$(jq --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '[.[] | select((.done|not) and .at <= $now)] | length' config/flyer_posts.json)
+          N=$(jq --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '[.[] | select(.at <= $now and (((.done|not) and .instagram != false) or (.pinterest != null and (.pin_done|not))))] | length' config/flyer_posts.json)
           echo "n=$N" >> "$GITHUB_OUTPUT"; echo "due: $N"
       - uses: actions/setup-python@v5
         if: steps.due.outputs.n != '0'

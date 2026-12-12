@@ -3,6 +3,11 @@
    "caption": "...", "at": "2026-12-12T00:30:00Z", "done": false}
 or a scheduled Reel: {"id": "...", "video": "assets/ads/built/x.mp4", "kind": "reel", "caption": "...", "at": "...", "done": false}
 Every item whose time has come is posted once to Instagram (feed photo or Story) and marked done with its post id.
+
+Pinterest: add "pinterest": {"title": "...", "link": "https://sign-up page", "board": "<optional board id>",
+"description": "<optional, defaults to the caption>", "alt": "<optional>"} and the same image or video also posts once
+as a Pin on the account's Pinterest (connected on pinterest.html), tracked with pin_done / pin_id.
+"instagram": false makes an item Pinterest only.
 Run by .github/workflows/flyer-post.yml on a push to the file and every 15 minutes.
 """
 import datetime as dt
@@ -15,9 +20,40 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 import db  # noqa: E402
 import instagram  # noqa: E402
+import pinterest  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CFG = os.path.join(ROOT, "config", "flyer_posts.json")
+
+
+def _ig_pending(it):
+    return not it.get("done") and it.get("instagram", True) is not False
+
+
+def _pin_pending(it):
+    return bool(it.get("pinterest")) and not it.get("pin_done")
+
+
+def _post_instagram(it, now, image_url):
+    account = it.get("account", "hoodstar365")
+    if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
+        url = db.upload_public(os.path.join(ROOT, it["video"]), f"{account}/ads/{it['id']}.mp4",
+                               "video/mp4", bucket="irun-media")
+        return instagram.publish(url, it.get("caption", ""), account=account)
+    return instagram.publish_image(image_url(), it.get("caption", ""), account=account, story=it.get("kind") == "story")
+
+
+def _post_pinterest(it, image_url):
+    p = it["pinterest"] if isinstance(it["pinterest"], dict) else {}
+    caption = it.get("caption", "")
+    title = p.get("title") or (caption.strip().splitlines() or [""])[0]
+    if not title:
+        raise RuntimeError("Pinterest needs a title: set pinterest.title")
+    args = dict(title=title, description=p.get("description") or caption, link=p.get("link", ""),
+                account=p.get("account") or it.get("account", "hoodstar365"), board=p.get("board"), alt=p.get("alt", ""))
+    if it.get("video"):
+        return pinterest.publish_video(os.path.join(ROOT, it["video"]), cover_url=p.get("cover", ""), **args)
+    return pinterest.publish_image(image_url(), **args)
 
 
 def main():
@@ -26,32 +62,46 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     changed = False
     for it in items:
-        if it.get("done"):
+        ig, pin = _ig_pending(it), _pin_pending(it)
+        if not (ig or pin):
             continue
         at = dt.datetime.fromisoformat(it["at"].replace("Z", "+00:00"))
         if at > now:
             print(f"{it['id']}: waits until {it['at']}")
             continue
-        try:
-            if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
-                url = db.upload_public(os.path.join(ROOT, it["video"]), f"{it.get('account', 'hoodstar365')}/ads/{it['id']}.mp4",
-                                       "video/mp4", bucket="irun-media")
-                res = instagram.publish(url, it.get("caption", ""), account=it.get("account", "hoodstar365"))
-            else:
+        cache = {}
+
+        def image_url():  # the flyer as a public JPEG, uploaded once and shared by Instagram and Pinterest
+            if "url" not in cache:
                 jpg = os.path.join("/tmp", f"{it['id']}.jpg")
                 Image.open(os.path.join(ROOT, it["image"])).convert("RGB").save(jpg, "JPEG", quality=92)
-                url = db.upload_public(jpg, f"flyers/{it['id']}.jpg", content_type="image/jpeg")
-                res = instagram.publish_image(url, it.get("caption", ""), account=it.get("account", "hoodstar365"),
-                                              story=it.get("kind") == "story")
-            it.update(done=True, posted_at=now.isoformat(), **res)
-            print(f"{it['id']}: posted {res}")
-        except Exception as e:  # keep the item open so the next run tries again, at most 3 times
-            it["tries"] = it.get("tries", 0) + 1
-            it["last_error"] = str(e)[:300]
-            if it["tries"] >= 3:
-                it["done"] = "failed"
-            print(f"{it['id']}: failed {e}")
-        changed = True
+                cache["url"] = db.upload_public(jpg, f"flyers/{it['id']}.jpg", content_type="image/jpeg")
+            return cache["url"]
+
+        if ig:
+            try:
+                res = _post_instagram(it, now, image_url)
+                it.update(done=True, posted_at=now.isoformat(), **res)
+                print(f"{it['id']}: posted {res}")
+            except Exception as e:  # keep the item open so the next run tries again, at most 3 times
+                it["tries"] = it.get("tries", 0) + 1
+                it["last_error"] = str(e)[:300]
+                if it["tries"] >= 3:
+                    it["done"] = "failed"
+                print(f"{it['id']}: failed {e}")
+            changed = True
+        if pin:
+            try:
+                res = _post_pinterest(it, image_url)
+                it.update(pin_done=True, pinned_at=now.isoformat(), **res)
+                print(f"{it['id']}: pinned {res}")
+            except Exception as e:
+                it["pin_tries"] = it.get("pin_tries", 0) + 1
+                it["pin_last_error"] = str(e)[:300]
+                if it["pin_tries"] >= 3:
+                    it["pin_done"] = "failed"
+                print(f"{it['id']}: pin failed {e}")
+            changed = True
     if changed:
         with open(CFG, "w") as f:
             json.dump(items, f, indent=1)

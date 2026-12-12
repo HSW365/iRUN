@@ -95,9 +95,9 @@ async function load(){
   document.getElementById("posts").innerHTML = `<h2>Posts</h2><div class="grid">${d.posts.map(p=>`<div class="card">${p.video_url?`<video src="${esc(p.video_url)}" controls preload="none" playsinline></video>`:""}
     <div class="b"><span class="pill ${p.status==="posted"?"ok":p.status==="failed"?"bad":"draft"}">${esc(p.status)}</span> <span class="mono">${esc(p.platform)} / ${esc(p.product_id)}</span>
     <div class="h">${esc(p.hook)}</div><div class="cap">${esc(p.caption)}</div>${p.error?`<p class="err">${esc(p.error.slice(0,200))}</p>`:""}<div class="mono">${when(p.created_at)}</div></div></div>`).join("")||"<p>No posts yet.</p>"}</div>`;
-  const conn = n => d.connections.find(c=>c.name===n);
+  const conn = n => d.connections.find(c=>c.name===n||c.name.startsWith(n+":"));
   document.getElementById("conn").innerHTML = `<h2>Connections</h2><div class="tw"><table><tr><th>Platform</th><th>Status</th><th>Token refreshed</th></tr>
-    ${["tiktok","instagram"].map(n=>`<tr><td>${n}</td><td>${conn(n)?'<span class="pill ok">connected</span>':'<span class="pill bad">not connected</span>'}</td><td>${when(conn(n)?.updated_at)}</td></tr>`).join("")}</table></div>
+    ${["tiktok","instagram","pinterest"].map(n=>`<tr><td>${n}</td><td>${conn(n)?'<span class="pill ok">connected</span>':(n==="pinterest"?'<a class="pill bad" href="pinterest.html">connect</a>':'<span class="pill bad">not connected</span>')}</td><td>${when(conn(n)?.updated_at)}</td></tr>`).join("")}</table></div>
     <h2>Apps being promoted</h2><div class="tw"><table><tr><th>App</th><th>Keyword</th><th>Link</th></tr>${d.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.keyword)}</td><td>${esc(p.link)}</td></tr>`).join("")}</table></div>`;
   renderOps(d);
   clearTimeout(window._rt); window._rt=setTimeout(load,30000);

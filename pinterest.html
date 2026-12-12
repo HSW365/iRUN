@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connect Pinterest | iRun by HSW365 Media</title>
+<meta name="description" content="Connect your Pinterest business account to iRun so your flyers and promo videos post as Pins automatically.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/pinterest.html">
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+:root{--acc:#e60023}
+body{min-height:100vh;padding:28px 16px 60px}
+.w{max-width:620px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.brand img{height:44px;width:auto;border-radius:4px}
+h1{font-size:clamp(40px,8vw,62px);margin:0 0 8px;line-height:.95}
+.lede{color:var(--text2);margin:0 0 26px}
+.step{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:20px 20px 18px;margin:0 0 14px}
+.step h2{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font:800 14px/1 system-ui}
+.done .n{background:#16a34a}
+.step p,.step li{color:var(--text2);font-size:14.5px}
+.step ol{padding-left:20px;margin:8px 0 0}
+.step li{margin:0 0 6px}
+.v{display:flex;gap:8px;align-items:center;background:#0a0a10;border:1px solid var(--line2);border-radius:6px;padding:8px 10px;margin:6px 0;font:13px var(--mono);color:#fbbf24;word-break:break-all}
+.v button{margin-left:auto;flex:none;background:none;border:1px solid var(--line2);color:var(--text2);border-radius:5px;padding:4px 9px;font:12px system-ui;cursor:pointer}
+label{display:block;font-size:13px;color:var(--text2);margin:12px 0 4px}
+input,select{width:100%;height:46px;border-radius:8px;border:1px solid var(--line2);background:#0a0a10;color:#fff;padding:0 12px;font:15px var(--mono)}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.msg{min-height:20px;margin-top:10px;font-size:14px}
+.msg.err{color:#ff6b78}.msg.ok{color:#4ade80}
+.lock{opacity:.45;pointer-events:none}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font:700 12px system-ui;background:#16a34a22;color:#4ade80;border:1px solid #16a34a55;margin:2px 4px 2px 0}
+.note{font-size:13px;color:var(--text2);border-left:3px solid var(--acc);padding:4px 0 4px 10px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="brand"><img src="assets/flyers/src/hsw365media-logo.png" alt="HSW365 Media" onerror="this.remove()"><strong>iRun</strong></div>
+  <h1>Connect Pinterest</h1>
+  <p class="lede">Hook your Pinterest business account up to iRun once. Your flyers and promo videos then post as Pins, each one linking to the product's sign-up.</p>
+
+  <div id="gate" class="step">
+    <h2><span class="n">🔒</span>Owner sign-in</h2>
+    <p>Enter your owner PIN to set this up.</p>
+    <div class="row"><button class="btn btn-acc" id="pin">Enter owner PIN</button></div>
+  </div>
+
+  <section id="steps" class="lock">
+    <div class="step" id="s1">
+      <h2><span class="n">1</span>Make your free Pinterest app</h2>
+      <p>Pinterest only lets apps post for you after you register one. It's free and done once.</p>
+      <ol>
+        <li>Your Pinterest needs to be a <b>business account</b>. If it isn't, switch it for free in Pinterest's settings under <b>Account management</b>.</li>
+        <li>Open <a href="https://developers.pinterest.com/apps/" target="_blank" rel="noopener">developers.pinterest.com/apps</a>, sign in with that Pinterest, and tap <b>Connect app</b>.</li>
+        <li>Name it <b>iRun</b> and use these links:
+          <div class="v"><span>https://hsw365.github.io/iRUN/</span><button data-c>Copy</button></div>
+          <div class="v"><span>https://hsw365.github.io/iRUN/privacy.html</span><button data-c>Copy</button></div>
+          For what it does, say it schedules and publishes your own brand's Pins to your own boards.</li>
+        <li>Once Pinterest approves the app, open it, and under <b>Redirect URIs</b> add:
+          <div class="v"><span>https://hsw365.github.io/iRUN/callback.html</span><button data-c>Copy</button></div></li>
+      </ol>
+      <p class="note">A new app starts with Trial access, where Pins you post are visible only to you. To make them public, tap <b>Upgrade</b> on your app card and send Pinterest a short screen recording of you connecting on this page and a Pin landing on your board.</p>
+    </div>
+
+    <div class="step" id="s2">
+      <h2><span class="n">2</span>Paste your app keys</h2>
+      <p>On your app's page, copy the <b>App ID</b> and the <b>App secret key</b>. They're saved on iRun's server and never shown again.</p>
+      <label for="aid">App ID</label><input id="aid" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label for="sec">App secret key</label><input id="sec" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="row"><button class="btn btn-acc" id="save">Save keys</button></div>
+      <div class="msg" id="m2" role="status"></div>
+    </div>
+
+    <div class="step" id="s3">
+      <h2><span class="n">3</span>Connect your account</h2>
+      <p>Sign in to Pinterest and tap <b>Give access</b>. iRun posts Pins as this account.</p>
+      <label for="acct">iRun account</label>
+      <input id="acct" value="hoodstar365" autocapitalize="none" spellcheck="false">
+      <div class="row"><a class="btn btn-acc" id="go" href="#">Connect Pinterest</a></div>
+      <div class="msg" id="m3" role="status"></div>
+      <p id="list"></p>
+    </div>
+
+    <div class="step" id="s4">
+      <h2><span class="n">4</span>Pick the board for your Pins</h2>
+      <p>iRun saves every Pin to this board unless a post names another one.</p>
+      <label for="board">Board</label>
+      <select id="board"><option value="">Connect Pinterest first</option></select>
+      <div class="row"><button class="btn btn-acc" id="useb">Use this board</button></div>
+      <label for="nb">Or make a new board</label>
+      <input id="nb" placeholder="HSW365 Media" maxlength="50">
+      <div class="row"><button class="btn" id="mkb">Create board</button></div>
+      <div class="msg" id="m4" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<script>window.HSW_OWNER_STAY = true;</script>
+<script src="owner-login.js" defer></script>
+<script>
+(() => {
+  const API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-pin-auth";
+  const $ = (id) => document.getElementById(id);
+  const tok = () => { try { return localStorage.getItem("hsw_owner") || ""; } catch { return ""; } };
+  const q = new URLSearchParams(location.search);
+  const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const say = (el, t, ok) => { el.textContent = t; el.className = "msg " + (ok ? "ok" : "err"); };
+  const post = (body) => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: tok(), ...body }) })
+    .then((r) => r.json().catch(() => ({ error: "Try again." }))).catch(() => ({ error: "Couldn't reach iRun. Check your connection." }));
+  const acct = () => ($("acct").value || "hoodstar365").trim().replace(/^@/, "");
+
+  document.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => {
+    navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); });
+  });
+  $("pin").onclick = () => { const t = document.querySelector(".hswo-tab"); if (t) t.click(); };
+
+  $("go").onclick = async (e) => {
+    e.preventDefault();
+    const r = await post({ a: "login", account: acct() });
+    if (r.error || !r.url) return say($("m3"), r.error || "Try again.");
+    location.href = r.url;
+  };
+
+  async function loadBoards(current) {
+    const r = await post({ a: "boards", account: acct() });
+    const sel = $("board");
+    if (r.error) { sel.innerHTML = '<option value="">' + esc(r.error) + "</option>"; return; }
+    const b = r.boards || [];
+    sel.innerHTML = b.length ? b.map((x) => '<option value="' + esc(x.id) + '"' + (current && current.id === x.id ? " selected" : "") + ">" + esc(x.name) + (x.privacy === "SECRET" ? " (secret)" : "") + "</option>").join("")
+      : '<option value="">No boards yet. Make one below.</option>';
+  }
+
+  async function refresh() {
+    if (!tok()) return;
+    const s = await post({ a: "status" });
+    if (s.error) { $("gate").hidden = false; $("steps").classList.add("lock"); return; }
+    $("gate").hidden = true; $("steps").classList.remove("lock");
+    if (s.ready) { $("s1").classList.add("done"); $("s2").classList.add("done"); say($("m2"), "Keys saved.", true); $("go").classList.remove("lock"); }
+    else { $("go").classList.add("lock"); $("s4").classList.add("lock"); }
+    const c = s.connected || [];
+    if (c.length) {
+      $("s3").classList.add("done");
+      $("list").innerHTML = "Connected: " + c.map((x) => '<span class="pill">@' + esc(x.account) + (x.username ? " as " + esc(x.username) : "") + "</span>").join("");
+      const mine = c.find((x) => x.account === acct()) || c[0];
+      if (mine.account !== acct()) $("acct").value = mine.account;
+      $("s4").classList.remove("lock");
+      if (mine.board && mine.board.id) { $("s4").classList.add("done"); say($("m4"), "Pins go to " + (mine.board.name || "your board") + ".", true); }
+      loadBoards(mine.board);
+    } else $("s4").classList.add("lock");
+  }
+
+  $("save").onclick = async () => {
+    const r = await post({ a: "save_keys", app_id: $("aid").value, app_secret: $("sec").value });
+    if (r.error) return say($("m2"), r.error);
+    $("aid").value = ""; $("sec").value = ""; refresh();
+  };
+  $("useb").onclick = async () => {
+    const sel = $("board"), id = sel.value;
+    if (!id) return say($("m4"), "Pick a board first.");
+    const r = await post({ a: "set_board", account: acct(), board_id: id, name: sel.options[sel.selectedIndex].text });
+    if (r.error) return say($("m4"), r.error);
+    refresh();
+  };
+  $("mkb").onclick = async () => {
+    const name = $("nb").value.trim();
+    if (!name) return say($("m4"), "Give the board a name.");
+    const r = await post({ a: "create_board", account: acct(), name });
+    if (r.error) return say($("m4"), r.error);
+    $("nb").value = "";
+    say($("m4"), "Made " + name + (r.sandbox ? ". Only you can see it until Pinterest gives your app Standard access." : "."), true);
+    refresh();
+  };
+
+  if (q.get("connected")) say($("m3"), "Pinterest connected" + (q.get("name") ? " as " + q.get("name") : "") + ". Pick a board below.", true);
+  window.addEventListener("hsw-owner", (e) => { if (e.detail && e.detail.owner) refresh(); });
+  window.addEventListener("load", refresh);
+})();
+</script>
+</body>
+</html>
