@@ -1,0 +1,92 @@
+{
+ "name": "newark-holiday-special",
+ "out_dir": "content/ads/newark-holiday/out",
+ "scenes": [
+  {
+   "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/LtMkKLnfaS9maKC9GIak/gwZW6G5wpGiOM2xDhv4f/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-lite_Vertical%20handhe_2026-12-12T13%3A34%3A47.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-lite_Vertical%2520handhe_2026-12-12T13%253A34%253A47.mp4&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=S8cUvgYBqvNNLJ4j9kuMFonw8wY=",
+   "in": 0.0,
+   "dur": 4.3
+  },
+  {
+   "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/5aCLhk0PzMYzWxXPDUno/abAXWshnIcH0HjkzdTiZ/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-lite_Vertical%20handhe_2026-12-12T13%3A34%3A42.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-lite_Vertical%2520handhe_2026-12-12T13%253A34%253A42.mp4&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=LwNv1GN5x6Rsc9QZoq1sRvJhWwE=",
+   "in": 0.8,
+   "dur": 4.3
+  },
+  {
+   "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/Fcz6EOjwBPwcx7LXF44t/KNrlUx656vFvMqJmU1eX/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-lite_Vertical%20handhe_2026-12-12T13%3A34%3A48.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-lite_Vertical%2520handhe_2026-12-12T13%253A34%253A48.mp4&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=eURxd8Dc6HxcXKg3ML-zjk2KvO0=",
+   "in": 1.0,
+   "dur": 3.4
+  },
+  {
+   "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/UPzswUHrszn3wBbUJ94y/KFhWkTBRaKEUO1UzcnYF/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-lite_Vertical%20handhe_2026-12-12T13%3A34%3A53.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-lite_Vertical%2520handhe_2026-12-12T13%253A34%253A53.mp4&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=iQZfZxRh6slH4iEnGu8WcyoLrdU=",
+   "in": 0.5,
+   "dur": 3.1
+  }
+ ],
+ "end": {
+  "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/LtMkKLnfaS9maKC9GIak/gwZW6G5wpGiOM2xDhv4f/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_google-veo-3-1-lite_Vertical%20handhe_2026-12-12T13%3A34%3A47.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_google-veo-3-1-lite_Vertical%2520handhe_2026-12-12T13%253A34%253A47.mp4&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=S8cUvgYBqvNNLJ4j9kuMFonw8wY=",
+  "in": 0.4,
+  "dur": 5.5,
+  "card": "content/ads/newark-holiday/layers/endcard.png"
+ },
+ "overlays": [
+  {
+   "png": "content/ads/newark-holiday/layers/cap1.png",
+   "start": 0.4,
+   "end": 2.2
+  },
+  {
+   "png": "content/ads/newark-holiday/layers/cap2.png",
+   "start": 2.25,
+   "end": 4.3
+  },
+  {
+   "png": "content/ads/newark-holiday/layers/cap3.png",
+   "start": 4.4,
+   "end": 6.9
+  },
+  {
+   "png": "content/ads/newark-holiday/layers/cap4.png",
+   "start": 6.95,
+   "end": 10.15
+  },
+  {
+   "png": "content/ads/newark-holiday/layers/cap6.png",
+   "start": 12.0,
+   "end": 15.1
+  }
+ ],
+ "slam": {
+  "dir": "content/ads/newark-holiday/layers/slam",
+  "start": 10.15,
+  "end": 12.0
+ },
+ "vo": {
+  "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/GqEz2iYK3YD9xY6TNjpG/4gAHz5H1wx0Pn229pZyw/content.mp3?Expires=1797091200&KeyName=assets-cdn-key-1&Signature=U2jT0Beo5NS_RlUFDzdCbcTepqQ=",
+  "delay": 0.3
+ },
+ "score": {
+  "src": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/0QuSQRIP2127Oj7Fw1Ug/fCTdUeX1lWLCeL4sZucd/content.mp3?Expires=1797091200&KeyName=assets-cdn-key-1&Signature=T26coiSLDNoJIBr5jdWnRF3MDj4=",
+  "under": 0.22,
+  "open": 0.5
+ },
+ "flyers": [
+  {
+   "photo": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/dOOft9fse06gEMeYQfJn/w1sEvNuuCH6WZkzVAw4f/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_Real%20candid%20pho_2026-12-12T13%3A34%3A44.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_Real%2520candid%2520pho_2026-12-12T13%253A34%253A44.png&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=raygMnCJK64NFifOWA7ri88kM6k=",
+   "overlay": "content/ads/newark-holiday/layers/flyer-feed-overlay.png",
+   "w": 1080,
+   "h": 1350,
+   "y0": 330,
+   "out": "newark-holiday-feed.png",
+   "pdf": true
+  },
+  {
+   "photo": "https://elevenlabsusercontent.com/database/workspace/17a8dfae70dd4c769afebbf218201640/content_generation/dOOft9fse06gEMeYQfJn/w1sEvNuuCH6WZkzVAw4f/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_Real%20candid%20pho_2026-12-12T13%3A34%3A44.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_Real%2520candid%2520pho_2026-12-12T13%253A34%253A44.png&Expires=1797091200&KeyName=assets-cdn-key-1&Signature=raygMnCJK64NFifOWA7ri88kM6k=",
+   "overlay": "content/ads/newark-holiday/layers/flyer-story-overlay.png",
+   "w": 1080,
+   "h": 1920,
+   "y0": 0,
+   "out": "newark-holiday-story.png"
+  }
+ ]
+}
