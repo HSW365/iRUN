@@ -18,9 +18,12 @@
   "account": "hoodstar365",
   "caption": "",
   "at": "2026-12-12T00:30:00Z",
-  "done": false,
+  "done": true,
   "tries": 1,
-  "last_error": "IG publish failed: {'error': {'message': 'The requested resource does not exist', 'type': 'OAuthException', 'code': 24, 'error_subcode': 2207006, 'is_transient': False, 'error_user_title': 'Media Not Found', 'error_user_msg': 'The media with 18,409,449,640,204,947 cannot be found.', 'fbtrace_id': 'A"
+  "last_error": "IG publish failed: {'error': {'message': 'The requested resource does not exist', 'type': 'OAuthException', 'code': 24, 'error_subcode': 2207006, 'is_transient': False, 'error_user_title': 'Media Not Found', 'error_user_msg': 'The media with 18,409,449,640,204,947 cannot be found.', 'fbtrace_id': 'A",
+  "posted_at": "2026-12-12T14:24:20.491126+00:00",
+  "post_id": "18102393836450483",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4050568914224105151"
  },
  {
   "id": "book-hoodlum-soldier-reel",
@@ -106,7 +109,9 @@
   "account": "hoodstar365",
   "caption": "Cold snap on Christmas Eve? Your heat can't take the holiday off.\n\nNew Ark Plumbing, Heating & Air Conditioning has a holiday special on plumbing, heating and AC across North Jersey. Calls answered 24/7.\n\n\ud83d\udcde 888-206-7491\n\ud83d\udcf2 Scan the QR or book at ark-hvac.com\n\nDramatization. AI-generated visuals and voice.\n\n#plumber #hvac #heatingrepair #northjersey #phillipsburgnj #newjersey #holidayspecial",
   "at": "2026-12-12T14:20:00Z",
-  "done": false
+  "done": true,
+  "posted_at": "2026-12-12T14:24:20.491126+00:00",
+  "post_id": "18034116752752943"
  },
  {
   "id": "newark-holiday-feed-20261212",
@@ -115,7 +120,10 @@
   "account": "hoodstar365",
   "caption": "Cold snap on Christmas Eve? Your heat can't take the holiday off.\n\nNew Ark Plumbing, Heating & Air Conditioning has a holiday special on plumbing, heating and AC across North Jersey. Calls answered 24/7.\n\n\ud83d\udcde 888-206-7491\n\ud83d\udcf2 Scan the QR or book at ark-hvac.com\n\nDramatization. AI-generated visuals and voice.\n\n#plumber #hvac #heatingrepair #northjersey #phillipsburgnj #newjersey #holidayspecial",
   "at": "2026-12-12T14:20:00Z",
-  "done": false
+  "done": true,
+  "posted_at": "2026-12-12T14:24:20.491126+00:00",
+  "post_id": "18127503605062968",
+  "permalink": "https://www.instagram.com/p/Dg2g20UkaaO/"
  },
  {
   "id": "newark-holiday-story-20261212",
@@ -124,6 +132,9 @@
   "account": "hoodstar365",
   "caption": "",
   "at": "2026-12-12T14:20:00Z",
-  "done": false
+  "done": true,
+  "posted_at": "2026-12-12T14:24:20.491126+00:00",
+  "post_id": "18137016985844513",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4050569554996338289"
  }
 ]
