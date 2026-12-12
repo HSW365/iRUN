@@ -206,12 +206,13 @@ textarea{min-height:70px;resize:vertical}
   ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("on"); }));
   drop.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
 
+  const PIECE = 40 * 1048576;
   function putFile(url, file, onp) {
     return new Promise((res, rej) => {
       const x = new XMLHttpRequest();
       x.open("PUT", url); x.setRequestHeader("Content-Type", file.type || "audio/mpeg"); x.setRequestHeader("x-upsert", "true");
       x.upload.onprogress = (e) => e.lengthComputable && onp(e.loaded / e.total);
-      x.onload = () => (x.status >= 200 && x.status < 300 ? res() : rej(new Error(x.status === 413 ? "File is too big for the server. Export it as an MP3." : "Upload failed (" + x.status + ").")));
+      x.onload = () => (x.status >= 200 && x.status < 300 ? res() : rej(new Error(x.status === 413 ? "Too big for the server." : "Upload failed (" + x.status + ").")));
       x.onerror = () => rej(new Error("Connection dropped.")); x.send(file);
     });
   }
@@ -235,10 +236,26 @@ textarea{min-height:70px;resize:vertical}
         if (j.error || !j.id) { bad++; setRow(j.i, 0, j.error || "Skipped"); continue; }
         try {
           setRow(j.i, 0, "Uploading");
-          const s = await post({ a: "sign", id: j.id });
-          if (s.error) throw new Error(s.error);
-          await putFile(s.upload_url, j.p.file, (f) => setRow(j.i, f, Math.round(f * 100) + "%"));
-          await post({ a: "uploaded", id: j.id });
+          const f = j.p.file, n = f.size > PIECE ? Math.ceil(f.size / PIECE) : 0;
+          if (!n) {
+            const s = await post({ a: "sign", id: j.id });
+            if (s.error) throw new Error(s.error);
+            await putFile(s.upload_url, f, (x) => setRow(j.i, x, Math.round(x * 100) + "%"));
+          } else {
+            // Bigger than the storage server takes in one go: send it in pieces; the prep job joins them.
+            for (let k = 0; k < n; k++) {
+              const s = await post({ a: "sign", id: j.id, part: k });
+              if (s.error) throw new Error(s.error);
+              const blob = f.slice(k * PIECE, Math.min(f.size, (k + 1) * PIECE), f.type || "audio/mpeg");
+              let tries = 0;
+              for (;;) {
+                try { await putFile(s.upload_url, blob, (x) => { const t = (k + x) / n; setRow(j.i, t, Math.round(t * 100) + "%"); }); break; }
+                catch (e) { if (++tries >= 3) throw e; await new Promise((r) => setTimeout(r, 2000 * tries)); }
+              }
+            }
+          }
+          const u = await post({ a: "uploaded", id: j.id, parts: n });
+          if (u.error) throw new Error(u.error);
           ok++; setRow(j.i, 1, "Out " + nyShort(j.pub_at));
         } catch (e) { bad++; setRow(j.i, 0, String(e.message || e).slice(0, 40)); }
         say($("upMsg"), ok + " of " + jobs.length + " uploaded" + (bad ? ", " + bad + " need another try" : "") + ".", !bad);
@@ -268,6 +285,7 @@ textarea{min-height:70px;resize:vertical}
       else if (nxt && e.id === nxt.id) tags.push('<span class="tag next">Next up</span>');
       else tags.push('<span class="tag">Scheduled</span>');
       if (e.status === "uploading") tags.push('<span class="tag warn">Upload not finished</span>');
+      if (e.status === "processing") tags.push('<span class="tag">Getting the audio ready...</span>');
       if (e.ai_status === "todo" && e.status === "ready") tags.push('<span class="tag">Writing title...</span>');
       if (e.ai_status === "failed") tags.push('<span class="tag warn">Title from file name</span>');
       if (e.title_source === "ai") tags.push('<span class="tag">AI title</span>');

@@ -5,8 +5,8 @@
 //   POST {a:"add", t, files:[{name,size,type,duration,title?}], cadence_days?, start_at?}
 //                                                   owner: one row + signed upload URL per file; release dates
 //                                                   one a week (cadence_days) after the last scheduled episode
-//   POST {a:"sign", t, id}                          owner: a fresh signed upload URL for that episode (they last 2 hours)
-//   POST {a:"uploaded", t, id}                      owner: the file landed -> status ready
+//   POST {a:"sign", t, id, part?}                   owner: a fresh signed upload URL for that episode or one piece of it
+//   POST {a:"uploaded", t, id, parts?}              owner: the file landed -> ready (in pieces -> processing until joined)
 //   POST {a:"update", t, id, title?, notes?, pub_at?, explicit?}   owner edit (title becomes the owner's own)
 //   POST {a:"remove", t, id}                        owner: deletes the row and its audio
 //   POST {a:"reschedule", t, cadence_days, start_at} owner: re-spaces every unreleased episode, oldest upload first
@@ -123,7 +123,9 @@ async function remove(b: any) {
   const id = String(b.id ?? "");
   const { data } = await db.from("rdg_episodes").select("audio_path").eq("id", id).maybeSingle();
   if (!data) return json({ error: "Episode not found." }, 404);
-  await db.storage.from(BUCKET).remove([data.audio_path]);
+  const dir = data.audio_path.split("/").slice(0, -1).join("/");
+  const { data: objs } = await db.storage.from(BUCKET).list(dir, { limit: 100 });
+  await db.storage.from(BUCKET).remove([data.audio_path, ...(objs ?? []).map((o) => `${dir}/${o.name}`)]);
   await db.from("rdg_episodes").delete().eq("id", id);
   return json({ ok: true });
 }
@@ -155,7 +157,7 @@ Deno.serve(async (req) => {
     if (!(await isOwner(b.t))) return json({ error: "Sign in with your owner PIN first." }, 401);
     if (b.a === "list") {
       const { data, error } = await db.from("rdg_episodes")
-        .select("id,file_name,title,notes,title_source,pub_at,status,ai_status,ai_error,bytes,duration_sec,audio_url,explicit,created_at")
+        .select("id,file_name,title,notes,title_source,pub_at,status,ai_status,ai_error,bytes,duration_sec,audio_url,explicit,created_at,parts")
         .order("pub_at", { ascending: true }).limit(1000);
       if (error) return json({ error: error.message }, 500);
       return json({ episodes: data ?? [], now: new Date().toISOString() });
@@ -164,11 +166,15 @@ Deno.serve(async (req) => {
     if (b.a === "sign") {
       const { data } = await db.from("rdg_episodes").select("audio_path").eq("id", String(b.id ?? "")).maybeSingle();
       if (!data) return json({ error: "Episode not found." }, 404);
-      const { data: up, error } = await db.storage.from(BUCKET).createSignedUploadUrl(data.audio_path, { upsert: true });
+      // Big files go up in pieces (the storage server takes about 50 MB per object); the prep job joins them.
+      const part = Number.isInteger(b.part) && b.part >= 0 && b.part < 40 ? `.part${String(b.part).padStart(2, "0")}` : "";
+      const { data: up, error } = await db.storage.from(BUCKET).createSignedUploadUrl(data.audio_path + part, { upsert: true });
       return error || !up ? json({ error: error?.message || "Couldn't start the upload." }, 500) : json({ upload_url: up.signedUrl });
     }
     if (b.a === "uploaded") {
-      const { error } = await db.from("rdg_episodes").update({ status: "ready", updated_at: new Date().toISOString() }).eq("id", String(b.id ?? ""));
+      const parts = Number.isInteger(b.parts) && b.parts > 0 && b.parts <= 40 ? b.parts : 0;
+      const { error } = await db.from("rdg_episodes").update({ status: parts ? "processing" : "ready", parts, ai_status: "todo",
+        updated_at: new Date().toISOString() }).eq("id", String(b.id ?? ""));
       return error ? json({ error: error.message }, 500) : json({ ok: true });
     }
     if (b.a === "update") return await update(b);

@@ -25,7 +25,7 @@ jobs:
         run: |
           set -e
           H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
-          for MB in 5 120 300; do
+          for MB in 40 45 55; do
             P="respect-da-game/selftest/size-$MB.bin"
             U=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{}' "$SUPABASE_URL/storage/v1/object/upload/sign/podcast-audio/$P" | jq -r '.url')
             head -c $((MB*1048576)) /dev/urandom > /tmp/f.bin
@@ -44,7 +44,28 @@ jobs:
           curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -H "Prefer: return=minimal" \
             -d "{\"id\":\"$ID\",\"file_name\":\"selftest_episode.wav\",\"audio_path\":\"$P\",\"audio_url\":\"$SUPABASE_URL/storage/v1/object/public/podcast-audio/$P\",\"mime\":\"audio/wav\",\"bytes\":$(stat -c %s /tmp/t.wav),\"title\":\"Selftest Episode\",\"pub_at\":\"2026-01-01T00:00:00Z\",\"status\":\"ready\"}" \
             "$SUPABASE_URL/rest/v1/rdg_episodes"
-          python engine/rdg_ai.py --limit 1
+          # a big one, sent in 40 MB pieces like the studio page does: speech + 11 minutes of quiet, stereo WAV (~115 MB)
+          ID2=$(python -c "import uuid;print(uuid.uuid4())")
+          P2="respect-da-game/$ID2/big-selftest-episode.wav"
+          ffmpeg -loglevel error -y -i /tmp/t.wav -f lavfi -t 660 -i anullsrc=r=44100:cl=stereo -filter_complex "[0:a]aresample=44100,aformat=channel_layouts=stereo[a];[a][1:a]concat=n=2:v=0:a=1" -c:a pcm_s16le /tmp/big.wav
+          ls -l /tmp/big.wav
+          split -b 41943040 -d -a 2 /tmp/big.wav /tmp/bigpart
+          N=0
+          for F in /tmp/bigpart*; do
+            K=${F#/tmp/bigpart}
+            U=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{}' "$SUPABASE_URL/storage/v1/object/upload/sign/podcast-audio/$P2.part$K" | jq -r '.url')
+            echo "piece $K -> $(curl -s -o /dev/null -w '%{http_code}' -X PUT -H 'Content-Type: audio/wav' -H 'x-upsert: true' --data-binary @$F "$SUPABASE_URL/storage/v1$U")"
+            N=$((N+1))
+          done
+          curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -H "Prefer: return=minimal" \
+            -d "{\"id\":\"$ID2\",\"file_name\":\"big_selftest_episode.wav\",\"audio_path\":\"$P2\",\"audio_url\":\"$SUPABASE_URL/storage/v1/object/public/podcast-audio/$P2\",\"mime\":\"audio/wav\",\"bytes\":$(stat -c %s /tmp/big.wav),\"title\":\"Big Selftest\",\"pub_at\":\"2026-01-02T00:00:00Z\",\"status\":\"processing\",\"parts\":$N}" \
+            "$SUPABASE_URL/rest/v1/rdg_episodes"
+          python engine/rdg_ai.py --limit 2
+          echo "== big row"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID2&select=title,title_source,mime,bytes,duration_sec,status,parts,ai_status,ai_error,audio_path"; echo
+          echo "== big audio is public"; BP=$(curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID2&select=audio_path" | jq -r '.[0].audio_path'); curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "$SUPABASE_URL/storage/v1/object/public/podcast-audio/$BP"
+          echo "== objects left in its folder"; curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d "{\"prefix\":\"respect-da-game/$ID2/\"}" "$SUPABASE_URL/storage/v1/object/list/podcast-audio" | jq -c '[.[].name]'
+          curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":[\"$BP\"]}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID2"
           echo "== row"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID&select=title,title_source,notes,mime,bytes,duration_sec,ai_status,ai_error,audio_path"; echo
           echo "== public list"; curl -s "$SUPABASE_URL/functions/v1/rdg-studio?a=public" | head -c 600; echo
           echo "== studio needs the PIN"; curl -s -X POST -d '{"a":"list","t":"bad"}' "$SUPABASE_URL/functions/v1/rdg-studio"; echo

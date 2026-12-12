@@ -1,7 +1,9 @@
 """Respect Da Game self-hosted episodes: get each uploaded episode ready for podcast apps.
 
-For every uploaded episode not handled yet (rdg_episodes.ai_status = 'todo', status = 'ready'):
-  1. measure its length; turn WAV/FLAC/very large files into a 128 kbps MP3 that every podcast app plays
+For every uploaded episode not handled yet (rdg_episodes.ai_status = 'todo', status 'ready' or 'processing'):
+  0. join a big upload that came in 40 MB pieces (status 'processing') back into one file
+  1. measure its length; turn WAV/FLAC/too-big files into an MP3 every podcast app plays, small enough for
+     storage (about 50 MB per file: 128 kbps up to ~50 minutes, lower bitrates for longer episodes)
   2. transcribe the first ~12 minutes with faster-whisper (free, runs on the GitHub runner)
   3. write a title and short show notes from what is said, in his voice (Claude, via engine/llm.py)
 The owner's own title is never overwritten; notes are only filled when empty. If transcription or the
@@ -11,6 +13,7 @@ title step fails, the file-name title stays and the episode still goes out on it
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -22,6 +25,7 @@ import db  # noqa: E402
 
 BUCKET = "podcast-audio"
 SAMPLE_SEC = 12 * 60
+LIMIT = 48 * 1048576  # storage takes about 50 MB per object
 PLAYABLE = {"audio/mpeg", "audio/mp3", "audio/mp4", "audio/x-m4a", "audio/m4a", "audio/aac"}
 
 SYSTEM = """You title episodes of RESPECT DA GAME, the podcast hosted by Hoodstar365 (Elvin Torres Sr.):
@@ -72,27 +76,88 @@ def transcribe(path):
     return " ".join(s.text.strip() for s in segs).strip()
 
 
+def _json(text):
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        raise ValueError(f"no JSON in reply: {(text or '')[:200]}")
+    return json.loads(m.group(0))
+
+
+def write_title(user):
+    """Claude first (a few models, in case one isn't on this key), then the free writer iRun's agents use."""
+    errs = []
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if key:
+        for model in dict.fromkeys([os.environ.get("IRUN_MODEL", ""), "claude-sonnet-4-5", "claude-haiku-4-5"]):
+            if not model:
+                continue
+            r = requests.post("https://api.anthropic.com/v1/messages", timeout=120,
+                              headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                              json={"model": model, "max_tokens": 600, "system": SYSTEM, "messages": [{"role": "user", "content": user}]})
+            if r.ok:
+                text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+                try:
+                    return _json(text)
+                except ValueError as e:
+                    errs.append(f"{model}: {e}")
+                    continue
+            msg = ""
+            try:
+                msg = r.json().get("error", {}).get("message", "")
+            except ValueError:
+                msg = r.text[:200]
+            errs.append(f"{model}: HTTP {r.status_code} {msg}"[:200])
+            if r.status_code in (401, 403) or "credit" in msg.lower() or "billing" in msg.lower():
+                break
+    for model in ("openai", "openai-fast", "gemini"):
+        try:
+            r = requests.post("https://text.pollinations.ai/openai", timeout=120, headers={"content-type": "application/json"},
+                              json={"model": model, "private": True, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]})
+            if r.ok:
+                return _json(r.json()["choices"][0]["message"]["content"])
+            errs.append(f"free {model}: HTTP {r.status_code}")
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"free {model}: {e}"[:200])
+    print("  title writers:", " | ".join(errs))
+    raise RuntimeError(errs[-1] if errs else "no title writer")
+
+
 def handle(ep, work):
     fields = {}
     src = os.path.join(work, "src")
-    with requests.get(ep["audio_url"], stream=True, timeout=120) as r:
-        r.raise_for_status()
-        with open(src, "wb") as f:
-            for chunk in r.iter_content(1 << 20):
-                f.write(chunk)
+    parts = int(ep.get("parts") or 0)
+    pub = f"{db.URL}/storage/v1/object/public/{BUCKET}/"
+    urls = [pub + ep["audio_path"] + f".part{k:02d}" for k in range(parts)] if parts else [ep["audio_url"]]
+    with open(src, "wb") as f:
+        for u in urls:
+            with requests.get(u, stream=True, timeout=120) as r:
+                r.raise_for_status()
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+    size = os.path.getsize(src)
+    if parts:
+        print(f"  joined {parts} pieces ({size // 1048576} MB)")
     secs = probe_seconds(src)
     if secs:
         fields["duration_sec"] = secs
-    big = (ep.get("bytes") or os.path.getsize(src)) > 160 * 1048576
-    if (ep.get("mime") or "").lower() not in PLAYABLE or big:
+    if (ep.get("mime") or "").lower() not in PLAYABLE or size > LIMIT or parts:
         mp3 = os.path.join(work, "ep.mp3")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vn", "-ac", "2", "-ar", "44100", "-b:a", "128k", mp3], check=True)
+        kbps = 128
+        if secs:
+            fit = LIMIT * 8 / secs / 1000 * 0.97
+            kbps = next((b for b in (128, 112, 96, 80, 64, 56, 48, 40, 32) if b <= fit), 32)
+        ch = "2" if kbps >= 96 else "1"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vn", "-ac", ch, "-ar", "44100", "-b:a", f"{kbps}k", mp3], check=True)
         new_path = ep["audio_path"].rsplit(".", 1)[0] + ".mp3"
         fields.update(audio_url=storage_upload(new_path, mp3, "audio/mpeg"), audio_path=new_path, mime="audio/mpeg",
                       bytes=os.path.getsize(mp3))
         if new_path != ep["audio_path"]:
             storage_remove(ep["audio_path"])
-        print(f"  converted to MP3 ({fields['bytes'] // 1048576} MB)")
+        for k in range(parts):
+            storage_remove(ep["audio_path"] + f".part{k:02d}")
+        print(f"  converted to MP3 at {kbps} kbps ({fields['bytes'] // 1048576} MB)")
+    if parts:
+        fields.update(status="ready", parts=0)
     clip = os.path.join(work, "clip.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-t", str(SAMPLE_SEC), "-ac", "1", "-ar", "16000", clip], check=True)
     try:
@@ -103,17 +168,21 @@ def handle(ep, work):
     if text:
         fields["transcript"] = text[:20000]
     if len(text) > 200:
-        import llm
-        if not llm.available():
-            raise RuntimeError("no ANTHROPIC_API_KEY for titles")
-        out = llm.ask_json(SYSTEM, f"Current working title (from the file name): {ep['title']}\n\nTranscript:\n{text[:14000]}", max_tokens=600)
-        title = str(out.get("title", "")).strip().strip('"')[:120]
-        notes = str(out.get("notes", "")).strip()[:1500]
-        if title and ep.get("title_source") != "owner":
-            fields.update(title=title, title_source="ai")
-        if notes and not (ep.get("notes") or "").strip():
-            fields["notes"] = notes
-        fields["ai_status"] = "done"
+        # The audio work above is saved even if the title step fails; the file-name title then stays.
+        try:
+            out = write_title(f"Current working title (from the file name): {ep['title']}\n\nTranscript:\n{text[:14000]}")
+            title = str(out.get("title", "")).strip().strip('"')[:120]
+            notes = str(out.get("notes", "")).strip()[:1500]
+            if title and ep.get("title_source") != "owner":
+                fields.update(title=title, title_source="ai")
+            if notes and not (ep.get("notes") or "").strip():
+                fields["notes"] = notes
+            fields["ai_status"] = "done" if title else "failed"
+            if not title:
+                fields["ai_error"] = "The title writer gave no title; kept the file name."
+        except Exception as e:  # noqa: BLE001
+            print("  title failed:", e)
+            fields.update(ai_status="failed", ai_error=("Title step failed; kept the file name. " + str(e))[:300])
     else:
         fields.update(ai_status="failed", ai_error="Not enough speech to title it; kept the file name.")
     return fields
@@ -124,7 +193,7 @@ def main():
     if not db.enabled():
         print("no SUPABASE_URL / SUPABASE_SERVICE_KEY; nothing to do")
         return
-    eps = db.select("rdg_episodes", f"status=eq.ready&ai_status=eq.todo&order=pub_at.asc&limit={limit}&select=*")
+    eps = db.select("rdg_episodes", f"status=in.(ready,processing)&ai_status=eq.todo&order=pub_at.asc&limit={limit}&select=*")
     print(f"{len(eps)} episode(s) to get ready")
     for ep in eps:
         print("-", ep["file_name"])
@@ -132,7 +201,10 @@ def main():
             try:
                 fields = handle(ep, work)
             except Exception as e:  # noqa: BLE001
-                fields = {"ai_status": "failed", "ai_error": str(e)[:300]}
+                # A piece-by-piece upload that couldn't be joined stays 'todo' and is tried again next run.
+                fields = {"ai_error": str(e)[:300]}
+                if not ep.get("parts"):
+                    fields["ai_status"] = "failed"
                 print("  failed:", e)
         db.update("rdg_episodes", {"id": ep["id"]}, fields)
         print("  ->", json.dumps({k: v for k, v in fields.items() if k != "transcript"})[:300])
