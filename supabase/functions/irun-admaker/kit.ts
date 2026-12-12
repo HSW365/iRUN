@@ -23,10 +23,18 @@ function meta(html: string, key: string) {
 function abs(u: string, base: URL) { try { return new URL(decode(u), base).toString(); } catch { return ""; } }
 
 async function getText(u: string, max = 2_500_000) {
-  const r = await fetch(u, { headers: { "user-agent": UA, accept: "text/html,application/json;q=0.9,*/*;q=0.8" }, redirect: "follow", signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const buf = new Uint8Array(await r.arrayBuffer());
-  return { text: new TextDecoder().decode(buf.slice(0, max)), url: r.url };
+  for (let i = 0; ; i++) {
+    const r = await fetch(u, { headers: { "user-agent": UA, accept: "text/html,application/json;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(15000) });
+    if ((r.status === 429 || r.status === 503) && i < 3) { // store rate limit: wait and try again
+      await r.body?.cancel();
+      const wait = Math.min(6, Number(r.headers.get("retry-after")) || 2 * (i + 1));
+      await new Promise((ok) => setTimeout(ok, wait * 1000));
+      continue;
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const buf = new Uint8Array(await r.arrayBuffer());
+    return { text: new TextDecoder().decode(buf.slice(0, max)), url: r.url };
+  }
 }
 
 export async function scan(raw: string) {
