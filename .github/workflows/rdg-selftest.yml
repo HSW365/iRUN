@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  models: read
 
 jobs:
   test:
@@ -16,7 +15,6 @@ jobs:
     env:
       SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
     steps:
       - uses: actions/checkout@v4
@@ -25,11 +23,8 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
-          pip install -q requests faster-whisper
-      - name: GitHub Models reachable?
-        run: |
-          curl -s -i -X POST https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
-            -d '{"model":"openai/gpt-4.1-mini","max_tokens":30,"messages":[{"role":"user","content":"Say hi in JSON like {\"hi\":\"...\"}"}]}' | head -c 1500; echo
+          pip install -q requests faster-whisper huggingface_hub
+          pip install -q llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Signed upload with a raw PUT (what the studio page does), and the size limit
         run: |
           set -e

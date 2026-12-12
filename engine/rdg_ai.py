@@ -83,8 +83,28 @@ def _json(text):
     return json.loads(m.group(0))
 
 
+_llm = None
+LOCAL_REPO = "Qwen/Qwen2.5-3B-Instruct-GGUF"
+LOCAL_FILE = "qwen2.5-3b-instruct-q4_k_m.gguf"
+
+
+def local_title(user):
+    global _llm
+    if _llm is None:
+        from huggingface_hub import hf_hub_download
+        from llama_cpp import Llama
+        path = hf_hub_download(LOCAL_REPO, LOCAL_FILE)
+        _llm = Llama(model_path=path, n_ctx=4096, n_threads=os.cpu_count() or 4, verbose=False)
+    # keep the prompt inside the small model's window: ~1,500 words of transcript is plenty to title it
+    head, _, tr = user.partition("Transcript:")
+    out = _llm.create_chat_completion(
+        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": head + "Transcript:" + tr[:7000]}],
+        response_format={"type": "json_object"}, temperature=0.4, max_tokens=300)
+    return _json(out["choices"][0]["message"]["content"])
+
+
 def write_title(user):
-    """Claude first (a few models, in case one isn't on this key), then free GitHub Models."""
+    """Claude first (a few models, in case one isn't on this key), then a free open model run on the runner."""
     errs = []
     key = os.environ.get("ANTHROPIC_API_KEY")
     if key:
@@ -109,20 +129,11 @@ def write_title(user):
             errs.append(f"{model}: HTTP {r.status_code} {msg}"[:200])
             if r.status_code in (401, 403) or "credit" in msg.lower() or "billing" in msg.lower():
                 break
-    # Free fallback: GitHub Models, with the workflow's own token (needs `permissions: models: read`).
-    gh = os.environ.get("GITHUB_TOKEN")
-    if gh:
-        for model in ("openai/gpt-4.1-mini", "openai/gpt-4o-mini"):
-            try:
-                r = requests.post("https://models.github.ai/inference/chat/completions", timeout=120,
-                                  headers={"Authorization": f"Bearer {gh}", "content-type": "application/json"},
-                                  json={"model": model, "max_tokens": 600,
-                                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]})
-                if r.ok:
-                    return _json(r.json()["choices"][0]["message"]["content"])
-                errs.append(f"github {model}: HTTP {r.status_code} {r.text[:120]}")
-            except Exception as e:  # noqa: BLE001
-                errs.append(f"github {model}: {e}"[:200])
+    # Free fallback: a small open model (Qwen2.5 3B) run on the GitHub runner itself; no key, no account.
+    try:
+        return local_title(user)
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"local: {e}"[:200])
     print("  title writers:", " | ".join(errs))
     raise RuntimeError(errs[-1] if errs else "no title writer")
 

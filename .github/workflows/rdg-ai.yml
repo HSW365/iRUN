@@ -16,7 +16,6 @@ concurrency:
 
 permissions:
   contents: read
-  models: read
 
 jobs:
   prep:
@@ -25,7 +24,6 @@ jobs:
     env:
       SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +39,12 @@ jobs:
         if: steps.n.outputs.n != '0'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q requests faster-whisper
+          pip install -q requests faster-whisper huggingface_hub
+          pip install -q llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Whisper model
         if: steps.n.outputs.n != '0'
         uses: actions/cache@v4
-        with: {path: ~/.cache/huggingface, key: hf-whisper-base-en-v1}
+        with: {path: ~/.cache/huggingface, key: hf-whisper-base-en-qwen25-3b-v1}
       - name: Prep episodes
         if: steps.n.outputs.n != '0'
         run: python engine/rdg_ai.py --limit 6
