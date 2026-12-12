@@ -1,0 +1,93 @@
+name: Respect Da Game self-host test (branch only)
+
+on:
+  push:
+    branches: [respect-da-game]
+    paths: [".github/workflows/rdg-selftest.yml", "engine/rdg_ai.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -q requests faster-whisper huggingface_hub
+          pip install -q llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Clear test leftovers (rows and files named selftest)
+        run: |
+          H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+          for D in $(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{"prefix":"respect-da-game/","limit":1000}' "$SUPABASE_URL/storage/v1/object/list/podcast-audio" | jq -r '.[].name'); do
+            FILES=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d "{\"prefix\":\"respect-da-game/$D/\",\"limit\":100}" "$SUPABASE_URL/storage/v1/object/list/podcast-audio" | jq -c --arg d "respect-da-game/$D/" '[.[].name | select(test("selftest")) | $d + .]')
+            [ "$FILES" != "[]" ] && echo "remove $FILES" && curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":$FILES}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
+          done
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?file_name=ilike.*selftest*"
+          echo "rows left:"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?select=id,file_name"; echo
+      - name: Signed upload with a raw PUT (what the studio page does), and the size limit
+        run: |
+          set -e
+          H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+          for MB in 45; do
+            P="respect-da-game/selftest/size-$MB.bin"
+            U=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{}' "$SUPABASE_URL/storage/v1/object/upload/sign/podcast-audio/$P" | jq -r '.url')
+            head -c $((MB*1048576)) /dev/urandom > /tmp/f.bin
+            CODE=$(curl -s -o /tmp/r.txt -w "%{http_code}" -X PUT -H "Content-Type: audio/mpeg" -H "x-upsert: true" --data-binary @/tmp/f.bin "$SUPABASE_URL/storage/v1$U")
+            echo "PUT ${MB}MB -> $CODE $(head -c 200 /tmp/r.txt)"
+            curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":[\"$P\"]}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
+          done
+      - name: Speech WAV through prep (convert, transcribe, title) and the public list
+        run: |
+          set -e
+          H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+          espeak-ng -s 150 -w /tmp/t.wav "Welcome back to Respect Da Game. Today we talk about getting your money right in twenty twenty five. Credit, saving, and why you have to own your business instead of renting it from somebody else. I learned that the hard way in the Army and on the block. Real talk, when you respect the game, the game respects you back. Let's get into building generational wealth for our families, buying property, and teaching our kids about money early. That's the conversation today on Respect Da Game."
+          ID=$(python -c "import uuid;print(uuid.uuid4())")
+          P="respect-da-game/$ID/selftest-episode.wav"
+          curl -s -X POST "${H[@]}" -H "Content-Type: audio/wav" --data-binary @/tmp/t.wav "$SUPABASE_URL/storage/v1/object/podcast-audio/$P" | head -c 200; echo
+          curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -H "Prefer: return=minimal" \
+            -d "{\"id\":\"$ID\",\"file_name\":\"selftest_episode.wav\",\"audio_path\":\"$P\",\"audio_url\":\"$SUPABASE_URL/storage/v1/object/public/podcast-audio/$P\",\"mime\":\"audio/wav\",\"bytes\":$(stat -c %s /tmp/t.wav),\"title\":\"Selftest Episode\",\"pub_at\":\"2026-01-01T00:00:00Z\",\"status\":\"ready\"}" \
+            "$SUPABASE_URL/rest/v1/rdg_episodes"
+          # a big one, sent in 40 MB pieces like the studio page does: speech + 11 minutes of quiet, stereo WAV (~115 MB)
+          ID2=$(python -c "import uuid;print(uuid.uuid4())")
+          P2="respect-da-game/$ID2/big-selftest-episode.wav"
+          ffmpeg -loglevel error -y -i /tmp/t.wav -f lavfi -t 660 -i anullsrc=r=44100:cl=stereo -filter_complex "[0:a]aresample=44100,aformat=channel_layouts=stereo[a];[a][1:a]concat=n=2:v=0:a=1" -c:a pcm_s16le /tmp/big.wav
+          ls -l /tmp/big.wav
+          split -b 41943040 -d -a 2 /tmp/big.wav /tmp/bigpart
+          N=0
+          for F in /tmp/bigpart*; do
+            K=${F#/tmp/bigpart}
+            U=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{}' "$SUPABASE_URL/storage/v1/object/upload/sign/podcast-audio/$P2.part$K" | jq -r '.url')
+            echo "piece $K -> $(curl -s -o /dev/null -w '%{http_code}' -X PUT -H 'Content-Type: audio/wav' -H 'x-upsert: true' --data-binary @$F "$SUPABASE_URL/storage/v1$U")"
+            N=$((N+1))
+          done
+          curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -H "Prefer: return=minimal" \
+            -d "{\"id\":\"$ID2\",\"file_name\":\"big_selftest_episode.wav\",\"audio_path\":\"$P2\",\"audio_url\":\"$SUPABASE_URL/storage/v1/object/public/podcast-audio/$P2\",\"mime\":\"audio/wav\",\"bytes\":$(stat -c %s /tmp/big.wav),\"title\":\"Big Selftest\",\"pub_at\":\"2026-01-02T00:00:00Z\",\"status\":\"processing\",\"parts\":$N}" \
+            "$SUPABASE_URL/rest/v1/rdg_episodes"
+          python engine/rdg_ai.py --limit 2
+          echo "== big row"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID2&select=title,title_source,mime,bytes,duration_sec,status,parts,ai_status,ai_error,audio_path"; echo
+          echo "== big audio is public"; BP=$(curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID2&select=audio_path" | jq -r '.[0].audio_path'); curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "$SUPABASE_URL/storage/v1/object/public/podcast-audio/$BP"
+          echo "== objects left in its folder"; curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d "{\"prefix\":\"respect-da-game/$ID2/\"}" "$SUPABASE_URL/storage/v1/object/list/podcast-audio" | jq -c '[.[].name]'
+          curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":[\"$BP\"]}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID2"
+          echo "== row"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID&select=title,title_source,notes,mime,bytes,duration_sec,ai_status,ai_error,audio_path"; echo
+          echo "== public list"; curl -s "$SUPABASE_URL/functions/v1/rdg-studio?a=public" | head -c 600; echo
+          echo "== studio needs the PIN"; curl -s -X POST -d '{"a":"list","t":"bad"}' "$SUPABASE_URL/functions/v1/rdg-studio"; echo
+          NP=$(curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID&select=audio_path" | jq -r '.[0].audio_path')
+          curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":[\"$NP\",\"$P\"]}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID"
+          echo "== cleaned up"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?select=id" ; echo
+      - name: Clear test leftovers again
+        if: always()
+        run: |
+          H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?file_name=ilike.*selftest*"

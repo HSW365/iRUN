@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podcast Studio: Respect Da Game | iRun</title>
+<meta name="description" content="Owner-only podcast studio for Respect Da Game: upload episodes in bulk, release one a week, and publish your own podcast feed.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/flyers/src/hsw365media-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--base:#0a0a0f;--panel:#121219;--panel2:#191922;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+  --red:#ef233c;--cyan:#22d3ee;--green:#22c55e;--amber:#f59e0b;--text:#f4f4f6;--muted:#9a9aa8;--dim:#61616e;
+  --head:'Barlow Condensed',sans-serif;--mono:'Space Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(700px 320px at 85% -10%,rgba(239,35,60,.16),transparent 65%),var(--base);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-right:190px}
+header img{width:54px;height:46px;object-fit:contain;background:#000;border-radius:8px}
+header .k{font-family:var(--mono);font-size:11px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:44px;line-height:.95;letter-spacing:.2px}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:28px;letter-spacing:.3px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.gate{text-align:center;padding:46px 22px}
+.gate p{color:var(--muted);margin:8px 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+  font:600 14px 'Inter';padding:11px 18px;border-radius:11px;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red:hover{background:#d91b33}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.drop{border:2px dashed var(--line2);border-radius:16px;padding:34px 18px;text-align:center;transition:.15s;cursor:pointer}
+.drop.on{border-color:var(--red);background:rgba(239,35,60,.06)}
+.drop b{font-family:var(--head);font-size:26px;text-transform:uppercase;letter-spacing:.3px;display:block}
+.drop span{color:var(--muted);font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:#0c0c12;border:1px solid var(--line2);border-radius:10px;color:var(--text);font:14px 'Inter';padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:70px;resize:vertical}
+.f{flex:1;min-width:180px}
+.msg{min-height:20px;margin-top:10px;font-size:13.5px}
+.msg.err{color:#ff6b78}.msg.ok{color:var(--green)}
+.q{margin-top:14px;border-top:1px solid var(--line)}
+.qi{display:grid;grid-template-columns:1fr 120px 110px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.qi .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;background:#22222c;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.qi .s{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
+.ep{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#0f0f15}
+.ep .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.tag.live{background:var(--green);border-color:var(--green);color:#04140a}
+.tag.next{background:var(--red);border-color:var(--red);color:#fff}
+.tag.warn{border-color:var(--amber);color:var(--amber)}
+.ep .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+.ep .g{display:grid;grid-template-columns:1fr 220px;gap:12px}
+.ep .act{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.ep audio{height:34px;max-width:280px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.stats b{display:block;font-family:var(--head);font-size:30px;color:var(--text);letter-spacing:.4px}
+.feed{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.feed code{font-family:var(--mono);font-size:12px;background:#0c0c12;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;word-break:break-all}
+[hidden]{display:none!important}
+@media (max-width:720px){header{padding-right:0;margin-top:46px}.ep .g{grid-template-columns:1fr}.qi{grid-template-columns:1fr 80px}.qi .s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/flyers/src/hsw365media-logo.png" alt="HSW365 Media" width="54" height="46">
+    <div>
+      <div class="k">iRun &middot; Podcast Studio</div>
+      <h1>Respect <em>Da Game</em></h1>
+    </div>
+  </header>
+
+  <section class="card gate" id="gate">
+    <h2>Owner only</h2>
+    <p>Enter your owner PIN to upload and schedule episodes.</p>
+    <button class="btn red" id="pinBtn" type="button">Enter owner PIN</button>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <div class="stats">
+        <div><b id="stLive">0</b>Released here</div>
+        <div><b id="stUp">0</b>Scheduled</div>
+        <div><b id="stNext">&mdash;</b>Next release</div>
+        <div><b id="stLast">&mdash;</b>Queue runs until</div>
+      </div>
+      <div class="feed">
+        <span class="tag">Your feed</span><code id="feedUrl">https://hsw365.github.io/links/podcast/feed.xml</code>
+        <button class="btn sm" type="button" id="copyFeed">Copy</button>
+        <a class="btn sm" href="https://hsw365.github.io/links/podcast/" target="_blank" rel="noopener">Open podcast page</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Upload episodes</h2>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Pick audio files">
+        <b>Drop your episodes here</b>
+        <span>or tap to pick them. MP3 works best. Pick as many as you want: they go out one at a time on the schedule below.</span>
+        <input type="file" id="files" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac" multiple hidden>
+      </div>
+      <div class="row">
+        <div class="f"><label for="cad">Release</label>
+          <select id="cad">
+            <option value="7" selected>One a week</option>
+            <option value="3.5">Two a week</option>
+            <option value="1">One a day</option>
+            <option value="14">One every 2 weeks</option>
+          </select></div>
+        <div class="f"><label for="start">First release (New York time)</label><input type="datetime-local" id="start"></div>
+        <div class="f"><label for="order">Order</label>
+          <select id="order"><option value="name" selected>By file name (Ep 1, Ep 2...)</option><option value="old">Oldest file first</option><option value="pick">The order I picked them</option></select></div>
+      </div>
+      <div class="q" id="queue" hidden></div>
+      <div class="row"><button class="btn red" id="go" type="button" disabled>Upload and schedule</button>
+        <span class="msg" id="upMsg"></span></div>
+      <p class="msg" style="color:var(--muted)">Keep this tab open while files upload. Each episode gets a title and show notes written from what you say in it, and you can change them any time before it goes out.</p>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin:0 0 14px">
+        <h2 style="margin:0">Your episodes</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" id="respace" type="button">Re-space upcoming one a week</button>
+          <button class="btn sm" id="reload" type="button">Refresh</button>
+        </div>
+      </div>
+      <div id="list"><p class="msg">Loading...</p></div>
+    </section>
+  </div>
+</div>
+
+<script>window.HSW_OWNER_STAY = true;</script>
+<script src="owner-login.js" defer></script>
+<script>
+(() => {
+  const API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/rdg-studio";
+  const TZ = "America/New_York";
+  const $ = (id) => document.getElementById(id);
+  const tok = () => { try { return localStorage.getItem("hsw_owner") || ""; } catch { return ""; } };
+  const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const say = (el, t, ok) => { el.textContent = t || ""; el.className = "msg " + (ok ? "ok" : "err"); };
+  const post = (body) => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: tok(), ...body }) })
+    .then((r) => r.json().catch(() => ({ error: "Try again." }))).catch(() => ({ error: "No connection. Check your internet." }));
+  const mb = (b) => (b / 1048576).toFixed(b > 104857600 ? 0 : 1) + " MB";
+  const dur = (s) => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return s ? (h ? h + " hr " + m + " min" : m + " min") : ""; };
+  const nyText = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  const nyShort = (iso) => new Date(iso).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric" });
+  // datetime-local <-> UTC ISO, both read as New York wall clock
+  function nyOffsetMin(d) { const ny = new Date(d.toLocaleString("en-US", { timeZone: TZ })); const utc = new Date(d.toLocaleString("en-US", { timeZone: "UTC" })); return (utc - ny) / 60000; }
+  const toLocalInput = (iso) => { const d = new Date(iso); const ny = new Date(d.getTime() - nyOffsetMin(d) * 60000); return ny.toISOString().slice(0, 16); };
+  const fromLocalInput = (v) => { if (!v) return null; const guess = new Date(v + ":00Z"); return new Date(guess.getTime() + nyOffsetMin(guess) * 60000).toISOString(); };
+  function nextMonday10() {
+    const now = new Date();
+    for (let i = 0; i < 14; i++) {
+      const c = new Date(now.getTime() + i * 864e5);
+      const ny = new Date(c.toLocaleString("en-US", { timeZone: TZ }));
+      if (ny.getDay() === 1) {
+        const v = ny.getFullYear() + "-" + String(ny.getMonth() + 1).padStart(2, "0") + "-" + String(ny.getDate()).padStart(2, "0") + "T10:00";
+        const iso = fromLocalInput(v); if (new Date(iso) > now) return iso;
+      }
+    }
+  }
+
+  let picked = [], episodes = [], busy = false;
+
+  function readDuration(file) {
+    return new Promise((res) => {
+      const a = document.createElement("audio"); const u = URL.createObjectURL(file); let done = false;
+      const fin = (v) => { if (done) return; done = true; URL.revokeObjectURL(u); res(v); };
+      a.preload = "metadata"; a.onloadedmetadata = () => fin(isFinite(a.duration) ? a.duration : 0); a.onerror = () => fin(0);
+      setTimeout(() => fin(0), 8000); a.src = u;
+    });
+  }
+  const natural = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" });
+
+  function showQueue() {
+    const q = $("queue");
+    if (!picked.length) { q.hidden = true; $("go").disabled = true; return; }
+    q.hidden = false; $("go").disabled = busy;
+    q.innerHTML = picked.map((p, i) => '<div class="qi" id="q' + i + '"><div class="n">' + esc(p.file.name) + ' <span style="color:var(--dim)">&middot; ' + mb(p.file.size) +
+      (p.dur ? " &middot; " + dur(p.dur) : "") + '</span></div><div class="bar"><i></i></div><div class="s">' + esc(p.state || "Ready") + "</div></div>").join("");
+  }
+  async function addFiles(list) {
+    const fs = Array.from(list).filter((f) => /^audio\//.test(f.type) || /\.(mp3|m4a|wav|aac|flac)$/i.test(f.name));
+    if (!fs.length) return say($("upMsg"), "Those aren't audio files. Pick MP3, M4A or WAV.");
+    for (const f of fs) picked.push({ file: f, dur: 0, added: Date.now() });
+    say($("upMsg"), picked.length + " episode" + (picked.length > 1 ? "s" : "") + " ready to upload.", true);
+    showQueue();
+    for (const p of picked) if (!p.dur) p.dur = await readDuration(p.file);
+    showQueue();
+  }
+  const drop = $("drop");
+  drop.onclick = () => $("files").click();
+  drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("files").click(); } };
+  $("files").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("on"); }));
+  ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("on"); }));
+  drop.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
+
+  const PIECE = 40 * 1048576;
+  function putFile(url, file, onp) {
+    return new Promise((res, rej) => {
+      const x = new XMLHttpRequest();
+      x.open("PUT", url); x.setRequestHeader("Content-Type", file.type || "audio/mpeg"); x.setRequestHeader("x-upsert", "true");
+      x.upload.onprogress = (e) => e.lengthComputable && onp(e.loaded / e.total);
+      x.onload = () => (x.status >= 200 && x.status < 300 ? res() : rej(new Error(x.status === 413 ? "Too big for the server." : "Upload failed (" + x.status + ").")));
+      x.onerror = () => rej(new Error("Connection dropped.")); x.send(file);
+    });
+  }
+
+  $("go").onclick = async () => {
+    if (busy || !picked.length) return;
+    busy = true; $("go").disabled = true;
+    const order = $("order").value;
+    if (order === "name") picked.sort(natural); else if (order === "old") picked.sort((a, b) => a.file.lastModified - b.file.lastModified);
+    showQueue();
+    say($("upMsg"), "Scheduling...", true);
+    const r = await post({ a: "add", cadence_days: Number($("cad").value), start_at: fromLocalInput($("start").value),
+      files: picked.map((p) => ({ name: p.file.name, size: p.file.size, type: p.file.type || "audio/mpeg", duration: p.dur })) });
+    if (r.error) { busy = false; showQueue(); return say($("upMsg"), r.error); }
+    const jobs = r.files.map((f, i) => ({ ...f, p: picked[i], i }));
+    let ok = 0, bad = 0, idx = 0;
+    const setRow = (i, pct, s) => { const el = $("q" + i); if (!el) return; if (pct != null) el.querySelector("i").style.width = Math.round(pct * 100) + "%"; if (s) el.querySelector(".s").textContent = s; };
+    async function worker() {
+      while (idx < jobs.length) {
+        const j = jobs[idx++];
+        if (j.error || !j.id) { bad++; setRow(j.i, 0, j.error || "Skipped"); continue; }
+        try {
+          setRow(j.i, 0, "Uploading");
+          const f = j.p.file, n = f.size > PIECE ? Math.ceil(f.size / PIECE) : 0;
+          if (!n) {
+            const s = await post({ a: "sign", id: j.id });
+            if (s.error) throw new Error(s.error);
+            await putFile(s.upload_url, f, (x) => setRow(j.i, x, Math.round(x * 100) + "%"));
+          } else {
+            // Bigger than the storage server takes in one go: send it in pieces; the prep job joins them.
+            for (let k = 0; k < n; k++) {
+              const s = await post({ a: "sign", id: j.id, part: k });
+              if (s.error) throw new Error(s.error);
+              const blob = f.slice(k * PIECE, Math.min(f.size, (k + 1) * PIECE), f.type || "audio/mpeg");
+              let tries = 0;
+              for (;;) {
+                try { await putFile(s.upload_url, blob, (x) => { const t = (k + x) / n; setRow(j.i, t, Math.round(t * 100) + "%"); }); break; }
+                catch (e) { if (++tries >= 3) throw e; await new Promise((r) => setTimeout(r, 2000 * tries)); }
+              }
+            }
+          }
+          const u = await post({ a: "uploaded", id: j.id, parts: n });
+          if (u.error) throw new Error(u.error);
+          ok++; setRow(j.i, 1, "Out " + nyShort(j.pub_at));
+        } catch (e) { bad++; setRow(j.i, 0, String(e.message || e).slice(0, 40)); }
+        say($("upMsg"), ok + " of " + jobs.length + " uploaded" + (bad ? ", " + bad + " need another try" : "") + ".", !bad);
+      }
+    }
+    await Promise.all([worker(), worker()]);
+    picked = picked.filter((p, i) => { const j = jobs.find((x) => x.i === i); return j && (j.error || !j.id) ? true : false; });
+    busy = false; $("go").disabled = !picked.length;
+    say($("upMsg"), ok + " episode" + (ok === 1 ? "" : "s") + " uploaded and scheduled" + (bad ? ". " + bad + " didn't upload: they're still listed below, so you can upload them again." : "."), !bad);
+    load();
+  };
+
+  function render() {
+    const now = Date.now();
+    const live = episodes.filter((e) => e.status === "ready" && new Date(e.pub_at) <= now);
+    const up = episodes.filter((e) => new Date(e.pub_at) > now);
+    $("stLive").textContent = live.length; $("stUp").textContent = up.length;
+    const nxt = up.find((e) => e.status === "ready");
+    $("stNext").textContent = nxt ? nyShort(nxt.pub_at) : "—";
+    $("stLast").textContent = up.length ? nyShort(up[up.length - 1].pub_at) : "—";
+    if (!episodes.length) { $("list").innerHTML = '<p class="msg" style="color:var(--muted)">No episodes uploaded yet. Drop your first ones above.</p>'; return; }
+    const sorted = [...up, ...live.reverse(), ...episodes.filter((e) => e.status !== "ready" && new Date(e.pub_at) <= now)];
+    $("list").innerHTML = sorted.map((e) => {
+      const isLive = e.status === "ready" && new Date(e.pub_at) <= now;
+      const tags = [];
+      if (isLive) tags.push('<span class="tag live">Released</span>');
+      else if (nxt && e.id === nxt.id) tags.push('<span class="tag next">Next up</span>');
+      else tags.push('<span class="tag">Scheduled</span>');
+      if (e.status === "uploading") tags.push('<span class="tag warn">Upload not finished</span>');
+      if (e.status === "processing") tags.push('<span class="tag">Getting the audio ready...</span>');
+      if (e.ai_status === "todo" && e.status === "ready") tags.push('<span class="tag">Writing title...</span>');
+      if (e.ai_status === "failed") tags.push('<span class="tag warn">Title from file name</span>');
+      if (e.title_source === "ai") tags.push('<span class="tag">AI title</span>');
+      return '<div class="ep" data-id="' + esc(e.id) + '"><div class="top">' + tags.join("") + '<span class="meta">' + esc(isLive ? "Out " : "Goes out ") + esc(nyText(e.pub_at)) +
+        (e.duration_sec ? " &middot; " + dur(e.duration_sec) : "") + "</span></div>" +
+        '<div class="g"><div><label>Title</label><input class="t" maxlength="200" value="' + esc(e.title) + '"></div>' +
+        '<div><label>Release (New York time)</label><input class="d" type="datetime-local" value="' + esc(toLocalInput(e.pub_at)) + '"></div></div>' +
+        '<div style="margin-top:10px"><label>Show notes</label><textarea class="nt" maxlength="4000">' + esc(e.notes) + "</textarea></div>" +
+        '<div class="act"><button class="btn sm red sv" type="button">Save</button>' +
+        (e.status === "ready" ? '<audio controls preload="none" src="' + esc(e.audio_url) + '"></audio>' : "") +
+        '<span class="msg m"></span><button class="btn sm rm" type="button" style="margin-left:auto">Delete</button></div>' +
+        '<div style="font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:6px">' + esc(e.file_name) + "</div></div>";
+    }).join("");
+  }
+  $("list").addEventListener("click", async (ev) => {
+    const card = ev.target.closest(".ep"); if (!card) return;
+    const id = card.dataset.id, m = card.querySelector(".m");
+    if (ev.target.classList.contains("sv")) {
+      const r = await post({ a: "update", id, title: card.querySelector(".t").value, notes: card.querySelector(".nt").value, pub_at: fromLocalInput(card.querySelector(".d").value) });
+      if (r.error) return say(m, r.error);
+      say(m, "Saved.", true); const i = episodes.findIndex((x) => x.id === id); if (i >= 0) episodes[i] = { ...episodes[i], ...r.episode }; setTimeout(render, 900);
+    }
+    if (ev.target.classList.contains("rm")) {
+      if (!confirm("Delete this episode and its audio? This can't be undone.")) return;
+      const r = await post({ a: "remove", id }); if (r.error) return say(m, r.error);
+      episodes = episodes.filter((x) => x.id !== id); render();
+    }
+  });
+  $("respace").onclick = async () => {
+    if (!confirm("Put every upcoming episode one week apart, starting on the first release date above?")) return;
+    const r = await post({ a: "reschedule", cadence_days: 7, start_at: fromLocalInput($("start").value) });
+    if (r.error) return alert(r.error);
+    load();
+  };
+  $("reload").onclick = () => load();
+  $("copyFeed").onclick = () => navigator.clipboard.writeText($("feedUrl").textContent).then(() => { $("copyFeed").textContent = "Copied"; setTimeout(() => $("copyFeed").textContent = "Copy", 1500); });
+  $("pinBtn").onclick = () => { const t = document.querySelector(".hswo-tab"); if (t) t.click(); };
+
+  async function load() {
+    if (!tok()) { $("gate").hidden = false; $("app").hidden = true; return; }
+    const r = await post({ a: "list" });
+    if (r.error) { $("gate").hidden = false; $("app").hidden = true; return; }
+    $("gate").hidden = true; $("app").hidden = false;
+    episodes = r.episodes || [];
+    const future = episodes.filter((e) => new Date(e.pub_at) > Date.now());
+    if (!$("start").value) {
+      const last = future.length ? new Date(future[future.length - 1].pub_at) : null;
+      $("start").value = toLocalInput(last ? new Date(last.getTime() + 7 * 864e5).toISOString() : nextMonday10());
+    }
+    render();
+  }
+  window.addEventListener("hsw-owner", (e) => { if (e.detail && e.detail.owner) load(); });
+  window.addEventListener("load", load);
+  window.addEventListener("beforeunload", (e) => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+})();
+</script>
+</body>
+</html>
