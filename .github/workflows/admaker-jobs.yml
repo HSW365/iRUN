@@ -8,9 +8,6 @@ on:
     - cron: "*/10 * * * *"
   repository_dispatch:
     types: [irun-admaker]
-  push:
-    branches: [admaker]
-    paths: [config/admaker_selftest.json]
   workflow_dispatch:
     inputs:
       selftest: {description: "product link to test end to end (optional)", required: false, default: ""}
@@ -42,18 +39,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q requests
-      - if: inputs.selftest != '' || github.event_name == 'push'
+      - if: inputs.selftest != ''
         uses: denoland/setup-deno@v2
         with: {deno-version: v2.x}
-      - if: inputs.selftest != '' || github.event_name == 'push'
+      - if: inputs.selftest != ''
         name: Self-test (scan + ad kit + queue)
         env:
           TEST_URL: ${{ inputs.selftest }}
           TEST_STYLES: ${{ inputs.styles || 'ugc,bold,luxe' }}
         run: |
-          if [ -z "$TEST_URL" ] && [ "$(jq -r '.scan // true' config/admaker_selftest.json)" = "false" ]; then echo "no scan this time"; exit 0; fi
-          if [ -z "$TEST_URL" ]; then TEST_URL=$(jq -r .url config/admaker_selftest.json); TEST_STYLES=$(jq -r '.styles // "ugc,bold,luxe"' config/admaker_selftest.json); TEST_SIGNUP=$(jq -r '.signup // ""' config/admaker_selftest.json); fi
-          deno run --allow-net --allow-env engine/admaker_selftest.ts "$TEST_URL" "$TEST_STYLES" "${TEST_SIGNUP:-}"
+          deno run --allow-net --allow-env engine/admaker_selftest.ts "$TEST_URL" "$TEST_STYLES"
       - name: Anything to do?
         id: peek
         run: |
