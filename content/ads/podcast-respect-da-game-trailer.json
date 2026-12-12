@@ -1,0 +1,169 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "podcast",
+ "platform": "instagram",
+ "shots_dir": "content/shots/podcast-respect-da-game",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "end_style": "book",
+ "duck": 0.5,
+ "vo_captions": true,
+ "title_dur": 1.0,
+ "end_dur": 4.8,
+ "accent": "#EF233C",
+ "title": "RESPECT DA GAME",
+ "presents": "HOODSTAR365 PRESENTS",
+ "title_style": "photo",
+ "slam_style": "stamp",
+ "cut_style": "whip",
+ "score": {
+  "shift": -2,
+  "tempo": 1.05
+ },
+ "narrator": {
+  "blend": {
+   "am_eric": 0.6,
+   "am_liam": 0.4
+  },
+  "tone": "deep",
+  "speed": 0.98,
+  "exag": 0.6
+ },
+ "hook": {
+  "text": "The realest conversation in your feed.",
+  "dur": 2.4
+ },
+ "open": {
+  "shot": "rdg_barber",
+  "impact": "ON AIR",
+  "cy": 0.5,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.4
+ },
+ "scenes": [
+  {
+   "shot": "rdg_train",
+   "cy": 0.42,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "rdg_car",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.14
+   ],
+   "dur": 1.6
+  },
+  {
+   "shot": "rdg_hands",
+   "cy": 0.55,
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "dur": 1.6
+  }
+ ],
+ "slams": [
+  {
+   "word": "RESPECT",
+   "shot": "rdg_mic",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "DA",
+   "shot": "rdg_phone",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "GAME",
+   "shot": "rdg_stoop",
+   "cy": 0.5,
+   "dur": 1.0
+  }
+ ],
+ "callback": {
+  "shot": "rdg_barber",
+  "impact": "TAP IN",
+  "zoom": [
+   1.12,
+   1.0
+  ],
+  "cy": 0.5,
+  "dur": 1.6
+ },
+ "payoff": [
+  {
+   "shot": "rdg_studio",
+   "cy": 0.5,
+   "dur": 1.4
+  },
+  {
+   "shot": "rdg_stoop",
+   "warm": true,
+   "cy": 0.5,
+   "dur": 2.0
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Somebody's got the real conversation on right now."
+  ],
+  [
+   3.9,
+   "In the barbershop. On the train. In the car after a double."
+  ],
+  [
+   8.8,
+   "No filter. No script. Just the game, how it really goes."
+  ],
+  [
+   12.9,
+   "Respect Da Game, hosted by Hoodstar365."
+  ],
+  [
+   16.8,
+   "Every episode on Apple and Spotify. Scan and press play."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "RESPECT DA",
+   "GAME"
+  ],
+  "tagline": "Real talk on hustle, faith, money and life.",
+  "author": "HOSTED BY HOODSTAR365",
+  "badge": "APPLE + SPOTIFY",
+  "cta": "SCAN TO PRESS PLAY",
+  "lines": [
+   "THE PODCAST",
+   "ON APPLE + SPOTIFY"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice, including people shown. Cover art by the show.",
+  "link": "https://hsw365.github.io/links/podcast/",
+  "cover": "assets/podcast/respect-da-game-cover.jpg"
+ },
+ "caption": "The realest conversation in your feed. 🎙️\n\nRespect Da Game, hosted by @hoodstar365: hustle, faith, money and life lessons straight from New Jersey.\n\n🎧 Scan the QR or tap the link in bio to play the newest episodes. Also on Apple Podcasts and Spotify.\n💬 Tag who needs this conversation.\n🔖 Save it for your next drive.\n\nDramatization. AI-generated visuals and voice, including people shown.",
+ "hashtags": [
+  "respectdagame",
+  "podcast",
+  "realtalk",
+  "hoodstar365",
+  "newjerseypodcast",
+  "podcastlife",
+  "spotifypodcasts",
+  "applepodcasts",
+  "lifelessons"
+ ]
+}
