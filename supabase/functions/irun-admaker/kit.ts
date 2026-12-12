@@ -22,12 +22,12 @@ function meta(html: string, key: string) {
 }
 function abs(u: string, base: URL) { try { return new URL(decode(u), base).toString(); } catch { return ""; } }
 
-async function getText(u: string, max = 2_500_000) {
+async function getText(u: string, max = 2_500_000, ua = UA) {
   for (let i = 0; ; i++) {
-    const r = await fetch(u, { headers: { "user-agent": UA, accept: "text/html,application/json;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(15000) });
+    const r = await fetch(u, { headers: { "user-agent": ua, accept: "text/html,application/json;q=0.9,*/*;q=0.8", "accept-language": "en-US,en;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(15000) });
     if ((r.status === 429 || r.status === 503) && i < 3) { // store rate limit: wait and try again
       await r.body?.cancel();
-      const wait = Math.min(6, Number(r.headers.get("retry-after")) || 2 * (i + 1));
+      const wait = Math.min(8, Number(r.headers.get("retry-after")) || 3 * (i + 1));
       await new Promise((ok) => setTimeout(ok, wait * 1000));
       continue;
     }
@@ -44,7 +44,7 @@ export async function scan(raw: string) {
   const shop = u.pathname.match(/\/products\/([^/?#]+)/);
   if (shop) {
     try {
-      const { text } = await getText(`${u.origin}/products/${shop[1]}.js`);
+      const { text } = await getText(`${u.origin}/products/${shop[1]}.js`, 400_000, "iRunAdMaker/1.0 (+https://hsw365.github.io/iRUN/admaker.html)");
       const p = JSON.parse(text);
       out.title = p.title; out.brand = p.vendor; out.type = p.product_type;
       out.description = clean(decode(String(p.description || "").replace(/<[^>]+>/g, " ")), 1800);
