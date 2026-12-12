@@ -1,0 +1,7 @@
+[0;93m2026-12-12 20:09:14.373471616 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Somebody's got the real conversation on right now.
+[narrator:kokoro] vo2.wav  In the barbershop. On the train. In the car after a double.
+[narrator:kokoro] vo3.wav  No filter. No script. Just the game, how it really goes.
+[narrator:kokoro] vo4.wav  Respect Da Game, hosted by Hoodstar365.
+[narrator:kokoro] vo5.wav  Every episode on Apple and Spotify. Scan and press play.
+{"video": "out/podcast-respect-da-game-ad.mp4", "seconds": 21.25}
