@@ -171,11 +171,13 @@ export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "clau
   const facts = JSON.stringify({ url: p.url, title: p.title, brand: p.brand, price: p.price, compare_at: p.compare_at, currency: p.currency,
     type: p.type, description: p.description, headings: p.headings, page_text: (p.text || "").slice(0, 4500), owner_notes: notes });
   const errors: string[] = [];
+  const until = Date.now() + 110_000; // stay inside the edge function's time limit
+  const left = () => Math.max(5000, Math.min(90000, until - Date.now()));
   for (const model of AI_KEY ? [...new Set([MODEL, "claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-4-5"])] : []) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST", headers: { "x-api-key": AI_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model, max_tokens: 4000, system: SYSTEM, messages: [{ role: "user", content: "Write the ad kit for this page:\n" + facts }] }),
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.timeout(left()),
     }).catch((e) => { errors.push(`${model}: ${e}`); return null; });
     if (!r) continue;
     const res = await r.json().catch(() => ({}));
@@ -192,10 +194,11 @@ export async function brief(p: any, notes: string, AI_KEY: string, MODEL = "clau
   // Free fallback (Pollinations text, OpenAI-compatible): keeps the ad kit AI-written when Claude credits run out.
   const POLL = (globalThis as any).Deno?.env?.get?.("POLLINATIONS_TOKEN") ?? "";
   for (const model of ["openai", "openai", "openai-fast", "openai", "gemini", "deepseek"]) {
+    if (Date.now() > until - 8000) { errors.push("out of time"); break; }
     const r = await fetch("https://text.pollinations.ai/openai", {
       method: "POST", headers: { "content-type": "application/json", ...(POLL ? { authorization: `Bearer ${POLL}` } : {}) },
       body: JSON.stringify({ model, messages: [{ role: "system", content: SYSTEM + "\nKeep every string short. Output compact JSON only." }, { role: "user", content: "Write the ad kit for this page:\n" + facts }], response_format: { type: "json_object" }, private: true, seed: Math.floor(Math.random() * 1e6) }),
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.timeout(left()),
     }).catch((e) => { errors.push(`free ${model}: ${e}`); return null; });
     if (!r) continue;
     const res = await r.json().catch(() => ({}));
