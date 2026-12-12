@@ -11,6 +11,7 @@ const styles = (Deno.args[1] || "ugc,bold,luxe").split(",");
 if (!link) throw new Error("Pass a link");
 
 const product: any = await scan(link);
+if (Deno.args[2]) product.checkout = Deno.args[2];
 const kit: any = tidyBrief(await brief(product, "", Deno.env.get("ANTHROPIC_API_KEY") ?? "", Deno.env.get("IRUN_MODEL") ?? "claude-sonnet-5-5"), product);
 delete product.text;
 const r = await fetch(`${URL_}/rest/v1/irun_ad_projects`, { method: "POST", headers: h, body: JSON.stringify({ url: product.url, notes: "self-test", product, brief: kit }) });

@@ -76,9 +76,9 @@
       var f = fit(c, d.headline, W - 140, H * 0.22, 120, "900", "'Barlow Condensed'", 0.95, 3);
       var y = draw(c, f, W / 2, 170, "center", "#fff", 0.95);
       c.fillStyle = d.acc; c.fillRect(W / 2 - 70, y + 16, 140, 8);
-      var top = y + 60, bottom = H - 210;
+      var top = y + 60, bottom = H - 250;
       contain(c, im, 90, top, W - 180, bottom - top, 28, true);
-      c.font = "500 32px Inter"; c.fillStyle = "rgba(255,255,255,.85)"; c.textAlign = "center"; c.fillText(lines(c, d.sub, W - 160)[0] || "", W / 2, H - 140);
+      c.font = "500 30px Inter"; c.fillStyle = "rgba(255,255,255,.85)"; c.textAlign = "center"; lines(c, d.sub, W - 160).slice(0, 2).forEach(function (l, i, a) { c.fillText(l, W / 2, H - 140 - (a.length - 1 - i) * 40); });
       pill(c, d.cta.toUpperCase(), W / 2, H - 112, d.acc, d.ink, 30, "center");
     },
     stack: function (c, W, H, d, im, lg) {
@@ -87,8 +87,8 @@
       logo(c, lg, 52, 48, 86);
       var f = fit(c, d.headline.toUpperCase(), W - 140, H * 0.16, 110, "900", "'Barlow Condensed'", 0.94, 2);
       var y = draw(c, f, W / 2, 150, "center", "#fff", 0.94);
-      var bh = H * (H > 1500 ? 0.46 : 0.40); contain(c, im, 120, y + 40, W - 240, bh, 30, true);
-      var py = y + 40 + bh + 40, x = 60;
+      var bh = Math.max(H * 0.34, H - y - 40 - 300); var box = contain(c, im, 90, y + 40, W - 180, bh, 30, true) || { y: y + 40, h: bh };
+      var py = box.y + box.h + 44, x = 60;
       c.font = "700 28px Inter";
       var ws = d.bullets.slice(0, 3).map(function (b) { return c.measureText(b).width + 52; }), tot = ws.reduce(function (a, b) { return a + b; }, 0) + 20 * (ws.length - 1);
       if (tot <= W - 120) { x = (W - tot) / 2; d.bullets.slice(0, 3).forEach(function (b, i) { pill(c, b, x, py, "rgba(255,255,255,.12)", "#fff", 28); x += ws[i] + 20; }); py += 90; }

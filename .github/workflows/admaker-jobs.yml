@@ -50,8 +50,8 @@ jobs:
           TEST_URL: ${{ inputs.selftest }}
           TEST_STYLES: ${{ inputs.styles || 'ugc,bold,luxe' }}
         run: |
-          if [ -z "$TEST_URL" ]; then TEST_URL=$(jq -r .url config/admaker_selftest.json); TEST_STYLES=$(jq -r '.styles // "ugc,bold,luxe"' config/admaker_selftest.json); fi
-          deno run --allow-net --allow-env engine/admaker_selftest.ts "$TEST_URL" "$TEST_STYLES"
+          if [ -z "$TEST_URL" ]; then TEST_URL=$(jq -r .url config/admaker_selftest.json); TEST_STYLES=$(jq -r '.styles // "ugc,bold,luxe"' config/admaker_selftest.json); TEST_SIGNUP=$(jq -r '.signup // ""' config/admaker_selftest.json); fi
+          deno run --allow-net --allow-env engine/admaker_selftest.ts "$TEST_URL" "$TEST_STYLES" "${TEST_SIGNUP:-}"
       - name: Anything to do?
         id: peek
         run: |
