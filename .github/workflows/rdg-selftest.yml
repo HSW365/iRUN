@@ -25,6 +25,15 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
           pip install -q requests faster-whisper huggingface_hub
           pip install -q llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Clear test leftovers (rows and files named selftest)
+        run: |
+          H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+          for D in $(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d '{"prefix":"respect-da-game/","limit":1000}' "$SUPABASE_URL/storage/v1/object/list/podcast-audio" | jq -r '.[].name'); do
+            FILES=$(curl -s -X POST "${H[@]}" -H "Content-Type: application/json" -d "{\"prefix\":\"respect-da-game/$D/\",\"limit\":100}" "$SUPABASE_URL/storage/v1/object/list/podcast-audio" | jq -c --arg d "respect-da-game/$D/" '[.[].name | select(test("selftest")) | $d + .]')
+            [ "$FILES" != "[]" ] && echo "remove $FILES" && curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":$FILES}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
+          done
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?file_name=ilike.*selftest*"
+          echo "rows left:"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?select=id,file_name"; echo
       - name: Signed upload with a raw PUT (what the studio page does), and the size limit
         run: |
           set -e
@@ -77,3 +86,8 @@ jobs:
           curl -s -X DELETE "${H[@]}" -H "Content-Type: application/json" -d "{\"prefixes\":[\"$NP\",\"$P\"]}" "$SUPABASE_URL/storage/v1/object/podcast-audio" > /dev/null
           curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?id=eq.$ID"
           echo "== cleaned up"; curl -s "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?select=id" ; echo
+      - name: Clear test leftovers again
+        if: always()
+        run: |
+          H=(-H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+          curl -s -X DELETE "${H[@]}" "$SUPABASE_URL/rest/v1/rdg_episodes?file_name=ilike.*selftest*"
