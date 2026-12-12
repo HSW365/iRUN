@@ -100,14 +100,14 @@ def plate(im, accent, style):
     bg = Image.blend(bg, Image.new("RGB", bg.size, (8, 8, 12)), 0.55 if style != "luxe" else 0.4)
     cw = W - 120
     ch = int(cw * ar)
-    if ch > H * 0.62:
-        ch = int(H * 0.62)
+    if ch > H * 0.52:
+        ch = int(H * 0.52)
         cw = int(ch / ar)
     card = im.resize((cw, ch), Image.LANCZOS)
     mask = Image.new("L", (cw, ch), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=34, fill=255)
     sh = Image.new("RGBA", bg.size, (0, 0, 0, 0))
-    x, y = (bg.width - cw) // 2, int(bg.height * 0.40 - ch / 2)
+    x, y = (bg.width - cw) // 2, int(bg.height * 0.38 - ch / 2)
     ImageDraw.Draw(sh).rounded_rectangle((x - 6, y + 26, x + cw + 6, y + ch + 46), radius=40, fill=(0, 0, 0, 170))
     sh = sh.filter(ImageFilter.GaussianBlur(28))
     out = bg.convert("RGBA")
@@ -521,7 +521,7 @@ def place_text(frame, txt, dt, style, accent):
         k = ease(dt / 0.18)
         s = 0.85 + 0.15 * k + 0.05 * math.sin(min(1, dt / 0.25) * math.pi)
         im = txt.resize((max(1, int(txt.width * s)), max(1, int(txt.height * s))), Image.BILINEAR)
-        frame.alpha_composite(im, ((W - im.width) // 2, int(H * 0.60) - im.height // 2))
+        frame.alpha_composite(im, ((W - im.width) // 2, int(H * 0.72) - im.height // 2))
     elif style == "bold":
         k = ease(dt / 0.14)
         s = 1.35 - 0.35 * k
@@ -534,7 +534,7 @@ def place_text(frame, txt, dt, style, accent):
         sd = ImageDraw.Draw(shade)
         for i in range(shade.height):
             sd.line([(0, i), (W, i)], fill=(0, 0, 0, int(150 * math.sin(math.pi * i / shade.height))))
-        y = int(H * 0.70) - txt.height // 2
+        y = int(H * 0.73) - txt.height // 2
         frame.alpha_composite(shade, (0, y - 110))
         frame.alpha_composite(im, ((W - im.width) // 2, y + (txt.height - im.height) // 2))
     else:
