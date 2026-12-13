@@ -1,0 +1,32 @@
+name: iRun investor reel mux
+
+# Adds the narration and music bed to the investor Reel and commits the final MP4.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/ads/built/investors/src/mux.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mux narration + bed
+        run: |
+          set -e
+          D=assets/ads/built/investors/src
+          OUT=$(jq -r .out $D/mux.json)
+          curl -sfL "$(jq -r .vo_url $D/mux.json)" -o /tmp/vo.mp3
+          ffmpeg -y -loglevel error -i $D/investor-reel-silent.mp4 -i /tmp/vo.mp3 -i $D/investor-reel-bed.wav \
+            -filter_complex "[1:a]aresample=44100,loudnorm=I=-15:TP=-1.5,adelay=0|0[vo];[2:a]volume=0.5[bed];[vo][bed]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]" \
+            -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart "$OUT"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add "$OUT"; git commit -qm "iRun: investor reel with narration [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
