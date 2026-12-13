@@ -14,53 +14,190 @@
  "end_style": "poster",
  "duck": 0.55,
  "vo_captions": true,
- "score": {"shift": 3, "tempo": 1.08},
- "narrator": {"blend": {"af_bella": 0.6, "af_sarah": 0.4}, "tone": "warm", "speed": 1.0, "exag": 0.5},
+ "score": {
+  "shift": 3,
+  "tempo": 1.08
+ },
+ "narrator": {
+  "blend": {
+   "af_bella": 0.6,
+   "af_sarah": 0.4
+  },
+  "tone": "warm",
+  "speed": 1.0,
+  "exag": 0.5
+ },
  "shot_prompts": {
-  "asker": "woman in her 30s on a couch at night holding her phone close, asking her phone a question out loud, phone screen glow on her face, water dripping from a leaking ceiling in the background, realistic living room",
+  "asker": "woman in her 30s sitting on a living room couch at night holding a smartphone up near her mouth and talking to it, phone screen glow lighting her face, a bucket catching a ceiling drip beside the couch, realistic home",
   "owner": "Black plumber in his 40s in a navy work shirt sitting in his work van, looking at his phone with a frown, slow day, overcast light through the windshield",
   "rival": "a competitor's white service van pulling into a suburban driveway, homeowner waving from the porch, overcast afternoon, realistic street photo",
-  "desk": "man in a work shirt at a small office desk at night reviewing a report on a laptop, focused, desk lamp, realistic small business office",
-  "ring": "close up of a plumber's hand in a work glove answering a ringing smartphone in a van, new customer calling, warm morning light",
+  "desk": "close up of an open laptop on a workbench in a garage at night, screen showing a website report with charts, wrenches and pipe fittings on the bench, glowing screen, no people",
+  "ring": "close up of a man's hand holding a smartphone with an incoming call on screen, inside a work van, tools on the dashboard, warm morning sunlight",
   "proud": "Black plumber in his 40s smiling, arms crossed in front of his work van, confident, golden hour light, realistic advertising portrait"
  },
- "open": {"shot": "asker", "impact": "ASKED", "cy": 0.42, "zoom": [1.0, 1.12], "dur": 2.2},
+ "open": {
+  "shot": "asker",
+  "impact": "ASKED",
+  "cy": 0.42,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.2
+ },
  "scenes": [
-  {"shot": "owner", "sub": "Slow week. Phone isn't ringing.", "cy": 0.4, "zoom": [1.06, 1.2]},
-  {"card": {"title": "AI answer · best plumber near me", "tag": "NOT NAMED",
-            "rows": [["Competitor #1", "recommended"], ["Competitor #2", "recommended"], ["Your business", "not mentioned"]]},
-   "bg": "owner", "dur": 1.8},
-  {"shot": "rival", "sub": "The job went to the name AI gave.", "cy": 0.5, "zoom": [1.04, 1.16]}
+  {
+   "shot": "owner",
+   "sub": "Slow week. Phone isn't ringing.",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.2
+   ]
+  },
+  {
+   "card": {
+    "title": "AI answer · best plumber near me",
+    "tag": "NAMED",
+    "rows": [
+     [
+      "Competitor #1",
+      "recommended"
+     ],
+     [
+      "Competitor #2",
+      "recommended"
+     ],
+     [
+      "Competitor #3",
+      "recommended"
+     ]
+    ]
+   },
+   "bg": "owner",
+   "dur": 1.8
+  },
+  {
+   "shot": "rival",
+   "sub": "The job went to the name AI gave.",
+   "cy": 0.5,
+   "zoom": [
+    1.04,
+    1.16
+   ]
+  }
  ],
  "slams": [
-  {"word": "BE", "shot": "desk", "cy": 0.45, "dur": 1.2},
-  {"word": "THE", "shot": "desk", "dur": 1.5,
-   "panel": {"label": "HSW365 MEDIA", "title": "AI visibility audit", "working": "Checking...", "done": "Report ready",
-             "steps": ["Ask the AI", "Check the site", "Score it"]}},
-  {"word": "ANSWER", "shot": "proud", "cy": 0.4, "zoom": [1.06, 1.16], "dur": 1.4}
+  {
+   "word": "BE",
+   "shot": "desk",
+   "cy": 0.45,
+   "dur": 1.2
+  },
+  {
+   "word": "THE",
+   "shot": "desk",
+   "dur": 1.5,
+   "panel": {
+    "label": "HSW365 MEDIA",
+    "title": "AI visibility audit",
+    "working": "Checking...",
+    "done": "Report ready",
+    "steps": [
+     "Ask the AI",
+     "Check the site",
+     "Score it"
+    ]
+   }
+  },
+  {
+   "word": "ANSWER",
+   "shot": "proud",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.16
+   ],
+   "dur": 1.4
+  }
  ],
- "callback": {"shot": "asker", "impact": "NAMED", "cy": 0.42, "dur": 1.3},
+ "callback": {
+  "shot": "asker",
+  "impact": "NAMED",
+  "cy": 0.42,
+  "dur": 1.3
+ },
  "payoff": [
-  {"shot": "ring", "cy": 0.45, "warm": true, "dur": 1.3, "sub": "This time, they called me."},
-  {"shot": "proud", "cy": 0.38, "zoom": [1.04, 1.12], "warm": true, "dur": 1.8}
+  {
+   "shot": "ring",
+   "cy": 0.45,
+   "warm": true,
+   "dur": 1.3,
+   "sub": "This time, they called me."
+  },
+  {
+   "shot": "proud",
+   "cy": 0.38,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "warm": true,
+   "dur": 1.8
+  }
  ],
  "vo_lines": [
-  [0.3, "Your next customer just asked AI who to call."],
-  [4.2, "It named three companies. Not yours."],
-  [8.4, "HSW365 Media gets your business into the answer.", "HSW365 Media gets your business into the answer."],
-  [12.4, "It's called answer engine optimization."],
-  [15.8, "Scan the code. Get your free AI visibility audit."]
+  [
+   0.3,
+   "Your next customer just asked AI who to call."
+  ],
+  [
+   4.2,
+   "It named three companies. Not yours."
+  ],
+  [
+   7.6,
+   "HSW365 Media gets your business into the answer.",
+   "HSW365 Media gets your business into the answer."
+  ],
+  [
+   13.0,
+   "It's called answer engine optimization."
+  ],
+  [
+   16.2,
+   "Scan the code. Get your free AI visibility audit."
+  ]
  ],
  "end_dur": 4.2,
  "end": {
-  "wordmark": ["FREE", "AI AUDIT"],
+  "wordmark": [
+   "FREE ",
+   "AI AUDIT"
+  ],
   "tagline": "Does AI name your business when customers ask? Find out in about a minute.",
   "cta": "SCAN · FREE AI VISIBILITY AUDIT",
-  "lines": ["HSW365 MEDIA · @HOODSTAR365", "AEO FROM $997/MO"],
+  "lines": [
+   "HSW365 MEDIA · @HOODSTAR365",
+   "AEO FROM $997/MO"
+  ],
   "fine": "Dramatization. AI-generated visuals and voice, including people shown. The audit checks one AI model at one moment.",
   "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html?src=ig"
  },
  "caption": "Your customers are asking AI who to call. Does it say your name? 🤖\n\nHSW365 Media's free AI Visibility Audit asks an AI model the question your customers ask, checks your website the way AI reads it, and gives you a score out of 100 with what to fix first. Takes about a minute.\n\n📲 Scan the QR or tap the link in bio.\n\nAnswer engine optimization (AEO) by HSW365 Media from $997/mo. Full AEO audit $1,497.\n\nDramatization. AI-generated visuals and voice, including people shown.",
- "hashtags": ["aeo", "answerengineoptimization", "aisearch", "smallbusiness", "contractor", "plumber", "localseo", "hsw365media", "hoodstar365"],
- "hook": {"text": "Your customers ask AI who to call. Does it say your name?", "dur": 2.2}
+ "hashtags": [
+  "aeo",
+  "answerengineoptimization",
+  "aisearch",
+  "smallbusiness",
+  "contractor",
+  "plumber",
+  "localseo",
+  "hsw365media",
+  "hoodstar365"
+ ],
+ "hook": {
+  "text": "Your customers ask AI who to call. Does it say your name?",
+  "dur": 2.2
+ }
 }
