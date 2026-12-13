@@ -1,9 +1,13 @@
-[hoodstar365/instagram] posted 17940356640409043
-[shots] shop: cached
-[shots] barber: cached
-[shots] streamer: cached
-[shots] long: cached
-[shots] paste: cached
-[shots] phone: cached
-[shots] win: cached
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/klipit-barbershop-ad.mp4", "seconds": 19.25}
+[0;93m2026-12-13 19:16:04.907865908 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Your next customer just asked AI who to call.
+[narrator:kokoro] vo2.wav  It named three companies. Not yours.
+[narrator:kokoro] vo3.wav  HSW365 Media gets your business into the answer.
+[narrator:kokoro] vo4.wav  It's called answer engine optimization.
+[narrator:kokoro] vo5.wav  Scan the code. Get your free AI visibility audit.
+[shots] asker: pollinations
+[shots] owner: pollinations
+[shots] rival: pollinations
+[shots] desk: pollinations
+[shots] ring: pollinations
+[shots] proud: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/aeo-audit-ad.mp4", "seconds": 20.250000000000004}
