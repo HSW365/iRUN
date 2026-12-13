@@ -16,6 +16,12 @@
   const KEY = "sb_publishable_J5jD9bSIjoKEwyR5b5S4oQ_B4RQYo9T";
   const FN = SB + "/functions/v1/hsw-join";
   const CASHTAG = "$hsw365", ZELLE = "856-796-8081";
+  // Card, Apple Pay and PayPal go through each app's listing on hsw365.net. [variant id, store price]
+  // A plan whose store price no longer matches gets no card link, so nobody is charged the wrong amount.
+  const STORE = {
+    flipit: { dealpass: ["48114665357473", 19], pro: ["48114665390241", 49], team: ["48114665423009", 99] },
+    studio365: { starter: ["47998395744417", 15], plus: ["47998395777185", 20], pro: ["47998395809953", 25] },
+  };
   const PASSWORDLESS_EMAILS = ["emilymahan8792@gmail.com"];
   const passwordless = (email) => PASSWORDLESS_EMAILS.includes(String(email || "").trim().toLowerCase());
   function captureMagicLink() {
@@ -96,6 +102,7 @@
 .hj .ok{color:#34d399}
 .hj .al{font-size:13px;color:#8d8c9c;text-align:center}.hj .al a{color:#ecebf2;cursor:pointer;text-decoration:underline}
 .hj .fine{font-size:11.5px;color:#6f6e7c;text-align:center}
+.hj .cd{margin-top:10px;font-size:13px;line-height:1.5;color:#a9a8b6}.hj .cd:empty{display:none}.hj .cd a{color:${a};font-weight:600}
 .hjb{position:fixed;right:14px;bottom:14px;z-index:2147482999;display:none;font:700 11px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border-radius:999px;border:1px solid ${a};color:${a};background:rgba(10,10,15,.92);cursor:pointer}`;
   }
   function build() {
@@ -110,7 +117,8 @@
         <div><label>Password</label><input id="hjP" type="password" autocomplete="new-password" placeholder="8+ characters"></div></div>
         <div id="hjPay"><div class="tb" id="hjM"><button data-m="cashapp" class="on">Cash App</button><button data-m="zelle">Zelle</button></div>
           <div class="py" id="hjI" style="margin-top:10px"></div>
-          <div style="margin-top:10px"><label id="hjRl">Your $cashtag</label><input id="hjR" placeholder="$yourcashtag"></div></div>
+          <div style="margin-top:10px"><label id="hjRl">Your $cashtag</label><input id="hjR" placeholder="$yourcashtag"></div>
+          <div class="cd" id="hjCd"></div></div>
         <div class="er" id="hjEr"></div>
         <button class="go" id="hjGo"></button>
         <div class="al" id="hjAl"></div>
@@ -146,6 +154,12 @@
     root.querySelectorAll("#hjM button").forEach((b) => b.classList.toggle("on", b.dataset.m === method));
     $("#hjPay").style.display = mode === "in" && !signedIn ? "none" : "";
     $("#hjI").innerHTML = `Send <b>${money(p.price)}</b> to ${method === "cashapp" ? `Cash App <b>${CASHTAG}</b> <a href="https://cash.app/${CASHTAG}/${p.price}" target="_blank" rel="noopener" style="color:inherit">open</a>` : `Zelle <b>${ZELLE}</b>`} with your email in the note.`;
+    const sv = (STORE[cfg.app] || {})[p.id];
+    if (sv && sv[1] === p.price) {
+      const em = ($("#hjE").value || (sess && sess.email) || "").trim();
+      const href = `https://hsw365.net/cart/${sv[0]}:1` + (/^\S+@\S+\.\S+$/.test(em) ? `?checkout[email]=${encodeURIComponent(em)}` : "");
+      $("#hjCd").innerHTML = `Rather pay by card? <a href="${esc(href)}" target="_blank" rel="noopener">Pay ${money(p.price)} by card, Apple Pay or PayPal</a>. Use the same email and your plan turns on once we match the order.`;
+    } else $("#hjCd").innerHTML = "";
     $("#hjRl").textContent = method === "cashapp" ? "Your $cashtag" : "Name on your Zelle account";
     $("#hjR").placeholder = method === "cashapp" ? "$yourcashtag" : "First Last";
     const two = root.querySelector(".two"); two.style.display = signedIn ? "none" : "";
