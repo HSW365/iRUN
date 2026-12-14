@@ -1,0 +1,50 @@
+name: Truth Be Told launch Reel (one approved post)
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/ads/truth-be-told-launch.approved']
+permissions:
+  contents: read
+concurrency:
+  group: truth-be-told-launch-one-post
+  cancel-in-progress: false
+jobs:
+  launch:
+    if: ${{ github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IRUN_MODE: live
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install iRUN render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter
+          pip install -q -r requirements.txt
+      - name: Fetch the official Truth Be Told portrait
+        run: |
+          mkdir -p content/shots/truth-be-told-launch
+          curl -fSL --retry 3 'https://raw.githubusercontent.com/HSW365/truth-be-told/main/public/media/portrait.jpg' -o content/shots/truth-be-told-launch/portrait.jpg
+      - name: Render the Reel using iRUN
+        run: python engine/trailer_job.py content/ads/truth-be-told-launch-trailer.json
+      - name: Publish to the verified business Instagram account only
+        run: |
+          CAPTION=$(python -c 'import json; s=json.load(open("content/ads/truth-be-told-launch-trailer.json")); print(s["caption"]+"\n\n"+" ".join("#"+x for x in s["hashtags"]))')
+          python engine/run.py --account hsw365media --platform instagram --mode live --video out/truth-be-told-launch-ad.mp4 --caption "$CAPTION"
+      - name: Save launch video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: truth-be-told-launch-reel
+          path: out/truth-be-told-launch-ad.mp4
+          if-no-files-found: ignore
+          retention-days: 14
