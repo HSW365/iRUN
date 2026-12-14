@@ -180,8 +180,8 @@ async function exchange(b: any) {
   const expires = new Date(Date.now() + (long.expires_in ?? 5184000) * 1000).toISOString();
 
   const me = await ig("/me", { token, params: { fields: "user_id,username,name,profile_picture_url,account_type" } });
-  if (st.acct === MAIN && String(me.username ?? "").toLowerCase() !== MAIN) {
-    return json({ error: "Wrong Instagram account. Sign in as @hsw365media, not your artist account." }, 400);
+  if (st.acct === MAIN && String(me.username ?? "").toLowerCase() !== "hsw365.net_") {
+    return json({ error: "Wrong Instagram account. Sign in as @hsw365.net_, not your artist account." }, 400);
   }
   const uid = String(me.user_id ?? short.user_id);
   const session = b64u(crypto.getRandomValues(new Uint8Array(24)));
