@@ -136,6 +136,13 @@ def main():
     state = load(STATE, {"cursor": 0, "used": {}, "voices": [], "log": []})
     os.makedirs(a.out, exist_ok=True)
 
+    # One existing promo per UTC day is eligible for each independent channel.
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    independent = state.setdefault("independent_distribution", {})
+    if independent.get("date") != today:
+        independent = {"date": today, "attempted": {}}
+        state["independent_distribution"] = independent
+
     made, failed, skip = 0, 0, set()
     for n in range(1 if (a.app or a.cap) else count):
         app_id, cap = pick(state, cfg, apps, a.app, a.cap, skip)
@@ -167,6 +174,27 @@ def main():
                 skip.add(app_id)
                 continue
             if not a.no_post:
+                if account == cfg.get("account", "hoodstar365") and os.environ.get("IRUN_MODE", "live") == "live":
+                    import accounts
+                    for channel in cfg.get("independent_channels", []):
+                        if channel not in ("youtube", "tiktok") or channel in independent["attempted"]:
+                            continue
+                        try:
+                            connected, reason = accounts.connected(account, channel)
+                        except Exception:
+                            print(f"[daily] {channel}: connection check failed")
+                            continue
+                        if not connected:
+                            print(f"[daily] {channel}: {reason}")
+                            continue
+                        # Persist the attempt before sending to avoid duplicate retries after a crash.
+                        independent["attempted"][channel] = "attempted"
+                        save(STATE, state)
+                        result = subprocess.run([sys.executable, os.path.join(ROOT, "engine", "run.py"),
+                                                 "--account", account, "--platform", channel, "--mode", "live",
+                                                 "--video", out, "--caption", cap_text])
+                        independent["attempted"][channel] = "posted" if result.returncode == 0 else "unconfirmed"
+                        save(STATE, state)
                 r = subprocess.run([sys.executable, os.path.join(ROOT, "engine", "run.py"), "--account", account,
                                     "--platform", "instagram", "--mode", os.environ.get("IRUN_MODE", "live"),
                                     "--video", out, "--caption", cap_text])
