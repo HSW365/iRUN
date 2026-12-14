@@ -1,0 +1,21 @@
+{
+  "campaign": "business-infrastructure",
+  "currency": "USD",
+  "contract_value": 15000,
+  "deposit": 7500,
+  "balance_on_signoff": 7500,
+  "payment_methods": [
+    "Cash App",
+    "Zelle",
+    "credit card"
+  ],
+  "timezone": "America/New_York",
+  "daily_paid_contract_target": {
+    "minimum": 2,
+    "stretch": 100
+  },
+  "target_is_guarantee": false,
+  "counting_rule": "Count unique signed contracts only after the initial payment is verified; report deposits, balances, refunds and contract value separately.",
+  "scaling_rule": "Increase qualified inbound demand and approved outreach based on measured conversion, deliverability, and onboarding capacity; do not change messaging limits, ad budgets or live publishing settings based on targets alone.",
+  "status": "Planning targets only; not consumed by live sales automation."
+}
