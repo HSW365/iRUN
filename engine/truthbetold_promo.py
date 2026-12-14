@@ -41,6 +41,85 @@ def caption_png(path, lines, y, size=64):
     im.save(path)
 
 
+def heart_png(path, size=64):
+    im = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = size * 4
+    d.ellipse([r * .08, r * .12, r * .52, r * .56], fill=(255, 59, 92, 255))
+    d.ellipse([r * .48, r * .12, r * .92, r * .56], fill=(255, 59, 92, 255))
+    d.polygon([(r * .1, r * .42), (r * .9, r * .42), (r * .5, r * .9)], fill=(255, 59, 92, 255))
+    im.resize((size, size), Image.LANCZOS).save(path)
+
+
+def live_png(path, raw, comments, timer="0:42"):
+    """Instagram Live-style UI over the video: profile, LIVE badge, comment feed, comment bar."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # soft top and bottom shades so text reads
+    for yy in range(260):
+        d.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(120 * (1 - yy / 260))))
+    for yy in range(H - 760, H):
+        d.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(170 * (yy - (H - 760)) / 760)))
+    # avatar
+    av = Image.open(os.path.join(raw, "portrait.jpg")).convert("RGB")
+    s0 = min(av.width, av.height)
+    av = av.crop(((av.width - s0) // 2, int(av.height * .12), (av.width + s0) // 2, int(av.height * .12) + s0)).resize((96, 96))
+    mask = Image.new("L", (96, 96), 0); ImageDraw.Draw(mask).ellipse([0, 0, 95, 95], fill=255)
+    d.ellipse([34, 54, 142, 162], fill=(225, 48, 108))
+    im.paste(av, (40, 60), mask)
+    fb = font("Inter-ExtraBold.otf", 38); fs = font("Inter-SemiBold.otf", 30)
+    d.text((162, 66), "truthbetold", font=fb, fill=(255, 255, 255))
+    tw = d.textlength("truthbetold", font=fb)
+    d.ellipse([162 + tw + 10, 76, 162 + tw + 40, 106], fill=(55, 151, 240))
+    d.line([(162 + tw + 18, 91), (162 + tw + 24, 98), (162 + tw + 33, 84)], fill=(255, 255, 255), width=4)
+    d.text((162, 114), "Live now · answering you", font=fs, fill=(255, 255, 255, 220))
+    # LIVE badge + timer + close
+    bx = W - 330
+    d.rounded_rectangle([bx, 72, bx + 112, 122], 10, fill=(255, 0, 105))
+    d.text((bx + 18, 78), "LIVE", font=font("Inter-ExtraBold.otf", 34), fill=(255, 255, 255))
+    d.rounded_rectangle([bx + 124, 72, bx + 230, 122], 10, fill=(0, 0, 0, 110))
+    d.text((bx + 140, 80), timer, font=fs, fill=(255, 255, 255))
+    d.line([(W - 76, 78), (W - 36, 118)], fill=(255, 255, 255), width=5)
+    d.line([(W - 36, 78), (W - 76, 118)], fill=(255, 255, 255), width=5)
+    # comment feed (bottom-left), newest at the bottom
+    fc = font("Inter-SemiBold.otf", 38); fcb = font("Inter-ExtraBold.otf", 38)
+    y = H - 330
+    lines = []
+    for who, text in comments:
+        words, cur, out = text.split(), "", []
+        maxw = W - 220
+        first = True
+        for w_ in words:
+            trial = (cur + " " + w_).strip()
+            lead = (d.textlength(who + " ", font=fcb) if first else 0)
+            if lead + d.textlength(trial, font=fc) > maxw and cur:
+                out.append((who if first else "", cur)); first = False; cur = w_
+            else:
+                cur = trial
+        out.append((who if first else "", cur))
+        lines.append(out)
+    flat = [l for block in lines for l in block + [("", None)]][:-1]
+    y -= len(flat) * 50
+    for who, txt in flat:
+        if txt is None:
+            y += 14; continue
+        x = 40
+        if who:
+            col = (255, 214, 201) if who == "truthbetold" else (255, 255, 255)
+            d.text((x + 2, y + 2), who, font=fcb, fill=(0, 0, 0, 150)); d.text((x, y), who, font=fcb, fill=col)
+            x += d.textlength(who + " ", font=fcb)
+        d.text((x + 2, y + 2), txt, font=fc, fill=(0, 0, 0, 150)); d.text((x, y), txt, font=fc, fill=(255, 255, 255))
+        y += 50
+    # comment bar
+    d.rounded_rectangle([36, H - 230, W - 280, H - 130], 50, outline=(255, 255, 255, 200), width=4, fill=(0, 0, 0, 70))
+    d.text((84, H - 203), "Ask Jesus anything…", font=fs, fill=(255, 255, 255, 210))
+    d.ellipse([W - 250, H - 230, W - 150, H - 130], fill=(255, 255, 255))
+    d.rounded_rectangle([W - 212, H - 212, W - 188, H - 170], 12, fill=(21, 16, 12))
+    d.arc([W - 222, H - 196, W - 178, H - 158], 0, 180, fill=(21, 16, 12), width=5)
+    d.line([(W - 200, H - 158), (W - 200, H - 146)], fill=(21, 16, 12), width=5)
+    im.save(path)
+
+
 def title_png(path):
     im = Image.new("RGB", (W, H), (12, 9, 7))
     d = ImageDraw.Draw(im)
@@ -50,7 +129,7 @@ def title_png(path):
         tw = d.textlength(word, font=f1)
         d.text(((W - tw) / 2, 700 + i * 210), word, font=f1, fill=(255, 255, 255))
     d.rectangle([W / 2 - 90, 1160, W / 2 + 90, 1166], fill=ACCENT)
-    sub = "TALK TO JESUS. LIVE."
+    sub = "LIVE WITH JESUS"
     tw = d.textlength(sub, font=f2)
     d.text(((W - tw) / 2, 1200), sub, font=f2, fill=(240, 200, 182))
     im.save(path)
@@ -111,7 +190,7 @@ def build(adir, out):
             "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k"]
 
     # 1) cold open 0-6s with hook caption
-    caption_png(p("cap1.png"), ["2 AM.", "He asked God one question."], 260)
+    caption_png(p("cap1.png"), ["2 AM.", "He had one question for God."], 260)
     sh("ffmpeg", "-y", "-i", os.path.join(raw, "cold-open.mp4"), "-i", p("cap1.png"), "-filter_complex",
        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}[v];[v][1:v]overlay=0:0:enable='between(t,0.2,5.9)'[o]",
        "-map", "[o]", "-map", "0:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
@@ -122,16 +201,26 @@ def build(adir, out):
        "-f", "lavfi", "-t", "0.9", "-i", "aevalsrc=0.9*sin(2*PI*48*t)*exp(-5*t)+0.35*sin(2*PI*96*t)*exp(-7*t):s=48000:c=stereo",
        "-filter_complex", f"[0:v]fps={FPS},scale={W}:{H},zoompan=z='1.12-0.12*on/27':d=1:s={W}x{H}:fps={FPS},fade=in:st=0:d=0.12:color=white[v]",
        "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2", p("s2.mp4"))
-    # 3) Jesus answers on camera (native dialogue) with captions
-    caption_png(p("cap3a.png"), ["You've carried that question", "a long time."], 1450, 58)
-    caption_png(p("cap3b.png"), ["Ask me."], 1450, 66)
-    caption_png(p("cap3c.png"), ["I'll tell you the truth."], 1450, 66)
-    sh("ffmpeg", "-y", "-i", os.path.join(raw, "jesus-talk-full.mp4"), "-i", p("cap3a.png"), "-i", p("cap3b.png"), "-i", p("cap3c.png"),
+    # 3) Jesus answers live (Instagram Live-style screen) with his own voice
+    you = ("you", "Is God even listening to me?")
+    live_png(p("l1.png"), raw, [("", "You joined Jesus's live"), you], "0:41")
+    live_png(p("l2.png"), raw, [("", "You joined Jesus's live"), you, ("truthbetold", "You've carried that question a long time. Ask me.")], "0:44")
+    live_png(p("l3.png"), raw, [you, ("truthbetold", "You've carried that question a long time. Ask me."), ("truthbetold", "I'll tell you the truth.")], "0:47")
+    heart_png(p("heart.png"), 76)
+    starts = [1.2, 1.5, 2.9, 3.2, 3.4, 5.6, 5.9, 6.6]
+    hf, prev = [], "[b]"
+    for i, st in enumerate(starts):
+        hf.append(f"{prev}[h{i}]overlay=x='W-170-{(i % 3) * 22}+16*sin(2*PI*(t-{st})*0.9)':y='H-300-(t-{st})*300':enable='between(t,{st},{st + 2.3})'[q{i}]")
+        prev = f"[q{i}]"
+    heart_graph = "[4:v]split=" + str(len(starts)) + "".join(f"[h{i}]" for i in range(len(starts))) + ";" + ";".join(hf)
+    sh("ffmpeg", "-y", "-i", os.path.join(raw, "jesus-talk-full.mp4"), "-i", p("l1.png"), "-i", p("l2.png"), "-i", p("l3.png"),
+       "-loop", "1", "-i", p("heart.png"),
        "-filter_complex",
        f"[0:v]scale={W}:{H},fps={FPS},eq=contrast=1.05[v];"
-       "[v][1:v]overlay=0:0:enable='between(t,0.4,3.6)'[a];[a][2:v]overlay=0:0:enable='between(t,3.6,5.0)'[b];"
-       "[b][3:v]overlay=0:0:enable='between(t,5.0,7.9)'[o]",
-       "-map", "[o]", "-map", "0:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+       "[v][1:v]overlay=0:0:enable='between(t,0,2.4)'[a];[a][2:v]overlay=0:0:enable='between(t,2.4,5.2)'[a2];"
+       "[a2][3:v]overlay=0:0:enable='gte(t,5.2)'[b];"
+       + heart_graph + f";{prev}null[o]",
+       "-map", "[o]", "-map", "0:a", "-t", "8", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
        "-c:a", "aac", "-ar", "48000", "-ac", "2", p("s3.mp4"))
     # 4) reaction
     sh("ffmpeg", "-y", "-i", os.path.join(raw, "reaction.mp4"), *norm, p("s4.mp4"))
