@@ -167,6 +167,8 @@ def publish(acct, platform, mode, video, video_url, caption, row, title=None, ta
             import instagram
             res = instagram.publish(video_url, caption, account=acct["id"], collaborators=collab,
                                     first_comment=first_comment)
+            if acct.get("type") == "owner":
+                res["growth_target"] = {"unique_accounts": 1000000, "distribution": "organic", "ad_budget_usd": 0}
         row.update(status="posted", external_id=res.get("post_id") or res.get("publish_id"),
                    result=res, posted_at=dt.datetime.utcnow().isoformat() + "Z")
     except Exception as e:
@@ -216,7 +218,8 @@ def make_faceless(acct, ser, platforms, mode, outdir, queued=None, idea=None, st
         ep = episode_no(acct["id"], ser["id"]) if ser.get("numbered", True) else None
         script = faceless.clean(writer.write_faceless(ser, idea, cta["spoken"],
                                                       recent_hooks(acct["id"], f"series:{ser['id']}"),
-                                                      voice=acct.get("voice"), episode=ep))
+                                                      voice=acct.get("voice"), episode=ep,
+                                                      organic_growth=acct.get("type") == "owner" and "instagram" in platforms))
         script["episode"] = ep
         source = "writer"
     style = style or script.get("style") or ser.get("style") or "cinematic"
@@ -224,7 +227,8 @@ def make_faceless(acct, ser, platforms, mode, outdir, queued=None, idea=None, st
     seo_item = {k: v for k, v in seo_item.items() if v}
     ep = script.get("episode")
     body = f"{ser['name']} | EP. {ep}\n\n{script['caption']}" if ep else script["caption"]
-    caption, _ = seo.caption(acct, seo_item, "tiktok", body, cta["caption"], script.get("hashtags", ()))
+    original_tags = script.get("hashtags", ())
+    caption, _ = seo.caption(acct, seo_item, "tiktok", body, cta["caption"], original_tags)
     handle = acct.get("handle") or acct["id"]
     first_comment = (f"EP. {ep + 1} drops next. Follow @{handle} so you don't miss it." if ep
                      else f"Follow @{handle} for more.")
@@ -247,6 +251,7 @@ def make_faceless(acct, ser, platforms, mode, outdir, queued=None, idea=None, st
 
     rows, attempted = [], False
     for platform in platforms:
+        caption, _ = seo.caption(acct, seo_item, platform, body, cta["caption"], original_tags)
         row = {"account": acct["id"], "platform": platform, "product_id": f"series:{ser['id']}", "hook": says[0],
                "caption": caption, "script": says, "voice": res["voice"], "status": "draft", "mode": mode,
                "format": "faceless", "angle": script["title"], "media": {"style": style, "scenes": res["media"]}}
@@ -275,7 +280,8 @@ def make_one(acct, product, platform, mode, outdir, queued=None):
     else:
         angle = random.choice(product.get("angles") or [product["pitch"]])
         script = writer.write_script(product, angle, platform, spoken_cta,
-                                     recent_hooks(acct["id"], product["id"]), voice=acct.get("voice"))
+                                     recent_hooks(acct["id"], product["id"]), voice=acct.get("voice"),
+                                     organic_growth=acct.get("type") == "owner" and platform == "instagram")
         source = "writer"
     caption, tags = seo.caption(acct, product, platform, script["caption"], caption_cta, script.get("hashtags", ()))
     yt_title = seo.youtube_title(acct, product, script["beats"][0]) if platform == "youtube" else None
