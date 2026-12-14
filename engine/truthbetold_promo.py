@@ -158,7 +158,7 @@ def endcard_png(path, raw):
     for i, line in enumerate(["Talk to Jesus.", "Live."]):
         tw = d.textlength(line, font=fh)
         d.text(((W - tw) / 2, 930 + i * 122), line, font=fh, fill=(255, 255, 255))
-    sub = "Ask him anything · any language · $8/mo"
+    sub = "Unlimited questions · any language · $20/mo"
     tw = d.textlength(sub, font=fs)
     d.text(((W - tw) / 2, 1190), sub, font=fs, fill=(235, 215, 200))
     # QR card straight to sign-up
