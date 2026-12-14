@@ -8,6 +8,8 @@ import seo
 
 MODEL = os.environ.get("IRUN_MODEL", "claude-sonnet-5-5")
 
+ORGANIC_GROWTH = """Internal objective: target 1,000,000 unique Instagram accounts reached per promotion, with zero paid advertising or boosts. This is a goal, never a promised result or public-facing claim. Prioritize an original first-second visual/spoken hook, a specific useful insight or relatable problem, quick payoff, natural pacing and a reason to save or send the video to a relevant person. Use clear audience-specific search language and accurate product facts. Avoid engagement bait, misleading claims, hashtag stuffing, fake trends and repetitive scripts. Use a single natural call to action. Do not recommend paid distribution, bots or purchased engagement."""
+
 DEFAULT_VOICE = ("HSW365 Media, run by Hoodstar365: a solo founder and U.S. Army veteran whose philosophy is "
                  "\"Turn Negative Into Positive\". Direct, confident, street-smart, motivational, no corporate fluff.")
 
@@ -29,7 +31,7 @@ Return ONLY JSON: {"beats": [..], "emphasis": [one word from each beat to highli
 Caption: 1-3 sentences, ends with the CTA line provided. 4-6 relevant hashtags without the # sign."""
 
 
-def write_script(product, angle, platform, cta, avoid_hooks=(), voice=None):
+def write_script(product, angle, platform, cta, avoid_hooks=(), voice=None, organic_growth=False):
     key = os.environ["ANTHROPIC_API_KEY"]
     user = (
         f"Product: {product['name']}\nWhat it does: {product['pitch']}\nWho it's for: {product['audience']}\n"
@@ -41,7 +43,7 @@ def write_script(product, angle, platform, cta, avoid_hooks=(), voice=None):
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 1200, "system": SYSTEM.replace("{voice}", voice or DEFAULT_VOICE), "messages": [{"role": "user", "content": user}]},
+        json={"model": MODEL, "max_tokens": 1200, "system": SYSTEM.replace("{voice}", voice or DEFAULT_VOICE) + ("\n\n" + ORGANIC_GROWTH if organic_growth else ""), "messages": [{"role": "user", "content": user}]},
         timeout=120,
     )
     r.raise_for_status()
@@ -77,7 +79,7 @@ Return ONLY JSON: {"title": "under 60 characters", "scenes": [{"say": "...", "vi
 "caption": "1-3 sentences", "hashtags": ["4-6 tags without #"]}"""
 
 
-def write_faceless(series, idea, cta, avoid_hooks=(), voice=None, episode=None):
+def write_faceless(series, idea, cta, avoid_hooks=(), voice=None, episode=None, organic_growth=False):
     """Claude turns an idea (or a series angle) into a faceless video script."""
     key = os.environ["ANTHROPIC_API_KEY"]
     user = (
@@ -89,7 +91,7 @@ def write_faceless(series, idea, cta, avoid_hooks=(), voice=None, episode=None):
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 2000, "system": FACELESS_SYSTEM.replace("{voice}", voice or DEFAULT_VOICE),
+        json={"model": MODEL, "max_tokens": 2000, "system": FACELESS_SYSTEM.replace("{voice}", voice or DEFAULT_VOICE) + ("\n\n" + ORGANIC_GROWTH if organic_growth else ""),
               "messages": [{"role": "user", "content": user}]},
         timeout=120,
     )
