@@ -36,6 +36,12 @@ def _pin_pending(it):
 
 def _post_instagram(it, now, image_url):
     account = it.get("account", "hoodstar365")
+    if it.get("source_post_id"):
+        source_id = int(it["source_post_id"])
+        rows = db.select("irun_posts", f"id=eq.{source_id}&account=eq.hoodstar365&platform=eq.instagram&status=eq.posted&select=video_url&limit=1")
+        if not rows or not rows[0].get("video_url"):
+            raise RuntimeError("Original promotional video is unavailable")
+        return instagram.publish(rows[0]["video_url"], it.get("caption", ""), account=account)
     if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
         url = db.upload_public(os.path.join(ROOT, it["video"]), f"{account}/ads/{it['id']}.mp4",
                                "video/mp4", bucket="irun-media")
@@ -61,6 +67,12 @@ def main():
         items = json.load(f)
     now = dt.datetime.now(dt.timezone.utc)
     changed = False
+    media_ready = None
+    reposted_recently = any(
+        x.get("migration_repost") and x.get("done") is True and x.get("posted_at")
+        and now - dt.datetime.fromisoformat(x["posted_at"].replace("Z", "+00:00")) < dt.timedelta(hours=12)
+        for x in items
+    )
     for it in items:
         ig, pin = _ig_pending(it), _pin_pending(it)
         if not (ig or pin):
@@ -69,6 +81,18 @@ def main():
         if at > now:
             print(f"{it['id']}: waits until {it['at']}")
             continue
+        if ig and it.get("migration_repost"):
+            if reposted_recently:
+                continue
+            if media_ready is None:
+                try:
+                    instagram.user_id(instagram.access_token("hsw365media"), "hsw365media")
+                    media_ready = True
+                except Exception:
+                    media_ready = False
+                    print("Media reposts waiting for verified @hsw365.net_ authorization")
+            if not media_ready:
+                continue
         cache = {}
 
         def image_url():  # the flyer as a public JPEG, uploaded once and shared by Instagram and Pinterest
@@ -82,6 +106,8 @@ def main():
             try:
                 res = _post_instagram(it, now, image_url)
                 it.update(done=True, posted_at=now.isoformat(), **res)
+                if it.get("migration_repost"):
+                    reposted_recently = True
                 print(f"{it['id']}: posted {res}")
             except Exception as e:  # keep the item open so the next run tries again, at most 3 times
                 it["tries"] = it.get("tries", 0) + 1
