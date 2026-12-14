@@ -1,0 +1,102 @@
+name: HSW365 $15k Infrastructure Campaign
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/business-infrastructure.yml']
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Publish approved infrastructure content or render a draft'
+        type: choice
+        options: [live, draft]
+        default: live
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun
+  cancel-in-progress: false
+
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IRUN_MODE: ${{ inputs.mode || 'live' }}
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate campaign and find approved content
+        id: preflight
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          target = json.loads(pathlib.Path("config/business-infrastructure-targets.json").read_text())
+          assert target["contract_value"] == target["deposit"] + target["balance_on_signoff"] == 15000
+          assert target["daily_paid_contract_target"] == {"minimum": 2, "stretch": 100}
+          accounts = json.loads(pathlib.Path("config/accounts.json").read_text())
+          accounts = accounts["accounts"] if isinstance(accounts, dict) else accounts
+          account = next(a for a in accounts if a["id"] == "hoodstar365")
+          product = next(p for p in account["products"] if p["id"] == target["campaign"])
+          assert account["enabled"] and "instagram" in account["platforms"]
+          assert product["link"] == "https://hsw365.net/pages/business-infrastructure-package"
+          assert all(x.lower() in product["cta"]["caption"].lower() for x in target["payment_methods"])
+          ready = []
+          for file in pathlib.Path("content/queue").glob("*.json"):
+              try:
+                  item = json.loads(file.read_text())
+              except (ValueError, OSError):
+                  continue
+              if item.get("account") == account["id"] and item.get("product") == target["campaign"] and item.get("platform", "any") in ("any", "instagram"):
+                  ready.append(file)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("ready=" + ("true" if ready else "false") + "\n")
+          print(f"Approved campaign queue: {len(ready)}; targets: 2 minimum / 100 stretch paid contracts per day, not actual sales.")
+          if not ready:
+              print("No approved campaign content remains; no new posts will be made.")
+          PY
+      - name: Install existing iRUN renderer
+        if: steps.preflight.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+      - name: Publish one queued infrastructure promotion
+        if: steps.preflight.outputs.ready == 'true'
+        run: |
+          set -o pipefail
+          test -n "$SUPABASE_SERVICE_KEY" || { echo "Supabase connection missing; cannot publish."; exit 1; }
+          python engine/run.py --account hoodstar365 --product business-infrastructure --platform instagram --kind promo --count 1 --mode "$IRUN_MODE" | tee campaign.log
+          if [ "$IRUN_MODE" = live ]; then
+            grep -q '"status": "posted"' campaign.log || { echo "No successful Instagram posting confirmed."; exit 1; }
+          fi
+      - name: Save queue progress
+        if: always() && steps.preflight.outputs.ready == 'true'
+        run: |
+          git config user.name "iRun"
+          git config user.email "hsw365media@gmail.com"
+          git add content/queue content/posted content/failed
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "iRun infrastructure: queue progress [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase -q origin main && git push -q origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.preflight.outputs.ready == 'true'
+        with:
+          name: infrastructure-${{ github.run_id }}
+          path: |
+            out/
+            campaign.log
+          retention-days: 14
