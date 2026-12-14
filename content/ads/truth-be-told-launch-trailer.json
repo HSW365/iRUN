@@ -1,0 +1,117 @@
+{
+  "kind": "trailer",
+  "account": "hsw365media",
+  "product": "truth-be-told",
+  "platform": "instagram",
+  "shots_dir": "content/shots/truth-be-told-launch",
+  "accent": "#d9b477",
+  "title": "TRUTH BE TOLD",
+  "title_style": "photo",
+  "slam_style": "ghost",
+  "cut_style": "dip",
+  "end_style": "center",
+  "presents": "HSW365 MEDIA PRESENTS",
+  "bug": {
+    "text": "AI PORTRAYAL",
+    "pos": "tl"
+  },
+  "hook": {
+    "text": "What would you ask Jesus?",
+    "dur": 3,
+    "y": 300
+  },
+  "open": {
+    "shot": "portrait",
+    "dur": 3.5,
+    "zoom": [
+      1,
+      1.08
+    ]
+  },
+  "scenes": [
+    {
+      "shot": "portrait",
+      "sub": "Why am I suffering?",
+      "dur": 3,
+      "zoom": [
+        1.05,
+        1.14
+      ]
+    },
+    {
+      "shot": "portrait",
+      "sub": "What is my purpose?",
+      "dur": 3,
+      "zoom": [
+        1.1,
+        1.02
+      ]
+    },
+    {
+      "shot": "portrait",
+      "sub": "What does Scripture really teach?",
+      "dur": 3,
+      "zoom": [
+        1,
+        1.08
+      ]
+    }
+  ],
+  "slams": [
+    {
+      "word": "ASK",
+      "shot": "portrait",
+      "dur": 1.4
+    },
+    {
+      "word": "LISTEN",
+      "shot": "portrait",
+      "dur": 1.4
+    },
+    {
+      "word": "EXPLORE",
+      "shot": "portrait",
+      "dur": 1.4
+    }
+  ],
+  "callback": {
+    "shot": "portrait",
+    "dur": 1.5
+  },
+  "payoff": [
+    {
+      "shot": "portrait",
+      "sub": "AI-powered voice and text conversations",
+      "warm": true,
+      "dur": 3
+    }
+  ],
+  "end_dur": 5,
+  "end": {
+    "wordmark": [
+      "TRUTH",
+      "BE TOLD"
+    ],
+    "tagline": "Your questions. A new conversation.",
+    "cta": "SCAN TO START FREE",
+    "lines": [
+      "Voice + chat • Multiple languages",
+      "Memberships from $8/month"
+    ],
+    "fine": "AI portrayal of Jesus. Powered by HSW365 Media.",
+    "link": "https://truth-be-told-tlmr.onrender.com/"
+  },
+  "caption": "What would YOU ask Jesus? Explore Scripture, faith, purpose and life with Truth Be Told, an interactive AI portrayal of Jesus. Start free. Memberships from $8/month. https://truth-be-told-tlmr.onrender.com/ | HSW365.NET | HSW365MEDIA.COM | HSW365.CO | Support: Cash App $HSW365",
+  "hashtags": [
+    "TruthBeTold",
+    "Jesus",
+    "Faith",
+    "Bible",
+    "HSW365",
+    "AI"
+  ],
+  "score": {
+    "shift": -2,
+    "tempo": 0.85
+  }
+}
