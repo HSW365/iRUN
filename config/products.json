@@ -301,6 +301,48 @@
         ],
         "caption": "Explore HSW365 Elite Website Design. $4,999 project; 50% deposit to start, balance due at launch. Details and checkout: https://hsw365.net/products/hsw365-website-design-elite"
       }
+    },
+    {
+      "id": "dispute365",
+      "name": "DISPUTE365",
+      "keyword": "CREDIT",
+      "link": "https://hsw365.github.io/DISPUTE365/#signup",
+      "cta": {
+        "spoken": "Scan the code to sign up for DISPUTE365",
+        "screen": [
+          "DISPUTE365",
+          "SCAN TO SIGN UP"
+        ],
+        "caption": "Sign up for DISPUTE365: hsw365.github.io/DISPUTE365 (link in bio)"
+      },
+      "audience": "people with errors or unfair items on their credit reports who want to dispute them themselves",
+      "pitch": "DISPUTE365 reads your credit report, finds errors and negative items, and writes the dispute letters for you. Free letter builder; full app $9.99/month.",
+      "angles": [
+        "denied for something that isn't yours",
+        "stop paying $100 a month to mail letters you can send yourself",
+        "find the errors, send the letters"
+      ]
+    },
+    {
+      "id": "business-infrastructure",
+      "name": "HSW365 BUSINESS INFRASTRUCTURE PACKAGE",
+      "keyword": "INFRA",
+      "link": "https://hsw365.net/pages/business-infrastructure-package",
+      "audience": "established HVAC, plumbing, electrical, roofing, construction and service companies",
+      "pitch": "Four connected systems: QUEENEE business website, CALLTWIN 24/7 AI receptionist, ESTIMATES365 same-day estimates and proposals, and SECURED365 cybersecurity and data protection. Total project price $15,000: $7,500 deposit, $7,500 on completion and sign-off. Payment methods: Cash App, Zelle and credit cards. Ongoing hosting, phone service and support quoted separately before work begins.",
+      "angles": [
+        "missed calls and slow estimates",
+        "four systems from one provider",
+        "a front office built around your business"
+      ],
+      "cta": {
+        "spoken": "Explore the business infrastructure package at HSW365 dot net.",
+        "screen": [
+          "HSW365 BUSINESS INFRASTRUCTURE",
+          "$15,000 | $7,500 TO START"
+        ],
+        "caption": "Explore the $15,000 HSW365 Business Infrastructure Package. $7,500 deposit, $7,500 on completion and sign-off. Pay via Cash App, Zelle or credit card. Ongoing costs quoted separately before work starts. https://hsw365.net/pages/business-infrastructure-package"
+      }
     }
   ]
 }
