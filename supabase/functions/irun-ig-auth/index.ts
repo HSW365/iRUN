@@ -121,14 +121,28 @@ async function fresh(c: any) {
 }
 
 // ---------- login ----------
-async function login(url: URL) {
+// Owner PIN sessions are minted by the owner-pin function: "<expiry>.<HMAC of expiry>".
+async function pinSession(token: string) {
+  const [exp, sig] = token.split(".");
+  if (!exp || !sig || !(Number(exp) > Date.now())) return false;
+  const { data } = await db.from("owner_pin").select("token_secret").eq("id", 1).maybeSingle();
+  if (!data?.token_secret) return false;
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(data.token_secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  try {
+    const raw = Uint8Array.from(atob(sig.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    return await crypto.subtle.verify("HMAC", key, raw, enc.encode(exp));
+  } catch { return false; }
+}
+
+async function login(url: URL, ownerVerified = false) {
   if (!APP_ID || !APP_SECRET) return page("Instagram login is not configured yet (IG_APP_ID / IG_APP_SECRET).", 503);
   const st: Record<string, unknown> = { n: crypto.randomUUID(), exp: Date.now() + 15 * 60_000 };
   const account = url.searchParams.get("account");
   const c = url.searchParams.get("c");
   if (account) {
     const o = url.searchParams.get("o");
-    if (!o || o !== (await setting("owner_key"))) return page("That owner link is not valid.", 401);
+    if (!ownerVerified && (!o || o !== (await setting("owner_key")))) return page("That owner link is not valid.", 401);
     st.acct = account;
   } else if (c) {
     const { data } = await db.from("irun_companies").select("id,client_key").eq("id", c).maybeSingle();
@@ -166,6 +180,9 @@ async function exchange(b: any) {
   const expires = new Date(Date.now() + (long.expires_in ?? 5184000) * 1000).toISOString();
 
   const me = await ig("/me", { token, params: { fields: "user_id,username,name,profile_picture_url,account_type" } });
+  if (st.acct === MAIN && String(me.username ?? "").toLowerCase() !== MAIN) {
+    return json({ error: "Wrong Instagram account. Sign in as @hsw365media, not your artist account." }, 400);
+  }
   const uid = String(me.user_id ?? short.user_id);
   const session = b64u(crypto.getRandomValues(new Uint8Array(24)));
   const { data: prev } = await db.from("irun_ig_connections").select("account_id").eq("ig_user_id", uid).maybeSingle();
@@ -313,6 +330,14 @@ Deno.serve(async (req) => {
     if (a === "deauthorize") return await metaCallback(req, "deauthorize");
     if (a === "delete") return await metaCallback(req, "delete");
     const b = await req.json().catch(() => ({}));
+    if (b.a === "connect_media") {
+      if (!await pinSession(String(b.token ?? ""))) return json({ error: "Sign in as the creator/owner first." }, 401);
+      const target = new URL(req.url);
+      target.searchParams.set("account", MAIN);
+      const response = await login(target, true);
+      const destination = response.headers.get("Location");
+      return destination ? json({ url: destination }) : json({ error: "Instagram authorization is unavailable." }, 503);
+    }
     if (b.a === "exchange") return await exchange(b);
     return await action(b);
   } catch (e) {
