@@ -37,8 +37,8 @@ def user_id(tok, account=accounts.MAIN):
     profile.raise_for_status()
     me = profile.json()
     if account == accounts.MAIN:
-        if str(me.get("username", "")).lower().lstrip("@") != "hsw365media":
-            raise RuntimeError("Instagram account mismatch: reconnect @hsw365media before publishing.")
+        if str(me.get("username", "")).lower().lstrip("@") != "hsw365.net_":
+            raise RuntimeError("Instagram account mismatch: reconnect @hsw365.net_ before publishing.")
     return me["user_id"]
 
 def publish(video_url, caption, account=accounts.MAIN, collaborators=(), first_comment=None):
