@@ -1,0 +1,43 @@
+{
+  "product": "MANGO Agent",
+  "currency": "USD",
+  "billing_interval": "month",
+  "status": "early_access",
+  "checkout_enabled": false,
+  "carrier_usage_included": false,
+  "plans": [
+    {
+      "id": "mango_starter",
+      "name": "Starter",
+      "cents": 2900,
+      "features": [
+        "Single business workspace",
+        "Lead pipeline",
+        "Human-reviewed sales scripts",
+        "Manual click-to-call workflow"
+      ]
+    },
+    {
+      "id": "mango_pro",
+      "name": "Pro",
+      "cents": 7900,
+      "features": [
+        "Starter features",
+        "Appointment and follow-up workflow",
+        "Local AI drafting integration",
+        "Planned CRM export and analytics"
+      ]
+    },
+    {
+      "id": "mango_business",
+      "name": "Business",
+      "cents": 14900,
+      "features": [
+        "Pro features",
+        "Planned team access",
+        "Planned communications integration and reporting",
+        "Priority onboarding"
+      ]
+    }
+  ]
+}
