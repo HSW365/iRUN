@@ -57,6 +57,7 @@ textarea,select{width:100%;background:#0d0d14;border:1px solid var(--line);color
 </div>
 <div id="app" class="wrap" hidden>
   <div class="top"><h1>iRUN <b>COMMAND</b></h1><span class="mono">@hsw365media autopilot</span></div>
+  <div style="margin:16px 0"><button class="btn" id="connect-media" type="button">Connect @hsw365media Instagram</button><p class="mono">Sign in with your HSW365 Media Instagram profile, not your artist account. Business auto-posting is reserved for Media.</p></div>
   <div class="stats" id="stats"></div>
   <div class="tabs"><button class="on" data-t="leads">Leads</button><button data-t="posts">Posts</button><button data-t="ops">Operator</button><button data-t="live">Live</button><button data-t="conn">Connections</button></div>
   <section id="leads"></section><section id="posts" hidden></section><section id="ops" hidden></section><section id="live" hidden></section><section id="conn" hidden></section>
@@ -69,6 +70,14 @@ const TABS = ["leads","posts","ops","live","conn"];
 let key = (location.hash.match(/key=([a-f0-9]+)/) || [])[1] || sessionStorageGet();
 function sessionStorageGet(){ try { return sessionStorage.getItem("irun_key"); } catch { return null; } }
 function login(){ key = document.getElementById("k").value.trim(); load(); }
+document.getElementById("connect-media").onclick = () => {
+  if (!key) return;
+  const u = new URL("https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ig-auth");
+  u.searchParams.set("a", "login");
+  u.searchParams.set("account", "hsw365media");
+  u.searchParams.set("o", key);
+  location.assign(u.toString());
+};
 async function load(){
   if(!key){ document.getElementById("gate").hidden=false; return; }
   const r = await fetch(`${API}?view=data&key=${encodeURIComponent(key)}`);
