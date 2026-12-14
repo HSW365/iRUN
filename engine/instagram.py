@@ -29,11 +29,17 @@ def access_token(account=accounts.MAIN):
 
 
 def user_id(tok, account=accounts.MAIN):
-    uid = os.environ.get("IG_USER_ID") if account == accounts.MAIN else None
-    if uid:
-        return uid
-    return requests.get(f"{GRAPH}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=30).json()["user_id"]
-
+    # The artist account is reserved for manual artist content. Never let a
+    # legacy scheduled advertisement or an explicit ad job publish there.
+    if account == "hoodstar365":
+        raise RuntimeError("Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.")
+    profile = requests.get(f"{GRAPH}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=30)
+    profile.raise_for_status()
+    me = profile.json()
+    if account == accounts.MAIN:
+        if str(me.get("username", "")).lower().lstrip("@") != "hsw365media":
+            raise RuntimeError("Instagram account mismatch: reconnect @hsw365media before publishing.")
+    return me["user_id"]
 
 def publish(video_url, caption, account=accounts.MAIN, collaborators=(), first_comment=None):
     """Post a Reel. collaborators: up to 3 usernames who get a Collab invite (the post shows on both profiles once
