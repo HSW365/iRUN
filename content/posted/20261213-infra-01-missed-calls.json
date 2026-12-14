@@ -24,5 +24,14 @@
     "HVACBusiness",
     "BusinessAutomation",
     "HSW365"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-14T03:07:33.954439Z",
+      "platform": "instagram",
+      "status": "posted",
+      "error": null,
+      "external_id": "17953154823065160"
+    }
   ]
 }
