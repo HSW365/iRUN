@@ -554,6 +554,27 @@ section[role="tabpanel"]{padding-top:28px}
       .catch(() => { clean(); showGate("Could not reach iRun. Check your connection and try again."); });
     return;
   }
+  if (q.get("connect") === "media") {
+    showGate("Connect your HSW365 Media Instagram. Your artist account will not be changed.");
+    const btn = $("connect");
+    btn.href = "#";
+    btn.textContent = "Authorize @hsw365media";
+    btn.addEventListener("click", async (event) => {
+      event.preventDefault();
+      let token = "";
+      try { token = localStorage.getItem("hsw_owner") || ""; } catch {}
+      if (!token) { $("gate-msg").textContent = "Use Creator / Owner login above, then tap Authorize again."; window.HSW_OWNER_OPEN?.(); return; }
+      btn.setAttribute("aria-busy", "true");
+      try {
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "connect_media", token }) });
+        const j = await r.json();
+        if (!r.ok || !j.url) throw new Error(j.error || "Could not start authorization.");
+        location.assign(j.url);
+      } catch (e) { $("gate-msg").textContent = e.message; }
+      finally { btn.removeAttribute("aria-busy"); }
+    });
+    return;
+  }
   if (q.get("connected") && S) toast("Instagram connected: @" + S.username);
   if (S) loadMe().then(() => { go(location.hash.slice(1) || "overview", false); window.scrollTo(0, 0); }).catch((e) => { if (S) showGate(e.message); });
   else showGate(q.get("error") || "");
