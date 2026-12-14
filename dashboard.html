@@ -51,6 +51,7 @@ textarea,select{width:100%;background:#0d0d14;border:1px solid var(--line);color
 <div id="gate" class="gate" hidden>
   <h1>iRUN <b>COMMAND</b></h1>
   <p class="mono">Owner access</p>
+  <p><a class="btn" href="instagram.html?connect=media">Connect HSW365 Media Instagram</a></p>
   <input id="k" type="password" placeholder="Owner key" autocomplete="off">
   <button class="btn" onclick="login()">Open</button>
   <p id="gerr" class="err"></p>
@@ -71,12 +72,7 @@ let key = (location.hash.match(/key=([a-f0-9]+)/) || [])[1] || sessionStorageGet
 function sessionStorageGet(){ try { return sessionStorage.getItem("irun_key"); } catch { return null; } }
 function login(){ key = document.getElementById("k").value.trim(); load(); }
 document.getElementById("connect-media").onclick = () => {
-  if (!key) return;
-  const u = new URL("https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ig-auth");
-  u.searchParams.set("a", "login");
-  u.searchParams.set("account", "hsw365media");
-  u.searchParams.set("o", key);
-  location.assign(u.toString());
+  location.assign("instagram.html?connect=media");
 };
 async function load(){
   if(!key){ document.getElementById("gate").hidden=false; return; }
