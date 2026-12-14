@@ -363,7 +363,8 @@ def preflight(accts, mode):
 
 def post_video(a):
     """Post a finished video (an ad made outside the engine) to the chosen account/platforms. Returns exit code."""
-    acct = next((x for x in accounts.load() if x["id"] == (a.account or accounts.LEAD)), None)
+    default_account = accounts.MAIN if (a.platform or "instagram") == "instagram" else accounts.LEAD
+    acct = next((x for x in accounts.load() if x["id"] == (a.account or default_account)), None)
     if not acct:
         return f"No account '{a.account}'"
     path = a.video if os.path.isabs(a.video) else os.path.join(ROOT, a.video)
