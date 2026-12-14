@@ -24,6 +24,8 @@ Hard rules:
 - Search: TikTok, Reels and Shorts index the spoken words and on-screen text. Say the search phrase you are
   given (or a natural close variant of it) out loud in the first or second beat, and open the caption with it.
 - The hook must open a loop or name a pain the viewer feels right now, so they watch to the end.
+- Deliver a useful insight, practical step or authentic demonstration before the offer. Alternate educational, founder-story (only supplied facts), problem/solution and product-demo angles; never invent proof or interviews.
+- Use one clear, relevant CTA, not engagement bait. Do not promise follower growth or virality. Disclose affiliate relationships where applicable.
 Return ONLY JSON: {"beats": [..], "emphasis": [one word from each beat to highlight, same length as beats],
 "caption": "...", "hashtags": ["..."]}.
 Caption: 1-3 sentences, ends with the CTA line provided. 4-6 relevant hashtags without the # sign."""
