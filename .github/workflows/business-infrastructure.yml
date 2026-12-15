@@ -1,102 +1,60 @@
 name: HSW365 $15k Infrastructure Campaign
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/business-infrastructure.yml']
-  schedule:
-    - cron: '0 16 * * *'
   workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Publish approved infrastructure content or render a draft'
-        type: choice
-        options: [live, draft]
-        default: live
 
 permissions:
-  contents: write
-
-concurrency:
-  group: irun
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  campaign:
+  campaign-draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      IRUN_MODE: ${{ inputs.mode || 'live' }}
-      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
-      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate campaign and find approved content
-        id: preflight
+      - name: Preview business Instagram campaign (no publishing)
         run: |
           python - <<'PY'
-          import json, os, pathlib
-          target = json.loads(pathlib.Path("config/business-infrastructure-targets.json").read_text())
-          assert target["contract_value"] == target["deposit"] + target["balance_on_signoff"] == 15000
-          assert target["daily_paid_contract_target"] == {"minimum": 2, "stretch": 100}
-          accounts = json.loads(pathlib.Path("config/accounts.json").read_text())
-          accounts = accounts["accounts"] if isinstance(accounts, dict) else accounts
-          account = next(a for a in accounts if a["id"] == "hoodstar365")
-          product = next(p for p in account["products"] if p["id"] == target["campaign"])
-          assert account["enabled"] and "instagram" in account["platforms"]
-          assert product["link"] == "https://hsw365.net/pages/business-infrastructure-package"
-          assert all(x.lower() in product["cta"]["caption"].lower() for x in target["payment_methods"])
-          ready = []
-          for file in pathlib.Path("content/queue").glob("*.json"):
-              try:
-                  item = json.loads(file.read_text())
-              except (ValueError, OSError):
+          import json
+          import os
+          from pathlib import Path
+
+          target = json.loads(Path("config/business-infrastructure-targets.json").read_text())
+          accounts = json.loads(Path("config/accounts.json").read_text())["accounts"]
+          account = next(a for a in accounts if a["id"] == "hsw365media")
+          handle = account["handle"].lower().lstrip("@")
+          if handle != "hsw365.net_" or not account["enabled"] or "instagram" not in account["platforms"]:
+              raise SystemExit("Expected enabled Instagram account @hsw365.net_; no preview generated.")
+          products = account["products"]
+          if isinstance(products, str):
+              products = json.loads(Path(products).read_text())["products"]
+          product = next(p for p in products if p["id"] == target["campaign"])
+          if target["contract_value"] != 15000 or target["deposit"] != 7500 or target["balance_on_signoff"] != 7500:
+              raise SystemExit("Unexpected campaign pricing.")
+          if product["link"] != "https://hsw365.net/pages/business-infrastructure-package":
+              raise SystemExit("Unexpected campaign destination.")
+          if not all(method.casefold() in product["cta"]["caption"].casefold() for method in target["payment_methods"]):
+              raise SystemExit("Draft caption is missing an accepted payment method.")
+          queued = 0
+          legacy = 0
+          for file in sorted(Path("content/queue").glob("*.json")):
+              item = json.loads(file.read_text())
+              if item.get("product") != product["id"] or item.get("platform", "any") not in ("any", "instagram"):
                   continue
-              if item.get("account") == account["id"] and item.get("product") == target["campaign"] and item.get("platform", "any") in ("any", "instagram"):
-                  ready.append(file)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write("ready=" + ("true" if ready else "false") + "\n")
-          print(f"Approved campaign queue: {len(ready)}; targets: 2 minimum / 100 stretch paid contracts per day, not actual sales.")
-          if not ready:
-              print("No approved campaign content remains; no new posts will be made.")
+              queued += item.get("account") == account["id"]
+              legacy += item.get("account") == "hoodstar365"
+          preview = (
+              f"Draft only | Instagram @{handle}\n"
+              f"Destination: {product['link']}\n"
+              f"Caption: {product['cta']['caption']}\n"
+              f"Matching business queue items: {queued}; legacy artist queue items left unchanged: {legacy}.\n"
+              "No Instagram login checked, no media rendered, and no posts or queue changes made.\n"
+          )
+          print(preview, end="")
+          if os.getenv("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                  f.write(preview)
           PY
-      - name: Install existing iRUN renderer
-        if: steps.preflight.outputs.ready == 'true'
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt
-      - name: Publish one queued infrastructure promotion
-        if: steps.preflight.outputs.ready == 'true'
-        run: |
-          set -o pipefail
-          test -n "$SUPABASE_SERVICE_KEY" || { echo "Supabase connection missing; cannot publish."; exit 1; }
-          python engine/run.py --account hoodstar365 --product business-infrastructure --platform instagram --kind promo --count 1 --mode "$IRUN_MODE" | tee campaign.log
-          if [ "$IRUN_MODE" = live ]; then
-            grep -q '"status": "posted"' campaign.log || { echo "No successful Instagram posting confirmed."; exit 1; }
-          fi
-      - name: Save queue progress
-        if: always() && steps.preflight.outputs.ready == 'true'
-        run: |
-          git config user.name "iRun"
-          git config user.email "hsw365media@gmail.com"
-          git add content/queue content/posted content/failed
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "iRun infrastructure: queue progress [skip ci]"
-          for i in 1 2 3; do
-            if git pull --rebase -q origin main && git push -q origin HEAD:main; then exit 0; fi
-            sleep 5
-          done
-          exit 1
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.preflight.outputs.ready == 'true'
-        with:
-          name: infrastructure-${{ github.run_id }}
-          path: |
-            out/
-            campaign.log
-          retention-days: 14
