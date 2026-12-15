@@ -394,7 +394,10 @@ def build(d, out):
     at3 = T3 + 0.25
     print(f"[tbt30] vo lengths {L[0]:.2f}s {L[1]:.2f}s {L[2]:.2f}s")
     talk1, talk3 = Clip(os.path.join(d, "talk1.mp4")), Clip(os.path.join(d, "talk3.mp4"))
-    phones = [Image.open(os.path.join(d, f"phone{i}.jpg")).convert("RGB") for i in range(1, 6)]
+    def _clean(im):  # drop the generator's corner mark along the bottom edge
+        w, h = im.size
+        return im.crop((0, 0, w, int(h * 0.955)))
+    phones = [_clean(Image.open(os.path.join(d, f"phone{i}.jpg")).convert("RGB")) for i in range(1, 6)]
     portrait = Image.open(os.path.join(d, "portrait.jpg")).convert("RGB")
     logo = Image.open(os.path.join(ROOT, "assets", "brand", "hsw365media-logo.jpg")).convert("RGB") if os.path.exists(os.path.join(ROOT, "assets", "brand", "hsw365media-logo.jpg")) else Image.open(os.path.join(d, "logo.jpg")).convert("RGB")
     qp = os.path.join(d, ".qr.png"); segno.make(SIGNUP, error="m").save(qp, scale=12, border=1)

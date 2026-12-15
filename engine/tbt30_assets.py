@@ -20,14 +20,14 @@ LINES = [
     "You have questions. Let's explore the truth together.",
 ]
 PHONES = {
-    "phone1": "young Black woman in her twenties sitting on her bed at night, face softly lit by her smartphone screen, eyes wet, holding the phone close, dim bedroom",
+    "phone1": "Black woman in her thirties wearing a grey hooded sweatshirt, sitting on the edge of her bed at night, face softly lit by her smartphone screen, eyes wet, worried, dim bedroom, fully clothed, modest",
     "phone2": "Latino construction worker in his forties sitting in his pickup truck at dawn, looking down at his smartphone, tired thoughtful face, window light",
     "phone3": "elderly white grandmother at a kitchen table with an open Bible, holding a smartphone, warm lamp light, hopeful face",
     "phone4": "young Asian man on a city rooftop at dusk looking at his smartphone, wind in his hair, skyline lights behind him",
-    "phone5": "Middle Eastern teenage girl in a hijab by a rainy bus window holding a smartphone, reflection on the glass, quiet emotion",
+    "phone5": "Middle Eastern woman in her twenties in a hijab by a rainy bus window holding a smartphone, reflection on the glass, quiet emotion",
 }
 LOOK = ("cinematic film still, photoreal, real person, natural skin texture, shallow depth of field, 35mm, warm golden "
-        "highlights, deep shadows, vertical composition, no text, no logos, no watermark")
+        "highlights, deep shadows, vertical composition, fully clothed, modest, no text, no logos, no watermark")
 
 
 def main(out):
