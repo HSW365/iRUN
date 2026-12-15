@@ -1,58 +1,216 @@
-// iRUN MANGO voice sales webhook. iRUN generates responses locally; SignalWire provides telephone transport.
-// Disclosure is the first sentence of every call. Anyone who asks to stop is added to the do-not-call table at once.
+// iRun Calls: AI voice sales agent (Bird-style) on the owner's SignalWire line.
+// SignalWire carries the call; this function runs the conversation, logs every turn and scores the lead.
+//   Webhook  (SignalWire LaML): ?k=<secret>&lead=<id>[&status=1]
+//   Owner API (calls.html):     POST JSON { a: state|calls|set|add|dnc } with the owner PIN token
+//   Health:                     GET ?health=1  -> which AI brain is live (no secrets)
+// Guardrails: the AI says it is an AI in its first sentence; "stop" puts the number on irun_voice_dnc for good;
+// answering machines get a hang-up; no payment details are ever asked for.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-// Shared webhook secret derived from the service key, so no extra secret has to be set anywhere.
-const SECRET = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("irun-voice:" + Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)))).map((b) => b.toString(16).padStart(2, "0")).join("");
-const VOICE = Deno.env.get("VOICE_NAME") ?? "Polly.Joanna";
-const MAX_TURNS = 8;
-const DNC = /(stop calling|do not call|don'?t call|take me off|remove (me|my number)|no more calls|put me on the (do not|don'?t) call|unsubscribe|quit calling)/i;
+const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const db = createClient(Deno.env.get("SUPABASE_URL")!, SERVICE, { auth: { persistSession: false } });
+// Shared webhook secret derived from the service key (engine/voicecall.py derives the same one).
+const SECRET = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("irun-voice:" + SERVICE))))
+  .map((b) => b.toString(16).padStart(2, "0")).join("");
+const VOICE = Deno.env.get("VOICE_NAME") ?? "Polly.Joanna-Neural";
+const GROQ = Deno.env.get("GROQ_API_KEY") ?? "";
+const ANTHROPIC = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
+const MAX_TURNS = 10;
+const DNC = /(stop calling|do not call|don'?t call|take me off|remove (me|my number|us)|no more calls|(do not|don'?t) call list|unsubscribe|quit calling|never call)/i;
 
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-hsw-owner",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`, { headers: { "Content-Type": "text/xml" } });
 const say = (t: string) => `<Say voice="${VOICE}">${esc(t)}</Say>`;
+const brain = () => (GROQ ? "groq" : ANTHROPIC ? "anthropic" : "script");
 
-// No model API, external inference, or additional subscription is required.
-// This intentionally bounded conversation flow does not pretend to be a general AI.
-function ask(turns: { role: string; content: string }[], _name: string) {
-  const last = turns[turns.length - 1]?.content ?? "";
-  const prior = [...turns].reverse().find(t => t.role === "assistant")?.content ?? "";
-  const reply = (say: string, action = "continue") => ({ say, action, email: "" });
-  if (/\b(no thanks|not interested|not now|not a good time|busy|goodbye|bye|wrong number|not the owner|owner isn't here)\b/i.test(last) || /^\s*(no|nope|nah)\s*[.!]?\s*$/i.test(last))
-    return reply("Understood. Thank you for your time.", "end");
-  if (/\b(human|real person|representative|call me back|demonstration|demo|appointment|interested|send (me|us) (details|information))\b/i.test(last) && !/\b(not interested|don't want|do not want|no demo)\b/i.test(last))
-    return reply("Thank you. I'll flag your interest for the HSW365 team to review. You can also visit H S W three six five dot net.", "interested");
-  if (/\b(price|pricing|cost|how much|deposit)\b/i.test(last))
-    return reply("Our complete enterprise implementation is fifteen thousand dollars, with a seventy-five hundred dollar initial deposit. Individual services vary. Would you like a demonstration?");
-  if (/\b(security|cyber|secure)\b/i.test(last))
-    return reply("Secure three six five offers cybersecurity services. The team can review your business requirements and explain the scope. Would you like a demonstration?");
-  if (/\b(estimate|estimates|proposal|proposals|bid|bids)\b/i.test(last))
-    return reply("Our estimates and proposals tools help prepare contractor estimates and proposals. Would you like a demonstration?");
-  if (/\b(queenee|website|automation|automate|infrastructure)\b/i.test(last))
-    return reply("Queenee helps automate business workflows, and CallTwin helps handle incoming calls. Would you like a demonstration?");
-  if (/\b(calltwin|receptionist|missed calls|answer calls)\b/i.test(last))
-    return reply("CallTwin is an AI receptionist designed to handle incoming business calls. Would you like a demonstration?");
-  if (/would you like a demonstration/i.test(prior) && /^\s*(yes|sure|okay|ok|absolutely|yeah|yep)[.!]?\s*$/i.test(last))
-    return reply("Thank you. I'll flag your interest for the HSW365 team to review.", "interested");
-  if (/am i speaking with/i.test(prior) && /\b(yes|yeah|owner|speaking|manager|that's me)\b/i.test(last))
-    return reply("We offer Queenee business automation and CallTwin AI reception. Would you like a demonstration?");
-  return reply("I can explain Queenee, CallTwin, estimates and proposals, or Secure three six five. Which would you like to hear about?");
+type Turn = { role: string; content: string };
+type Out = { say: string; action: string; contact?: string; email?: string; callback?: string; summary?: string };
+
+/* ---------------- the sales agent ---------------- */
+
+function system(lead: Record<string, any>) {
+  return `You are Maya, an AI sales assistant calling on behalf of Elvin Torres at HSW365 Media, a New Jersey company. You are on a live outbound phone call to "${lead.name}", a ${lead.category || "contractor"} business${lead.city ? " in " + lead.city : ""}. You already told them you are an AI. Everything you write is spoken aloud.
+
+HOW TO TALK
+- One or two short sentences per reply, under 35 words. Plain spoken English. No lists, symbols, emojis or web addresses, except "H S W three six five dot net".
+- Warm, confident, respectful of their time. Contractors are busy: get to the point.
+- You are an AI. If asked, say so plainly. Never claim to be a person.
+${lead.opener ? `- Context you can mention once: ${lead.opener}` : ""}
+${lead.notes ? `- Note: ${lead.notes}` : ""}
+
+WHAT WE SELL (only these facts; never invent prices, guarantees or features)
+- CallTwin: an AI receptionist that answers the business line 24 hours a day, never misses a call, and texts and emails every job to the owner. They keep their own number and just forward it. 99 dollars a month plus a 500 dollar one-time setup.
+- QUEENEE: a professional website built for the business, with CallTwin built in.
+- AI Estimates and Proposals: we prepare contractor estimates and proposals fast.
+- SECURED365: cybersecurity for small businesses.
+- The complete Business Infrastructure Package: new or upgraded web apps, a 24/7 virtual assistant and SECURED365, 15 thousand dollars with a 7,500 dollar deposit.
+Lead with the pain that fits: missed calls while the crew is on a job or after hours cost them jobs. CallTwin fixes that.
+
+YOUR GOAL
+Get the owner or decision maker interested in a short demo call with Elvin. When they show interest: get their first name, the best time for Elvin to call them back, and optionally an email to send details. Then thank them and wrap up.
+- If you reach a receptionist or the owner is not available: ask for the owner's first name and the best time to reach them, then thank them. That is action "callback".
+- If they object (busy, have a receptionist, too expensive), answer once briefly, then ask if a 10 minute demo would be worth it. If still no, thank them politely and end.
+- Never ask for card numbers, bank details, passwords or any payment. Never take an order on this call.
+- If they ask to stop, not be called, or be removed: apologize, confirm they will not be called again, action "dnc".
+
+OUTPUT: reply with ONLY a JSON object, no other text:
+{"say": "what you speak next", "action": "continue | interested | callback | end | dnc", "contact": "their first name if known", "email": "email if they gave one", "callback": "best time to call back if given", "summary": "one line on how the call is going"}
+Use "interested" only once you have their name and a callback time (or they explicitly asked to be called or emailed), and make "say" the goodbye. Use "end" for a polite goodbye with no interest.`;
 }
+
+function parse(t: string): Out | null {
+  const m = t.match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  try {
+    const o = JSON.parse(m[0]);
+    const s = String(o.say ?? "").replace(/https?:\/\/\S+/g, "our website").replace(/[*_#`]/g, "").trim();
+    if (!s) return null;
+    const action = ["continue", "interested", "callback", "end", "dnc"].includes(o.action) ? o.action : "continue";
+    const c = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
+    return { say: s.slice(0, 400), action, contact: c(o.contact, 60), email: c(o.email, 120), callback: c(o.callback, 120), summary: c(o.summary, 300) };
+  } catch { return null; }
+}
+
+async function ai(lead: Record<string, any>, turns: Turn[]): Promise<{ out: Out; by: string } | null> {
+  const sys = system(lead);
+  const msgs = turns.map((t) => ({ role: t.role === "assistant" ? "assistant" : "user", content: t.content }));
+  if (GROQ) {
+    try {
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST", signal: AbortSignal.timeout(6000),
+        headers: { Authorization: `Bearer ${GROQ}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ model: Deno.env.get("VOICE_GROQ_MODEL") ?? "llama-3.3-70b-versatile", temperature: 0.5, max_tokens: 260,
+          response_format: { type: "json_object" }, messages: [{ role: "system", content: sys }, ...msgs] }),
+      });
+      if (r.ok) { const o = parse((await r.json()).choices?.[0]?.message?.content ?? ""); if (o) return { out: o, by: "groq" }; }
+      else console.log("groq", r.status);
+    } catch (e) { console.log("groq", String(e).slice(0, 80)); }
+  }
+  if (ANTHROPIC) {
+    try {
+      // Anthropic needs the conversation to start with a user turn.
+      const am = msgs[0]?.role === "assistant" ? [{ role: "user", content: "(call connected)" }, ...msgs] : msgs;
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST", signal: AbortSignal.timeout(7000),
+        headers: { "x-api-key": ANTHROPIC, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: Deno.env.get("VOICE_ANTHROPIC_MODEL") ?? "claude-haiku-4-5", max_tokens: 260, system: sys, messages: am }),
+      });
+      if (r.ok) { const o = parse(((await r.json()).content ?? []).map((b: any) => b.text ?? "").join("")); if (o) return { out: o, by: "anthropic" }; }
+      else console.log("anthropic", r.status);
+    } catch (e) { console.log("anthropic", String(e).slice(0, 80)); }
+  }
+  return null;
+}
+
+// Scripted fallback: a short, honest conversation when no AI provider answers in time.
+function script(turns: Turn[]): Out {
+  const last = turns[turns.length - 1]?.content ?? "";
+  const prior = [...turns].reverse().find((t) => t.role === "assistant")?.content ?? "";
+  const r = (s: string, action = "continue", extra: Partial<Out> = {}) => ({ say: s, action, ...extra });
+  if (/best time|first name/i.test(prior) && last.length > 1)
+    return r("Perfect, thank you. Elvin will call you then. Have a great day.", /owner's first name/i.test(prior) ? "callback" : "interested", { callback: last.slice(0, 120), summary: "Gave a callback time: " + last.slice(0, 100) });
+  if (/\b(not interested|no thanks|no thank you|not now|we'?re good|all set|goodbye|bye|wrong number)\b/i.test(last) || /^\s*(no|nope|nah)\b[.!]?\s*$/i.test(last))
+    return r("No problem at all. Thanks for your time, and have a great day.", "end");
+  if (/\b(not (here|in|available)|out on a job|out right now|he'?s out|she'?s out|call back|in a meeting)\b/i.test(last))
+    return r("No problem. What's the owner's first name, and when is a good time for Elvin to call back?");
+  if (/\b(price|pricing|cost|how much)\b/i.test(last))
+    return r("CallTwin is 99 dollars a month plus a 500 dollar setup. Would a quick 10 minute demo with Elvin be worth it? What's the best time to reach you?");
+  if (/\b(what is this|who is this|what'?s this about|what do you (want|sell))\b/i.test(last))
+    return r("I'm an AI calling for HSW365 Media. We help contractors stop losing jobs to missed calls with an AI receptionist called CallTwin. Would a quick demo be worth 10 minutes?");
+  if (/\b(yes|yeah|sure|okay|ok|interested|demo|sounds good|tell me more|speaking|this is|that'?s me|owner)\b/i.test(last))
+    return /demo/i.test(prior)
+      ? r("Great. What's your first name, and the best time for Elvin to call you for a 10 minute demo?")
+      : r("Thanks. Quick reason for the call: CallTwin answers your business line 24/7 with AI, so you never lose a job to a missed call while your crew is working. Would a 10 minute demo be worth it?");
+  return r("Got it. Would a quick 10 minute demo with Elvin be worth it to see how CallTwin catches every call?");
+}
+
+/* ---------------- owner API ---------------- */
+
+const OWNER_PIN_URL = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/owner-pin";
+const ownerSeen = new Map<string, number>();
+async function isOwner(req: Request, b: Record<string, unknown>) {
+  const t = String(req.headers.get("x-hsw-owner") || b.owner_token || "").trim();
+  if (!t || t.length > 512) return false;
+  if ((ownerSeen.get(t) ?? 0) > Date.now()) return true;
+  try {
+    const r = await fetch(OWNER_PIN_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "verify", token: t }), signal: AbortSignal.timeout(8000) });
+    if ((await r.json().catch(() => null))?.ok === true) { ownerSeen.set(t, Date.now() + 300_000); return true; }
+  } catch (_) { /* not verified */ }
+  return false;
+}
+
+const e164 = (raw: unknown) => {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.length === 11 && d[0] === "1") d = d.slice(1);
+  return d.length === 10 && /^[2-9]\d{2}[2-9]/.test(d) ? "+1" + d : null;
+};
+
+async function ownerApi(req: Request) {
+  const b = await req.json().catch(() => ({})) as Record<string, any>;
+  if (!(await isOwner(req, b))) return json({ error: "Sign in with your owner PIN." }, 401);
+  const a = String(b.a || "state");
+  if (a === "state") {
+    const { data: s } = await db.from("irun_settings").select("key,value").in("key", ["voice_live", "voice_scope"]);
+    const set = Object.fromEntries((s ?? []).map((r: any) => [r.key, r.value]));
+    const { data: leads } = await db.from("irun_voice_leads")
+      .select("id,name,phone,city,source,status,attempts,line_type,last_called_at,outcome,notes,contact,email,callback,summary")
+      .or("source.eq.callsheet,attempts.gt.0").order("priority", { ascending: false }).order("last_called_at", { ascending: false, nullsFirst: false }).limit(400);
+    const { count: pool } = await db.from("irun_voice_leads").select("id", { count: "exact", head: true }).eq("status", "new");
+    const { count: dnc } = await db.from("irun_voice_dnc").select("phone", { count: "exact", head: true });
+    return json({ live: set.voice_live === "on", scope: set.voice_scope || "callsheet", brain: brain(), from: "+18882067491", leads: leads ?? [], pool: pool ?? 0, dnc: dnc ?? 0 });
+  }
+  if (a === "calls") {
+    const { data } = await db.from("irun_voice_calls").select("turns,outcome,ai,updated_at").eq("lead_id", Number(b.lead)).maybeSingle();
+    return json({ call: data });
+  }
+  if (a === "set") {
+    if (b.live === "on" || b.live === "off") await db.from("irun_settings").upsert({ key: "voice_live", value: b.live });
+    if (b.scope === "callsheet" || b.scope === "all") await db.from("irun_settings").upsert({ key: "voice_scope", value: b.scope });
+    return json({ ok: true });
+  }
+  if (a === "add") {
+    const phone = e164(b.phone), name = String(b.name || "").trim().slice(0, 120);
+    if (!phone || !name) return json({ error: "Enter the business name and a 10-digit US number." }, 400);
+    const { data: blocked } = await db.from("irun_voice_dnc").select("phone").eq("phone", phone).maybeSingle();
+    if (blocked) return json({ error: "That number asked not to be called." }, 400);
+    const { error } = await db.from("irun_voice_leads").upsert({ name, phone, source: "callsheet", priority: 10, city: String(b.city || "").slice(0, 60) || null, notes: String(b.notes || "").slice(0, 300) || null }, { onConflict: "phone" });
+    return error ? json({ error: "Could not save that number." }, 400) : json({ ok: true });
+  }
+  if (a === "dnc") {
+    const phone = e164(b.phone);
+    if (!phone) return json({ error: "Enter a 10-digit US number." }, 400);
+    await db.from("irun_voice_dnc").upsert({ phone, reason: "added by owner" });
+    await db.from("irun_voice_leads").update({ status: "dnc", outcome: "dnc" }).eq("phone", phone);
+    return json({ ok: true });
+  }
+  return json({ error: "Unknown action." }, 400);
+}
+
+/* ---------------- SignalWire webhook ---------------- */
 
 Deno.serve(async (req) => {
   const u = new URL(req.url);
-  if (!SECRET || u.searchParams.get("k") !== SECRET) return new Response("forbidden", { status: 403 });
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+  if (u.searchParams.get("health")) return json({ ok: true, brain: brain() });
+  if (!u.searchParams.get("k") && req.method === "POST" && (req.headers.get("content-type") || "").includes("json")) return ownerApi(req);
+  if (u.searchParams.get("k") !== SECRET) return new Response("forbidden", { status: 403 });
+
   const leadId = Number(u.searchParams.get("lead"));
   const form = req.method === "POST" ? new URLSearchParams(await req.text()) : new URLSearchParams();
-  const status = u.searchParams.get("status");
 
   // Call-status callback: record how the call ended.
-  if (status) {
+  if (u.searchParams.get("status")) {
     const st = form.get("CallStatus") ?? "";
-    const fields: Record<string, string> = {};
-    if (["no-answer", "busy", "failed", "canceled"].includes(st)) { fields.status = "called"; fields.outcome = st; }
-    if (Object.keys(fields).length) await db.from("irun_voice_leads").update(fields).eq("id", leadId).eq("status", "calling");
+    if (["no-answer", "busy", "failed", "canceled"].includes(st))
+      await db.from("irun_voice_leads").update({ status: "called", outcome: st }).eq("id", leadId).eq("status", "calling");
+    else if (st === "completed")
+      await db.from("irun_voice_leads").update({ status: "called", outcome: "hung_up" }).eq("id", leadId).eq("status", "calling");
     return new Response("ok");
   }
 
@@ -60,11 +218,11 @@ Deno.serve(async (req) => {
   if (!lead) return xml(`<Hangup/>`);
   const act = `${u.origin}${u.pathname}?k=${SECRET}&lead=${leadId}`;
   const gather = (t: string) =>
-    `<Gather input="speech" speechTimeout="auto" timeout="6" language="en-US" action="${esc(act)}" method="POST">${say(t)}</Gather>`;
+    `<Gather input="speech" speechTimeout="auto" timeout="7" language="en-US" action="${esc(act)}" method="POST">${say(t)}</Gather>`;
 
   // Answering machine: hang up, no voicemail left.
   const by = form.get("AnsweredBy") ?? "";
-  if (by.startsWith("machine")) {
+  if (by.startsWith("machine") || by === "fax") {
     await db.from("irun_voice_leads").update({ status: "called", outcome: "voicemail" }).eq("id", leadId);
     return xml(`<Hangup/>`);
   }
@@ -72,22 +230,27 @@ Deno.serve(async (req) => {
   const speech = (form.get("SpeechResult") ?? "").trim();
   const callSid = form.get("CallSid") ?? "";
   const { data: call } = await db.from("irun_voice_calls").select("*").eq("lead_id", leadId).maybeSingle();
-  const turns: { role: string; content: string }[] = call?.turns ?? [];
+  // A new call to the same lead (a retry) starts a fresh transcript.
+  let turns: Turn[] = call && call.call_sid === callSid ? (call.turns ?? []) : [];
+  const save = (extra: Record<string, unknown> = {}) =>
+    db.from("irun_voice_calls").upsert({ lead_id: leadId, call_sid: callSid, turns, ...extra, updated_at: new Date().toISOString() }, { onConflict: "lead_id" });
 
-  // First turn: AI disclosure up front, then a plain question.
+  // First turn: AI disclosure up front, then one plain question.
   if (!speech && turns.length === 0) {
-    const open = `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media, a New Jersey company. Am I speaking with the owner, or whoever handles calls and estimates at ${lead.name}?`;
-    await db.from("irun_voice_calls").upsert({ lead_id: leadId, call_sid: callSid, turns: [{ role: "assistant", content: open }], updated_at: new Date().toISOString() }, { onConflict: "lead_id" });
+    const ask = String(lead.notes || "").match(/ask for (\w+)/i);
+    const open = `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about ${lead.name}'s phone calls, and it'll take one minute.`;
+    turns = [{ role: "assistant", content: open }];
+    await save({ ai: brain(), outcome: null });
     return xml(gather(open) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
   }
   if (!speech) {
-    await db.from("irun_voice_leads").update({ status: "called", outcome: "no_response" }).eq("id", leadId);
+    turns.push({ role: "user", content: "(silence)" });
+    await save();
+    await db.from("irun_voice_leads").update({ status: "called", outcome: "no_response" }).eq("id", leadId).eq("status", "calling");
     return xml(say("Sorry, I didn't catch that. I'll let you go. Have a great day.") + `<Hangup/>`);
   }
 
-  const save = (extra: Record<string, unknown> = {}) =>
-    db.from("irun_voice_calls").upsert({ lead_id: leadId, call_sid: callSid, turns, ...extra, updated_at: new Date().toISOString() }, { onConflict: "lead_id" });
-  turns.push({ role: "user", content: speech });
+  turns.push({ role: "user", content: speech.slice(0, 600) });
 
   if (DNC.test(speech)) {
     const bye = "Understood. I'm removing your number now and you won't hear from us again. Sorry for the interruption.";
@@ -98,27 +261,36 @@ Deno.serve(async (req) => {
     return xml(say(bye) + `<Hangup/>`);
   }
 
-  let out = { say: "Thanks for your time. Have a great day.", action: "end", email: "" };
-  try { out = ask(turns, lead.name); } catch (_) { /* fall through to polite end */ }
+  const got = await ai(lead, turns);
+  const out = got?.out ?? script(turns);
   turns.push({ role: "assistant", content: out.say });
+  const userTurns = turns.filter((t) => t.role === "user").length;
+  const by2 = got?.by ?? "script";
 
-  const tooLong = turns.filter((t) => t.role === "user").length >= MAX_TURNS;
+  const fields: Record<string, unknown> = {};
+  if (out.contact) fields.contact = out.contact;
+  if (out.email && /@/.test(out.email)) fields.email = out.email;
+  if (out.callback) fields.callback = out.callback;
+  if (out.summary) fields.summary = out.summary;
+
   if (out.action === "dnc") {
     await db.from("irun_voice_dnc").upsert({ phone: lead.phone, reason: "asked on call" });
-    await db.from("irun_voice_leads").update({ status: "dnc", outcome: "dnc" }).eq("id", leadId);
-    await save({ outcome: "dnc" });
+    await db.from("irun_voice_leads").update({ ...fields, status: "dnc", outcome: "dnc" }).eq("id", leadId);
+    await save({ outcome: "dnc", ai: by2 });
     return xml(say(out.say) + `<Hangup/>`);
   }
-  if (out.action === "interested") {
-    await db.from("irun_voice_leads").update({ status: "interested", outcome: "interested", notes: out.email ? `email: ${out.email}` : null }).eq("id", leadId);
-    await save({ outcome: "interested" });
+  if (out.action === "interested" || out.action === "callback") {
+    await db.from("irun_voice_leads").update({ ...fields, status: out.action, outcome: out.action }).eq("id", leadId);
+    await save({ outcome: out.action, ai: by2 });
     return xml(say(out.say) + `<Hangup/>`);
   }
-  if (out.action === "end" || tooLong) {
-    if (out.action === "end") await db.from("irun_voice_leads").update({ status: "declined", outcome: "declined" }).eq("id", leadId).eq("status", "calling");
-    await save();
-    return xml(say(out.say) + `<Hangup/>`);
+  if (out.action === "end" || userTurns >= MAX_TURNS) {
+    const end = out.action === "end";
+    await db.from("irun_voice_leads").update({ ...fields, status: end ? "declined" : "called", outcome: end ? "declined" : "long_call" }).eq("id", leadId);
+    await save({ outcome: end ? "declined" : "long_call", ai: by2 });
+    return xml(say(end ? out.say : out.say + " Elvin will follow up. Thanks for your time.") + `<Hangup/>`);
   }
-  await save();
+  if (Object.keys(fields).length) await db.from("irun_voice_leads").update(fields).eq("id", leadId);
+  await save({ ai: by2 });
   return xml(gather(out.say) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
 });

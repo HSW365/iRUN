@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iRun Calls: AI Sales Caller | HSW365 Media</title>
+<meta name="description" content="iRun Calls is the HSW365 Media AI sales caller. It phones business landlines, says it is an AI, pitches CallTwin and books demos, and logs every call.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/calls.html">
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+:root{--acc:#22d3ee;--hot:#f97316}
+body{min-height:100vh;padding:26px 0 80px}
+.w{width:min(1120px,100% - 32px);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:46px;width:auto;border-radius:4px}
+.brand b{font:800 22px/1 var(--disp);letter-spacing:.06em;color:#fff}
+.brand span{display:block;font:12px var(--mono);color:var(--mut);margin-top:4px}
+h1{font-size:clamp(52px,9vw,112px);margin:0 0 10px}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{margin:0 0 26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.gate{max-width:520px}
+.gate h2{font-size:34px;margin:0 0 6px}
+.gate p{color:var(--text2);margin:0 0 16px}
+.hidden{display:none!important}
+.bar{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px}
+@media (max-width:820px){.bar{grid-template-columns:1fr}}
+.switch{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:#555;box-shadow:0 0 0 4px #55555522;flex:none}
+.on .dot{background:var(--ok);box-shadow:0 0 0 5px #34d39933;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #34d39911}}
+.switch h2{font-size:40px;margin:0}
+.switch .sub{color:var(--text2);font-size:14px;margin-top:4px;max-width:46ch}
+.switch .btn{margin-left:auto}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kv div{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kv small{display:block;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.kv strong{font:700 15px var(--mono);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+@media (max-width:820px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 12px}
+.stat b{display:block;font:900 44px/1 var(--disp);color:#fff}
+.stat span{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.stat.hot b{color:var(--hot)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;padding:9px 14px;font:600 13.5px var(--body);color:var(--text2);cursor:pointer}
+.seg button.act{background:#fff;color:#0a0a0f}
+.list-h{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.list-h h2{font-size:44px;margin:0}
+.row{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:8px;cursor:pointer}
+.row:hover{border-color:var(--line2)}
+@media (max-width:720px){.row{grid-template-columns:1fr auto}.row .c2,.row .c3{display:none}}
+.row b{color:#fff;font-weight:700}
+.row .ph{font:13px var(--mono);color:var(--mut)}
+.row .c2,.row .c3{font-size:13.5px;color:var(--text2)}
+.tag{display:inline-block;padding:4px 10px;border-radius:99px;font:700 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line2);color:var(--text2);white-space:nowrap}
+.t-interested{background:#f9731622;border-color:#f9731688;color:#fdba74}
+.t-callback{background:#22d3ee1c;border-color:#22d3ee77;color:#67e8f9}
+.t-calling{background:#34d39922;border-color:#34d39977;color:#6ee7b7}
+.t-dnc,.t-declined{background:#ef444418;border-color:#ef444466;color:#fca5a5}
+.t-skipped{opacity:.65}
+.tx{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;cursor:default}
+.tx p{margin:0 0 8px;font-size:14.5px;max-width:none}
+.tx .ai{color:var(--text2)}
+.tx .ai b{color:var(--acc)}
+.tx .them b{color:var(--hot)}
+.tx .meta{font:12px var(--mono);color:var(--mut)}
+.add{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;margin-top:14px}
+@media (max-width:720px){.add{grid-template-columns:1fr}}
+input{height:48px;border-radius:4px;border:1px solid var(--line2);background:#0a0a10;color:#fff;padding:0 12px;font:15px var(--body);width:100%}
+input:focus{outline:none;border-color:var(--acc)}
+.msg{min-height:20px;margin-top:10px;font-size:14px;color:var(--text2)}
+.msg.err{color:#fca5a5}.msg.ok{color:#6ee7b7}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rules span{font:12px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.empty{color:var(--mut);padding:30px;text-align:center;border:1px dashed var(--line2);border-radius:8px}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="top">
+    <a class="brand" href="./"><img src="assets/flyers/src/hsw365media-logo.png" alt="HSW365 Media" onerror="this.remove()"><div><b>iRUN CALLS</b><span>AI SALES CALLER · HSW365 MEDIA</span></div></a>
+    <span class="tag" id="brainTag">AI agent</span>
+  </div>
+  <h1>Your AI <em>closer</em> is on the phone.</h1>
+  <p class="lede">Maya calls business landlines from your 888 line, says up front she's an AI, pitches CallTwin, and books the owner for a demo with you. Every call is logged here.</p>
+
+  <section class="panel gate" id="gate">
+    <h2>Owner sign-in</h2>
+    <p>Enter your owner PIN to run the caller.</p>
+    <button class="btn btn-acc" id="pinBtn">Enter owner PIN</button>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="bar">
+      <div class="panel switch" id="sw">
+        <span class="dot"></span>
+        <div><h2 id="swH">Calling is off</h2><div class="sub" id="swS">Turn it on and the next round of calls starts within the hour, weekdays 9 to 5 in each shop's time zone.</div></div>
+        <button class="btn btn-acc btn-sm" id="swBtn">Start calling</button>
+      </div>
+      <div class="panel kv">
+        <div><small>Calls from</small><strong id="from">+1 888 206 7491</strong></div>
+        <div><small>Who gets called</small><strong id="scopeTxt">Your call sheet</strong></div>
+        <div><small>Do not call list</small><strong id="dncN">0</strong></div>
+        <div><small>Leads waiting</small><strong id="poolN">0</strong></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="sQ">0</b><span>To call</span></div>
+      <div class="stat"><b id="sC">0</b><span>Called</span></div>
+      <div class="stat hot"><b id="sI">0</b><span>Hot leads</span></div>
+      <div class="stat"><b id="sB">0</b><span>Call backs</span></div>
+      <div class="stat"><b id="sN">0</b><span>No answer</span></div>
+      <div class="stat"><b id="sX">0</b><span>Not landline</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="switch" style="gap:12px">
+        <div><h3 style="margin:0 0 4px">Who Maya calls</h3><div class="sub">Your call sheet goes first. "Every lead" adds the contractor list iRun found across the US.</div></div>
+        <div class="seg" style="margin-left:auto"><button data-scope="callsheet">Call sheet</button><button data-scope="all">Every lead</button></div>
+      </div>
+      <form class="add" id="addF">
+        <input name="name" placeholder="Business name" autocomplete="off" required>
+        <input name="phone" placeholder="Business phone" inputmode="tel" autocomplete="off" required>
+        <input name="notes" placeholder="Note for Maya (ask for Bob)" autocomplete="off">
+        <button class="btn btn-line btn-sm" type="submit">Add to call sheet</button>
+      </form>
+      <div class="msg" id="addM"></div>
+      <div class="rules"><span>Says it's an AI first</span><span>Landlines only</span><span>Weekdays 9 to 5 local</span><span>"Stop" = never called again</span><span>No voicemails left</span><span>Never asks for payment</span></div>
+    </div>
+
+    <div class="list-h">
+      <h2>Calls</h2>
+      <div class="seg" id="filter"><button data-f="all" class="act">All</button><button data-f="hot">Hot</button><button data-f="done">Called</button><button data-f="todo">To call</button></div>
+    </div>
+    <div id="list"></div>
+    <div class="msg" id="dncM"></div>
+  </section>
+</main>
+<script src="owner-login.js" defer></script>
+<script>
+(function(){
+  var API="https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-voice";
+  var S=null, F="all", open={};
+  var $=function(id){return document.getElementById(id)};
+  function tok(){return window.HSW_OWNER_TOKEN||""}
+  function call(body){
+    return fetch(API,{method:"POST",headers:{"Content-Type":"application/json","X-HSW-Owner":tok()},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Try again.");return j})});
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function fmtPh(p){var d=String(p||"").replace(/\D/g,"").slice(-10);return d.length==10?"("+d.slice(0,3)+") "+d.slice(3,6)+"-"+d.slice(6):p}
+  function when(t){if(!t)return"";var d=new Date(t);return d.toLocaleDateString([], {month:"short",day:"numeric"})+" "+d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}
+  var LABEL={new:"To call",calling:"On the line",called:"Called",interested:"Hot lead",callback:"Call back",declined:"Not interested",dnc:"Do not call",skipped:"Not landline"};
+  var OUT={"no-answer":"No answer",busy:"Busy",voicemail:"Voicemail, hung up",no_response:"No reply",failed:"Didn't connect",canceled:"Canceled",hung_up:"They hung up",long_call:"Long call",declined:"Not interested",interested:"Wants a demo",callback:"Call back",dnc:"Asked not to be called"};
+  function tagFor(l){var s=l.status,cls="t-"+s;return '<span class="tag '+cls+'">'+esc(LABEL[s]||s)+'</span>'}
+  function detail(l){
+    var bits=[];
+    if(l.contact)bits.push("Contact: "+l.contact);
+    if(l.callback)bits.push("Best time: "+l.callback);
+    if(l.email)bits.push("Email: "+l.email);
+    if(l.summary)bits.push(l.summary);
+    if(!bits.length&&l.outcome)bits.push(OUT[l.outcome]||l.outcome);
+    if(!bits.length&&l.notes)bits.push(l.notes);
+    return bits.join(" · ");
+  }
+  function render(){
+    if(!S)return;
+    var live=S.live, sw=$("sw");
+    sw.classList.toggle("on",live);
+    $("swH").textContent=live?"Calling is on":"Calling is off";
+    $("swS").textContent=live?"Maya calls the next shops each hour, weekdays 9 to 5 in each shop's time zone. Turn it off any time.":"Turn it on and the next round of calls starts within the hour, weekdays 9 to 5 in each shop's time zone.";
+    $("swBtn").textContent=live?"Stop calling":"Start calling";
+    $("swBtn").className="btn btn-sm "+(live?"btn-line":"btn-acc");
+    $("scopeTxt").textContent=S.scope=="all"?"Every lead":"Your call sheet";
+    $("dncN").textContent=S.dnc; $("poolN").textContent=S.pool.toLocaleString();
+    $("brainTag").textContent=S.brain=="script"?"Agent: sales script":"Agent: "+S.brain.toUpperCase()+" AI";
+    document.querySelectorAll("[data-scope]").forEach(function(b){b.classList.toggle("act",b.dataset.scope==S.scope)});
+    var L=S.leads, c=function(f){return L.filter(f).length};
+    $("sQ").textContent=c(function(l){return l.status=="new"});
+    $("sC").textContent=c(function(l){return l.attempts>0});
+    $("sI").textContent=c(function(l){return l.status=="interested"});
+    $("sB").textContent=c(function(l){return l.status=="callback"});
+    $("sN").textContent=c(function(l){return /no-answer|busy|voicemail|no_response/.test(l.outcome||"")});
+    $("sX").textContent=c(function(l){return l.status=="skipped"});
+    var rows=L.filter(function(l){
+      if(F=="hot")return l.status=="interested"||l.status=="callback";
+      if(F=="done")return l.attempts>0;
+      if(F=="todo")return l.status=="new";
+      return true;
+    });
+    rows.sort(function(a,b){var r={interested:0,callback:1,calling:2};var x=(r[a.status]??5)-(r[b.status]??5);return x||String(b.last_called_at||"").localeCompare(String(a.last_called_at||""))});
+    $("list").innerHTML=rows.length?rows.map(function(l){
+      return '<div class="row" data-id="'+l.id+'"><div><b>'+esc(l.name)+'</b><div class="ph">'+esc(fmtPh(l.phone))+(l.line_type?" · "+esc(l.line_type):"")+'</div></div>'+
+        '<div class="c2">'+esc(detail(l))+'</div><div class="c3">'+(l.last_called_at?esc(when(l.last_called_at))+(l.attempts>1?" · try "+l.attempts:""):"")+'</div><div>'+tagFor(l)+'</div>'+
+        (open[l.id]?'<div class="tx" data-tx="'+l.id+'">'+open[l.id]+'</div>':"")+'</div>';
+    }).join(""):'<div class="empty">Nothing here yet.</div>';
+  }
+  function load(){return call({a:"state"}).then(function(j){S=j;render()}).catch(function(e){$("dncM").textContent=e.message;$("dncM").className="msg err"})}
+  function transcript(id){
+    if(open[id]){delete open[id];render();return}
+    open[id]='<p class="meta">Loading the call…</p>';render();
+    call({a:"calls",lead:id}).then(function(j){
+      var t=(j.call&&j.call.turns)||[], l=S.leads.find(function(x){return x.id==id})||{};
+      var h=t.length?t.map(function(x){return x.role=="assistant"?'<p class="ai"><b>Maya:</b> '+esc(x.content)+'</p>':'<p class="them"><b>Them:</b> '+esc(x.content)+'</p>'}).join(""):'<p class="meta">No conversation recorded'+(l.outcome?": "+esc(OUT[l.outcome]||l.outcome):"")+'.</p>';
+      h+='<p class="meta">'+(j.call&&j.call.ai?"Agent: "+esc(j.call.ai)+" · ":"")+'<a class="tlink" href="#" data-dnc="'+esc(l.phone)+'">Never call this number</a></p>';
+      open[id]=h;render();
+    }).catch(function(e){open[id]='<p class="meta">'+esc(e.message)+'</p>';render()});
+  }
+  document.addEventListener("click",function(e){
+    var d=e.target.closest("[data-dnc]");
+    if(d){e.preventDefault();e.stopPropagation();call({a:"dnc",phone:d.dataset.dnc}).then(function(){$("dncM").textContent="Added to your do not call list.";$("dncM").className="msg ok";load()});return}
+    if(e.target.closest(".tx"))return;
+    var r=e.target.closest(".row[data-id]"); if(r)transcript(Number(r.dataset.id));
+    var s=e.target.closest("[data-scope]"); if(s)call({a:"set",scope:s.dataset.scope}).then(load);
+    var f=e.target.closest("[data-f]"); if(f){F=f.dataset.f;document.querySelectorAll("[data-f]").forEach(function(b){b.classList.toggle("act",b==f)});render()}
+  });
+  $("swBtn").addEventListener("click",function(){
+    if(!S)return; var b=this; b.disabled=true;
+    call({a:"set",live:S.live?"off":"on"}).then(load).finally(function(){b.disabled=false});
+  });
+  $("addF").addEventListener("submit",function(e){
+    e.preventDefault(); var f=this, m=$("addM");
+    call({a:"add",name:f.name.value,phone:f.phone.value,notes:f.notes.value}).then(function(){m.textContent="Added. Maya calls them on the next round.";m.className="msg ok";f.reset();load()})
+      .catch(function(err){m.textContent=err.message;m.className="msg err"});
+  });
+  $("pinBtn").addEventListener("click",function(){window.hswOwner&&window.hswOwner.open()});
+  function show(on){$("gate").classList.toggle("hidden",on);$("app").classList.toggle("hidden",!on);if(on)load()}
+  window.addEventListener("hsw-owner",function(e){show(!!(e.detail&&e.detail.owner))});
+  function boot(){ if(window.HSW_OWNER_READY)window.HSW_OWNER_READY.then(function(ok){show(!!ok)}); else setTimeout(boot,150) }
+  boot();
+  setInterval(function(){if(S&&!document.hidden)load()},30000);
+})();
+</script>
+</body>
+</html>

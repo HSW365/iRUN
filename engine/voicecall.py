@@ -12,7 +12,7 @@ Guardrails (all enforced here or in the edge function):
 
 Usage
   python engine/voicecall.py --task leads     # refresh the contractor list
-  python engine/voicecall.py --task dial      # place the next batch of calls (VOICE_MODE=live to really dial)
+  python engine/voicecall.py --task dial      # place the next batch of calls (VOICE_MODE=live, or auto = owner's on/off switch)
   python engine/voicecall.py --task summary   # print/email the outcome summary
 
 Env: SUPABASE_URL, SUPABASE_SERVICE_KEY, SIGNALWIRE_SPACE, SIGNALWIRE_PROJECT_ID, SIGNALWIRE_API_TOKEN,
@@ -41,7 +41,8 @@ TOKEN = os.environ.get("SIGNALWIRE_API_TOKEN", "")
 FROM = os.environ.get("VOICE_FROM", "+18882067491")
 SECRET = hashlib.sha256(("irun-voice:" + db.KEY).encode()).hexdigest() if db.KEY else ""
 CAP = int(os.environ.get("VOICE_DAILY_CAP") or 25)
-LIVE = (os.environ.get("VOICE_MODE") or "dry").lower() == "live"
+MODE = (os.environ.get("VOICE_MODE") or "dry").lower()
+LIVE = MODE == "live"  # "auto" (scheduled runs) turns live only when the owner switched calling on in calls.html
 FUNC = os.environ.get("VOICE_FUNC_URL", "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-voice")
 OWNER = os.environ.get("SALES_OWNER_EMAIL", "hsw365media@gmail.com")
 ET = ZoneInfo("America/New_York")
@@ -149,7 +150,35 @@ def place_call(lead):
     return r.json().get("sid", "")
 
 
+def setting(key, default=""):
+    try:
+        rows = db.select("irun_settings", f"key=eq.{key}&select=value")
+        return (rows[0]["value"] if rows else default) or default
+    except Exception as e:  # noqa: BLE001
+        print("settings read failed", e)
+        return default
+
+
+RETRY = ("no-answer", "busy", "voicemail", "no_response", "failed")
+
+
+def queue(scope):
+    """Call-sheet leads first (highest priority), then retries of call-sheet numbers we missed, then (scope=all) the rest."""
+    src = "&source=eq.callsheet" if scope != "all" else ""
+    fresh = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0{src}&select=*&order=priority.desc,id.asc&limit=600")
+    today = dt.datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()
+    again = [x for x in db.select("irun_voice_leads", f"status=eq.called&source=eq.callsheet&attempts=lt.3&select=*&order=priority.desc,id.asc&limit=200")
+             if (x.get("outcome") in RETRY) and (x.get("last_called_at") or "") < today]
+    return fresh + again
+
+
 def dial():
+    global LIVE
+    if MODE == "auto":
+        LIVE = setting("voice_live", "off") == "on"
+        if not LIVE:
+            print("calling is switched off in iRun Calls; nothing dialed")
+            return
     if LIVE and not (PROJECT and TOKEN and SECRET):
         print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / SUPABASE_SERVICE_KEY missing; idle")
         return
@@ -157,7 +186,8 @@ def dial():
     done = len(db.select("irun_voice_leads", f"last_called_at=gte.{urllib.parse.quote(since)}&select=id"))
     room = max(0, CAP - done)
     dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
-    leads = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0&select=*&order=id.asc&limit=600")
+    scope = setting("voice_scope", "callsheet")
+    leads = queue(scope)
     checked = 0
     for lead in leads:
         if checked >= room:
@@ -169,7 +199,7 @@ def dial():
             continue
         if lead["phone"][2:5] in TOLL_FREE:
             continue
-        lt = line_type(lead["phone"])
+        lt = lead.get("line_type") or line_type(lead["phone"])
         if lt == "unknown":
             continue  # retry later; never dialed until confirmed landline
         if lt != "landline":
@@ -185,7 +215,7 @@ def dial():
         try:
             sid = place_call(lead)
             db.update("irun_voice_leads", {"id": lead["id"]}, {
-                "status": "calling", "attempts": 1, "line_type": lt, "call_sid": sid,
+                "status": "calling", "attempts": int(lead.get("attempts") or 0) + 1, "line_type": lt, "call_sid": sid,
                 "last_called_at": dt.datetime.now(dt.timezone.utc).isoformat()})
             checked += 1
             print("called", lead["name"], lead["phone"])
@@ -206,7 +236,8 @@ def summary():
         lines += ["", "Interested (call back / email):"] + [f"- {r['name']} {r['phone']} {r.get('notes') or ''}" for r in hot]
     text = "\n".join(lines)
     print(text)
-    u, p = os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASS")
+    # Results live on iRun Calls (calls.html). No summary email: the owner asked never to be emailed his own mail.
+    u, p = None, None
     if u and p:
         m = EmailMessage()
         m["From"], m["To"], m["Subject"] = u, OWNER, "iRun voice caller: nationwide results"

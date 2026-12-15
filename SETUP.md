@@ -186,3 +186,8 @@ Add in GitHub (Settings > Secrets and variables > Actions):
 - variables: `VOICE_MODE=live` to place real calls (anything else = dry run), optional `VOICE_FROM` (default +18882067491), `VOICE_DAILY_CAP` (default 25)
 
 Then run **Deploy iRun voice function**, then **iRun Voice Caller** (task `all`).
+
+**iRun Calls (`calls.html`, owner PIN):** the on/off switch for the caller, who gets called (your call sheet first, or every lead),
+add a number, every call's transcript, hot leads and call backs. Scheduled runs (`VOICE_MODE=auto`) dial only while the switch is ON.
+Call-sheet numbers that didn't pick up are retried on later days, up to 3 tries. The agent's brain is the AI provider set in the
+Supabase function secrets (`GROQ_API_KEY`, free, or `ANTHROPIC_API_KEY`); with neither, it runs the built-in sales script.
