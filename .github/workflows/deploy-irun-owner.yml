@@ -1,0 +1,32 @@
+name: Deploy iRun owner-PIN functions
+
+# Deploys the iRun functions that accept the owner PIN session (verified with the owner-pin service).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/irun-client/**"
+      - "supabase/functions/irun-sales/**"
+      - "supabase/functions/irun-ig-webhook/**"
+      - "supabase/functions/irun-ig-auth/**"
+      - "supabase/functions/irun-elite/**"
+      - ".github/workflows/deploy-irun-owner.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::error::Add SUPABASE_ACCESS_TOKEN in GitHub repo Settings > Secrets and variables > Actions."; exit 1; fi
+          for f in irun-client irun-sales irun-ig-webhook irun-ig-auth irun-elite; do
+            supabase functions deploy "$f" --project-ref lsxdlmrjrcivxwgfkpop --no-verify-jwt
+          done
