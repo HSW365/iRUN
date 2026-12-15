@@ -1,17 +1,9 @@
-Traceback (most recent call last):
-  File "/home/runner/work/iRUN/iRUN/engine/make_ad.py", line 48, in <module>
-    main(sys.argv[1], sys.argv[2])
-  File "/home/runner/work/iRUN/iRUN/engine/make_ad.py", line 32, in main
-    print(json.dumps({"out": out_path, "seconds": caption_ad.build(spec, out_path)}))
-                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/iRUN/iRUN/engine/caption_ad.py", line 275, in build
-    vos = voices(spec, work)
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/iRUN/iRUN/engine/caption_ad.py", line 195, in voices
-    narrator.main(out, say)
-  File "/home/runner/work/iRUN/iRUN/engine/narrator.py", line 166, in main
-    return _kokoro_lines(outdir, lines)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/iRUN/iRUN/engine/narrator.py", line 146, in _kokoro_lines
-    import soundfile as sf
-ModuleNotFoundError: No module named 'soundfile'
+[0;93m2026-12-15 17:13:21.534812126 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Built an app that's still at zero dollars?
+[narrator:kokoro] vo2.wav  i-Run is taking fourteen solo founders.
+[narrator:kokoro] vo3.wav  Paste your link, and get your growth plan.
+[narrator:kokoro] vo4.wav  Then i-Run makes and posts your videos.
+[narrator:kokoro] vo5.wav  Scan the code for your free plan. H.S.W. three sixty five Media.
+[caption] 4 lines, 18.7s
+[caption] b-roll from still
+{"out": "out/caption-irun-growth-founding14-ad.mp4", "seconds": 18.73}
