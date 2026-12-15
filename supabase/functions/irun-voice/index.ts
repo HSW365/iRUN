@@ -226,6 +226,13 @@ Deno.serve(async (req) => {
   const leadId = Number(u.searchParams.get("lead"));
   const form = req.method === "POST" ? new URLSearchParams(await req.text()) : new URLSearchParams();
 
+  // Async answering-machine result: mark it; the next turn of that call hangs up.
+  if (u.searchParams.get("amd")) {
+    if ((form.get("AnsweredBy") ?? "").startsWith("machine") || form.get("AnsweredBy") === "fax")
+      await db.from("irun_voice_leads").update({ status: "called", outcome: "voicemail" }).eq("id", leadId).eq("status", "calling");
+    return new Response("ok");
+  }
+
   // Call-status callback: record how the call ended.
   if (u.searchParams.get("status")) {
     const st = form.get("CallStatus") ?? "";
@@ -242,9 +249,9 @@ Deno.serve(async (req) => {
   const gather = (t: string) =>
     `<Gather input="speech" speechTimeout="auto" timeout="7" language="en-US" action="${esc(act)}" method="POST">${say(t)}</Gather>`;
 
-  // Answering machine: hang up, no voicemail left.
+  // Answering machine (reported up front, or flagged by the async check): hang up, no voicemail left.
   const by = form.get("AnsweredBy") ?? "";
-  if (by.startsWith("machine") || by === "fax") {
+  if (by.startsWith("machine") || by === "fax" || (lead.status === "called" && lead.outcome === "voicemail")) {
     await db.from("irun_voice_leads").update({ status: "called", outcome: "voicemail" }).eq("id", leadId);
     return xml(`<Hangup/>`);
   }

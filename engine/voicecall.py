@@ -247,7 +247,7 @@ def dial():
         try:
             sid = place_call(lead)
             db.update("irun_voice_leads", {"id": lead["id"]}, {
-                "status": "calling", "attempts": int(lead.get("attempts") or 0) + 1, "line_type": lt, "call_sid": sid,
+                "status": "calling", "attempts": int(lead.get("attempts") or 0) + 1, "line_type": lt, "call_sid": sid, "outcome": None,
                 "last_called_at": dt.datetime.now(dt.timezone.utc).isoformat()})
             checked += 1
             print("called", lead["name"], lead["phone"])
