@@ -31,6 +31,7 @@ LOOK = ("cinematic film still, photoreal, real person, natural skin texture, sha
 
 
 def main(out):
+    out = os.path.abspath(out)  # SadTalker runs from its own folder
     os.makedirs(out, exist_ok=True)
     # 1) voice
     os.environ.setdefault("IRUN_NARRATOR_REF", os.path.join(ROOT, "assets", "voice", "tbt_jesus_ref.wav"))
