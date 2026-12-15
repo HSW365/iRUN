@@ -1,9 +1,4 @@
-[0;93m2026-12-15 17:18:01.272444333 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Built an app that's still at zero dollars?
-[narrator:kokoro] vo2.wav  i-Run is taking fourteen solo founders.
-[narrator:kokoro] vo3.wav  Paste your link, and get your growth plan.
-[narrator:kokoro] vo4.wav  Then i-Run makes and posts your videos.
-[narrator:kokoro] vo5.wav  Scan the code for your free plan. H.S.W. three sixty five Media.
-[caption] 4 lines, 18.7s
-[caption] b-roll from still
-{"out": "out/caption-irun-growth-founding14-ad.mp4", "seconds": 18.73}
+/home/runner/work/iRUN/iRUN/engine/run.py:376: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  stamp = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
+[hoodstar365/instagram] publish failed: Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
+[hoodstar365/instagram] failed Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
