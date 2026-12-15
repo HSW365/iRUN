@@ -1,42 +1,43 @@
-// iRun AI voice sales caller: SignalWire webhook. Each call turn lands here, Claude writes the reply, TwiML speaks it.
+// iRUN MANGO voice sales webhook. iRUN generates responses locally; SignalWire provides telephone transport.
 // Disclosure is the first sentence of every call. Anyone who asks to stop is added to the do-not-call table at once.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const API_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
-const MODEL = Deno.env.get("IRUN_VOICE_MODEL") ?? "claude-sonnet-4-5";
 // Shared webhook secret derived from the service key, so no extra secret has to be set anywhere.
 const SECRET = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("irun-voice:" + Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)))).map((b) => b.toString(16).padStart(2, "0")).join("");
 const VOICE = Deno.env.get("VOICE_NAME") ?? "Polly.Joanna";
 const MAX_TURNS = 8;
 const DNC = /(stop calling|do not call|don'?t call|take me off|remove (me|my number)|no more calls|put me on the (do not|don'?t) call|unsubscribe|quit calling)/i;
 
-const SYSTEM = `You are Maya, an AI voice assistant making a short business call for HSW365 Media, a veteran-owned New Jersey company run by Elvin Torres Sr. You already told the person you are an AI. Never claim to be human.
-You are calling a contractor business (plumbing, HVAC, electrical, roofing, building trades) in the United States.
-What HSW365 offers (only these facts are true; never invent anything else):
-- CallTwin: an AI receptionist that answers the business's calls, texts and website chat 24/7 and sends every job to the owner by email. $500 setup, 14 days free, then $99/month.
-- AI Estimates and Proposals: the owner uploads photos or video of a job and gets a finished estimate and proposal, with e-sign and deposit. First uses are free, then $49/month.
-- QUEENEE: a mobile-first website built to book jobs, with CallTwin built in. Websites start at $1,500.
-- Details and sign-up: hsw365.net, or email info@hsw365.net.
-Goal: in one or two sentences ask if they miss calls or spend nights writing estimates, offer to email details, and get a yes or no. Do not collect payment or card numbers. If they give an email address, repeat it back letter by letter and confirm.
-Rules: replies must be under 30 words, plain spoken, one idea per turn, no lists, no emojis, no URLs read aloud except "hsw three six five dot net". If they are not the owner, ask who to email. If they say no, thank them and end. If they ask to stop being called, apologize, say you will remove them, and end.
-Return ONLY JSON: {"say":"what to speak","action":"continue|end|interested|dnc","email":"address if they gave one else empty"}`;
-
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`, { headers: { "Content-Type": "text/xml" } });
 const say = (t: string) => `<Say voice="${VOICE}">${esc(t)}</Say>`;
 
-async function ask(turns: { role: string; content: string }[], name: string) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 300, system: SYSTEM + `\nBusiness called: ${name}`, messages: turns }),
-  });
-  const j = await r.json();
-  const text = (j.content ?? []).map((b: { text?: string }) => b.text ?? "").join("");
-  const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error("no json");
-  return JSON.parse(m[0]);
+// No model API, external inference, or additional subscription is required.
+// This intentionally bounded conversation flow does not pretend to be a general AI.
+function ask(turns: { role: string; content: string }[], _name: string) {
+  const last = turns[turns.length - 1]?.content ?? "";
+  const prior = [...turns].reverse().find(t => t.role === "assistant")?.content ?? "";
+  const reply = (say: string, action = "continue") => ({ say, action, email: "" });
+  if (/\b(no thanks|not interested|not now|not a good time|busy|goodbye|bye|wrong number|not the owner|owner isn't here)\b/i.test(last) || /^\s*(no|nope|nah)\s*[.!]?\s*$/i.test(last))
+    return reply("Understood. Thank you for your time.", "end");
+  if (/\b(human|real person|representative|call me back|demonstration|demo|appointment|interested|send (me|us) (details|information))\b/i.test(last) && !/\b(not interested|don't want|do not want|no demo)\b/i.test(last))
+    return reply("Thank you. I'll flag your interest for the HSW365 team to review. You can also visit H S W three six five dot net.", "interested");
+  if (/\b(price|pricing|cost|how much|deposit)\b/i.test(last))
+    return reply("Our complete enterprise implementation is fifteen thousand dollars, with a seventy-five hundred dollar initial deposit. Individual services vary. Would you like a demonstration?");
+  if (/\b(security|cyber|secure)\b/i.test(last))
+    return reply("Secure three six five offers cybersecurity services. The team can review your business requirements and explain the scope. Would you like a demonstration?");
+  if (/\b(estimate|estimates|proposal|proposals|bid|bids)\b/i.test(last))
+    return reply("Our estimates and proposals tools help prepare contractor estimates and proposals. Would you like a demonstration?");
+  if (/\b(queenee|website|automation|automate|infrastructure)\b/i.test(last))
+    return reply("Queenee helps automate business workflows, and CallTwin helps handle incoming calls. Would you like a demonstration?");
+  if (/\b(calltwin|receptionist|missed calls|answer calls)\b/i.test(last))
+    return reply("CallTwin is an AI receptionist designed to handle incoming business calls. Would you like a demonstration?");
+  if (/would you like a demonstration/i.test(prior) && /^\s*(yes|sure|okay|ok|absolutely|yeah|yep)[.!]?\s*$/i.test(last))
+    return reply("Thank you. I'll flag your interest for the HSW365 team to review.", "interested");
+  if (/am i speaking with/i.test(prior) && /\b(yes|yeah|owner|speaking|manager|that's me)\b/i.test(last))
+    return reply("We offer Queenee business automation and CallTwin AI reception. Would you like a demonstration?");
+  return reply("I can explain Queenee, CallTwin, estimates and proposals, or Secure three six five. Which would you like to hear about?");
 }
 
 Deno.serve(async (req) => {
@@ -98,7 +99,7 @@ Deno.serve(async (req) => {
   }
 
   let out = { say: "Thanks for your time. Have a great day.", action: "end", email: "" };
-  try { out = await ask(turns, lead.name); } catch (_) { /* fall through to polite end */ }
+  try { out = ask(turns, lead.name); } catch (_) { /* fall through to polite end */ }
   turns.push({ role: "assistant", content: out.say });
 
   const tooLong = turns.filter((t) => t.role === "user").length >= MAX_TURNS;
@@ -111,6 +112,7 @@ Deno.serve(async (req) => {
   if (out.action === "interested") {
     await db.from("irun_voice_leads").update({ status: "interested", outcome: "interested", notes: out.email ? `email: ${out.email}` : null }).eq("id", leadId);
     await save({ outcome: "interested" });
+    return xml(say(out.say) + `<Hangup/>`);
   }
   if (out.action === "end" || tooLong) {
     if (out.action === "end") await db.from("irun_voice_leads").update({ status: "declined", outcome: "declined" }).eq("id", leadId).eq("status", "calling");
