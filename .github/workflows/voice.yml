@@ -54,7 +54,7 @@ jobs:
           SIGNALWIRE_PROJECT_ID: ${{ vars.SIGNALWIRE_PROJECT_ID || '37d7b47c-f19c-40b4-ae99-172cbcf3ebda' }}
           SIGNALWIRE_API_TOKEN: ${{ secrets.SIGNALWIRE_API_TOKEN }}
           VOICE_FROM: ${{ vars.VOICE_FROM || '+18882067491' }}
-          VOICE_DAILY_CAP: ${{ vars.VOICE_DAILY_CAP || '100' }}
+          VOICE_DAILY_CAP: ${{ vars.VOICE_DAILY_CAP || '20' }}
           VOICE_MODE: ${{ inputs.mode || 'auto' }}
           SMTP_USER: hsw365media@gmail.com
           SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}

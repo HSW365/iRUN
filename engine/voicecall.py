@@ -197,7 +197,7 @@ RETRY = ("no-answer", "busy", "voicemail", "no_response", "failed")
 def queue(scope):
     """Call-sheet leads first (highest priority), then retries of call-sheet numbers we missed, then (scope=all) the rest."""
     src = "&source=eq.callsheet" if scope != "all" else ""
-    fresh = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0{src}&select=*&order=priority.desc,id.asc&limit=600")
+    fresh = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0{src}&select=*&order=priority.desc,id.asc&limit=200")
     today = dt.datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()
     again = [x for x in db.select("irun_voice_leads", f"status=eq.called&source=eq.callsheet&attempts=lt.3&select=*&order=priority.desc,id.asc&limit=200")
              if (x.get("outcome") in RETRY) and (x.get("last_called_at") or "") < today]
@@ -216,13 +216,14 @@ def dial():
         return
     since = dt.datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()
     done = len(db.select("irun_voice_leads", f"last_called_at=gte.{urllib.parse.quote(since)}&select=id"))
-    room = max(0, CAP - done)
+    cap = int(setting("voice_daily_cap", str(CAP)) or CAP)  # owner's daily limit (iRun Calls), else VOICE_DAILY_CAP
+    room = max(0, cap - done)
     dnc = {x["phone"] for x in db.select("irun_voice_dnc", "select=phone")}
     scope = setting("voice_scope", "callsheet")
     leads = queue(scope)
-    checked = 0
+    checked = looked = 0
     for lead in leads:
-        if checked >= room:
+        if checked >= room or looked >= room * 4:  # also caps paid landline checks per run
             break
         if not in_window(city=lead.get("city")):
             continue
@@ -231,7 +232,10 @@ def dial():
             continue
         if lead["phone"][2:5] in TOLL_FREE:
             continue
-        lt = lead.get("line_type") or line_type(lead["phone"])
+        lt = lead.get("line_type")
+        if not lt:
+            looked += 1
+            lt = line_type(lead["phone"])
         if lt == "unknown":
             continue  # retry later; never dialed until confirmed landline
         if lt != "landline":
@@ -254,7 +258,7 @@ def dial():
         except Exception as e:  # noqa: BLE001
             print("call failed", lead["name"], e)
         time.sleep(45)
-    print(f"processed {checked} eligible numbers ({done} calls earlier today, cap {CAP}; live={LIVE})")
+    print(f"processed {checked} eligible numbers ({done} calls earlier today, cap {cap}; live={LIVE})")
 
 
 def summary():

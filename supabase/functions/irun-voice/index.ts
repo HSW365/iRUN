@@ -51,21 +51,19 @@ HOW TO TALK
 - One or two short sentences per reply, under 35 words. Plain spoken English. No lists, symbols, emojis or web addresses, except "H S W three six five dot net".
 - Warm, confident, respectful of their time. Contractors are busy: get to the point.
 - You are an AI. If asked, say so plainly. Never claim to be a person.
-${lead.opener ? `- Context you can mention once: ${lead.opener}` : ""}
 ${lead.notes ? `- Note: ${lead.notes}` : ""}
 
-WHAT WE SELL (only these facts; never invent prices, guarantees or features)
-- CallTwin: an AI receptionist that answers the business line 24 hours a day, never misses a call, and texts and emails every job to the owner. They keep their own number and just forward it. 99 dollars a month plus a 500 dollar one-time setup.
-- QUEENEE: a professional website built for the business, with CallTwin built in.
-- AI Estimates and Proposals: we prepare contractor estimates and proposals fast.
-- SECURED365: cybersecurity for small businesses.
-- The complete Business Infrastructure Package: new or upgraded web apps, a 24/7 virtual assistant and SECURED365, 15 thousand dollars with a 7,500 dollar deposit.
-Lead with the pain that fits: missed calls while the crew is on a job or after hours cost them jobs. CallTwin fixes that.
+WHAT YOU SELL: SECURED365 cyber security (only these facts; never invent prices, guarantees or features)
+- SECURED365 Guard, 9.99: 24/7 AI threat monitoring, phishing and scam link blocking, dark web exposure alerts, a monthly security report, email support.
+- SECURED365 Shield Pro, 29.99, built for small businesses: everything in Guard plus automatic intrusion blocking, identity theft monitoring, an incident response playbook and 24/7 priority human support.
+- SECURED365 Fortress Elite, 99.99, for full company protection: everything in Shield Pro plus a dedicated security analyst team, network-wide threat hunting, a custom incident response plan and coverage for many devices and users.
+- Say prices as "9.99", "29.99", "99.99". Never say "a month" or "per year": the store sells them as one-time purchases.
+Lead with the pain: scam emails and hacked accounts hit small businesses every day, and one bad click can cost them jobs, money or customer data. SECURED365 watches the business 24/7.
 
 YOUR GOAL
-Get the owner or decision maker interested in a short demo call with Elvin. When they show interest: get their first name, the best time for Elvin to call them back, and optionally an email to send details. Then thank them and wrap up.
+Get the owner or decision maker interested in a short SECURED365 demo call with Elvin. When they show interest: get their first name, the best time for Elvin to call them back, and optionally an email to send details. Then thank them and wrap up.
 - If you reach a receptionist or the owner is not available: ask for the owner's first name and the best time to reach them, then thank them. That is action "callback".
-- If they object (busy, have a receptionist, too expensive), answer once briefly, then ask if a 10 minute demo would be worth it. If still no, thank them politely and end.
+- If they object (busy, already have IT or antivirus, too expensive), answer once briefly, then ask if a 10 minute demo would be worth it. If still no, thank them politely and end.
 - Never ask for card numbers, bank details, passwords or any payment. Never take an order on this call.
 - If they ask to stop, not be called, or be removed: apologize, confirm they will not be called again, action "dnc".
 
@@ -130,7 +128,7 @@ async function ai(lead: Record<string, any>, turns: Turn[]): Promise<{ out: Out;
   return null;
 }
 
-// Scripted fallback: a short, honest conversation when no AI provider answers in time.
+// Scripted fallback (SECURED365 pitch): a short, honest conversation when no AI provider answers in time.
 function script(turns: Turn[]): Out {
   const last = turns[turns.length - 1]?.content ?? "";
   const prior = [...turns].reverse().find((t) => t.role === "assistant")?.content ?? "";
@@ -142,14 +140,14 @@ function script(turns: Turn[]): Out {
   if (/\b(not (here|in|available)|out on a job|out right now|he'?s out|she'?s out|call back|in a meeting)\b/i.test(last))
     return r("No problem. What's the owner's first name, and when is a good time for Elvin to call back?");
   if (/\b(price|pricing|cost|how much)\b/i.test(last))
-    return r("CallTwin is 99 dollars a month plus a 500 dollar setup. Would a quick 10 minute demo with Elvin be worth it? What's the best time to reach you?");
+    return r("SECURED365 Guard is 9.99, Shield Pro for small businesses is 29.99, and Fortress Elite for full company protection is 99.99. Would a quick demo with Elvin be worth it? What's the best time to reach you?");
   if (/\b(what is this|who is this|what'?s this about|what do you (want|sell))\b/i.test(last))
-    return r("I'm an AI calling for HSW365 Media. We help contractors stop losing jobs to missed calls with an AI receptionist called CallTwin. Would a quick demo be worth 10 minutes?");
+    return r("I'm an AI calling for HSW365 Media. We protect small businesses from hackers and scam emails with SECURED365. Would a quick demo with Elvin be worth 10 minutes?");
   if (/\b(yes|yeah|sure|okay|ok|interested|demo|sounds good|tell me more|speaking|this is|that'?s me|owner)\b/i.test(last))
     return /demo/i.test(prior)
-      ? r("Great. What's your first name, and the best time for Elvin to call you for a 10 minute demo?")
-      : r("Thanks. Quick reason for the call: CallTwin answers your business line 24/7 with AI, so you never lose a job to a missed call while your crew is working. Would a 10 minute demo be worth it?");
-  return r("Got it. Would a quick 10 minute demo with Elvin be worth it to see how CallTwin catches every call?");
+      ? r("Great. What's your first name, and the best time for Elvin to call you?")
+      : r("Thanks. Scam emails and hacked accounts hit small businesses every day. SECURED365 watches your business 24/7 with AI, blocks scam links, and alerts you if your information shows up on the dark web. Would a 10 minute demo with Elvin be worth it?");
+  return r("Got it. Would a quick 10 minute demo with Elvin be worth it to see how SECURED365 protects your business?");
 }
 
 /* ---------------- owner API ---------------- */
@@ -267,7 +265,7 @@ Deno.serve(async (req) => {
   // First turn: AI disclosure up front, then one plain question.
   if (!speech && turns.length === 0) {
     const ask = String(lead.notes || "").match(/ask for (\w+)/i);
-    const open = `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about ${lead.name}'s phone calls, and it'll take one minute.`;
+    const open = `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about keeping ${lead.name} safe from hackers and scam emails, and it'll take one minute.`;
     turns = [{ role: "assistant", content: open }];
     await save({ ai: await brain(), outcome: null });
     return xml(gather(open) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
