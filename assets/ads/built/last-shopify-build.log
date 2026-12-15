@@ -1,10 +1,11 @@
-[0;93m2026-12-14 08:51:41.774466749 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-15 14:54:54.747703430 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 [narrator:kokoro] vo1.wav  Your neck ages first.
 [narrator:kokoro] vo2.wav  And most routines skip it.
 [narrator:kokoro] vo3.wav  Light, warmth and vibration.
 [narrator:kokoro] vo4.wav  A few minutes a day.
 [narrator:kokoro] vo5.wav  H S W three sixty five SCULPT. Scan to get yours.
-[hoodstar365/instagram] posted 17912649003329940
+[hoodstar365/instagram] publish failed: Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
+[hoodstar365/instagram] failed Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
 {
   "product": "HSW365 SCULPT \u2014 LED Neck & Jawline Device",
   "price": 21.99,
@@ -15,3 +16,13 @@
 }
 {"shots": {"mirror": "cached", "shelf": "cached", "closeup": "cached", "night": "cached", "morning": "cached", "out": "cached", "product": "store photo"}}
 {"video": "/home/runner/work/iRUN/iRUN/engine/../out/shop-neck-massager-ad.mp4", "seconds": 18.55}
+Traceback (most recent call last):
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 393, in <module>
+    main()
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 389, in main
+    make(a.product, a.store, a.account, a.playbook, a.seed, a.out, a.post, a.spec_only)
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 372, in make
+    subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--account", account, "--platform", platform,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/iRUN/iRUN/engine/run.py', '--account', 'hoodstar365', '--platform', 'instagram', '--video', '/home/runner/work/iRUN/iRUN/engine/../out/shop-neck-massager-ad.mp4', '--caption', 'Your neck ages first. Light, warmth and vibration. HSW365 SCULPT — LED Neck & Jawline Device, $21.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/neck-massager (link in bio).\n\n#skincare #neckcare #jawline #ledlighttherapy #selfcare #beautyroutine #hsw365 #shopnow', '--mode', 'live']' returned non-zero exit status 1.
