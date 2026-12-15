@@ -1,5 +1,17 @@
-{"out": "out/irun-commerce-launch-ad.mp4", "voice": "edge-tts", "seconds": 20.8, "images": ["pollinations", "pollinations", "pollinations", "pollinations"]}
-/home/runner/work/iRUN/iRUN/engine/run.py:376: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  stamp = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
-[hsw365media/instagram] draft only: Instagram login not connected for @hsw365media
-[hsw365media/instagram] draft not posted: Instagram login not connected for @hsw365media
+Traceback (most recent call last):
+  File "/home/runner/work/iRUN/iRUN/engine/make_ad.py", line 48, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "/home/runner/work/iRUN/iRUN/engine/make_ad.py", line 32, in main
+    print(json.dumps({"out": out_path, "seconds": caption_ad.build(spec, out_path)}))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/iRUN/iRUN/engine/caption_ad.py", line 275, in build
+    vos = voices(spec, work)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/iRUN/iRUN/engine/caption_ad.py", line 195, in voices
+    narrator.main(out, say)
+  File "/home/runner/work/iRUN/iRUN/engine/narrator.py", line 166, in main
+    return _kokoro_lines(outdir, lines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/iRUN/iRUN/engine/narrator.py", line 146, in _kokoro_lines
+    import soundfile as sf
+ModuleNotFoundError: No module named 'soundfile'
