@@ -1,8 +1,8 @@
 {
-  "spec": "content/ads/caption-irun-growth-founding14.json",
-  "video": "",
-  "caption": "",
+  "spec": "",
+  "video": "assets/ads/built/caption-irun-growth-founding14-ad.mp4",
+  "caption": "Built an app that's still at $0?\n\niRun is taking 14 solo founders who want their first paying customers. Paste your link and get a free growth plan: your buyers, video hooks, an ad script, outreach emails and your first 7 days.\n\nThen iRun makes and posts your videos for you. Plans from $99 a month.\n\nScan the QR or go to hsw365.github.io/iRUN/growth.html",
   "account": "hoodstar365",
   "platform": "instagram",
-  "post": false, "run": 3
+  "post": true
 }
