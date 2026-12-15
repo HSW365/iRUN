@@ -188,6 +188,8 @@ def voices(spec, work):
     files = [_p(f) for f in spec.get("vo", [])]
     if len(files) >= len(spec["lines"]) and all(os.path.exists(f) for f in files):
         return files
+    if spec.get("voice"):  # each ad can pick its own narrator (a Kokoro voice blend, e.g. "af_bella:0.7,af_heart:0.3")
+        os.environ["IRUN_NARRATOR_BLEND"] = spec["voice"]
     import narrator
     out = os.path.join(work, "vo")
     narrator.main(out, say)
@@ -241,11 +243,30 @@ def end_layer(spec, boxes):
     if spec.get("link"):
         card = qr.card(spec["link"], size=300, label=spec.get("qr_label", "SCAN TO SIGN UP"))
         lay.alpha_composite(card, ((W - card.width) // 2, min(y, H - card.height - 120)))
+    if spec.get("logo") and os.path.exists(_p(spec["logo"])):
+        return lay  # the logo badge (logo_layer) carries the brand
     tag = spec.get("brand", "HSW365 MEDIA")
     f = _font(34)
     d = ImageDraw.Draw(lay)
     tw = d.textlength(tag, font=f)
     d.text(((W - tw) / 2, H - 92), tag, font=f, fill=(255, 255, 255, 200))
+    return lay
+
+
+def logo_layer(spec):
+    """Brand logo badge, top right, on every frame (spec "logo": path)."""
+    if not spec.get("logo") or not os.path.exists(_p(spec["logo"])):
+        return None
+    lg = Image.open(_p(spec["logo"])).convert("RGBA")
+    lg.thumbnail((170, 170))
+    pad = 12
+    badge = Image.new("RGBA", (lg.width + pad * 2, lg.height + pad * 2), (0, 0, 0, 0))
+    m = Image.new("L", badge.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, badge.width - 1, badge.height - 1], 18, fill=235)
+    badge.paste(Image.new("RGBA", badge.size, (11, 11, 11, 255)), (0, 0), m)
+    badge.alpha_composite(lg, (pad, pad))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.alpha_composite(badge, (W - badge.width - 44, 120))
     return lay
 
 
@@ -258,6 +279,7 @@ def build(spec, out):
     log("b-roll from", src)
     boxes = layout(spec["lines"])
     endl = end_layer(spec, boxes)
+    logo = logo_layer(spec)
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
     for i in range(H):  # gentle top/bottom vignette so the boxes and QR read on any shot
@@ -278,6 +300,8 @@ def build(spec, out):
         img = fr.convert("RGBA")
         if t >= cta_at - 0.2:
             img.alpha_composite(shade)
+        if logo is not None:
+            img.alpha_composite(logo)
         for (bx, x, y), t0 in zip(boxes, starts):
             if t < t0:
                 break

@@ -1,0 +1,32 @@
+{
+  "kind": "caption",
+  "name": "iRun Growth Founding 14",
+  "brand": "HSW365 MEDIA",
+  "logo": "assets/flyers/src/hsw365media-logo.png",
+  "voice": "af_bella:0.7,af_heart:0.3",
+  "link": "https://hsw365.github.io/iRUN/growth.html#f",
+  "qr_label": "SCAN FOR YOUR FREE PLAN",
+  "lines": [
+    "Built an app that's still at $0?",
+    "iRun is taking 14 solo founders",
+    "Paste your link. Get your growth plan.",
+    "Then iRun makes and posts your videos"
+  ],
+  "cta": "Scan for your free plan",
+  "say": [
+    "Built an app that's still at zero dollars?",
+    "i-Run is taking fourteen solo founders.",
+    "Paste your link, and get your growth plan.",
+    "Then i-Run makes and posts your videos.",
+    "Scan the code for your free plan. H.S.W. three sixty five Media."
+  ],
+  "broll": {
+    "image": "candid handheld iPhone photo, late night in a small apartment, a solo founder's cluttered desk, open laptop glowing with a simple app dashboard, half-empty coffee mug, sticky notes on the wall, warm desk lamp, phone face-down beside the keyboard, shallow depth of field, natural phone camera grain, true-to-life color, no people, no faces, no readable text, no logos",
+    "motion": "handheld phone slowly drifts across the desk toward the glowing laptop, natural hand shake, subtle focus breathing, realistic candid Instagram story footage, no people, no text",
+    "seconds": 10
+  },
+  "first_at": 0.8,
+  "gap": 0.35,
+  "hold": 0.5,
+  "end": 3.8
+}

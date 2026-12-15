@@ -1,8 +1,8 @@
 {
-  "spec": "content/ads/irun-commerce-launch.json",
+  "spec": "content/ads/caption-irun-growth-founding14.json",
   "video": "",
-  "caption": "Turn your products into content with the new iRUN Commerce Engine. Research, compare, create scripts and captions, and build vertical videos in one workspace.\n\nExplore: https://hsw365.github.io/iRUN/commerce.html\nHSW365.NET\n#iRUN #HSW365Media #ContentCreation #Ecommerce #SmallBusiness #DigitalMarketing",
-  "account": "hsw365media",
+  "caption": "",
+  "account": "hoodstar365",
   "platform": "instagram",
-  "post": true
+  "post": false
 }
