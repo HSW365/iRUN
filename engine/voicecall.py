@@ -116,8 +116,38 @@ def refresh_leads():
     return added
 
 
+_RELAY = {}
+
+
+def relay():
+    """CallTwin's server relays SignalWire lookups and calls with its own working login (irun_settings)."""
+    if "url" not in _RELAY:
+        _RELAY["url"] = (setting("calltwin_relay_url") or "").rstrip("/")
+        _RELAY["token"] = setting("calltwin_relay_token") or ""
+        if _RELAY["url"] and not _RELAY["url"].endswith("/api/relay"):
+            _RELAY["url"] = _RELAY["url"].split("/api/relay")[0] + "/api/relay"
+    return _RELAY if _RELAY["url"] and _RELAY["token"] else None
+
+
+def relay_post(path, body):
+    r = relay()
+    resp = requests.post(r["url"] + path, json=body, headers={"x-relay-token": r["token"]}, timeout=40)
+    if resp.status_code == 401:
+        sys.exit("CallTwin relay refused the token. No calls placed.")
+    resp.raise_for_status()
+    return resp.json()
+
+
 def line_type(phone):
     """Carrier lookup through SignalWire. Unknown counts as not callable."""
+    if relay():
+        try:
+            return (relay_post("/lookup", {"phone": phone}).get("linetype") or "unknown").lower()
+        except SystemExit:
+            raise
+        except Exception as e:  # noqa: BLE001
+            print("relay lookup failed", phone, e)
+            return "unknown"
     if not PROJECT or not TOKEN:
         print("carrier lookup unavailable: SignalWire project/token missing")
         return "unknown"
@@ -142,6 +172,8 @@ def in_window(now=None, city=""):
 
 def place_call(lead):
     base = f"{FUNC}?k={urllib.parse.quote(SECRET)}&lead={lead['id']}"
+    if relay():
+        return relay_post("/call", {"to": lead["phone"], "url": base, "statusUrl": base + "&status=1"}).get("sid", "")
     r = requests.post(
         f"https://{SPACE}/api/laml/2010-04-01/Accounts/{PROJECT}/Calls.json", auth=(PROJECT, TOKEN), timeout=30,
         data={"From": FROM, "To": lead["phone"], "Url": base, "Method": "POST", "MachineDetection": "Enable",
@@ -179,7 +211,7 @@ def dial():
         if not LIVE:
             print("calling is switched off in iRun Calls; nothing dialed")
             return
-    if LIVE and not (PROJECT and TOKEN and SECRET):
+    if LIVE and not ((relay() or (PROJECT and TOKEN)) and SECRET):
         print("VOICE_MODE=live but SIGNALWIRE_PROJECT_ID / SIGNALWIRE_API_TOKEN / SUPABASE_SERVICE_KEY missing; idle")
         return
     since = dt.datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()

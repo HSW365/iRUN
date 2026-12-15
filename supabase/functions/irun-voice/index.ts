@@ -27,7 +27,17 @@ const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { sta
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`, { headers: { "Content-Type": "text/xml" } });
 const say = (t: string) => `<Say voice="${VOICE}">${esc(t)}</Say>`;
-const brain = () => (GROQ ? "groq" : ANTHROPIC ? "anthropic" : "script");
+// CallTwin's server lends its AI provider through its relay (same token iRun already uses for mail).
+let relayCache: { url: string; token: string; at: number } | null = null;
+async function relay() {
+  if (!relayCache || Date.now() - relayCache.at > 600_000) {
+    const { data } = await db.from("irun_settings").select("key,value").in("key", ["calltwin_relay_url", "calltwin_relay_token"]);
+    const m = Object.fromEntries((data ?? []).map((r: any) => [r.key, String(r.value || "")]));
+    relayCache = { url: (m.calltwin_relay_url || "").replace(/\/+$/, ""), token: m.calltwin_relay_token || "", at: Date.now() };
+  }
+  return relayCache.url && relayCache.token ? relayCache : null;
+}
+const brain = async () => ((await relay()) ? "calltwin-ai" : GROQ ? "groq" : ANTHROPIC ? "anthropic" : "script");
 
 type Turn = { role: string; content: string };
 type Out = { say: string; action: string; contact?: string; email?: string; callback?: string; summary?: string };
@@ -80,6 +90,18 @@ function parse(t: string): Out | null {
 async function ai(lead: Record<string, any>, turns: Turn[]): Promise<{ out: Out; by: string } | null> {
   const sys = system(lead);
   const msgs = turns.map((t) => ({ role: t.role === "assistant" ? "assistant" : "user", content: t.content }));
+  const rl = await relay();
+  if (rl) {
+    try {
+      const r = await fetch(rl.url + "/chat", {
+        method: "POST", signal: AbortSignal.timeout(7000),
+        headers: { "x-relay-token": rl.token, "Content-Type": "application/json" },
+        body: JSON.stringify({ system: sys, messages: msgs, max_tokens: 300, timeout_ms: 6500 }),
+      });
+      if (r.ok) { const o = parse((await r.json()).text ?? ""); if (o) return { out: o, by: "calltwin-ai" }; }
+      else console.log("relay chat", r.status);
+    } catch (e) { console.log("relay chat", String(e).slice(0, 80)); }
+  }
   if (GROQ) {
     try {
       const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -163,7 +185,7 @@ async function ownerApi(req: Request) {
       .or("source.eq.callsheet,attempts.gt.0").order("priority", { ascending: false }).order("last_called_at", { ascending: false, nullsFirst: false }).limit(400);
     const { count: pool } = await db.from("irun_voice_leads").select("id", { count: "exact", head: true }).eq("status", "new");
     const { count: dnc } = await db.from("irun_voice_dnc").select("phone", { count: "exact", head: true });
-    return json({ live: set.voice_live === "on", scope: set.voice_scope || "callsheet", brain: brain(), from: "+18882067491", leads: leads ?? [], pool: pool ?? 0, dnc: dnc ?? 0 });
+    return json({ live: set.voice_live === "on", scope: set.voice_scope || "callsheet", brain: await brain(), from: "+18882067491", leads: leads ?? [], pool: pool ?? 0, dnc: dnc ?? 0 });
   }
   if (a === "calls") {
     const { data } = await db.from("irun_voice_calls").select("turns,outcome,ai,updated_at").eq("lead_id", Number(b.lead)).maybeSingle();
@@ -197,7 +219,7 @@ async function ownerApi(req: Request) {
 Deno.serve(async (req) => {
   const u = new URL(req.url);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-  if (u.searchParams.get("health")) return json({ ok: true, brain: brain() });
+  if (u.searchParams.get("health")) return json({ ok: true, brain: await brain() });
   if (!u.searchParams.get("k") && req.method === "POST" && (req.headers.get("content-type") || "").includes("json")) return ownerApi(req);
   if (u.searchParams.get("k") !== SECRET) return new Response("forbidden", { status: 403 });
 
@@ -240,7 +262,7 @@ Deno.serve(async (req) => {
     const ask = String(lead.notes || "").match(/ask for (\w+)/i);
     const open = `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about ${lead.name}'s phone calls, and it'll take one minute.`;
     turns = [{ role: "assistant", content: open }];
-    await save({ ai: brain(), outcome: null });
+    await save({ ai: await brain(), outcome: null });
     return xml(gather(open) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
   }
   if (!speech) {

@@ -178,7 +178,7 @@ input:focus{outline:none;border-color:var(--acc)}
     $("swBtn").className="btn btn-sm "+(live?"btn-line":"btn-acc");
     $("scopeTxt").textContent=S.scope=="all"?"Every lead":"Your call sheet";
     $("dncN").textContent=S.dnc; $("poolN").textContent=S.pool.toLocaleString();
-    $("brainTag").textContent=S.brain=="script"?"Agent: sales script":"Agent: "+S.brain.toUpperCase()+" AI";
+    $("brainTag").textContent=S.brain=="script"?"Agent: sales script":"Agent: "+(S.brain=="calltwin-ai"?"CallTwin AI":S.brain.toUpperCase()+" AI")+"";
     document.querySelectorAll("[data-scope]").forEach(function(b){b.classList.toggle("act",b.dataset.scope==S.scope)});
     var L=S.leads, c=function(f){return L.filter(f).length};
     $("sQ").textContent=c(function(l){return l.status=="new"});
