@@ -1,0 +1,30 @@
+{
+  "style": "photoreal",
+  "voice": "en-US-AvaMultilingualNeural",
+  "brand": "HSW365 MEDIA",
+  "name": "iRUN COMMERCE ENGINE",
+  "title": "Product to promotion",
+  "link": "https://hsw365.github.io/iRUN/commerce.html",
+  "cta": [
+    "CREATE. PROMOTE. SELL.",
+    "HSW365.NET"
+  ],
+  "scenes": [
+    {
+      "say": "Your next product deserves more than a photo.",
+      "visual": "Cinematic overhead view of a real small business workspace with neatly arranged apparel and product packaging, dramatic natural light, no logos, no text"
+    },
+    {
+      "say": "Meet the iRun Commerce Engine. Compare products and plan your next campaign.",
+      "visual": "Entrepreneur reviewing a product catalog on a laptop, close-up on hands, premium editorial photography, no legible text"
+    },
+    {
+      "say": "Create scripts, captions and vertical promo videos from one workspace.",
+      "visual": "Vertical video production workstation, product on a turntable, cinematic lighting, creative professional at work, no fabricated interface"
+    },
+    {
+      "say": "Create. Promote. Sell. Explore iRun from HSW three six five Media.",
+      "visual": "Elegant cinematic product studio, cyan light accents, confident small business founder, no text or logos"
+    }
+  ]
+}
