@@ -1,10 +1,9 @@
 /* Shared iRun AI client. All browser AI requests pass through the iRun gateway.
-   Signed in = the owner PIN session (owner-login.js, verified again by the gateway) or the older owner key. */
+   Signed in = the owner PIN session (owner-login.js, verified again by the gateway). PIN only. */
 (() => {
   const ENDPOINT = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ai";
   window.IRUN_AI = async ({ system, messages, max = 3500, onText, signal }) => {
     let owner = "", token = "";
-    try { owner = localStorage.getItem("irun_owner") || ""; } catch {}
     // Owner PIN session from owner-login.js (re-checked by irun-ai with the owner-pin service).
     if (window.HSW_OWNER === true && window.HSW_OWNER_TOKEN) token = String(window.HSW_OWNER_TOKEN);
     else { try { token = localStorage.getItem("hsw_owner") || ""; } catch {} }

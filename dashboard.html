@@ -68,17 +68,16 @@ const API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-ig-webho
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const when = s => s ? new Date(s).toLocaleString() : "";
 const TABS = ["leads","posts","ops","live","conn"];
-let key = (location.hash.match(/key=([a-f0-9]+)/) || [])[1] || sessionStorageGet();
+let key = ""; // owner sign in is PIN only
 function sessionStorageGet(){ try { return sessionStorage.getItem("irun_key"); } catch { return null; } }
-function login(){ key = document.getElementById("k").value.trim(); load(); }
 document.getElementById("connect-media").onclick = () => {
   location.assign("instagram.html?connect=media");
 };
 async function load(){
-  // Signed in = the owner PIN session (verified again by the server) or the owner key.
-  if(!key && !IRUN_OWNER.isOwner()){ clearTimeout(window._rt); document.getElementById("app").hidden=true; document.getElementById("gate").hidden=false; return; }
+  // Signed in = the owner PIN session (verified again by the server). PIN only.
+  if(!IRUN_OWNER.isOwner()){ clearTimeout(window._rt); document.getElementById("app").hidden=true; document.getElementById("gate").hidden=false; return; }
   const r = await fetch(`${API}?view=data&key=${encodeURIComponent(key||"")}`, {headers: IRUN_OWNER.headers()});
-  if(!r.ok){ document.getElementById("app").hidden=true; document.getElementById("gate").hidden=false; document.getElementById("gerr").textContent=IRUN_OWNER.isOwner()?"Owner session not accepted. Sign in with your PIN again.":"Wrong key."; return; }
+  if(!r.ok){ document.getElementById("app").hidden=true; document.getElementById("gate").hidden=false; document.getElementById("gerr").textContent="Owner session not accepted. Sign in with your PIN again."; return; }
   if(key) try { sessionStorage.setItem("irun_key", key); } catch {}
   history.replaceState(null,"",location.pathname);
   const d = await r.json();

@@ -3,8 +3,8 @@
  * service before granting anything. The browser flag alone only changes what the page shows.
  *   IRUN_OWNER.isOwner()    true while the PIN session is on (display only; servers verify the token)
  *   IRUN_OWNER.token()      the signed owner token, or null
- *   IRUN_OWNER.key()        the owner key saved in Studio Settings (older sign-in), or ""
- *   IRUN_OWNER.signedIn()   true with either the PIN session or a saved owner key
+ *   IRUN_OWNER.key()        always "" (owner sign in is PIN only; the old owner key is cleared from this browser)
+ *   IRUN_OWNER.signedIn()   true while the PIN session is on
  *   IRUN_OWNER.body(obj)    obj plus {owner, owner_token} for owner-only API calls
  *   IRUN_OWNER.headers(h)   h plus {"X-HSW-Owner": token} while the PIN session is on
  *   IRUN_OWNER.ready()      Promise<boolean>, settles once the saved PIN session has been re-checked
@@ -38,7 +38,9 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tabStyle); else tabStyle();
 
-  function key() { try { return localStorage.getItem("irun_owner") || ""; } catch (e) { return ""; } }
+  // Owner sign in is PIN only: drop any owner key an older version saved in this browser.
+  try { localStorage.removeItem("irun_owner"); sessionStorage.removeItem("irun_key"); } catch (e) {}
+  function key() { return ""; }
   function isOwner() { return window.HSW_OWNER === true && !!window.HSW_OWNER_TOKEN; }
   function token() { return isOwner() ? String(window.HSW_OWNER_TOKEN) : null; }
 
@@ -72,7 +74,7 @@
     isOwner: isOwner,
     token: token,
     key: key,
-    signedIn: function () { return isOwner() || !!key(); },
+    signedIn: function () { return isOwner(); },
     body: function (o) {
       var b = {}, k;
       for (k in o || {}) if (Object.prototype.hasOwnProperty.call(o, k)) b[k] = o[k];

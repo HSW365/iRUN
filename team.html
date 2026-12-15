@@ -240,7 +240,7 @@ textarea{min-height:84px;resize:vertical}
     </div>
     <div class="card">
       <h3>Memory across devices</h3>
-      <p class="note" id="syncNote">With your iRun owner key saved in Studio Settings, the whole Brain, every chat and the Library sync to your iRun cloud, so your phone and PC see the same team. Without it, everything stays in this browser.</p>
+      <p class="note" id="syncNote">Signed in with your owner PIN, the whole Brain, every chat and the Library sync to your iRun cloud, so your phone and PC see the same team. Signed out, everything stays in this browser.</p>
       <div class="btns">
         <button class="btn cy sm" id="syncNow">Sync now</button>
         <button class="btn ghost sm" id="exp">Export backup</button>
@@ -278,9 +278,9 @@ const ls = {
   get(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }
 };
-const ownerKey = () => ls.get("irun_owner");
-// Cloud sync is owner-only: the owner PIN session (verified again by the server) or the owner key.
-const canSync = () => !!ownerKey() || IRUN_OWNER.isOwner();
+const ownerKey = () => ""; // owner sign in is PIN only
+// Cloud sync is owner-only: the owner PIN session (verified again by the server).
+const canSync = () => IRUN_OWNER.isOwner();
 
 const TEAM = [
   {id:"vibe", name:"Vibe", role:"Social Media Manager", hue:"#22d3ee",
@@ -368,7 +368,7 @@ function syncBadge(state, label) { const el = $("sync"); el.className = "sync " 
 async function cloud(a, extra = {}) {
   const r = await fetch(SYNC_API, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(IRUN_OWNER.body({owner: ownerKey() || null, a, ...extra}))});
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(r.status === 401 ? (IRUN_OWNER.isOwner() ? "Owner session not accepted. Sign in with your PIN again." : "Owner key not accepted") : (j.error || `Sync error ${r.status}`));
+  if (!r.ok) throw new Error(r.status === 401 ? "Owner session not accepted. Sign in with your PIN again." : (j.error || `Sync error ${r.status}`));
   return j;
 }
 async function pullCloud(force) {
@@ -605,7 +605,7 @@ function renderBrain() {
   document.querySelectorAll("#facts .x").forEach(b => b.onclick = () => { p.facts = p.facts.filter(f => f.id !== b.dataset.f); save(); renderBrain(); });
   $("docs").innerHTML = p.docs.length ? p.docs.map(d => `<div class="fact"><span><b>${esc(d.name)}</b><br><span class="note">${(d.text.length / 1000).toFixed(1)}k characters</span></span><button class="x" data-d="${d.id}" aria-label="Remove">&times;</button></div>`).join("") : `<p class="note">No documents yet.</p>`;
   document.querySelectorAll("#docs .x").forEach(b => b.onclick = () => { p.docs = p.docs.filter(d => d.id !== b.dataset.d); save(); renderBrain(); });
-  $("syncNote").innerHTML = canSync() ? (IRUN_OWNER.isOwner() ? "You're signed in with your owner PIN (VIP &middot; Owner), so the Brain, every chat and the Library sync to your iRun cloud. Phone and PC see the same team." : "Your owner key is set, so the Brain, every chat and the Library sync to your iRun cloud. Phone and PC see the same team.") : "Tap Owner login and enter your PIN (or add your iRun owner key in <a href=\"app.html\">Studio &gt; Settings</a>) to sync the Brain, chats and Library across your phone and PC. Until then everything stays in this browser, so export a backup now and then.";
+  $("syncNote").innerHTML = canSync() ? "You're signed in with your owner PIN (VIP &middot; Owner), so the Brain, every chat and the Library sync to your iRun cloud. Phone and PC see the same team." : "Tap Owner login and enter your PIN to sync the Brain, chats and Library across your phone and PC. Until then everything stays in this browser, so export a backup now and then.";
 }
 $("bSave").onclick = () => { const p = P(); for (const [id, k] of Object.entries(BF)) p[k] = $(id).value.trim(); p.name = p.name || "My business"; p.catalog = $("bCat").checked; save(); renderProfiles(); setStatus("bStatus", "Saved. Every employee uses this from their next reply.", "ok"); };
 $("bDel").onclick = () => { if (S.profiles.length < 2) return setStatus("bStatus", "You need at least one business.", "err");
