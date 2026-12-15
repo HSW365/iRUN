@@ -1,5 +1,4 @@
-/home/runner/work/iRUN/iRUN/engine/run.py:375: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+/home/runner/work/iRUN/iRUN/engine/run.py:376: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   stamp = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
-/home/runner/work/iRUN/iRUN/engine/run.py:171: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  result=res, posted_at=dt.datetime.utcnow().isoformat() + "Z")
-[hoodstar365/instagram] posted 18120349937013905
+[hoodstar365/instagram] publish failed: Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
+[hoodstar365/instagram] failed Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
