@@ -1,9 +1,16 @@
-[shots] empty: cached
-[shots] phone: cached
-[shots] shelf: cached
-[shots] reel: cached
-[shots] notify: cached
-[shots] line: cached
-[shots] busy: cached
-[shots] hero: cached
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/social-promo-ad.mp4", "seconds": 18.35}
+[narrator:kokoro] vo1.wav  One email. One click.
+[narrator:kokoro] vo2.wav  That's all it takes to lock a small business out.
+[narrator:kokoro] vo3.wav  SECURED365 watches your devices and accounts around the clock.
+[narrator:kokoro] vo4.wav  Scam links blocked. Identity watched. Help when it hits.
+[narrator:kokoro] vo5.wav  Scan to sign up today.
+[shots] close: pollinations
+[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/extreme%20close%20up%20of%20a%20hand%20holding%20a%20smartphone%20over%20a%20barbershop%20counter%20at%20night%2C%20the%20screen%20glowing%20with%20a%20generic%20urgent%20payment%20request%20email%20with%20a%20red%20button%2C%20no%20readable%20words%2C%20cold%20blue%20light%2C%20realistic%20macro%20photo%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=3664&nologo=true&private=true&model=flux); using a plain backdrop for this scene
+[shots] email: backdrop
+[shots] click: pollinations
+[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/a%20laptop%20on%20a%20barbershop%20counter%20at%20night%20showing%20a%20plain%20red%20lock%20screen%20warning%20with%20a%20padlock%20icon%2C%20no%20readable%20text%2C%20red%20glow%20on%20the%20clippers%20and%20combs%2C%20realistic%20photo%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=3678&nologo=true&private=true&model=flux); using a plain backdrop for this scene
+[shots] locked: backdrop
+[shots] shield: pollinations
+[shots] open: pollinations
+[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/the%20same%20man%20throughout%3A%20a%20Black%20barbershop%20owner%20in%20his%20late%2040s%20with%20a%20neat%20salt-and-pepper%20beard%2C%20short%20fade%20haircut%2C%20black%20apron%20over%20a%20grey%20t-shirt%2C%20standing%20behind%20a%20barber%20chair%20with%20arms%20crossed%20and%20a%20calm%20confident%20smile%2C%20busy%20barbershop%20with%20customers%20behind%20him%2C%20warm%20daylight%2C%20cinematic%20advertising%20portrait%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=3699&nologo=true&private=true&model=flux); using a plain backdrop for this scene
+[shots] hero: backdrop
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/secured365-owners-ad.mp4", "seconds": 19.450000000000003}
