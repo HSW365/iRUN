@@ -49,6 +49,14 @@ LIPSYNC_MODELS = [m for m in os.environ.get("IRUN_VIDEO_LIPSYNC_MODELS",
                   "bytedance/seedance-2.0,alibaba/wan-3.0,minimax/minimax-h3-max-turbo").split(",") if m]
 BROLL_MODEL = os.environ.get("IRUN_VIDEO_BROLL_MODEL", M.BROLL_MODEL)
 SIGNUP = os.environ.get("IRUN_VIDEO_SIGNUP", "https://hsw365.github.io/STUDIO365/?signup")
+# Clone mode (no Pollinations key): the artist's own face photo is the clone. Performance shots are that photo,
+# lip-synced to the vocal with SadTalker (Apache-2.0, runs free on the runner CPU); story shots are free FLUX scenes.
+# With a key, performance shots are identity-locked stills of the clone in each scene, lip-synced the same way.
+NOKEY = not (os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY"))
+LIPSYNC = os.environ.get("IRUN_VIDEO_LIPSYNC", "")  # "sadtalker" turns on free lip-sync for performance shots
+LIPSYNC_SECONDS = float(os.environ.get("IRUN_VIDEO_LIPSYNC_SECONDS", "40"))  # CPU budget per video
+LOGO = os.path.join(M.ROOT, "assets", "brand", "hsw365media-logo.jpg")
+CLONE = {"ref": None}
 
 # Look, grade and accent colour per style the member can pick.
 STYLES = {
@@ -68,6 +76,9 @@ STYLES = {
                 "vintage", (249, 115, 22)),
     "anime": ("Stylised anime-inspired cinematography: bold colour, dramatic wind, speed lines feel, vivid skies,"
               " still photoreal people", "anime", (129, 140, 248)),
+    "studio": ("Intimate recording studio session: warm dim tungsten light, acoustic foam and wood panels, a handheld"
+               " mic held close, shallow depth of field, real skin texture, shot on a phone-sized cinema camera,"
+               " candid and real", "healing", (245, 177, 76)),
     "performance": ("Stage performance: concert lights, smoke, crowd silhouettes, spotlights, big LED wall",
                     "neon", (34, 211, 238)),
 }
@@ -267,7 +278,47 @@ UGC_LOOK = ("Authentic creator video shot on an iPhone front camera: natural win
             " slight handheld wobble, true-to-life colour, not cinematic, not glossy")
 
 
+def clone_frame(ref, i, out):
+    """A 9:16 performance plate from the clone photo: the photo itself, framed tighter or wider per shot, over a
+    blurred, darkened fill of the same photo. Real face, real skin: nothing generated over it."""
+    if os.path.exists(out):
+        return out
+    im = Image.open(ref).convert("RGB")
+    bg = ImageOps.fit(im, (W, H)).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (6, 6, 10)), 0.55)
+    zoom = (1.0, 1.25, 1.12, 1.4)[i % 4]
+    fw = int(W * zoom)
+    fg = im.resize((fw, int(im.height * fw / im.width)), Image.LANCZOS)
+    if fg.height > H * 1.15:  # tall photo: keep the face, trim the bottom
+        fg = fg.crop((0, 0, fg.width, int(H * 1.15)))
+    x = (W - fg.width) // 2
+    y = -int((fg.height - H) * 0.2) if fg.height > H else (H - fg.height) // 2  # tall: keep the head in frame
+    mask = Image.new("L", fg.size, 255)
+    edge = ImageDraw.Draw(mask)
+    for k in range(60):  # soft top/bottom edges so the plate never shows a hard seam
+        a = int(255 * k / 60)
+        edge.line([(0, k), (fg.width, k)], fill=a)
+        edge.line([(0, fg.height - 1 - k), (fg.width, fg.height - 1 - k)], fill=a)
+    bg.paste(fg, (x, y), mask)
+    bg.save(out, quality=94)
+    return out
+
+
+def free_story_frame(shot, look_style, look, work, seed):
+    v = shot["v"].replace("the STAR", "a lone figure seen from behind, face not visible").replace(
+        "STAR", "a lone figure")
+    p = (f"Cinematic vertical film still, {look_style}. {v}. {look}. Photorealistic, shot on ARRI Alexa, real"
+         " location, natural film grain, no text, no captions, no watermark, no logos.")
+    out = os.path.join(work, f"free_{M._h(p, seed)}.jpg")
+    return out, M.free_image(p, 1080, 1920, seed, out)
+
+
 def frame_for(shot, look_style, look, photo_url, work, seed):
+    if NOKEY:
+        if shot.get("type") == "perform":
+            out = clone_frame(CLONE["ref"], shot.get("_i", 0), os.path.join(work, f"clone_{shot.get('_i', 0)}.jpg"))
+            return out, None
+        return free_story_frame(shot, look_style, look, work, seed)
     v = shot["v"].replace("the STAR", "the person from the reference photo").replace("STAR", "the person")
     p = (f"Cinematic vertical film still, {look_style}. {v}. {look}. {STAR} Photorealistic, real people, no text,"
          f" no captions, no watermark, no logos.")
@@ -384,6 +435,75 @@ def clip_for(shot, look_style, frame_url, work, seed, dur, audio_url=None):
     return None, None, errs
 
 
+# ---------------------------------------------------------------- free lip-sync (SadTalker)
+def vocals_stem(song, t0, length, work):
+    """The vocal of the chosen section (Demucs, free, CPU), so the lips follow the singer and not the drums.
+    Falls back to the full mix when Demucs isn't installed."""
+    sec = os.path.join(work, "section.wav")
+    M.sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}", "-t", f"{length + 6:.3f}", "-i", song, "-ac", "2",
+          "-ar", "44100", sec])
+    try:
+        subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-o",
+                        os.path.join(work, "stems"), sec], check=True, timeout=2400,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        voc = os.path.join(work, "stems", "htdemucs", "section", "vocals.wav")
+        if os.path.exists(voc):
+            log("vocals isolated")
+            return voc
+    except Exception as e:  # noqa: BLE001
+        log("demucs unavailable, lip-sync follows the full mix:", str(e)[:120])
+    return sec
+
+
+def sadtalk(frame, audio, work, tag):
+    st = os.environ.get("SADTALKER_DIR", os.path.join(M.ROOT, ".sadtalker"))
+    res = os.path.join(work, f"st_{tag}")
+    cmd = [os.environ.get("SADTALKER_PY", sys.executable), "inference.py", "--driven_audio", audio,
+           "--source_image", frame, "--result_dir", res, "--preprocess", "full", "--still", "--size", "256",
+           "--expression_scale", os.environ.get("IRUN_VIDEO_EXPRESSION", "1.25")]
+    if os.environ.get("IRUN_FACE_ENHANCE", "1") == "1":
+        cmd += ["--enhancer", "gfpgan"]
+    if os.environ.get("IRUN_GPU") != "1":
+        cmd.append("--cpu")
+    subprocess.run(cmd, cwd=st, check=True, timeout=3600, stdout=subprocess.DEVNULL)
+    import glob
+    vids = sorted(glob.glob(os.path.join(res, "**", "*.mp4"), recursive=True), key=os.path.getmtime)
+    if not vids or M.probe_dur(vids[-1]) < 0.5:
+        raise RuntimeError("SadTalker made no video")
+    return vids[-1]
+
+
+def lipsync_pass(results, shots, durs, starts, song, t0, length, work, step):
+    """Make the performance shots sing: each one gets the vocal slice under it, lip-synced, until the CPU budget
+    for this video is used. Shots past the budget stay as graded stills with camera moves."""
+    st = os.environ.get("SADTALKER_DIR", os.path.join(M.ROOT, ".sadtalker"))
+    if LIPSYNC != "sadtalker" or not os.path.isdir(st):
+        return results
+    todo = [k for k, (i, f, c, r) in enumerate(results) if f and not c and shots[i]["type"] == "perform"]
+    if not todo:
+        return results
+    voc = vocals_stem(song, t0, length, work)
+    used = 0.0
+    for n, k in enumerate(todo):
+        i, f, c, rec = results[k]
+        d = durs[i]
+        if used + d > LIPSYNC_SECONDS:
+            break
+        step(80, f"Lip-syncing your clone, shot {n + 1} of {len(todo)}")
+        wav = os.path.join(work, f"sing_{i:02d}.wav")
+        M.sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{starts[i]:.3f}", "-t", f"{d + 0.3:.3f}", "-i", voc, "-ac", "1",
+              "-ar", "16000", wav])
+        try:
+            v = sadtalk(f, wav, work, f"{i:02d}")
+            results[k] = (i, f, v, {**rec, "model": "sadtalker"})
+            used += d
+        except Exception as e:  # noqa: BLE001
+            log("lip-sync failed, keeping still:", str(e)[:200])
+            rec.setdefault("errors", []).append(f"sadtalker: {str(e)[:160]}")
+    log(f"lip-synced {used:.1f}s")
+    return results
+
+
 # ---------------------------------------------------------------- production effects
 def fx(path, i, shot, dur, accent, chapter_open=False):
     """Big-budget finish on one rendered shot, in place: bloom/halation on the highlights, a hit flash on the
@@ -479,6 +599,11 @@ def end_png(path, artist, title, accent, kind, poster=None):
         im = Image.new("RGB", (W, H), (5, 5, 9))
     d = ImageDraw.Draw(im)
     y = 300
+    if os.path.exists(LOGO):  # HSW365 Media logo on every end card
+        lg = Image.open(LOGO).convert("RGB")
+        lg.thumbnail((300, 300))
+        im.paste(lg, ((W - lg.width) // 2, 70))
+        y = 70 + lg.height + 60
     if artist:
         f = _fit(d, artist.upper(), "BarlowCondensed-ExtraBold.ttf", 150, W - 140)
         _center(d, y, artist.upper(), f, (246, 246, 250), 2, accent)
@@ -555,12 +680,15 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     pimg.thumbnail((1536, 1536))
     ref = os.path.join(work, "star.jpg")
     pimg.save(ref, quality=93)
-    photo_url = EL.ref_file(ref, "image/jpeg") if el else M.public_url(ref)
+    CLONE["ref"] = ref
+    photo_url = EL.ref_file(ref, "image/jpeg") if el else (f"clone:{M._h(open(ref, 'rb').read().hex()[:4000])}"
+                                                           if NOKEY else M.public_url(ref))
     done = [0]
 
     def one(i):
         s = pl["shots"][i]
         s["type"] = s.get("type") if s.get("type") in ("perform", "story", "talk", "vo") else "story"
+        s["_i"] = i
         if kind == "music_video" and s["type"] in ("talk", "vo"):
             s["type"] = "perform"
         seed = int(M._h(ref if el else photo_url, desc, i), 16) % 2_000_000_000
@@ -592,6 +720,9 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     step(14, f"Filming shot 1 of {len(durs)}")
     with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_ELEVEN_PARALLEL", "3") if el else os.environ.get("IRUN_MOVIE_PARALLEL", "4"))) as ex:
         results = sorted(ex.map(one, range(len(durs))), key=lambda r: r[0])
+
+    if song and kind == "music_video" and not el:
+        results = lipsync_pass(results, pl["shots"], durs, starts, song, t0, length, work, step)
 
     good = [r for r in results if r[1]]
     if len(good) < max(2, len(durs) // 2):

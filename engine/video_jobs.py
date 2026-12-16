@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import db  # noqa: E402
 
 UPLOADS = "irun-video"
-STALE_HOURS = 3
+STALE_HOURS = 6
 
 
 def now():

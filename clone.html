@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clone Studio: One Face Photo, Every Music Video | iRun by HSW365</title>
+<meta name="description" content="Upload one face photo and iRun makes your clone. Send any song and your clone performs it in a real-looking, lip-synced vertical music video.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/clone.html">
+<meta property="og:title" content="Clone Studio | iRun">
+<meta property="og:description" content="One face photo makes your clone. Any song becomes a music video starring you.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/clone.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hsw365.github.io/iRUN/assets/brand/hsw365media-logo.jpg">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"iRun Clone Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Web","creator":{"@type":"Organization","name":"HSW365 Media"},"description":"One face photo becomes an artist's clone; any song becomes a lip-synced vertical music video starring that clone."}</script>
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+:root{--acc:#f5b14c;--acc2:#ff5a36;--ink:#070709;--panel:#101015;--line:#22222c}
+*{box-sizing:border-box}
+html,body{background:var(--ink)}
+body{margin:0;color:var(--text,#f2f2f7);font:16px/1.55 var(--body,Inter,system-ui,sans-serif);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #18181f}
+.top .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.top img{height:40px;border-radius:6px}
+.top b{font:900 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em}.top b span{color:var(--acc)}
+.top nav a{margin-left:20px;color:#9a9aaa;text-decoration:none;font-size:14px}.top nav a:hover{color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:70px 0 40px}
+.hero:before{content:"";position:absolute;left:-200px;top:-120px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(245,177,76,.16),transparent 70%);pointer-events:none}
+.hero h1{position:relative;margin:14px 0 18px;font:900 clamp(60px,9.5vw,138px)/.86 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;display:block;background:linear-gradient(92deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;color:#b9b9c6;font-size:19px;margin:0}
+.phone{position:relative;justify-self:center;width:280px;aspect-ratio:9/16;border-radius:34px;border:1px solid #2a2a34;background:linear-gradient(160deg,#2a1a10,#0b0b10 60%);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 8px #0d0d12;overflow:hidden}
+.phone .glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 34%,rgba(245,177,76,.55),transparent 70%)}
+.phone .mic{position:absolute;left:50%;top:30%;width:120px;height:150px;transform:translateX(-50%);border-radius:60px 60px 48px 48px;background:radial-gradient(70% 60% at 50% 40%,#5a3a24,#1a120c);box-shadow:inset 0 -18px 30px rgba(0,0,0,.6)}
+.phone .cap{position:absolute;left:18px;right:18px;bottom:110px;background:#fff;color:#0b0b0f;font:900 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:10px 12px;border-radius:6px;text-align:center}
+.phone .bars{position:absolute;left:0;right:0;bottom:40px;display:flex;gap:4px;justify-content:center;align-items:flex-end;height:44px}
+.phone .bars i{width:5px;background:var(--acc);border-radius:3px;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:8px}50%{height:40px}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0c0c10;margin:10px 0 30px}
+.steps div{padding:18px;border-right:1px solid var(--line)}.steps div:last-child{border-right:0}
+.steps i{font-style:normal;color:var(--acc)}
+.steps b{display:block;font:800 22px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:6px 0 4px}
+.steps small{color:#8c8c9c;font-size:13.5px}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:0 0 30px;align-items:start}
+.panel{background:linear-gradient(180deg,#131319,#0d0d12);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h2{margin:0 0 4px;font:900 32px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.panel .sub{color:#8c8c9c;margin:0 0 16px;font-size:14.5px}
+.drop{display:grid;place-items:center;text-align:center;border:1.5px dashed #3a3a48;border-radius:14px;padding:28px 16px;cursor:pointer;transition:.15s;background:repeating-linear-gradient(135deg,#0e0e13 0 14px,#101016 14px 28px)}
+.drop:hover,.drop.over{border-color:var(--acc);background:#16110c}
+.drop b{font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.drop small{color:#8c8c9c}
+.drop .file{margin-top:8px;color:var(--acc);font-weight:700;word-break:break-all}
+.clone{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-bottom:16px}
+.clone img{width:120px;height:150px;object-fit:cover;border-radius:12px;border:1px solid #2c2c38;background:#0a0a0e}
+.clone .ph{width:120px;height:150px;border-radius:12px;border:1px dashed #33333f;display:grid;place-items:center;color:#55556a;font-size:12px;text-align:center}
+.ok{color:#4ade80;font-weight:700}
+label.f{display:block;margin:14px 0 0;font-weight:600;font-size:14px;color:#c8c8d4}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:7px;background:#09090d;border:1px solid #2a2a36;border-radius:10px;padding:12px 14px;color:#f2f2f7;font:15px Inter,sans-serif}
+label.f textarea{min-height:96px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(245,177,76,.18)}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:#c8c8d4}
+label.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:1px solid #2a2a36;background:#09090d;color:#b9b9c6;border-radius:999px;padding:9px 14px;cursor:pointer;font:700 13px Inter,sans-serif}
+.chips button.on{border-color:var(--acc);color:#fff;background:#1b140c}
+.go{width:100%;margin-top:20px;border:0;border-radius:12px;padding:16px;background:linear-gradient(92deg,var(--acc),var(--acc2));color:#140a04;font:900 19px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.go:disabled{opacity:.5;cursor:wait}
+.ghost{border:1px solid #2a2a36;background:none;color:#c8c8d4;border-radius:10px;padding:9px 14px;cursor:pointer;font:700 13px Inter,sans-serif}
+.msg{margin-top:12px;color:#ff6b6b;min-height:1.4em;font-size:14px}
+.note{margin:12px 0 0;color:#77778a;font-size:13px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.vid{background:#0e0e13;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vid video,.vid .ph{display:block;width:100%;aspect-ratio:9/16;background:#060608;object-fit:cover}
+.vid .ph{display:grid;place-items:center;color:#66667a;font-size:13px;text-align:center;padding:20px}
+.vid .meta{padding:12px 14px}
+.vid .meta b{display:block;font:800 19px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.vid .meta small{color:#8c8c9c}
+.bar{height:6px;border-radius:4px;background:#1c1c24;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.vid a.dl{display:inline-block;margin-top:8px;color:var(--acc);font-weight:700;text-decoration:none}
+.lock{max-width:520px;margin:10px auto 80px;text-align:center}
+footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:13px}
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.phone{width:220px}.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media"><b>iRUN <span>CLONE STUDIO</span></b></a>
+    <nav><a href="app.html">Dashboard</a><a href="books.html">Book to Movie</a><a href="photoshoot.html">Photoshoot</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="mono" style="color:var(--acc)">One face photo · Any song</span>
+      <h1>Your face.<em>Your clone.</em>Your video.</h1>
+      <p>Upload one clear face photo and iRun keeps it as your clone. Drop in any song and your clone performs it, lips moving with your vocal, cut on the beat as a vertical music video.</p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="glow"></div><div class="mic"></div><div class="cap">Turn negative into positive</div><div class="bars"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.75s"></i><i style="animation-delay:.9s"></i></div></div>
+  </section>
+
+  <div class="steps">
+    <div><i class="mono">01</i><b>Clone</b><small>One front-facing photo, good light, face fully visible. Saved privately.</small></div>
+    <div><i class="mono">02</i><b>Song</b><small>MP3, WAV or M4A. iRun finds the strongest section and isolates your vocal.</small></div>
+    <div><i class="mono">03</i><b>Video</b><small>Lip-synced performance shots, story scenes, your logo and end card. Nothing posts.</small></div>
+  </div>
+
+  <div id="locked" class="panel lock" hidden>
+    <h2>Owner studio</h2>
+    <p class="sub">Sign in with your owner PIN to make your clone and your music videos.</p>
+    <button class="go" style="max-width:320px" onclick="window.HSW_OWNER_OPEN&&HSW_OWNER_OPEN()">Owner login</button>
+  </div>
+
+  <div id="studio" hidden>
+    <div class="grid">
+      <section class="panel">
+        <h2>1. Your clone</h2>
+        <p class="sub">This photo is the face in every video. Change it any time.</p>
+        <div class="clone"><div id="cloneImg"><div class="ph">No clone yet</div></div><div id="cloneTxt" class="sub" style="margin:0">Upload one face photo to make your clone.</div></div>
+        <div class="drop" id="pdrop" tabindex="0"><div><b>Drop your face photo</b><br><small>JPG, PNG or WEBP, up to 15 MB. Look at the camera, no sunglasses.</small><div class="file" id="pname"></div></div></div>
+        <input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" hidden>
+        <label class="chk"><input type="checkbox" id="consent"> This is my own face, and I'm the artist these videos are for.</label>
+        <button class="go" id="pgo">Make my clone</button>
+        <div class="msg" id="pmsg" role="alert"></div>
+      </section>
+
+      <section class="panel">
+        <h2>2. New music video</h2>
+        <p class="sub">Your clone performs the song you upload.</p>
+        <form id="vf" autocomplete="off">
+          <div class="drop" id="sdrop" tabindex="0"><div><b>Drop your song</b><br><small>MP3, WAV, M4A, AAC, OGG or FLAC, up to 50 MB</small><div class="file" id="sname"></div></div></div>
+          <input type="file" id="sfile" accept="audio/*" hidden>
+          <div class="row">
+            <label class="f">Song title<input id="title" maxlength="80" placeholder="Bless"></label>
+            <label class="f">Artist<input id="artist" maxlength="80" value="Hoodstar365"></label>
+          </div>
+          <label class="f">Look</label>
+          <div class="chips" id="styles">
+            <button type="button" data-s="studio" class="on">Studio session</button>
+            <button type="button" data-s="performance">Stage</button>
+            <button type="button" data-s="cinematic">Cinematic</button>
+            <button type="button" data-s="street">Street</button>
+            <button type="button" data-s="dark">Dark</button>
+            <button type="button" data-s="luxury">Luxury</button>
+            <button type="button" data-s="neon">Neon</button>
+            <button type="button" data-s="vintage">Vintage</button>
+            <button type="button" data-s="dreamy">Dreamy</button>
+          </div>
+          <div class="row">
+            <label class="f">Length<select id="len"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></label>
+            <label class="f">Format<select disabled><option>Vertical 9:16</option></select></label>
+          </div>
+          <label class="f">What happens in the video<textarea id="desc" maxlength="2000">Hoodstar365 sings to camera in a warm, dim recording studio, close-up with a handheld mic, real and intimate. Between verses: night streets of New Jersey, his crew, his city, moments from the lyrics.</textarea></label>
+          <button class="go" id="vgo">Make my music video</button>
+          <div class="msg" id="vmsg" role="alert"></div>
+          <p class="note">Nothing is posted. Each video waits here for you to watch and download. Your photo and song stay private.</p>
+        </form>
+      </section>
+    </div>
+
+    <section style="padding-bottom:60px">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:14px">
+        <div><h2 style="margin:0;font:900 32px/1 'Barlow Condensed',sans-serif;text-transform:uppercase">Your videos</h2><div class="mono" style="color:#77778a;margin-top:6px" id="sync">Loading</div></div>
+        <button class="ghost" id="refresh">Refresh</button>
+      </div>
+      <div class="vids" id="vids"></div>
+    </section>
+  </div>
+</div>
+<footer><div class="wrap">iRun Clone Studio by HSW365 Media · Turn Negative Into Positive</div></footer>
+
+<script>window.HSW_OWNER_STAY = true;</script>
+<script src="owner-login.js"></script>
+<script>
+(function () {
+  var API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-video";
+  var APP = "irun";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var token = function () { try { return localStorage.getItem("hsw_owner") || ""; } catch (e) { return ""; } };
+  var photo = null, song = null, style = "studio", hasClone = false, jobs = [];
+
+  function call(body) {
+    body.app = APP; body.owner_token = token();
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "X-HSW-Owner": token() }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (r.status === 401) showLock(); return j; }); })
+      .catch(function () { return { error: "No connection. Try again." }; });
+  }
+  function upload(kind, f) {
+    return call({ a: "upload", kind: kind, type: f.type || (kind === "song" ? "audio/mpeg" : "image/jpeg"), size: f.size }).then(function (u) {
+      if (u.error) throw new Error(u.error);
+      return fetch(u.url, { method: "PUT", headers: { "Content-Type": f.type || "application/octet-stream" }, body: f })
+        .then(function (r) { if (!r.ok) throw new Error("Upload failed. Try again."); return u.path; });
+    });
+  }
+  function showLock() { $("locked").hidden = false; $("studio").hidden = true; }
+  function showStudio() { $("locked").hidden = true; $("studio").hidden = false; loadClone(); load(); }
+
+  function pickFile(drop, input, label, set) {
+    drop.onclick = function () { input.click(); };
+    drop.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
+    input.onchange = function () { if (input.files[0]) { set(input.files[0]); label.textContent = input.files[0].name; } };
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function (e) { var f = e.dataTransfer.files[0]; if (f) { set(f); label.textContent = f.name; } });
+  }
+  pickFile($("pdrop"), $("pfile"), $("pname"), function (f) { photo = f; });
+  pickFile($("sdrop"), $("sfile"), $("sname"), function (f) { song = f; });
+
+  document.querySelectorAll("#styles button").forEach(function (b) {
+    b.onclick = function () { style = b.dataset.s; document.querySelectorAll("#styles button").forEach(function (x) { x.classList.toggle("on", x === b); }); };
+  });
+
+  function showClone(c) {
+    hasClone = !!c;
+    $("cloneImg").innerHTML = c && c.url ? '<img src="' + esc(c.url) + '" alt="Your clone photo">' : '<div class="ph">No clone yet</div>';
+    $("cloneTxt").innerHTML = c ? '<span class="ok">Clone ready.</span> Every video you make uses this face.' : "Upload one face photo to make your clone.";
+  }
+  function loadClone() { call({ a: "clone_get" }).then(function (x) { if (!x.error) showClone(x.clone); }); }
+
+  $("pgo").onclick = function () {
+    var m = $("pmsg"); m.textContent = "";
+    if (!photo) { m.textContent = "Choose a face photo first."; return; }
+    if (!$("consent").checked) { m.textContent = "Tick the box to confirm this is your face."; return; }
+    var b = $("pgo"); b.disabled = true; b.textContent = "Uploading";
+    upload("photo", photo).then(function (path) { return call({ a: "clone_set", photo_path: path, consent: true }); })
+      .then(function (x) { if (x.error) throw new Error(x.error); showClone(x.clone); photo = null; $("pname").textContent = ""; })
+      .catch(function (e) { m.textContent = e.message; })
+      .then(function () { b.disabled = false; b.textContent = "Make my clone"; });
+  };
+
+  $("vf").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("vmsg"); m.textContent = "";
+    if (!hasClone) { m.textContent = "Make your clone first (step 1)."; return; }
+    if (!song) { m.textContent = "Choose your song first."; return; }
+    var b = $("vgo"); b.disabled = true; b.textContent = "Uploading your song";
+    upload("song", song).then(function (path) {
+      b.textContent = "Starting";
+      return call({ a: "create", kind: "music_video", use_clone: true, song_path: path, title: $("title").value, artist: $("artist").value,
+        style: style, length: +$("len").value, description: $("desc").value });
+    }).then(function (x) {
+      if (x.error) throw new Error(x.error);
+      song = null; $("sname").textContent = ""; load();
+    }).catch(function (err) { m.textContent = err.message; })
+      .then(function () { b.disabled = false; b.textContent = "Make my music video"; });
+  };
+
+  function card(j) {
+    var t = esc(j.title || "Untitled"), a = esc(j.artist || "");
+    var when = new Date(j.created_at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    var body;
+    if (j.status === "done" && j.video_url) {
+      body = '<video controls playsinline preload="metadata" src="' + esc(j.video_url) + '"' + (j.poster_url ? ' poster="' + esc(j.poster_url) + '"' : "") + "></video>";
+    } else if (j.status === "failed") {
+      body = '<div class="ph">' + esc(j.error || "This one didn't finish. Try again.") + "</div>";
+    } else {
+      body = '<div class="ph">' + (j.status === "queued" ? "In line. Rendering starts within about 10 minutes." : esc(j.stage || "Rendering")) + "</div>";
+    }
+    var prog = (j.status === "queued" || j.status === "rendering") ? '<div class="bar"><i style="width:' + Math.max(3, j.progress || 0) + '%"></i></div><small>' + (j.progress || 0) + "%</small>" : "";
+    var dl = j.status === "done" && j.video_url ? '<a class="dl" href="' + esc(j.video_url) + '" download>Download</a>' : "";
+    return '<div class="vid">' + body + '<div class="meta"><b>' + t + "</b><small>" + a + (a ? " · " : "") + esc(j.length_s) + "s · " + when + "</small>" + prog + dl + "</div></div>";
+  }
+  function load() {
+    $("sync").textContent = "Loading";
+    call({ a: "list" }).then(function (x) {
+      if (x.error) { $("sync").textContent = x.error; return; }
+      jobs = (x.jobs || []).filter(function (j) { return j.kind === "music_video"; });
+      $("vids").innerHTML = jobs.length ? jobs.map(card).join("") : '<p class="sub">Your music videos show up here.</p>';
+      $("sync").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    });
+  }
+  $("refresh").onclick = load;
+  setInterval(function () { if (!$("studio").hidden && jobs.some(function (j) { return /queued|rendering/.test(j.status); })) load(); }, 20000);
+
+  window.addEventListener("hsw-owner", function (e) { if (e.detail && e.detail.owner) showStudio(); else showLock(); });
+  if (token()) showStudio(); else showLock();
+})();
+</script>
+</body>
+</html>

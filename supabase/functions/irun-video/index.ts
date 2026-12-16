@@ -41,12 +41,13 @@ const OWNERS = [
 ];
 const DAY = 864e5;
 // Videos per 30 days that come with each plan. Owners have no limit.
-const LIMITS: Record<string, Record<string, number>> = { studio365: { starter: 1, plus: 3, pro: 5 } };
+// "irun" is the owner's Clone + Music Video studio inside iRun (clone.html): owners only, no plan sales there.
+const LIMITS: Record<string, Record<string, number>> = { studio365: { starter: 1, plus: 3, pro: 5 }, irun: {} };
 const PLAN_DAYS = 30;
 const PHOTO = ["image/jpeg", "image/png", "image/webp"];
 const SONG = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/wave", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/ogg", "audio/flac"];
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/ogg": "ogg", "audio/flac": "flac" };
-const STYLES = ["cinematic", "street", "neon", "luxury", "dark", "dreamy", "vintage", "anime", "performance"];
+const STYLES = ["studio", "cinematic", "street", "neon", "luxury", "dark", "dreamy", "vintage", "anime", "performance"];
 
 type Who = { id: string; email?: string; pin?: boolean };
 const OWNER_EMAIL = OWNERS[0];
@@ -61,6 +62,10 @@ async function ownerUser(): Promise<Who | null> {
     if (u) return (ownerAccount = { id: u.id, email: u.email, pin: true });
     if (data.users.length < 200) break;
   }
+  // First PIN use on this project: give the owner's PIN session its own internal user record (no password, no
+  // email sent) so his clone and videos have a home. Only reachable after the owner-pin service verified the PIN.
+  const { data: made } = await admin.auth.admin.createUser({ email: OWNER_EMAIL, email_confirm: true, user_metadata: { owner_pin: true } });
+  if (made?.user) return (ownerAccount = { id: made.user.id, email: made.user.email, pin: true });
   return null;
 }
 
@@ -122,6 +127,32 @@ Deno.serve(async (req) => {
 
   if (b.a === "quota") return json(await quota(app, user));
 
+  // The clone: one face photo, kept as the artist's likeness for every video, stored privately as
+  // <user>/photo-clone.<ext> in the irun-video bucket. The uploader must confirm the photo is them.
+  const findClone = async () => {
+    const { data } = await admin.storage.from("irun-video").list(user.id, { search: "photo-clone" });
+    const f = (data || []).find((x) => x.name.startsWith("photo-clone."));
+    return f ? { path: `${user.id}/${f.name}`, updated_at: f.updated_at } : null;
+  };
+  if (b.a === "clone_get") {
+    const c = await findClone();
+    if (!c) return json({ clone: null });
+    const { data: s } = await admin.storage.from("irun-video").createSignedUrl(c.path, 3600);
+    return json({ clone: { photo_path: c.path, url: s?.signedUrl || null, updated_at: c.updated_at } });
+  }
+  if (b.a === "clone_set") {
+    const photo = String(b.photo_path || "");
+    if (!photo.startsWith(user.id + "/photo-") || photo.includes("..")) return json({ error: "Upload your face photo first." }, 400);
+    if (b.consent !== true) return json({ error: "Confirm this photo is you." }, 400);
+    const old = await findClone();
+    if (old) await admin.storage.from("irun-video").remove([old.path]);
+    const dest = `${user.id}/photo-clone.${photo.split(".").pop()}`;
+    const { error } = await admin.storage.from("irun-video").move(photo, dest);
+    if (error) return json({ error: error.message }, 400);
+    const { data: s } = await admin.storage.from("irun-video").createSignedUrl(dest, 3600);
+    return json({ clone: { photo_path: dest, url: s?.signedUrl || null } });
+  }
+
   if (b.a === "upload") {
     const kind = String(b.kind || ""), type = String(b.type || "").toLowerCase(), size = Number(b.size || 0);
     const ok = kind === "photo" ? PHOTO : kind === "song" ? SONG : null;
@@ -138,15 +169,23 @@ Deno.serve(async (req) => {
   if (b.a === "create") {
     const q = await quota(app, user);
     if (!q.active) return json({ error: "Join a plan to make videos.", need: "plan" }, 402);
+    if (app === "irun" && !q.owner) return json({ error: "This studio is for the owner." }, 403);
     if (q.left !== null && q.left <= 0) return json({ error: `You've used all ${q.limit} videos on your plan this month.`, need: "upgrade" }, 402);
     const kind = ["short_film", "ugc"].includes(b.kind) ? b.kind : "music_video";
     const description = clean(b.description, 2000);
     if (description.length < 10) return json({ error: "Describe the video you want (a sentence or two)." }, 400);
-    const photo = String(b.photo_path || ""), song = String(b.song_path || "");
+    let photo = String(b.photo_path || "");
+    const song = String(b.song_path || "");
+    if (b.use_clone) {
+      const c = await findClone();
+      if (!c) return json({ error: "Make your clone first: upload one face photo." }, 400);
+      photo = c.path;
+    }
     if (!photo.startsWith(user.id + "/photo-")) return json({ error: "Upload your photo first." }, 400);
     if (song ? !song.startsWith(user.id + "/song-") : kind !== "ugc") return json({ error: "Upload your song first." }, 400);
     const style = STYLES.includes(String(b.style)) ? String(b.style) : "cinematic";
-    const length = [15, 30, 45, 60, 90, 120].includes(Number(b.length)) ? Number(b.length) : (kind === "ugc" ? 30 : 60);
+    const lens = q.owner ? [15, 30, 45, 60, 90, 120, 180] : [15, 30, 45, 60, 90, 120];
+    const length = lens.includes(Number(b.length)) ? Number(b.length) : (kind === "ugc" ? 30 : 60);
     const { data: active } = await admin.from("irun_video_jobs").select("id").eq("user_id", user.id).in("status", ["queued", "rendering"]);
     if ((active || []).length >= 2 && !q.owner) return json({ error: "You have 2 videos rendering. Start the next one when one finishes." }, 409);
     const { data, error } = await admin.from("irun_video_jobs").insert({
