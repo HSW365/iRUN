@@ -1,23 +1,15 @@
-[0;93m2026-12-16 11:42:49.731337775 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  Hands full. Phone ringing.
-[narrator:kokoro] vo2.wav  You can't answer. They call the next one.
-[narrator:kokoro] vo3.wav  CallTwin answers every call, twenty-four seven.
-[narrator:kokoro] vo4.wav  It books the job while you work.
-[narrator:kokoro] vo5.wav  Scan the code to try it.
-[hoodstar365/instagram] publish failed: Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
-[hoodstar365/instagram] failed Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
-[shots] hands: pollinations
-[shots] ring: pollinations
-[shots] owner: pollinations
-[shots] win: pollinations
-[shots] desk: pollinations
-[shots] proud: pollinations
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/calltwin-missedcall-women-ad.mp4", "seconds": 18.35}
-Traceback (most recent call last):
-  File "/home/runner/work/iRUN/iRUN/engine/trailer_job.py", line 146, in <module>
-    main()
-  File "/home/runner/work/iRUN/iRUN/engine/trailer_job.py", line 140, in main
-    subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--account", a.account or spec.get("account", "hoodstar365"),
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/iRUN/iRUN/engine/run.py', '--account', 'hoodstar365', '--platform', 'instagram', '--video', '/home/runner/work/iRUN/iRUN/engine/../out/calltwin-missedcall-women-ad.mp4', '--caption', "She's up on the ladder. The phone rings. That job just went to the next company. 📞\n\nCallTwin answers every call 24/7, grabs the details and books the job. Scan the QR.\n\nHSW365 Media · Turn Negative Into Positive.\n\n#calltwin #womeninbusiness #womeninconstruction #contractor #aireceptionist #smallbusiness #hsw365media #hoodstar365", '--mode', 'live']' returned non-zero exit status 1.
+[0;93m2026-12-16 12:18:41.797112041 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  One in the morning. Still working.
+[narrator:kokoro] vo2.wav  Posting. Emailing. Calling everybody back.
+[narrator:kokoro] vo3.wav  Autopilot runs all of it for you.
+[narrator:kokoro] vo4.wav  Content, outreach, AI calls, phones answered.
+[narrator:kokoro] vo5.wav  Scan to sign up.
+[shots] night: pollinations
+[shots] buzz: pollinations
+[shots] slump: pollinations
+[shots] dash: pollinations
+[shots] lead: pollinations
+[shots] serve: pollinations
+[shots] home: pollinations
+[shots] hero: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/autopilot-ad.mp4", "seconds": 18.35}
