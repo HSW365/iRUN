@@ -1,14 +1,14 @@
 {
   "recent": [
-    "phone",
     "browser",
     "phone",
     "split",
     "phone",
-    "browser"
+    "browser",
+    "phone"
   ],
   "by_app": {
-    "calltwin": "browser",
+    "calltwin": "phone",
     "queenee": "browser",
     "irun": "stack",
     "dispute365": "split",
