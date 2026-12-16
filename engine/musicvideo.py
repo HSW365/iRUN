@@ -55,7 +55,7 @@ SIGNUP = os.environ.get("IRUN_VIDEO_SIGNUP", "https://hsw365.github.io/STUDIO365
 NOKEY = not (os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY"))
 LIPSYNC = os.environ.get("IRUN_VIDEO_LIPSYNC", "")  # "sadtalker" turns on free lip-sync for performance shots
 LIPSYNC_SECONDS = float(os.environ.get("IRUN_VIDEO_LIPSYNC_SECONDS", "40"))  # CPU budget per video
-LIPSYNC_MINUTES = float(os.environ.get("IRUN_VIDEO_LIPSYNC_MINUTES", "150"))  # wall-clock cap, keeps the run in time
+LIPSYNC_MINUTES = float(os.environ.get("IRUN_VIDEO_LIPSYNC_MINUTES", "120"))  # wall-clock cap, keeps the run in time
 LOGO = os.path.join(M.ROOT, "assets", "brand", "hsw365media-logo.jpg")
 CLONE = {"ref": None}
 
@@ -459,6 +459,11 @@ def vocals_stem(song, t0, length, work):
 def sadtalk(frame, audio, work, tag, timeout=3600):
     st = os.environ.get("SADTALKER_DIR", os.path.join(M.ROOT, ".sadtalker"))
     res = os.path.join(work, f"st_{tag}")
+    small = os.path.join(work, f"st_src_{tag}.jpg")  # 720x1280 source: ~2x faster paste-back and face restore on CPU
+    im = Image.open(frame).convert("RGB")
+    im.thumbnail((720, 1280), Image.LANCZOS)
+    im.save(small, quality=95)
+    frame = small
     cmd = [os.environ.get("SADTALKER_PY", sys.executable), "inference.py", "--driven_audio", audio,
            "--source_image", frame, "--result_dir", res, "--preprocess", "full", "--still", "--size", "256",
            "--expression_scale", os.environ.get("IRUN_VIDEO_EXPRESSION", "1.25")]
