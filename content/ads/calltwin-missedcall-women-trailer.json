@@ -1,0 +1,169 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "calltwin",
+ "platform": "instagram",
+ "shots_dir": "content/shots/calltwin-missedcall-women",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#22D3EE",
+ "title": "MISSED",
+ "presents": "HSW365 MEDIA PRESENTS",
+ "title_style": "clean",
+ "slam_style": "outline",
+ "cut_style": "whip",
+ "end_style": "poster",
+ "score": {
+  "shift": 5,
+  "tempo": 1.04
+ },
+ "duck": 0.55,
+ "vo_captions": true,
+ "narrator": {
+  "blend": {
+   "bf_emma": 0.5,
+   "af_sky": 0.5
+  },
+  "tone": "calm",
+  "speed": 0.98,
+  "exag": 0.45
+ },
+ "shot_prompts": {
+  "hands": "woman electrician in her 30s with a tool belt up a ladder, hands full of wires, phone ringing in her pocket, realistic job site photo",
+  "ring": "close up of a smartphone on a dusty workbench ringing with an unknown caller, missed call notification, realistic",
+  "owner": "Latina woman cleaning-company owner in her 40s in a van holding her phone and sighing, tired, morning light, realistic photo",
+  "win": "woman contractor smiling at her phone showing a booked job notification, in her truck, golden hour, realistic advertising photo",
+  "desk": "laptop screen showing a list of booked jobs and call transcripts on a clean desk, glowing, no people",
+  "proud": "confident woman plumber in her 40s in navy work shirt arms crossed in front of her van, golden hour, realistic advertising portrait"
+ },
+ "open": {
+  "shot": "hands",
+  "impact": "RING",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.2
+ },
+ "scenes": [
+  {
+   "shot": "ring",
+   "sub": "Missed. Again.",
+   "cy": 0.5,
+   "zoom": [
+    1.05,
+    1.18
+   ]
+  },
+  {
+   "shot": "owner",
+   "sub": "That was a $2,000 job.",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.2
+   ]
+  }
+ ],
+ "slams": [
+  {
+   "word": "NEVER",
+   "shot": "desk",
+   "cy": 0.45,
+   "dur": 1.2
+  },
+  {
+   "word": "MISS",
+   "shot": "win",
+   "cy": 0.4,
+   "dur": 1.3
+  },
+  {
+   "word": "AGAIN",
+   "shot": "proud",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.16
+   ],
+   "dur": 1.4
+  }
+ ],
+ "callback": {
+  "shot": "hands",
+  "impact": "ANSWERED",
+  "cy": 0.45,
+  "dur": 1.3
+ },
+ "payoff": [
+  {
+   "shot": "win",
+   "cy": 0.4,
+   "warm": true,
+   "dur": 1.4,
+   "sub": "Booked while I worked."
+  },
+  {
+   "shot": "proud",
+   "cy": 0.38,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "warm": true,
+   "dur": 1.8
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Hands full. Phone ringing."
+  ],
+  [
+   4.2,
+   "You can't answer. They call the next one."
+  ],
+  [
+   7.6,
+   "CallTwin answers every call, twenty-four seven."
+  ],
+  [
+   13.0,
+   "It books the job while you work."
+  ],
+  [
+   16.2,
+   "Scan the code to try it."
+  ]
+ ],
+ "end_dur": 4.2,
+ "end": {
+  "wordmark": [
+   "CALL",
+   "TWIN"
+  ],
+  "tagline": "Every call answered. Every job booked.",
+  "cta": "SCAN \u00b7 ANSWER EVERY CALL",
+  "lines": [
+   "HSW365 MEDIA \u00b7 @HOODSTAR365",
+   "AI FRONT OFFICE FOR YOUR BUSINESS"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://hsw365.net/pages/ai-front-office?src=ig-calltwin-women"
+ },
+ "caption": "She's up on the ladder. The phone rings. That job just went to the next company. \ud83d\udcde\n\nCallTwin answers every call 24/7, grabs the details and books the job. Scan the QR.\n\nHSW365 Media \u00b7 Turn Negative Into Positive.",
+ "hashtags": [
+  "calltwin",
+  "womeninbusiness",
+  "womeninconstruction",
+  "contractor",
+  "aireceptionist",
+  "smallbusiness",
+  "hsw365media",
+  "hoodstar365"
+ ],
+ "hook": {
+  "text": "Hands full. Phone ringing. Job gone.",
+  "dur": 2.2
+ }
+}

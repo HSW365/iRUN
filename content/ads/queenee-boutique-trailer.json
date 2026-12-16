@@ -1,0 +1,169 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "queenee",
+ "platform": "instagram",
+ "shots_dir": "content/shots/queenee-boutique",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#FF5A4E",
+ "title": "NO SITE",
+ "presents": "HSW365 MEDIA PRESENTS",
+ "title_style": "clean",
+ "slam_style": "block",
+ "cut_style": "glitch",
+ "end_style": "poster",
+ "score": {
+  "shift": 2,
+  "tempo": 1.1
+ },
+ "duck": 0.55,
+ "vo_captions": true,
+ "narrator": {
+  "blend": {
+   "af_nicole": 0.6,
+   "af_heart": 0.4
+  },
+  "tone": "warm",
+  "speed": 1.0,
+  "exag": 0.55
+ },
+ "shot_prompts": {
+  "shop": "Latina woman in her 30s boutique owner standing in her small clothing boutique at golden hour, steaming coffee in hand, racks of dresses behind her, realistic advertising photo",
+  "phone": "close up of a woman's hands holding a smartphone searching her own boutique name, empty results screen, soft shop light, realistic",
+  "worry": "Black woman in her 40s salon owner sitting alone in her empty salon chair at dusk looking at her phone, worried, realistic photo",
+  "win": "young woman owner laughing at a laptop showing a beautiful new website, bright shop, celebrating, realistic advertising photo",
+  "proud": "confident Black woman business owner in a blazer arms crossed in front of her storefront, golden hour, realistic advertising portrait",
+  "screen": "laptop on a boutique counter showing a clean elegant website homepage, flowers beside it, no people"
+ },
+ "open": {
+  "shot": "shop",
+  "impact": "FOUND?",
+  "cy": 0.4,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.2
+ },
+ "scenes": [
+  {
+   "shot": "phone",
+   "sub": "They searched. You weren't there.",
+   "cy": 0.5,
+   "zoom": [
+    1.05,
+    1.18
+   ]
+  },
+  {
+   "shot": "worry",
+   "sub": "No website. No walk-ins.",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.2
+   ]
+  }
+ ],
+ "slams": [
+  {
+   "word": "GET",
+   "shot": "screen",
+   "cy": 0.45,
+   "dur": 1.2
+  },
+  {
+   "word": "YOUR",
+   "shot": "win",
+   "cy": 0.4,
+   "dur": 1.3
+  },
+  {
+   "word": "SITE",
+   "shot": "proud",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.16
+   ],
+   "dur": 1.4
+  }
+ ],
+ "callback": {
+  "shot": "shop",
+  "impact": "OPEN",
+  "cy": 0.4,
+  "dur": 1.3
+ },
+ "payoff": [
+  {
+   "shot": "win",
+   "cy": 0.4,
+   "warm": true,
+   "dur": 1.4,
+   "sub": "Now they find me."
+  },
+  {
+   "shot": "proud",
+   "cy": 0.38,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "warm": true,
+   "dur": 1.8
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Your customers search for you first."
+  ],
+  [
+   4.2,
+   "No website. They walk right past."
+  ],
+  [
+   7.6,
+   "QUEENEE builds your site on your own domain."
+  ],
+  [
+   13.0,
+   "Beautiful. Fast. Yours."
+  ],
+  [
+   16.2,
+   "Scan the code. Get your site."
+  ]
+ ],
+ "end_dur": 4.2,
+ "end": {
+  "wordmark": [
+   "QUEEN",
+   "EE"
+  ],
+  "tagline": "Your business. Online. Beautifully.",
+  "cta": "SCAN TO GET YOUR SITE",
+  "lines": [
+   "HSW365 MEDIA \u00b7 @HOODSTAR365",
+   "WEBSITES BUILT FOR YOUR BUSINESS"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice. Your domain, your site.",
+  "link": "https://hsw365.github.io/queenee/?src=ig-boutique"
+ },
+ "caption": "Women run the businesses that run our neighborhoods. \ud83d\udc51 But if customers can't find you online, they walk right past.\n\nQUEENEE builds your website on your own domain. Scan the QR to get yours.\n\nHSW365 Media \u00b7 Turn Negative Into Positive.",
+ "hashtags": [
+  "queenee",
+  "womeninbusiness",
+  "smallbusiness",
+  "boutique",
+  "salonowner",
+  "websitedesign",
+  "hsw365media",
+  "hoodstar365"
+ ],
+ "hook": {
+  "text": "No website? They walk right past.",
+  "dur": 2.2
+ }
+}

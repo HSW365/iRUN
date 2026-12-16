@@ -1,0 +1,169 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "irun",
+ "platform": "instagram",
+ "shots_dir": "content/shots/irun-creator-women",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#A3E635",
+ "title": "POSTED",
+ "presents": "HSW365 MEDIA PRESENTS",
+ "title_style": "clean",
+ "slam_style": "block",
+ "cut_style": "glitch",
+ "end_style": "poster",
+ "score": {
+  "shift": 0,
+  "tempo": 1.12
+ },
+ "duck": 0.55,
+ "vo_captions": true,
+ "narrator": {
+  "blend": {
+   "af_jessica": 0.5,
+   "af_nova": 0.5
+  },
+  "tone": "bright",
+  "speed": 1.06,
+  "exag": 0.7
+ },
+ "shot_prompts": {
+  "cafe": "young Black woman cafe owner behind her counter late at night staring at her phone, exhausted, empty cafe, realistic photo",
+  "scroll": "close up of a woman's thumb scrolling an empty social media profile with zero posts, phone glow, realistic",
+  "grind": "woman fitness coach in her 30s in a gym holding a tripod phone trying to film, frustrated, realistic photo",
+  "win": "woman owner laughing at her phone showing a video with huge views and comments, bright cafe, realistic advertising photo",
+  "screen": "phone propped on a desk showing a scheduled content calendar full of posts, soft light, no people",
+  "proud": "confident Latina woman entrepreneur with a latte in her cafe doorway at golden hour, realistic advertising portrait"
+ },
+ "open": {
+  "shot": "cafe",
+  "impact": "3 AM",
+  "cy": 0.4,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.2
+ },
+ "scenes": [
+  {
+   "shot": "scroll",
+   "sub": "Zero posts. Zero reach.",
+   "cy": 0.5,
+   "zoom": [
+    1.05,
+    1.18
+   ]
+  },
+  {
+   "shot": "grind",
+   "sub": "No time to film. No time to edit.",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.2
+   ]
+  }
+ ],
+ "slams": [
+  {
+   "word": "POST",
+   "shot": "screen",
+   "cy": 0.45,
+   "dur": 1.2
+  },
+  {
+   "word": "WHILE",
+   "shot": "win",
+   "cy": 0.4,
+   "dur": 1.3
+  },
+  {
+   "word": "SLEEPING",
+   "shot": "proud",
+   "cy": 0.4,
+   "zoom": [
+    1.06,
+    1.16
+   ],
+   "dur": 1.4
+  }
+ ],
+ "callback": {
+  "shot": "cafe",
+  "impact": "POSTED",
+  "cy": 0.4,
+  "dur": 1.3
+ },
+ "payoff": [
+  {
+   "shot": "win",
+   "cy": 0.4,
+   "warm": true,
+   "dur": 1.4,
+   "sub": "Woke up to new customers."
+  },
+  {
+   "shot": "proud",
+   "cy": 0.38,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "warm": true,
+   "dur": 1.8
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Three a.m. Still creating content."
+  ],
+  [
+   4.2,
+   "No time to film. No time to edit."
+  ],
+  [
+   7.6,
+   "iRun makes and posts your videos for you."
+  ],
+  [
+   13.0,
+   "Every day. While you sleep."
+  ],
+  [
+   16.2,
+   "Scan the code. Get your free growth plan."
+  ]
+ ],
+ "end_dur": 4.2,
+ "end": {
+  "wordmark": [
+   "i",
+   "RUN"
+  ],
+  "tagline": "Your content. Posted. Every day.",
+  "cta": "SCAN \u00b7 FREE GROWTH PLAN",
+  "lines": [
+   "HSW365 MEDIA \u00b7 @HOODSTAR365",
+   "DONE-FOR-YOU CONTENT FROM $99/MO"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://hsw365.github.io/iRUN/growth.html?src=ig-women"
+ },
+ "caption": "She runs the business AND the content. At 3 a.m. \ud83d\ude2e\u200d\ud83d\udca8\n\niRun makes and posts your videos for you, every day. Scan the QR for a free growth plan.\n\nHSW365 Media \u00b7 Turn Negative Into Positive.",
+ "hashtags": [
+  "irun",
+  "womeninbusiness",
+  "womenentrepreneurs",
+  "contentcreator",
+  "socialmediamarketing",
+  "smallbusiness",
+  "hsw365media",
+  "hoodstar365"
+ ],
+ "hook": {
+  "text": "3 AM. Still making content.",
+  "dur": 2.2
+ }
+}
