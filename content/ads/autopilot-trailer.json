@@ -32,7 +32,6 @@
   "buzz": "extreme close up of a smartphone screen lying on a stainless steel food truck counter at night, the screen glowing with a stack of notification banners, missed call and email icons, no readable words, cold blue light, realistic macro photo",
   "slump": "heavyset Puerto Rican man in his 40s with short slicked-back black hair, a full black beard, a teal t-shirt and tattooed forearms, asleep with his head resting on his folded arms beside an open laptop inside a food truck at night, empty coffee cups, cold blue light, realistic candid photo",
   "dash": "laptop on a dark desk showing a clean glowing automation dashboard with simple charts and green check marks, blue light on the keyboard, no people, no readable text",
-  "lead": "close up of a tattooed hand holding a smartphone that shows a big green check mark and a calendar booking card, busy food truck window at lunch blurred behind, natural daylight, realistic photo, no readable words",
   "serve": "heavyset Puerto Rican man in his 40s with short slicked-back black hair, a full black beard, a teal t-shirt and tattooed forearms, smiling while handing a tray of food through his food truck window to a happy customer, line of people, golden hour, realistic advertising photo",
   "home": "heavyset Puerto Rican man in his 40s with short slicked-back black hair, a full black beard, a teal t-shirt and tattooed forearms, at home at the dinner table laughing with his young daughter, warm lamp light, phone face-down on the table, realistic family photo",
   "hero": "heavyset Puerto Rican man in his 40s with short slicked-back black hair, a full black beard, a teal t-shirt and tattooed forearms, leaning on his food truck with arms crossed and a calm proud smile, city street at sunset, cinematic advertising portrait"
@@ -74,7 +73,7 @@
   },
   {
    "word": "IT",
-   "shot": "lead",
+   "shot": "buzz",
    "cy": 0.45,
    "dur": 1.2
   },
