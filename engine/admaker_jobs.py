@@ -118,6 +118,8 @@ def render(row):
             spec["images"] = ((p[0]["product"] or {}).get("images") or [])[:8] if p else []
         out = os.path.join(work, f"{cid}.mp4")
         res = admaker_video.build(spec, out, work)
+        import editor
+        editor.safe_master(out)  # Edit Studio mastering: -14 LUFS streaming loudness + detail polish (keeps original on error)
         set_(cid, progress="Uploading")
         vurl = db.upload_public(out, f"admaker/videos/{cid}.mp4", "video/mp4", bucket=BUCKET)
         purl = db.upload_public(res["poster"], f"admaker/videos/{cid}.jpg", "image/jpeg", bucket=BUCKET)

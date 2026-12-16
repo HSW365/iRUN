@@ -9,6 +9,7 @@ Built by HSW365 Media LLC (Elvin Torres Sr., Hoodstar365).
 - https://hsw365.github.io/iRUN/data-deletion.html
 - https://hsw365.github.io/iRUN/
 - https://hsw365.github.io/iRUN/books.html
+- https://hsw365.github.io/iRUN/editor.html
 - https://hsw365.github.io/iRUN/instagram.html
 - https://hsw365.github.io/iRUN/live/
 - https://hsw365.github.io/iRUN/privacy.html

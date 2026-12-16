@@ -49,6 +49,8 @@ def reap():
 def deliver(src):
     """Upload-ready copy: H.264 high, capped bitrate so a minute-long episode stays well under 50 MB."""
     import subprocess
+    import editor
+    editor.safe_master(src)  # Edit Studio mastering: -14 LUFS streaming loudness + detail polish (keeps original on error)
     out = src.rsplit(".", 1)[0] + "-web.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-c:v", "libx264", "-preset", "medium", "-crf", "21",
                     "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-profile:v", "high",

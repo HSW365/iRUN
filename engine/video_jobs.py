@@ -89,6 +89,9 @@ def run(job, work_root):
     rep = musicvideo.build(photo, song, out, job["kind"], job["description"], job.get("style") or "cinematic",
                            job.get("length_s") or 60, job.get("title") or "", job.get("artist") or "",
                            os.path.join(work, "w"), progress)
+    progress(95, "Mastering the sound")
+    import editor
+    editor.safe_master(out)  # Edit Studio mastering: -14 LUFS streaming loudness + detail polish (keeps original on error)
     progress(96, "Saving your video")
     if os.path.getsize(out) > 45 * 1048576:  # keep it under the bucket limit and quick to stream on a phone
         small = out.rsplit(".", 1)[0] + "_s.mp4"

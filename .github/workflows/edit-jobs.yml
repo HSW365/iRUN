@@ -1,0 +1,44 @@
+name: iRun Edit Studio (timeline renders, never posts)
+
+# Works irun_edit_jobs from the Edit Studio (editor.html): conforms the clips, cuts with transitions, grades with
+# real 3D LUTs, lays titles and the logo, mixes and masters the sound, exports each aspect. Idle runs exit in
+# seconds. Finished videos are only saved for review in the studio; nothing is posted.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: irun-edit-jobs
+  cancel-in-progress: false
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      IRUN_BUCKET: irun-media
+      IRUN_QUIET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Anything to do?
+        id: peek
+        run: |
+          if [ -z "$SUPABASE_SERVICE_KEY" ]; then echo "n=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "n=$(python engine/edit_jobs.py --peek)" >> "$GITHUB_OUTPUT"
+      - if: steps.peek.outputs.n != '0'
+        name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy
+      - if: steps.peek.outputs.n != '0'
+        name: Render one edit
+        run: python engine/edit_jobs.py
