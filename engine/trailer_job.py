@@ -134,6 +134,8 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     video = os.path.join(a.out, f"{slug}-ad.mp4")
     secs = trailer.build(spec, video)
+    import editor
+    editor.safe_master(video)  # Edit Studio finish: -14 LUFS streaming loudness + detail polish (keeps original on error)
     print(json.dumps({"video": video, "seconds": secs}))
     if a.post:
         tags = " ".join("#" + t for t in spec.get("hashtags", []))
