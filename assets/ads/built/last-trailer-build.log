@@ -1,13 +1,7 @@
-[0;93m2026-12-16 12:18:41.797112041 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  One in the morning. Still working.
-[narrator:kokoro] vo2.wav  Posting. Emailing. Calling everybody back.
-[narrator:kokoro] vo3.wav  Autopilot runs all of it for you.
-[narrator:kokoro] vo4.wav  Content, outreach, AI calls, phones answered.
-[narrator:kokoro] vo5.wav  Scan to sign up.
-[shots] night: pollinations
+[shots] night: cached
 [shots] buzz: pollinations
 [shots] slump: pollinations
-[shots] dash: pollinations
+[shots] dash: cached
 [shots] lead: pollinations
 [shots] serve: pollinations
 [shots] home: pollinations
