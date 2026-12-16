@@ -1,0 +1,168 @@
+{
+ "kind": "trailer",
+ "account": "hsw365media",
+ "product": "social-promo",
+ "platform": "instagram",
+ "shots_dir": "content/shots/social-promo",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#FF6B2C",
+ "look": "bright",
+ "title": "$1 A DAY",
+ "presents": "HSW365 MEDIA PRESENTS",
+ "title_style": "photo",
+ "slam_style": "block",
+ "cut_style": "whip",
+ "end_style": "center",
+ "score": {
+  "shift": 3,
+  "tempo": 1.12
+ },
+ "duck": 0.5,
+ "vo_captions": true,
+ "narrator": {
+  "blend": {
+   "bm_lewis": 0.6,
+   "bm_fable": 0.4
+  },
+  "tone": "bright",
+  "speed": 1.0,
+  "exag": 0.55
+ },
+ "shot_prompts": {
+  "empty": "Black woman in her 30s with shoulder-length box braids, small gold hoop earrings and a mustard yellow apron, owner of a small bakery, standing alone behind the counter of her empty bakery, looking at her phone with a disappointed face, morning sunlight, realistic photo",
+  "phone": "close up of a hand holding a smartphone showing a social media profile with a few old posts and almost no likes, bakery counter blurred behind, natural daylight, realistic photo, no readable words",
+  "shelf": "full trays of fresh pastries and colorful cupcakes on a bakery shelf with nobody buying, bright daylight, realistic photo",
+  "reel": "close up of a smartphone on a tripod filming a beautiful slow motion shot of frosting being piped onto a cupcake, bright bakery, realistic photo",
+  "notify": "close up of a hand holding a smartphone lighting up with many heart and comment notification icons, bakery background, no readable words, realistic photo",
+  "line": "line of happy customers out the door of a small bright neighborhood bakery, sunny street, realistic advertising photo",
+  "busy": "Black woman in her 30s with shoulder-length box braids, small gold hoop earrings and a mustard yellow apron, laughing while handing a pink pastry box to a smiling customer over the counter of her busy bakery, bright sunlight, realistic advertising photo",
+  "hero": "Black woman in her 30s with shoulder-length box braids, small gold hoop earrings and a mustard yellow apron, standing proudly in front of her bakery storefront with her arms crossed and a big smile, sunny day, cinematic advertising portrait"
+ },
+ "open": {
+  "shot": "empty",
+  "impact": "0 LIKES",
+  "cy": 0.42,
+  "zoom": [
+   1.0,
+   1.1
+  ],
+  "dur": 2.2
+ },
+ "scenes": [
+  {
+   "shot": "phone",
+   "cy": 0.5,
+   "zoom": [
+    1.05,
+    1.18
+   ]
+  },
+  {
+   "shot": "shelf",
+   "cy": 0.5,
+   "zoom": [
+    1.04,
+    1.14
+   ]
+  }
+ ],
+ "slams": [
+  {
+   "word": "POST",
+   "shot": "reel",
+   "cy": 0.45,
+   "dur": 1.2
+  },
+  {
+   "word": "EVERY",
+   "shot": "notify",
+   "cy": 0.45,
+   "dur": 1.2
+  },
+  {
+   "word": "DAY",
+   "shot": "line",
+   "cy": 0.4,
+   "zoom": [
+    1.05,
+    1.15
+   ],
+   "dur": 1.4
+  }
+ ],
+ "callback": {
+  "shot": "empty",
+  "impact": "SOLD OUT",
+  "cy": 0.42,
+  "dur": 1.3
+ },
+ "payoff": [
+  {
+   "shot": "busy",
+   "cy": 0.4,
+   "warm": true,
+   "dur": 1.5
+  },
+  {
+   "shot": "hero",
+   "cy": 0.38,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "warm": true,
+   "dur": 1.8
+  }
+ ],
+ "vo_lines": [
+  [
+   0.3,
+   "Great product. Nobody seeing it."
+  ],
+  [
+   4.0,
+   "No time to post. No time to make content."
+  ],
+  [
+   7.6,
+   "We make it and post it for you, every day."
+  ],
+  [
+   12.6,
+   "Your first thirty days? One dollar a day."
+  ],
+  [
+   16.4,
+   "Scan to start."
+  ]
+ ],
+ "hook": {
+  "text": "Nobody seeing your posts?",
+  "dur": 2.2
+ },
+ "end": {
+  "wordmark": [
+   "$1",
+   "A DAY"
+  ],
+  "tagline": "We make and post your promo content every day.",
+  "cta": "SCAN · START FOR $1 A DAY",
+  "lines": [
+   "HSW365 MEDIA · SOCIAL PROMO",
+   "FIRST 30 DAYS · $1 A DAY"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html?utm_source=ig&utm_content=promo-trailer"
+ },
+ "end_dur": 4.2,
+ "caption": "Great product. Nobody seeing it. 📉\n\nHSW365 Social Promo: we make a promo post for your business every day and post it for you. Your first 30 days are $1 a day.\n\nSign up here 👉 hsw365.github.io/HSW365MEDIA/agency/social-promo.html or scan the QR at the end.\n\nHSW365 Media · Turn Negative Into Positive.",
+ "hashtags": [
+  "socialmediamarketing",
+  "smallbusiness",
+  "smallbusinessowner",
+  "contentcreation",
+  "instagrammarketing",
+  "shoplocal",
+  "hsw365media"
+ ]
+}
