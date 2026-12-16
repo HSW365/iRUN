@@ -309,9 +309,14 @@ def free_story_frame(shot, look_style, look, work, seed):
     v = shot["v"].replace("the STAR", "a lone figure seen from behind, face not visible").replace(
         "STAR", "a lone figure")
     p = (f"Cinematic vertical film still, {look_style}. {v}. {look}. Photorealistic, shot on ARRI Alexa, real"
-         " location, natural film grain, no text, no captions, no watermark, no logos.")
+         " location, natural film grain. No other people's faces in frame, no women, no celebrities, no text,"
+         " no captions, no watermark, no logos.")
     out = os.path.join(work, f"free_{M._h(p, seed)}.jpg")
-    return out, M.free_image(p, 1080, 1920, seed, out)
+    raw = out[:-4] + "_raw.jpg"
+    url = M.free_image(p, 1080, 2080, seed, raw)  # taller, then cut the free tier's corner stamp off the bottom
+    if not os.path.exists(out):
+        Image.open(raw).convert("RGB").crop((0, 0, 1080, 1920)).save(out, quality=94)
+    return out, url
 
 
 def frame_for(shot, look_style, look, photo_url, work, seed):
