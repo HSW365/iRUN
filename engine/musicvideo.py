@@ -55,6 +55,7 @@ SIGNUP = os.environ.get("IRUN_VIDEO_SIGNUP", "https://hsw365.github.io/STUDIO365
 NOKEY = not (os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY"))
 LIPSYNC = os.environ.get("IRUN_VIDEO_LIPSYNC", "")  # "sadtalker" turns on free lip-sync for performance shots
 LIPSYNC_SECONDS = float(os.environ.get("IRUN_VIDEO_LIPSYNC_SECONDS", "40"))  # CPU budget per video
+LIPSYNC_MINUTES = float(os.environ.get("IRUN_VIDEO_LIPSYNC_MINUTES", "150"))  # wall-clock cap, keeps the run in time
 LOGO = os.path.join(M.ROOT, "assets", "brand", "hsw365media-logo.jpg")
 CLONE = {"ref": None}
 
@@ -455,7 +456,7 @@ def vocals_stem(song, t0, length, work):
     return sec
 
 
-def sadtalk(frame, audio, work, tag):
+def sadtalk(frame, audio, work, tag, timeout=3600):
     st = os.environ.get("SADTALKER_DIR", os.path.join(M.ROOT, ".sadtalker"))
     res = os.path.join(work, f"st_{tag}")
     cmd = [os.environ.get("SADTALKER_PY", sys.executable), "inference.py", "--driven_audio", audio,
@@ -465,7 +466,7 @@ def sadtalk(frame, audio, work, tag):
         cmd += ["--enhancer", "gfpgan"]
     if os.environ.get("IRUN_GPU") != "1":
         cmd.append("--cpu")
-    subprocess.run(cmd, cwd=st, check=True, timeout=3600, stdout=subprocess.DEVNULL)
+    subprocess.run(cmd, cwd=st, check=True, timeout=max(60, int(timeout)), stdout=subprocess.DEVNULL)
     import glob
     vids = sorted(glob.glob(os.path.join(res, "**", "*.mp4"), recursive=True), key=os.path.getmtime)
     if not vids or M.probe_dur(vids[-1]) < 0.5:
@@ -482,19 +483,22 @@ def lipsync_pass(results, shots, durs, starts, song, t0, length, work, step):
     todo = [k for k, (i, f, c, r) in enumerate(results) if f and not c and shots[i]["type"] == "perform"]
     if not todo:
         return results
+    import time
+    t_start = time.time()
     voc = vocals_stem(song, t0, length, work)
     used = 0.0
     for n, k in enumerate(todo):
         i, f, c, rec = results[k]
         d = durs[i]
-        if used + d > LIPSYNC_SECONDS:
+        left = LIPSYNC_MINUTES * 60 - (time.time() - t_start)
+        if used + d > LIPSYNC_SECONDS or left < 120:
             break
         step(80, f"Lip-syncing your clone, shot {n + 1} of {len(todo)}")
         wav = os.path.join(work, f"sing_{i:02d}.wav")
         M.sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{starts[i]:.3f}", "-t", f"{d + 0.3:.3f}", "-i", voc, "-ac", "1",
               "-ar", "16000", wav])
         try:
-            v = sadtalk(f, wav, work, f"{i:02d}")
+            v = sadtalk(f, wav, work, f"{i:02d}", timeout=left)
             results[k] = (i, f, v, {**rec, "model": "sadtalker"})
             used += d
         except Exception as e:  # noqa: BLE001
