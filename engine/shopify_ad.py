@@ -117,6 +117,34 @@ PLAYBOOKS = {
                [8.0, "And put his story on his chest."], [12.4, "Now they look twice."], [15.6, "{short}. Scan to cop it."]],
         "fine": "",
     },
+    "music": {
+        "match": ["album", "mp3", "single", "music", "hoodstar365"],
+        "accent": "#38bdf8",
+        "presents": "HOODSTAR365 PRESENTS",
+        "open_impact": "SILENCED", "callback_impact": "HEARD",
+        "slams": ["REAL", "LIFE", "MUSIC"],
+        "char": "the same man throughout: a Black man in his late 50s with a short grey beard, black knit beanie, dark hoodie",
+        "shots": {
+            "car": "{char}, sitting alone in a parked car at night, rain on the windshield, blurred city lights, earbuds in, "
+                   "eyes closed, dark moody grade",
+            "stare": "{char}, extreme close-up of his face lit by a dashboard glow, rain shadows on his skin, thinking back",
+            "block": "an empty Newark street corner at night under a flickering streetlight, wet pavement, nobody around",
+            "night": "{char}, in a small home recording booth, foam panels, microphone with pop filter, headphones on, "
+                     "writing lyrics in a worn notebook, warm lamp, blue rim light",
+            "booth": "{char}, in a small home recording booth, headphones on, singing hard into a studio microphone with a "
+                     "pop filter, eyes shut, veins in his neck, blue rim light, haze",
+            "morning": "{char}, driving at sunrise with the window down, nodding to music, small smile, golden light",
+            "out": "three young friends on a brick stoop at golden hour listening to music from a phone speaker, nodding, "
+                   "one holds the phone up, real candid moment",
+        },
+        "open": "car", "scenes": ["stare", "block", "night"], "slam_shots": ["booth", "booth", "booth"],
+        "callback": "morning", "payoff": ["out", "product"],
+        "subs": ["", "Some stories don't fit in a caption.", "", ""],
+        "tagline": "Turn negative into positive.",
+        "vo": [[0.3, "Every scar has a sound."], [4.0, "Years of real life. Nobody listening."], [8.0, "No label. No filter."],
+               [12.4, "Just the truth, out loud."], [15.6, "{short}. Scan to own it."]],
+        "fine": "",
+    },
     "default": {
         "match": [],
         "accent": "#a855f7",
