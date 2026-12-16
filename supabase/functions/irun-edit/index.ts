@@ -38,10 +38,13 @@ async function isOwner(b: any) {
 }
 const now = () => new Date().toISOString();
 
-// A source is either the owner's own upload (edit/<uuid>.<ext>) or media this project already hosts.
-function okSrc(s: unknown) {
+// A source is either the owner's own upload (edit/<uuid>.<ext>), media this project already hosts, or (clips only)
+// a motion graphic template that the runner draws itself.
+const MOTION_RE = /^motion:(ring|counter|growth|calendar|hub|fromto|statement|reveal|cta|bars)$/;  // rendered by engine/motion.py
+function okSrc(s: unknown, clip = false) {
   const v = String(s ?? "");
   if (UPLOAD_RE.test(v)) return true;
+  if (clip && MOTION_RE.test(v)) return true;
   try {
     const u = new URL(v);
     if (u.protocol !== "https:") return false;
@@ -57,7 +60,7 @@ function checkSpec(spec: any): string | null {
   if (clips.length > LIMITS.clips) return `Keep it to ${LIMITS.clips} clips per render.`;
   if (Array.isArray(spec.titles) && spec.titles.length > LIMITS.titles) return `Keep it to ${LIMITS.titles} titles.`;
   if (Array.isArray(spec.audio) && spec.audio.length > LIMITS.audio) return `Keep it to ${LIMITS.audio} audio tracks.`;
-  for (const c of clips) if (!okSrc(c?.src)) return "One clip isn't in your media bin anymore. Re-add it.";
+  for (const c of clips) if (!okSrc(c?.src, true)) return "One clip isn't in your media bin anymore. Re-add it.";
   for (const a of spec.audio ?? []) if (!okSrc(a?.src)) return "One audio track isn't in your media bin anymore. Re-add it.";
   const ex = Array.isArray(spec.exports) ? spec.exports : [];
   if (!ex.length) return "Pick at least one export size.";

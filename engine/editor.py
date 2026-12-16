@@ -15,6 +15,11 @@ A spec (edit decision list) looks like:
    "audio":  [{"src": "...mp3|.wav|.m4a", "kind": "music|vo|sfx", "start": 0, "in": 0, "dur": null,
                "volume": 0.8, "fade_in": 0.5, "fade_out": 2, "duck": true}]}
 
+Motion graphics (engine/motion.py): a clip with "src": "motion:ring|counter|growth|calendar|hub|fromto|statement|
+reveal|cta|bars" plus "graphic": {...values} is an animated full-frame graphic; a normal clip with a "graphic" block gets
+that graphic floated over a dimmed copy of the footage (a reveal over a photo puts the photo on the floating screen).
+The title style "kinetic" pops the text word by word and slams "sub" in as the punch line.
+
 Everything runs offline once the sources are downloaded. Public CI logs: never print titles, text or URLs.
 """
 import json
@@ -25,6 +30,9 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import motion  # noqa: E402  iRun Motion Graphics (stat cards, charts, kinetic captions)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -42,7 +50,7 @@ TRANSITIONS = {  # friendly name -> ffmpeg xfade transition (None = straight cut
     "circleclose": "circleclose", "zoom": "zoomin", "blur": "hblur", "pixelize": "pixelize", "radial": "radial",
     "dreamy": "distance",
 }
-TITLE_STYLES = ["trailer", "lower", "caption", "end", "subtitle"]
+TITLE_STYLES = ["trailer", "lower", "caption", "end", "subtitle", "kinetic"]
 MOTIONS = ["none", "push", "pull", "pan-left", "pan-right"]
 FITS = ["cover", "contain", "blur"]
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp")
@@ -134,12 +142,18 @@ def sanitize(spec):
     for c in (s.get("clips") or [])[:60]:
         if not isinstance(c, dict) or not c.get("src"):
             continue
+        src = str(c["src"])[:600]
+        gtp = src[7:] if src.startswith("motion:") else (c.get("graphic") or {}).get("template") \
+            if isinstance(c.get("graphic"), dict) else None
+        graphic = motion.sanitize_graphic(c.get("graphic"), gtp) if gtp else None
+        if src.startswith("motion:") and not graphic:
+            continue
         tr = c.get("transition") if isinstance(c.get("transition"), dict) else {}
         cin = num(c.get("in"), 0, 36000, 0)
         cout = c.get("out")
         cout = None if cout in (None, "") else num(cout, cin + 0.2, 36000, None)
         out["clips"].append({
-            "src": str(c["src"])[:600], "in": cin, "out": cout, "dur": num(c.get("dur"), 0.5, 60, 4),
+            "src": src, "in": cin, "out": cout, "dur": num(c.get("dur"), 0.5, 60, 4),
             "speed": num(c.get("speed"), 0.25, 4, 1), "stabilize": bool(c.get("stabilize")),
             "fit": pick(c.get("fit"), FITS, "cover"), "motion": pick(c.get("motion"), MOTIONS, "none"),
             "volume": num(c.get("volume"), 0, 2, 1), "exposure": num(c.get("exposure"), -1, 1, 0),
@@ -147,6 +161,7 @@ def sanitize(spec):
             "temp": num(c.get("temp"), -1, 1, 0), "reverse": bool(c.get("reverse")),
             "transition": {"type": pick(tr.get("type"), list(TRANSITIONS), "cut"),
                            "dur": num(tr.get("dur"), 0.1, 2.0, 0.6)},
+            "graphic": graphic, "dim": num(c.get("dim"), 0, 1, 0.55),
         })
     if not out["clips"]:
         raise ValueError("Add at least one clip to the timeline.")
@@ -388,7 +403,21 @@ def _atempo(speed):
     return ",".join(parts)
 
 
+def is_motion(src):
+    return str(src).startswith("motion:")
+
+
 def conform(c, src, out, W, H, fps, work, i):
+    g = c.get("graphic")
+    tag = f"{W}x{H}"
+    if g and (src is None or (g["template"] == "reveal" and str(src).lower().endswith(IMAGE_EXT))):
+        # full-frame animated graphic (a reveal over a photo puts the photo on its floating screen)
+        gen = os.path.join(work, f"mg{i}-{tag}.mp4")
+        motion.render_graphic(g, W, H, fps, c["dur"], gen, screen_path=src)
+        c = dict(c, **{"in": 0, "out": None, "speed": 1, "reverse": False, "stabilize": False, "fit": "cover",
+                       "graphic": None})
+        src = gen
+        g = None
     info = probe(src)
     is_img = src.lower().endswith(IMAGE_EXT) or (not info["video"])
     if is_img:
@@ -443,6 +472,14 @@ def conform(c, src, out, W, H, fps, work, i):
                   f"saturation={1 + c['saturation']:.3f}")
     if c["temp"]:
         vf.append(f"colortemperature=temperature={int(6500 - c['temp'] * 2500)}:mix=0.6")
+    over_in = None
+    if g:  # graphic floated over the dimmed footage (the founder-ad cutaway)
+        mov = os.path.join(work, f"mgo{i}-{tag}.mov")
+        motion.render_graphic(g, W, H, fps, length, mov, alpha=True)
+        k = c["dim"]
+        vf.append(f"eq=brightness={-0.38 * k:.3f}:contrast={1 - 0.25 * k:.3f}:saturation={1 - 0.5 * k:.3f},gblur=sigma={1 + 9 * k:.2f},"
+                  f"drawbox=x=0:y=0:w=iw:h=ih:color=black@{0.45 * k:.2f}:t=fill")
+        over_in = mov
     vf.append("setsar=1,format=yuv420p")
     vchain = ",".join(vf)
     cmd = ["ffmpeg", "-y", "-v", "error"]
@@ -462,7 +499,12 @@ def conform(c, src, out, W, H, fps, work, i):
         af.append(f"volume={c['volume']:.3f}")
         af.append("aresample=48000,aformat=channel_layouts=stereo")
         af.append(f"afade=t=in:d=0.02,afade=t=out:st={max(0, length - 0.03):.3f}:d=0.03")
-    fc = f"[0:v]{vchain}[v];" + (f"[0:a]{','.join(af)},apad[a]" if has_a else "[1:a]anull[a]")
+    vout = "[v]"
+    if over_in:
+        gi = 1 if has_a else 2
+        cmd += ["-i", over_in]
+        vchain += f"[vb];[vb][{gi}:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p"
+    fc = f"[0:v]{vchain}{vout};" + (f"[0:a]{','.join(af)},apad[a]" if has_a else "[1:a]anull[a]")
     cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{length:.3f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-r", str(fps),
             "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", out]
@@ -490,7 +532,8 @@ def assemble(parts, clips, out, fps):
             d = min(d, 0.35)
         nv, na = f"[v{i}]", f"[a{i}]"
         if not kind or d < 0.1:
-            fc.append(f"{v}{a}[{i}:v][{i}:a]concat=n=2:v=1:a=1{nv}{na}")
+            # concat hands back a 1/1000000 timebase; put it back on 1/1000 so a later xfade can join it
+            fc.append(f"{v}{a}[{i}:v][{i}:a]concat=n=2:v=1:a=1[cv{i}]{na};[cv{i}]settb=1/1000{nv}")
             L += parts[i][1]
         else:
             off = max(0.0, L - d)
@@ -540,6 +583,17 @@ def finish(spec, cut, length, audio_srcs, aspect, out, work):
         if t["start"] >= length:
             continue
         dur = min(t["dur"], length - t["start"])
+        if t["style"] == "kinetic":
+            mov = motion.render_kinetic(t["text"], t["sub"], t["accent"], W, H, fps, dur,
+                                        os.path.join(work, f"k{n}-{aspect.replace(':', 'x')}.mov"))
+            inputs += ["-i", mov]
+            lab, nxt = f"[tt{n}]", f"[o{n}]"
+            fc.append(f"[{idx}:v]format=rgba,setpts=PTS+{t['start']:.3f}/TB{lab}")
+            fc.append(f"{cur}{lab}overlay=x=0:y=0:eof_action=pass:"
+                      f"enable='between(t,{t['start']:.3f},{t['start'] + dur:.3f})'{nxt}")
+            cur = nxt
+            idx += 1
+            continue
         png = title_plate(t, W, H, os.path.join(work, f"t{n}-{aspect.replace(':', 'x')}.png"))
         inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", png]
         fi = min(0.35, dur / 3)
@@ -681,6 +735,9 @@ def render(spec, fetch, out_dir, work, progress=lambda pct, msg: None):
     progress(3, "Loading your media")
     cache, srcs = {}, []
     for i, c in enumerate(spec["clips"]):
+        if is_motion(c["src"]):
+            srcs.append(None)
+            continue
         if c["src"] not in cache:
             cache[c["src"]] = fetch(c["src"], os.path.join(work, f"src{len(cache)}"))
         srcs.append(cache[c["src"]])

@@ -38,7 +38,7 @@ jobs:
         name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q pillow numpy
+          pip install -q pillow numpy segno
       - if: steps.peek.outputs.n != '0'
         name: Render one edit
         run: python engine/edit_jobs.py

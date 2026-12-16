@@ -97,6 +97,31 @@ button{cursor:pointer;border:0;background:none}
 .t-caption{position:absolute;top:15%;left:10%;right:10%;text-align:center}
 .t-caption b{font:800 5.8cqmin/1.55 var(--body);color:#0a0a0e;background:#fff;padding:.6cqmin 2cqmin;border-radius:1.2cqmin;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .t-subtitle{position:absolute;left:7%;right:7%;bottom:15%;text-align:center;font:700 4.2cqmin/1.25 var(--body);color:#fff;-webkit-text-stroke:.25cqmin #000;paint-order:stroke fill}
+.t-kinetic{position:absolute;left:5%;right:5%;top:57%;text-align:center;color:#fff;text-transform:uppercase}
+.t-kinetic i{display:block;font:600 3.6cqmin/1.3 var(--body);font-style:normal;text-shadow:0 .4cqmin 1.4cqmin #000}
+.t-kinetic b{display:block;font:800 7.2cqmin/1.08 var(--body);-webkit-text-stroke:.12cqmin var(--a);text-shadow:0 .5cqmin 1.8cqmin #000;margin-top:.8cqmin}
+.gfxpv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqmin;padding:7cqmin;text-align:center;color:#f0f4fc;
+  background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--a) 28%,transparent),transparent 55%),linear-gradient(180deg,#02060f,#06112a)}
+.gfxpv.over{background:rgba(2,6,15,.58);backdrop-filter:blur(3px)}
+.gfxpv .k{font:600 2.6cqmin var(--body);letter-spacing:.3em;text-transform:uppercase;color:#8ba0c8}
+.gfxpv .v{font:800 8.5cqmin/1.05 var(--body)}
+.gfxpv .c{font:700 4.8cqmin/1.2 var(--body)}
+.gfxpv .ring{width:44cqmin;height:44cqmin;border-radius:50%;border:2.2cqmin solid var(--a);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 6cqmin var(--a)}
+.gfxpv .cardx{background:rgba(14,18,32,.95);border:1px solid #28344f;border-radius:2.4cqmin;padding:4cqmin 6cqmin;display:flex;flex-direction:column;gap:1.4cqmin;align-items:center}
+.gfxpv .cardx.lt{background:#e6e8ee;color:#121828}
+.gfxpv .pill{border:.3cqmin solid #eef;border-radius:9cqmin;padding:1.6cqmin 5cqmin;font:700 3.4cqmin var(--body);text-transform:uppercase;background:var(--a)}
+.gfxpv .tiles{display:grid;grid-template-columns:1fr 1fr;gap:3cqmin}
+.gfxpv .tiles span{border:1px solid #34466e;background:#10182a;border-radius:2cqmin;padding:3cqmin 2cqmin;font:700 3.2cqmin var(--body)}
+.gfxpv .tiles span:before{content:"● ";color:#34d378}
+.gfxpv .bars{display:flex;align-items:flex-end;gap:2.4cqmin;height:30cqmin}
+.gfxpv .bars i{width:8cqmin;background:#3c5082;border-radius:1cqmin 1cqmin 0 0}
+.gfxpv .bars i:last-child{background:var(--a)}
+.gfxpv .note{position:absolute;bottom:3cqmin;left:0;right:0;font:600 2.2cqmin var(--body);color:#7d8aa8;letter-spacing:.08em}
+.blk.v.gfx{background:linear-gradient(180deg,#0f5f8f,#0b4266)}
+.gfxgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.gfxgrid button{border:1px solid var(--ln2);border-radius:7px;padding:9px 6px;color:var(--text2);font-weight:700;font-size:11.5px;background:var(--p3);text-align:left}
+.gfxgrid button small{display:block;font-weight:500;color:var(--mut);margin-top:2px}
+.gfxgrid button:hover{color:#fff;border-color:var(--ttl)}
 .t-end{position:absolute;inset:0;background:rgba(6,6,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8%}
 .t-end b{font:900 17cqmin/.95 var(--disp);text-transform:uppercase;color:#fff}
 .t-end hr{width:13cqmin;height:.8cqmin;border:0;background:var(--a);margin:2.4cqmin 0}
@@ -280,10 +305,11 @@ button{cursor:pointer;border:0;background:none}
   </main>
 
   <aside class="pane ins">
-    <div class="ptabs"><button class="on" data-it="clip">Inspector</button><button data-it="color">Color</button><button data-it="titles">Titles</button><button data-it="export">Export</button></div>
+    <div class="ptabs"><button class="on" data-it="clip">Inspector</button><button data-it="color">Color</button><button data-it="titles">Titles</button><button data-it="graphics">Graphics</button><button data-it="export">Export</button></div>
     <div class="pbody" data-ip="clip" id="inspector"></div>
     <div class="pbody" data-ip="color" hidden id="colorP"></div>
     <div class="pbody" data-ip="titles" hidden id="titlesP"></div>
+    <div class="pbody" data-ip="graphics" hidden id="gfxP"></div>
     <div class="pbody" data-ip="export" hidden id="exportP"></div>
   </aside>
 
@@ -356,7 +382,42 @@ button{cursor:pointer;border:0;background:none}
     ["none", "No grade", "none", "none", 0]
   ];
   var TRANS = [["cut", "Cut"], ["dissolve", "Cross dissolve"], ["fadeblack", "Dip to black"], ["fadewhite", "Dip to white"], ["flash", "Flash"], ["whip", "Whip pan left"], ["whipright", "Whip pan right"], ["push", "Push up"], ["zoom", "Zoom in"], ["blur", "Blur"], ["dreamy", "Dreamy"], ["slideleft", "Slide left"], ["slideright", "Slide right"], ["slideup", "Slide up"], ["slidedown", "Slide down"], ["wipeleft", "Wipe left"], ["wiperight", "Wipe right"], ["wipeup", "Wipe up"], ["wipedown", "Wipe down"], ["circleopen", "Iris open"], ["circleclose", "Iris close"], ["radial", "Clock wipe"], ["pixelize", "Pixelize"]];
-  var STYLES = [["trailer", "Trailer slam"], ["lower", "Lower third"], ["caption", "Hook caption"], ["subtitle", "Subtitle"], ["end", "End card"]];
+  var STYLES = [["trailer", "Trailer slam"], ["lower", "Lower third"], ["caption", "Hook caption"], ["kinetic", "Word-by-word"], ["subtitle", "Subtitle"], ["end", "End card"]];
+  // Motion graphics (engine/motion.py renders them; the monitor shows a still preview)
+  var GFX = [["ring", "Stat ring", "A number counts up in a glowing ring"], ["counter", "Money counter", "Revenue or valuation ticking up"],
+    ["growth", "Growth chart", "A curve draws itself on a card"], ["calendar", "Bookings calendar", "A month fills up with bookings"],
+    ["hub", "Connected apps", "Your brand wired to 4 apps going Active"], ["fromto", "From → To", "Before and after, with an arrow"],
+    ["statement", "Statement", "One clean line on the dark stage"], ["reveal", "Screen reveal", "A word over a floating screen"],
+    ["cta", "Call to action", "Headline, button click and a QR"], ["bars", "Results bars", "Bars rise with your numbers"]];
+  var GFX_DEF = {
+    ring: { value: 100, start: 0, unit: "Customers", caption: "" }, counter: { start: 0, value: 10000, prefix: "$", suffix: "", label: "Revenue", pill: "HSW365 Media" },
+    growth: { title: "Your growth", start_label: "Start", end_label: "Today", footer: "90 Days" }, calendar: { title: "Your Bookings", subtitle: "Monthly View", fill: 0.85 },
+    hub: { center: "HSW365", tiles: "iRun, CallTwin, QUEENEE, SECURED365", status: "Active" }, fromto: { title: "What changes", before: "Before", after: "After" },
+    statement: { text: "Step-by-step system" }, reveal: { word: "BUILD" }, cta: { headline: "Hit the button below", button: "Get started", url: "", qr_label: "SCAN TO START" },
+    bars: { title: "Results", bars: "Week 1:10, Week 2:18, Week 3:27, Week 4:40" }
+  };
+  var GF = {
+    ring: [["Number", "value", "number"], ["Count up from", "start", "number"], ["Label under the number", "unit"], ["Line under the ring", "caption"]],
+    counter: [["Final amount", "value", "number"], ["Count up from", "start", "number"], ["Before the number", "prefix"], ["After the number", "suffix"], ["Label", "label"], ["Tag on top", "pill"]],
+    growth: [["Card title", "title"], ["Start label", "start_label"], ["End tag", "end_label"], ["Bottom line", "footer"]],
+    calendar: [["Title", "title"], ["Subtitle", "subtitle"], ["How full, 0 to 1", "fill", "number"]],
+    hub: [["Center", "center"], ["Tiles, comma separated (up to 4)", "tiles"], ["Status word", "status"]],
+    fromto: [["Title", "title"], ["From", "before"], ["To", "after"]],
+    statement: [["Line", "text"]], reveal: [["Word", "word"]],
+    cta: [["Headline", "headline"], ["Button", "button"], ["QR link (https, optional)", "url"], ["Under the QR", "qr_label"]],
+    bars: [["Title", "title"], ["Bars, label:value, comma separated", "bars"]]
+  };
+  // One-tap founder story ad for every app in the ecosystem. No made-up numbers: stats are yours to type.
+  var APPS = {
+    irun: { name: "iRun", accent: "#ff4757", lead: "Most business owners", punch: "post once and quit", promise: "Done-for-you videos, every day", before: "No time to post", after: "Posting every day", cta: "Start free", url: "https://hsw365.github.io/iRUN/" },
+    calltwin: { name: "CallTwin", accent: "#2f7bff", lead: "Most contractors", punch: "lose jobs to voicemail", promise: "Every call answered, 24/7", before: "Missed calls", after: "Booked jobs", cta: "Get started", url: "" },
+    queenee: { name: "QUEENEE", accent: "#c06cff", lead: "Most small businesses", punch: "still have no real website", promise: "Your AI assistant builds it with you", before: "No website", after: "Live and selling", cta: "Get started", url: "" },
+    estimates365: { name: "Estimates365", accent: "#f5a623", lead: "Most contractors", punch: "lose their nights to estimates", promise: "Professional estimates in minutes", before: "Hours per estimate", after: "Minutes per estimate", cta: "Get started", url: "" },
+    secured365: { name: "SECURED365", accent: "#19c37d", lead: "Most small businesses", punch: "are wide open to hackers", promise: "Cyber security that watches 24/7", before: "Wide open", after: "Locked down", cta: "Protect my business", url: "" },
+    klipit: { name: "Klipit", accent: "#9b5cff", lead: "Most streamers", punch: "never clip their best moments", promise: "Paste a link. Get the best clips.", before: "7-hour stream", after: "Ready-to-post clips", cta: "Start free", url: "" },
+    media: { name: "HSW365 Media", accent: "#2f7bff", lead: "Most founders", punch: "try to build it all alone", promise: "Websites, apps and AI, done for you", before: "Doing it all yourself", after: "Done for you", cta: "Book a call", url: "" }
+  };
+  var ECO = ["iRun", "CallTwin", "QUEENEE", "Estimates365", "SECURED365", "Klipit"];
   var ASPECTS = [["9:16", "Vertical 9:16"], ["16:9", "Widescreen 16:9"], ["1:1", "Square 1:1"], ["4:5", "Feed 4:5"], ["2.39:1", "Cinemascope 2.39"]];
   var BRAND = "#ff4757";
 
@@ -514,7 +575,7 @@ button{cursor:pointer;border:0;background:none}
   }
 
   // ---------------------------------------------------------------- timeline math
-  function clen(c) { return c.kind === "image" ? c.dur : Math.max(0.2, ((c.out != null ? c.out : c.srcDur) - c.in)) / c.speed; }
+  function clen(c) { return c.kind === "image" || c.kind === "graphic" ? c.dur : Math.max(0.2, ((c.out != null ? c.out : c.srcDur) - c.in)) / c.speed; }
   function layout() {
     var L = 0, out = [];
     P.clips.forEach(function (c, i) {
@@ -552,9 +613,9 @@ button{cursor:pointer;border:0;background:none}
       var c = it.c, w = it.len * pps, on = sel && sel.t === "c" && sel.id === c.id;
       var u = urlOf(c.src), thumbs = "";
       if (c.kind === "image" && u) thumbs = '<div class="thumbs"><div style="width:100%;background-image:url(\'' + esc(u) + '\')"></div></div>';
-      var badges = (c.speed !== 1 ? "<span>" + c.speed + "x</span>" : "") + (c.stabilize ? "<span>STAB</span>" : "") + (c.reverse ? "<span>REV</span>" : "") + (c.motion !== "none" ? "<span>" + c.motion.toUpperCase() + "</span>" : "");
+      var badges = (c.speed !== 1 ? "<span>" + c.speed + "x</span>" : "") + (c.stabilize ? "<span>STAB</span>" : "") + (c.reverse ? "<span>REV</span>" : "") + (c.motion !== "none" ? "<span>" + c.motion.toUpperCase() + "</span>" : "") + (c.graphic && c.kind !== "graphic" ? "<span>GFX</span>" : "");
       var xf = it.xd > 0 ? '<div class="xf" data-xf="' + c.id + '" title="' + esc(c.transition.type) + '" style="left:' + (it.start * pps) + 'px;width:' + Math.max(8, it.xd * pps) + 'px"></div>' : "";
-      return xf + '<div class="blk v' + (c.kind === "image" ? " img" : "") + (on ? " sel" : "") + '" data-c="' + c.id + '" style="left:' + (it.start * pps) + 'px;width:' + Math.max(6, w) + 'px">' + thumbs +
+      return xf + '<div class="blk v' + (c.kind === "image" ? " img" : c.kind === "graphic" ? " gfx" : "") + (on ? " sel" : "") + '" data-c="' + c.id + '" style="left:' + (it.start * pps) + 'px;width:' + Math.max(6, w) + 'px">' + thumbs +
         '<div class="hdl l" data-h="l"></div><div class="lbl">' + esc(c.name) + '</div><div class="sub">' + fmt(it.len, true) + '</div><div class="badges">' + badges + '</div><div class="hdl r" data-h="r"></div></div>';
     }).join("") || '<div class="empty" style="padding:24px 12px;text-align:left">Drop video or photos here</div>';
     // titles
@@ -689,7 +750,7 @@ button{cursor:pointer;border:0;background:none}
     snap();
     var c = hit.c, i = P.clips.indexOf(c), cut = T - hit.start, b = JSON.parse(JSON.stringify(c));
     b.id = uid(); b.transition = { type: "cut", dur: 0.5 };
-    if (c.kind === "image") { b.dur = r2(c.dur - cut); c.dur = r2(cut); }
+    if (c.kind === "image" || c.kind === "graphic") { b.dur = r2(c.dur - cut); c.dur = r2(cut); }
     else { var mid = r2(c.in + cut * c.speed); b.in = mid; c.out = mid; }
     P.clips.splice(i + 1, 0, b); sel = { t: "c", id: b.id }; all(); save();
   }
@@ -712,7 +773,7 @@ button{cursor:pointer;border:0;background:none}
   }
   function addTitle(style) {
     snap();
-    var preset = { trailer: ["FIGHT IT BACK", "", 2.2], lower: ["Elvin Torres Sr.", "Author · U.S. Army veteran", 3.5], caption: ["This is how it started", "", 2.5], subtitle: ["Type the line that's spoken here", "", 2.5], end: ["Hoodstar365", "Follow @hoodstar365 · hsw365.net", 4] }[style || "trailer"];
+    var preset = { trailer: ["FIGHT IT BACK", "", 2.2], lower: ["Elvin Torres Sr.", "Author · U.S. Army veteran", 3.5], caption: ["This is how it started", "", 2.5], kinetic: ["Most founders", "do it completely wrong", 2.5], subtitle: ["Type the line that's spoken here", "", 2.5], end: ["Hoodstar365", "Follow @hoodstar365 · hsw365.net", 4] }[style || "trailer"];
     var t = { id: uid(), text: preset[0], sub: preset[1], style: style || "trailer", start: r2(style === "end" ? Math.max(0, LAY.total - preset[2]) : T), dur: preset[2], accent: BRAND };
     P.titles.push(t); sel = { t: "t", id: t.id }; showTab("clip"); all(); save();
   }
@@ -733,6 +794,12 @@ button{cursor:pointer;border:0;background:none}
     var o = obj(), h = "";
     if (!o) {
       h = '<div class="empty"><b>Select something on the timeline</b>Click a clip, title or audio block to edit it.</div><div class="sect">Shortcuts</div><div class="keys"><kbd>Space</kbd> play · <kbd>S</kbd> split · <kbd>Del</kbd> delete<br><kbd>Ctrl Z</kbd> undo · <kbd>Ctrl D</kbd> duplicate · <kbd>T</kbd> title<br><kbd>←</kbd> <kbd>→</kbd> step a frame · <kbd>Home</kbd> start · <kbd>+</kbd> <kbd>−</kbd> zoom</div>';
+    } else if (sel.t === "c" && o.kind === "graphic") {
+      h += '<div class="sect">Motion graphic · ' + esc(gfxName(o.graphic.template)) + '</div>' + gfxFields(o.graphic) +
+        field("Duration (s)", "dur", o.dur, "number", { step: 0.1, min: 0.5, max: 60 }) +
+        '<p class="hint">Use your real numbers. The render animates it; the monitor shows a still.</p>';
+      if (P.clips.indexOf(o) > 0) h += '<div class="sect">Transition in</div>' + field("Type", "transition.type", o.transition.type, "select", { opts: TRANS }) + field("Length", "transition.dur", o.transition.dur, "range", { min: 0.1, max: 2, step: 0.05, fmt: function (v) { return v + "s"; } });
+      h += '<div class="btnrow"><button class="sm" data-cmd="dup">Duplicate</button><button class="sm danger" data-cmd="del">Delete</button></div>';
     } else if (sel.t === "c") {
       h += '<div class="sect">Clip</div>' + field("Name", "name", o.name);
       if (o.kind === "video") h += '<div class="two">' + field("In (s)", "in", o.in, "number", { step: 0.05, min: 0 }) + field("Out (s)", "out", o.out != null ? o.out : o.srcDur, "number", { step: 0.05, min: 0 }) + "</div>" +
@@ -744,6 +811,9 @@ button{cursor:pointer;border:0;background:none}
       h += '<div class="sect">Color correct</div>' + field("Exposure", "exposure", o.exposure, "range", { min: -1, max: 1, step: 0.05, fmt: sgn }) + field("Contrast", "contrast", o.contrast, "range", { min: -1, max: 1, step: 0.05, fmt: sgn }) +
         field("Saturation", "saturation", o.saturation, "range", { min: -1, max: 1, step: 0.05, fmt: sgn }) + field("Temperature (cool / warm)", "temp", o.temp, "range", { min: -1, max: 1, step: 0.05, fmt: sgn });
       if (P.clips.indexOf(o) > 0) h += '<div class="sect">Transition in</div>' + field("Type", "transition.type", o.transition.type, "select", { opts: TRANS }) + field("Length", "transition.dur", o.transition.dur, "range", { min: 0.1, max: 2, step: 0.05, fmt: function (v) { return v + "s"; } });
+      h += '<div class="sect">Graphic over this clip</div><div class="f"><label for="f_over">Float a motion graphic over the dimmed footage</label><select id="f_over" data-over="1"><option value="">None</option>' +
+        GFX.map(function (g) { return '<option value="' + g[0] + '"' + (o.graphic && o.graphic.template === g[0] ? " selected" : "") + ">" + g[1] + "</option>"; }).join("") + "</select></div>";
+      if (o.graphic) h += gfxFields(o.graphic) + field("Dim the footage", "dim", o.dim != null ? o.dim : 0.55, "range", { min: 0, max: 1, step: 0.05, fmt: pct });
       h += '<div class="btnrow"><button class="sm" data-cmd="split">Split at playhead</button><button class="sm" data-cmd="dup">Duplicate</button><button class="sm danger" data-cmd="del">Delete</button></div>';
     } else if (sel.t === "t") {
       h += '<div class="sect">Title</div>' + field("Style", "style", o.style, "select", { opts: STYLES }) + field("Text", "text", o.text, "textarea") +
@@ -762,6 +832,23 @@ button{cursor:pointer;border:0;background:none}
     }
     $("inspector").innerHTML = h;
   }
+  function gfxName(tp) { var g = GFX.find(function (x) { return x[0] === tp; }); return g ? g[1] : tp; }
+  function gfxText(g, k) { var v = g[k]; if (k === "tiles" && Array.isArray(v)) return v.join(", "); if (k === "bars" && Array.isArray(v)) return v.map(function (b) { return b.label + ":" + b.value; }).join(", "); return v; }
+  function gfxFields(g) {
+    return (GF[g.template] || []).map(function (f) { return field(f[0], "graphic." + f[1], gfxText(g, f[1]), f[2] || "text", f[2] === "number" ? { step: f[1] === "fill" ? 0.05 : 1 } : {}); }).join("") +
+      field("Accent color", "graphic.accent", g.accent || "#2f7bff", "color");
+  }
+  function newGraphic(tp, extra) { return Object.assign({ template: tp, accent: "#2f7bff" }, JSON.parse(JSON.stringify(GFX_DEF[tp] || {})), extra || {}); }
+  function gfxClip(tp, extra, dur) {
+    return { id: uid(), src: "motion:" + tp, name: gfxName(tp), kind: "graphic", srcDur: 0, in: 0, out: null, dur: dur || (tp === "statement" ? 2.4 : 3.5), speed: 1, stabilize: false,
+      fit: "cover", motion: "none", volume: 1, exposure: 0, contrast: 0, saturation: 0, temp: 0, reverse: false, transition: { type: P.clips.length ? "dissolve" : "cut", dur: 0.3 }, graphic: newGraphic(tp, extra) };
+  }
+  function addGraphic(tp) {
+    snap();
+    var it = hitClip(T), i = it ? LAY.items.indexOf(it) + 1 : P.clips.length;
+    var c = gfxClip(tp); P.clips.splice(i, 0, c); sel = { t: "c", id: c.id };
+    showTab("clip"); all(); seek((layout().items[i] || {}).start + 0.05 || 0); save();
+  }
   function setPath(o, k, v) { var p = k.split("."); if (p.length > 1) o[p[0]][p[1]] = v; else o[k] = v; }
   function bindPanel(el, target) {
     var started = false;
@@ -775,7 +862,7 @@ button{cursor:pointer;border:0;background:none}
       if (k === "out" && o.srcDur) v = clamp(v, o.in + 0.2, o.srcDur);
       if (e.target.tagName === "SELECT" && !isNaN(Number(v)) && k === "speed") v = Number(v);
       setPath(o, k, v);
-      var out = e.target.parentNode.querySelector("output"); if (out && e.target.type === "range") out.textContent = /volume|strength|grain|vignette|sharpen|halation/.test(k) ? pct(v) : /transition.dur/.test(k) ? v + "s" : sgn(v);
+      var out = e.target.parentNode.querySelector("output"); if (out && e.target.type === "range") out.textContent = /volume|strength|grain|vignette|sharpen|halation|^dim$/.test(k) ? pct(v) : /transition.dur/.test(k) ? v + "s" : sgn(v);
       renderTL(); applyLook(); seek(T); save();
       if (k === "style" || k === "kind" || e.target.tagName === "SELECT") { renderInspector(); renderColor(); renderExport(); }
     });
@@ -785,6 +872,12 @@ button{cursor:pointer;border:0;background:none}
     });
   }
   bindPanel($("inspector"), obj);
+  $("inspector").addEventListener("change", function (e) {
+    if (!e.target.dataset.over) return;
+    var o = obj(); if (!o) return;
+    snap(); o.graphic = e.target.value ? newGraphic(e.target.value) : null; if (o.graphic && o.dim == null) o.dim = 0.55;
+    renderInspector(); renderTL(); seek(T); save();
+  });
   bindPanel($("colorP"), function () { return P; });
   bindPanel($("exportP"), function () { return P; });
 
@@ -821,6 +914,50 @@ button{cursor:pointer;border:0;background:none}
     var s = e.target.closest("[data-style]"); if (s) return addTitle(s.dataset.style);
     var t = e.target.closest("[data-tsel]"); if (t) { sel = { t: "t", id: t.dataset.tsel }; var o = obj(); if (o) seek(o.start + 0.3); showTab("clip"); all(); }
   });
+  function renderGfx() {
+    var bin = P.bin.find(function (b) { return b.kind === "video" && b.src; });
+    $("gfxP").innerHTML = '<div class="sect">Add a motion graphic</div><div class="gfxgrid">' + GFX.map(function (g) {
+      return '<button data-gfx="' + g[0] + '">' + g[1] + "<small>" + g[2] + "</small></button>";
+    }).join("") + "</div>" +
+      '<p class="hint">Graphics drop in after the clip at the playhead. To float one over your footage, select the clip and pick it under Graphic over this clip.</p>' +
+      '<div class="sect">Founder story ad</div>' +
+      field("App", "_app", "irun", "select", { opts: Object.keys(APPS).map(function (k) { return [k, APPS[k].name]; }) }) +
+      '<p class="hint">' + (bin ? "Cuts your talking-head clip <b>" + esc(bin.name) + "</b> with a word-by-word hook, the app's promise, your connected apps, a before and after, and a call to action with a QR." : "Import a talking-head clip first for the full version. Without one, iRun builds it from graphics only.") + ' It replaces the current timeline (Undo brings it back).</p>' +
+      '<button class="tb hot" style="width:100%;justify-content:center;height:40px" data-recipe="1">Build the ad</button>';
+  }
+  $("gfxP").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-gfx]"); if (b) return addGraphic(b.dataset.gfx);
+    if (e.target.closest("[data-recipe]")) buildRecipe($("gfxP").querySelector("select").value);
+  });
+  function buildRecipe(key) {
+    var a = APPS[key]; if (!a) return;
+    snap();
+    var vid = P.bin.find(function (b) { return b.kind === "video" && b.src; }), at = 0;
+    var head = function (len, gfx) {
+      if (!vid) return null;
+      var d = vid.dur || 0, st = d > len ? at % Math.max(0.1, d - len) : 0, en = d ? Math.min(d, st + len) : st + len;
+      at = en;
+      return { id: uid(), src: vid.src, name: vid.name, kind: "video", srcDur: d, in: r2(st), out: r2(en), dur: 4, speed: 1, stabilize: false, fit: "cover", motion: "none",
+        volume: 1, exposure: 0, contrast: 0, saturation: 0, temp: 0, reverse: false, transition: { type: "cut", dur: 0.3 }, graphic: gfx || null, dim: 0.6 };
+    };
+    var tiles = [a.name].concat(ECO.filter(function (n) { return n !== a.name; })).slice(0, 4).join(", ");
+    var cta = { headline: "Hit the button below", button: a.cta, url: a.url, qr_label: "SCAN TO START", accent: a.accent };
+    var list = [
+      head(3.2) || gfxClip("statement", { text: a.name, accent: a.accent }, 3),
+      gfxClip("statement", { text: a.promise, accent: a.accent }, 2.6),
+      gfxClip("hub", { center: "HSW365", tiles: tiles, accent: a.accent }, 3.4),
+      head(3.4, newGraphic("fromto", { title: "With " + a.name, before: a.before, after: a.after, accent: a.accent })) || gfxClip("fromto", { title: "With " + a.name, before: a.before, after: a.after, accent: a.accent }, 3),
+      gfxClip("reveal", { word: a.name, accent: a.accent }, 2.6),
+      head(3.4, newGraphic("cta", cta)) || gfxClip("cta", cta, 3.4)
+    ].filter(Boolean);
+    list.forEach(function (c, i) { c.transition = { type: i === 0 ? "cut" : i % 2 ? "dissolve" : "whip", dur: 0.3 }; });
+    P.clips = list;
+    P.titles = [{ id: uid(), text: a.lead, sub: a.punch, style: "kinetic", start: 0.3, dur: 2.7, accent: a.accent }];
+    P.title = a.name + " founder story ad";
+    P.look = "natural"; P.look_strength = 0.6; P.grain = 0.15; P.vignette = 0.3; P.logo = true;
+    sel = null; showTab("clip"); all(); seek(0); save();
+    toast(a.name + " ad built. Edit any block, then Render.");
+  }
   function renderExport() {
     $("exportP").innerHTML = '<div class="sect">Export sizes</div><div class="exs">' + ASPECTS.map(function (a) {
       return '<label><input type="checkbox" data-ex="' + a[0] + '"' + (P.exports.indexOf(a[0]) >= 0 ? " checked" : "") + "> " + a[1] + "</label>";
@@ -842,7 +979,7 @@ button{cursor:pointer;border:0;background:none}
     document.querySelectorAll("[data-it]").forEach(function (b) { b.classList.toggle("on", b.dataset.it === n); });
     document.querySelectorAll("[data-ip]").forEach(function (p) { p.hidden = p.dataset.ip !== n; });
   }
-  document.querySelectorAll("[data-it]").forEach(function (b) { b.onclick = function () { showTab(b.dataset.it); if (b.dataset.it === "titles") renderTitles(); if (b.dataset.it === "export") renderExport(); }; });
+  document.querySelectorAll("[data-it]").forEach(function (b) { b.onclick = function () { showTab(b.dataset.it); if (b.dataset.it === "titles") renderTitles(); if (b.dataset.it === "graphics") renderGfx(); if (b.dataset.it === "export") renderExport(); }; });
   document.querySelectorAll("[data-bt]").forEach(function (b) {
     b.onclick = function () {
       document.querySelectorAll("[data-bt]").forEach(function (x) { x.classList.toggle("on", x === b); });
@@ -893,7 +1030,8 @@ button{cursor:pointer;border:0;background:none}
     else {
       var c = it.c, u = urlOf(c.src), local_t = c.reverse ? (c.out != null ? c.out : c.srcDur) - (T - it.start) * c.speed : c.in + (T - it.start) * c.speed;
       $("frame").classList.toggle("contain", c.fit !== "cover");
-      if (c.kind === "image") { im.hidden = false; v.style.opacity = 0; if (im.getAttribute("src") !== u) im.src = u; if (!playing) v.pause(); }
+      if (c.kind === "graphic") { im.hidden = true; v.style.opacity = 0; if (!playing) v.pause(); }
+      else if (c.kind === "image") { im.hidden = false; v.style.opacity = 0; if (im.getAttribute("src") !== u) im.src = u; if (!playing) v.pause(); }
       else {
         im.hidden = true; v.style.opacity = 1;
         if (curSrc !== u) { curSrc = u; v.src = u; v.currentTime = local_t; if (playing) v.play().catch(function () {}); }
@@ -915,13 +1053,15 @@ button{cursor:pointer;border:0;background:none}
       if (P.fade_ends) { blk = Math.max(blk, 1 - clamp(T / 0.4, 0, 1), clamp((T - (total - 0.7)) / 0.7, 0, 1)); }
       $("blackL").style.opacity = blk;
     }
-    // titles
-    $("ovl").innerHTML = P.titles.filter(function (t) { return T >= t.start && T < t.start + t.dur; }).map(function (t) {
+    // motion graphic still + titles
+    var gnow = it && it.c.graphic ? gfxPreview(it.c.graphic, it.c.kind !== "graphic", clamp((T - it.start) / Math.max(0.1, Math.min(it.len, 2.4)), 0, 1)) : "";
+    $("ovl").innerHTML = gnow + P.titles.filter(function (t) { return T >= t.start && T < t.start + t.dur; }).map(function (t) {
       var a = Math.min(1, (T - t.start) / 0.35, (t.start + t.dur - T) / 0.35), st = 'style="--a:' + esc(t.accent) + ';opacity:' + a + '"';
       if (t.style === "trailer") return '<div class="t-trailer" ' + st + "><b>" + esc(t.text) + "</b>" + (t.sub ? "<i>" + esc(t.sub) + "</i>" : "") + "</div>";
       if (t.style === "lower") return '<div class="t-lower" ' + st + "><b>" + esc(t.text) + "</b>" + (t.sub ? "<i>" + esc(t.sub) + "</i>" : "") + "</div>";
       if (t.style === "caption") return '<div class="t-caption" ' + st + "><b>" + esc(t.text) + "</b></div>";
       if (t.style === "subtitle") return '<div class="t-subtitle" ' + st + ">" + esc(t.text) + "</div>";
+      if (t.style === "kinetic") return '<div class="t-kinetic" ' + st + "><i>" + esc(t.text) + "</i>" + (t.sub ? "<b>" + esc(t.sub) + "</b>" : "") + "</div>";
       return '<div class="t-end" ' + st + "><b>" + esc(t.text) + "</b><hr>" + (t.sub ? "<i>" + esc(t.sub) + "</i>" : "") + "</div>";
     }).join("");
     // audio preview
@@ -940,6 +1080,24 @@ button{cursor:pointer;border:0;background:none}
       if (el.paused) el.play().catch(function () {});
     });
     applyLook();
+  }
+  function gfxPreview(g, over, p) {
+    var n = function (v) { v = Number(v) || 0; return Math.round(v).toLocaleString("en-US"); };
+    var val = Number(g.start || 0) + (Number(g.value || 0) - Number(g.start || 0)) * p, h = "";
+    var list = function (v) { return Array.isArray(v) ? v : String(v || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); };
+    switch (g.template) {
+      case "ring": h = '<div class="ring"><div class="v">' + n(val) + '</div><div class="k">' + esc(g.unit) + "</div></div>" + (g.caption ? '<div class="c">' + esc(g.caption) + "</div>" : ""); break;
+      case "counter": h = '<div class="cardx">' + (g.pill ? '<div class="k" style="color:var(--a)">' + esc(g.pill) + "</div>" : "") + '<div class="v">' + esc(g.prefix || "") + n(val) + esc(g.suffix || "") + '</div><div class="k">' + esc(g.label) + "</div></div>"; break;
+      case "growth": h = '<div class="cardx lt" style="width:78%"><div class="c" style="align-self:flex-start">' + esc(g.title) + '</div><svg viewBox="0 0 100 60" style="width:100%"><path d="M5 55 C 45 55, 55 5, 95 5" fill="none" stroke="' + esc(g.accent) + '" stroke-width="2.5" stroke-dasharray="140" stroke-dashoffset="' + (140 * (1 - p)) + '"/></svg><div class="k" style="color:var(--a)">' + esc(g.footer) + "</div></div>"; break;
+      case "calendar": h = '<div class="cardx lt"><div class="c">' + esc(g.title) + '</div><div class="k">' + esc(g.subtitle) + '</div><div style="display:grid;grid-template-columns:repeat(7,4.6cqmin);gap:.9cqmin">' + Array.apply(null, Array(35)).map(function (_, i) { return '<i style="height:4.6cqmin;border-radius:.6cqmin;background:' + (i < 35 * (g.fill || 0) * p ? "var(--a)" : "#cfd3dc") + '"></i>'; }).join("") + "</div></div>"; break;
+      case "hub": h = '<div class="ring" style="width:26cqmin;height:26cqmin"><div class="c">' + esc(g.center) + '</div></div><div class="tiles">' + list(g.tiles).slice(0, 4).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>"; break;
+      case "fromto": h = '<div class="c">' + esc(g.title) + '</div><div class="cardx"><div class="k">From</div><div class="c">' + esc(g.before) + '</div></div><div class="c" style="color:var(--a)">↓</div><div class="cardx" style="border-color:var(--a)"><div class="k">To</div><div class="c">' + esc(g.after) + "</div></div>"; break;
+      case "reveal": h = '<div class="v">' + esc(String(g.word || "").toUpperCase()) + '</div><div class="cardx" style="width:80%;height:30cqmin;border-color:var(--a)"></div>'; break;
+      case "cta": h = '<div class="v" style="font-size:6.4cqmin">' + esc(String(g.headline || "").toUpperCase()) + '</div><div class="pill">' + esc(g.button) + "</div>" + (g.url ? '<div class="cardx lt" style="width:24cqmin;height:24cqmin;justify-content:center"><b>QR</b></div>' : ""); break;
+      case "bars": h = '<div class="c">' + esc(g.title) + '</div><div class="bars">' + list(g.bars).slice(0, 5).map(function (b, i, all_) { var v = Number(String(b.value != null ? b.value : String(b).split(":")[1]) || 0), mx = Math.max.apply(null, all_.map(function (x) { return Number(x.value != null ? x.value : String(x).split(":")[1]) || 0; })) || 1; return '<i style="height:' + (100 * v / mx * p) + '%"></i>'; }).join("") + "</div>"; break;
+      default: h = '<div class="c">' + esc(g.text || "") + "</div>";
+    }
+    return '<div class="gfxpv' + (over ? " over" : "") + '" style="--a:' + esc(g.accent || "#2f7bff") + '">' + h + '<div class="note">PREVIEW · ANIMATES IN THE RENDER</div></div>';
   }
   var raf, t0, T0;
   function tick(now) {
@@ -972,10 +1130,21 @@ button{cursor:pointer;border:0;background:none}
     return {
       title: P.title || "iRun edit", exports: P.exports, fps: Number(P.fps), look: P.look, look_strength: P.look_strength, grain: P.grain, vignette: P.vignette,
       sharpen: P.sharpen, halation: P.halation, letterbox: P.letterbox, logo: P.logo, fade_ends: P.fade_ends, loudness: Number(P.loudness),
-      clips: P.clips.map(function (c) { var r = cl(c, ["src", "in", "out", "dur", "speed", "stabilize", "fit", "motion", "volume", "exposure", "contrast", "saturation", "temp", "reverse", "transition"]); if (c.kind === "image") { delete r.in; delete r.out; } return r; }),
+      clips: P.clips.map(function (c) {
+        var r = cl(c, ["src", "in", "out", "dur", "speed", "stabilize", "fit", "motion", "volume", "exposure", "contrast", "saturation", "temp", "reverse", "transition", "dim"]);
+        if (c.kind === "image" || c.kind === "graphic") { delete r.in; delete r.out; }
+        if (c.graphic) r.graphic = gfxSpec(c.graphic);
+        return r;
+      }),
       titles: P.titles.map(function (t) { return cl(t, ["text", "sub", "start", "dur", "style", "accent"]); }),
       audio: P.audio.map(function (a) { return cl(a, ["src", "kind", "start", "in", "dur", "volume", "fade_in", "fade_out", "duck"]); })
     };
+  }
+  function gfxSpec(g) {
+    var r = JSON.parse(JSON.stringify(g));
+    if (typeof r.tiles === "string") r.tiles = r.tiles.split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4);
+    if (typeof r.bars === "string") r.bars = r.bars.split(",").map(function (x) { var p = x.split(":"); return { label: (p[0] || "").trim(), value: Number((p[1] || "").replace(/[^0-9.\-]/g, "")) || 0 }; }).filter(function (b) { return b.label; }).slice(0, 5);
+    return r;
   }
   function startRender() {
     if (!P.clips.length) return toast("Add at least one clip to the timeline");
