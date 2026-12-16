@@ -1,9 +1,8 @@
 [shots] night: cached
-[shots] buzz: pollinations
-[shots] slump: pollinations
+[shots] buzz: cached
+[shots] slump: cached
 [shots] dash: cached
-[shots] lead: pollinations
-[shots] serve: pollinations
-[shots] home: pollinations
-[shots] hero: pollinations
+[shots] serve: cached
+[shots] home: cached
+[shots] hero: cached
 {"video": "/home/runner/work/iRUN/iRUN/engine/../out/autopilot-ad.mp4", "seconds": 18.35}
