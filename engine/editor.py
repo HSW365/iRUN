@@ -344,12 +344,12 @@ def title_plate(t, W, H, path):
         y0 = int(H * 0.38) - lh * len(lines) // 2
         for i, ln in enumerate(lines):
             d.text(((W - d.textlength(ln, font=f)) / 2, y0 + i * lh), ln, font=f, fill=(255, 255, 255, 255))
-        d.rectangle([W // 2 - int(70 * s), y0 + lh * len(lines) + int(24 * s), W // 2 + int(70 * s),
-                     y0 + lh * len(lines) + int(32 * s)], fill=acc + (255,))
+        d.rectangle([W // 2 - int(70 * s), y0 + lh * len(lines) + int(44 * s), W // 2 + int(70 * s),
+                     y0 + lh * len(lines) + int(52 * s)], fill=acc + (255,))
         if t["sub"]:
             sf = _font("Inter-Bold.otf", int(40 * s))
             for i, ln in enumerate(_wrap(d, t["sub"], sf, int(W * 0.8))[:3]):
-                d.text(((W - d.textlength(ln, font=sf)) / 2, y0 + lh * len(lines) + int(70 * s) + i * int(54 * s)),
+                d.text(((W - d.textlength(ln, font=sf)) / 2, y0 + lh * len(lines) + int(84 * s) + i * int(54 * s)),
                        ln, font=sf, fill=(225, 225, 232, 255))
     img.save(path)
     return path
