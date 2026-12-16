@@ -678,6 +678,10 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     if brief and brief.get("mirror_photo"):  # selfie-camera photo: un-mirror so printed text on clothes reads right
         pimg = ImageOps.mirror(pimg)
     pimg.thumbnail((1536, 1536))
+    if max(pimg.size) < 1100:  # small phone/selfie photo: upscale so the plate isn't soft (face is restored later)
+        k = 1400 / max(pimg.size)
+        pimg = pimg.resize((int(pimg.width * k), int(pimg.height * k)), Image.LANCZOS).filter(
+            ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     ref = os.path.join(work, "star.jpg")
     pimg.save(ref, quality=93)
     CLONE["ref"] = ref

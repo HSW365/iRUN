@@ -25,7 +25,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
@@ -41,6 +41,34 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli
           pip install -q requests pillow segno numpy kokoro-onnx soundfile
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts faster-whisper
+      - name: Vocal splitter (Demucs, free)
+        run: pip install -q demucs || echo "demucs not installed; lip-sync follows the full mix"
+      - name: Install lip-sync engine (SadTalker, CPU)
+        run: |
+          pip install -q uv && uv python install 3.10
+          git clone -q --depth 1 https://github.com/OpenTalker/SadTalker.git .sadtalker
+          uv venv -q -p 3.10 .stenv
+          VIRTUAL_ENV=.stenv uv pip install -q torch==2.0.1 torchvision==0.15.2 torchaudio==2.0.2 --index-url https://download.pytorch.org/whl/cpu
+          VIRTUAL_ENV=.stenv uv pip install -q numpy==1.23.4 face_alignment==1.3.5 imageio==2.19.3 imageio-ffmpeg==0.4.7 \
+            librosa==0.9.2 numba resampy==0.3.1 pydub==0.25.1 scipy==1.10.1 kornia==0.6.8 tqdm yacs==0.1.8 pyyaml \
+            joblib==1.1.0 scikit-image==0.19.3 basicsr==1.4.2 facexlib==0.3.0 gfpgan av safetensors "setuptools<70"
+          VIRTUAL_ENV=.stenv uv pip install -q numpy==1.23.4
+      - name: Lip-sync models
+        uses: actions/cache@v4
+        with: {path: lipsync-models, key: sadtalker-v0.0.2-gfpgan14}
+      - name: Fetch lip-sync models
+        run: |
+          mkdir -p lipsync-models/checkpoints lipsync-models/gfpgan/weights
+          R=https://github.com/OpenTalker/SadTalker/releases/download/v0.0.2-rc
+          for f in mapping_00109-model.pth.tar mapping_00229-model.pth.tar SadTalker_V0.0.2_256.safetensors; do
+            [ -s lipsync-models/checkpoints/$f ] || curl -sSL -o lipsync-models/checkpoints/$f $R/$f; done
+          W=lipsync-models/gfpgan/weights
+          [ -s $W/alignment_WFLW_4HG.pth ] || curl -sSL -o $W/alignment_WFLW_4HG.pth https://github.com/xinntao/facexlib/releases/download/v0.1.0/alignment_WFLW_4HG.pth
+          [ -s $W/detection_Resnet50_Final.pth ] || curl -sSL -o $W/detection_Resnet50_Final.pth https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet50_Final.pth
+          [ -s $W/GFPGANv1.4.pth ] || curl -sSL -o $W/GFPGANv1.4.pth https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth
+          [ -s $W/parsing_parsenet.pth ] || curl -sSL -o $W/parsing_parsenet.pth https://github.com/xinntao/facexlib/releases/download/v0.2.2/parsing_parsenet.pth
+          ln -s "$PWD/lipsync-models/checkpoints" .sadtalker/checkpoints
+          mkdir -p .sadtalker/gfpgan && ln -s "$PWD/$W" .sadtalker/gfpgan/weights
       - uses: actions/cache@v4
         with:
           path: assets/voice/models
@@ -55,6 +83,10 @@ jobs:
           IRUN_SCORE: ${{ vars.IRUN_SCORE }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
           IRUN_MOVIE_PARALLEL: "5"
+          IRUN_VIDEO_LIPSYNC: sadtalker
+          IRUN_VIDEO_LIPSYNC_SECONDS: ${{ vars.IRUN_VIDEO_LIPSYNC_SECONDS || '40' }}
+          SADTALKER_DIR: ${{ github.workspace }}/.sadtalker
+          SADTALKER_PY: ${{ github.workspace }}/.stenv/bin/python
           GH_TOKEN: ${{ github.token }}
           SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
