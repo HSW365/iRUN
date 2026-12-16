@@ -1,8 +1,15 @@
-[shots] night: cached
-[shots] buzz: cached
-[shots] slump: cached
-[shots] dash: cached
-[shots] serve: cached
-[shots] home: cached
-[shots] hero: cached
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/autopilot-ad.mp4", "seconds": 18.35}
+[0;93m2026-12-16 13:01:43.537404398 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Great product. Nobody seeing it.
+[narrator:kokoro] vo2.wav  No time to post. No time to make content.
+[narrator:kokoro] vo3.wav  We make it and post it for you, every day.
+[narrator:kokoro] vo4.wav  Your first thirty days? One dollar a day.
+[narrator:kokoro] vo5.wav  Scan to start.
+[shots] empty: pollinations
+[shots] phone: pollinations
+[shots] shelf: pollinations
+[shots] reel: pollinations
+[shots] notify: pollinations
+[shots] line: pollinations
+[shots] busy: pollinations
+[shots] hero: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/social-promo-ad.mp4", "seconds": 18.35}
