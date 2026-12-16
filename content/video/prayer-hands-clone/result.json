@@ -1,0 +1,31 @@
+{
+  "slug": "prayer-hands-clone",
+  "status": "rendered",
+  "video": "https://github.com/HSW365/iRUN/releases/download/video-prayer-hands-clone/prayer-hands-clone.mp4",
+  "poster": "https://github.com/HSW365/iRUN/releases/download/video-prayer-hands-clone/prayer-hands-clone.jpg",
+  "duration": 64.0,
+  "bpm": 80.7,
+  "song_start": 156.78,
+  "stills": [
+    3,
+    7,
+    11,
+    13,
+    15,
+    17,
+    19
+  ],
+  "failed": [
+    1,
+    5,
+    9
+  ],
+  "balance_start": {
+    "mode": "free"
+  },
+  "balance_end": {
+    "mode": "free"
+  },
+  "engine": "pollinations",
+  "lyrics": null
+}
