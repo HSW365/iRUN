@@ -177,6 +177,15 @@ def white_bg(im):
     return sum(1 for p in edge if min(p) > 225) / len(edge) > 0.6
 
 
+def edge_color(im):
+    """The photo's backdrop colour when its edges are one flat colour (studio or poster shots), else None."""
+    s = im.convert("RGB").resize((40, 40))
+    edge = [s.getpixel((x, y)) for x in range(40) for y in (0, 39)] + [s.getpixel((x, y)) for y in range(40) for x in (0, 39)]
+    avg = tuple(sum(p[k] for p in edge) // len(edge) for k in range(3))
+    close = sum(1 for p in edge if max(abs(p[k] - avg[k]) for k in range(3)) < 26) / len(edge)
+    return avg if close > 0.7 else None
+
+
 def shadowed(cv, im, xy, radius=0, blur=40, color=(0, 0, 0, 110), spread=0):
     x, y = xy
     sh = Image.new("RGBA", cv.size, (0, 0, 0, 0))
@@ -291,6 +300,10 @@ def photo_card(im, w, h, radius=36, bg=(255, 255, 255, 255)):
         card.paste(p, ((w - p.width) // 2, (h - p.height) // 2))
     elif abs((im.width / im.height) / (w / h) - 1) < 0.18:
         card.paste(cover(im.convert("RGB"), w, h), (0, 0))
+    elif edge_color(im):  # flat backdrop: extend it so the photo reads as one piece
+        card = Image.new("RGBA", (w, h), edge_color(im) + (255,))
+        p = contain(im.convert("RGB"), w, h)
+        card.paste(p, ((w - p.width) // 2, (h - p.height) // 2))
     else:  # keep the whole photo (its own text included): fit it over a blurred, dimmed copy of itself
         fill = cover(im.convert("RGB"), w, h).filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.55))
         card.paste(fill, (0, 0))
