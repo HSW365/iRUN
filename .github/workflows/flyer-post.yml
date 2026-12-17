@@ -27,7 +27,7 @@ jobs:
       - name: Anything due?
         id: due
         run: |
-          N=$(jq --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '[.[] | select(.at <= $now and (((.done|not) and .instagram != false) or (.pinterest != null and (.pin_done|not))))] | length' config/flyer_posts.json)
+          N=$(jq --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '[.[] | select(.hold != true and .at <= $now and (((.done|not) and .instagram != false) or (.pinterest != null and (.pin_done|not))))] | length' config/flyer_posts.json)
           echo "n=$N" >> "$GITHUB_OUTPUT"; echo "due: $N"
       - uses: actions/setup-python@v5
         if: steps.due.outputs.n != '0'

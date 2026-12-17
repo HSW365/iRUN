@@ -77,10 +77,28 @@ def main():
         ig, pin = _ig_pending(it), _pin_pending(it)
         if not (ig or pin):
             continue
+        if it.get("hold"):  # queued and ready, waiting for the owner's go
+            continue
         at = dt.datetime.fromisoformat(it["at"].replace("Z", "+00:00"))
+        if it.get("keep_cadence") and now - at > dt.timedelta(hours=6):
+            # a paced campaign never floods: a slot missed while waiting moves forward a day at a time
+            while at <= now:
+                at += dt.timedelta(days=1)
+            it["at"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
+            changed = True
         if at > now:
             print(f"{it['id']}: waits until {it['at']}")
             continue
+        if ig and it.get("account") == "hsw365media" and not it.get("migration_repost"):
+            if media_ready is None:
+                try:
+                    instagram.user_id(instagram.access_token("hsw365media"), "hsw365media")
+                    media_ready = True
+                except Exception:
+                    media_ready = False
+                    print("@hsw365.net_ posts waiting for its Instagram connection")
+            if not media_ready:
+                continue
         if ig and it.get("migration_repost"):
             if reposted_recently:
                 continue
