@@ -665,6 +665,6 @@ function renderAll() { renderProfiles(); if (VIEW === "team") renderTeam(); if (
 window.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !busy) pullCloud(); else if (document.visibilityState === "hidden" && canSync()) { clearTimeout(syncTimer); pushCloud(); } });
 IRUN_OWNER.on(o => { renderAll(); if (o) pullCloud(); else if (!ownerKey()) syncBadge("", "This device"); });
 </script>
-<script src="owner-login.js?v=3" defer></script>
+<script src="owner-login.js?v=4" defer></script>
 </body>
 </html>

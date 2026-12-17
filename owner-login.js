@@ -1,4 +1,4 @@
-/*! HSW365 Owner Login v3 — PIN only, VIP all access. Drop-in: <script src="owner-login.js" defer></script>
+/*! HSW365 Owner Login v3.1 — PIN only, VIP all access, stays signed in until Sign out. Drop-in: <script src="owner-login.js" defer></script>
  *  Adds an "Owner login" tab. The owner types only the PIN (no email). The PIN is checked
  *  server-side by the HSW365 owner-pin service (hashed, rate limited, lockout).
  *  On success the app gets:
@@ -90,7 +90,7 @@
       '<input class="hswo-in code" name="code" placeholder="SETUP CODE" aria-label="Setup code" style="display:none" autocomplete="off">' +
       '<input class="hswo-in" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="••••••" aria-label="Owner PIN" autocomplete="current-password">' +
       '<button class="hswo-go" type="submit"></button></form><div class="hswo-msg" role="alert"></div><button class="hswo-lnk" type="button" style="display:none"></button></div>' +
-      '<div class="hswo-vip" style="display:none"><ul class="hswo-perks"><li><b>✓</b>Every plan and tier unlocked</li><li><b>✓</b>Unlimited credits and usage</li><li><b>✓</b>No checkout, no billing, ever</li><li><b>✓</b>Signed in on this device for 30 days</li></ul>' +
+      '<div class="hswo-vip" style="display:none"><ul class="hswo-perks"><li><b>✓</b>Every plan and tier unlocked</li><li><b>✓</b>Unlimited credits and usage</li><li><b>✓</b>No checkout, no billing, ever</li><li><b>✓</b>Stays signed in on this device until you sign out</li></ul>' +
       '<button class="hswo-go" type="button" data-act="done">KEEP GOING</button><button class="hswo-go ghost" type="button" data-act="out">Sign out of owner mode</button></div></div>';
     document.body.appendChild(ov);
     box = $(".hswo-box"); form = $("form"); pin = $("[name=pin]"); code = $("[name=code]"); go = $(".hswo-login .hswo-go");
@@ -133,7 +133,7 @@
     if (mode === "setup" && !code.value.trim()) { msg.textContent = "Enter your setup code."; return; }
     if (!/^\d{6,10}$/.test(pin.value)) { msg.textContent = "PIN is 6 to 10 digits."; return; }
     go.disabled = true; msg.textContent = "";
-    var body = mode === "setup" ? { a: "setup", code: code.value, pin: pin.value } : { a: "login", pin: pin.value };
+    var body = mode === "setup" ? { a: "setup", code: code.value, pin: pin.value, keep: true } : { a: "login", pin: pin.value, keep: true };
     call(body).then(function (r) {
       go.disabled = false;
       if (r && r.ok && r.token) { setOwner(true, r.token); setMode("vip"); toast("VIP all access is on"); }
@@ -172,9 +172,21 @@
   }
 
   // Restore a saved owner session (re-checked with the server every page load).
+  // Keep-signed-in: the owner stays on per device until Sign out (or Forgot PIN, which signs out every device).
+  // An older 30-day token is swapped for a keep-signed-in one the first time it is seen, so no PIN is needed again.
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  var LONG = 365 * 24 * 3600 * 1000;
   var saved = ls.get(KEY);
   var ready = !saved ? Promise.resolve(false) : call({ a: "verify", token: saved }).then(function (r) {
-    if (r && r.ok) { setOwner(true, saved); return true; }
+    if (r && r.ok) {
+      setOwner(true, saved);
+      if (Number(String(saved).split(".")[0]) < Date.now() + LONG) {
+        call({ a: "renew", token: saved }).then(function (n) {
+          if (n && n.ok && n.token && ls.get(KEY) === saved) { ls.set(KEY, n.token); window.HSW_OWNER_TOKEN = n.token; }
+        });
+      }
+      return true;
+    }
     if (r && r.ok === false && !r.error) ls.del(KEY); // expired or bad token; keep it on network errors
     return false;
   });
