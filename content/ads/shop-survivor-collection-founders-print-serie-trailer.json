@@ -1,0 +1,168 @@
+{
+  "kind": "trailer",
+  "account": "hsw365media",
+  "product": "survivor-collection-founders-print-series-limited-edition-of-25",
+  "platform": "instagram",
+  "shots_dir": "content/shots/shop-survivor-collection-founders-print-serie",
+  "accent": "#e11d48",
+  "title": "FOUNDER'S PRINT",
+  "presents": "HSW365 PRESENTS",
+  "end_dur": 4.2,
+  "open": {
+    "shot": "studio",
+    "impact": "SURVIVED",
+    "cy": 0.42,
+    "zoom": [
+      1.0,
+      1.1
+    ],
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "close",
+      "cy": 0.45,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "shot": "wall",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.26
+      ]
+    },
+    {
+      "card": {
+        "title": "Founder's Print \u00b7 what's inside",
+        "tag": "INCLUDED",
+        "rows": [
+          [
+            "Giclee print",
+            "of a one-of-one original"
+          ],
+          [
+            "Signed + numbered",
+            "by Elvin Torres Sr."
+          ],
+          [
+            "25 per design",
+            "never reprinted"
+          ]
+        ]
+      },
+      "bg": "night"
+    },
+    {
+      "shot": "night",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "tense": true
+    }
+  ],
+  "slams": [
+    {
+      "word": "HANG",
+      "shot": "hang",
+      "cy": 0.42,
+      "zoom": [
+        1.0,
+        1.12
+      ]
+    },
+    {
+      "word": "YOUR",
+      "shot": "hang",
+      "cy": 0.42,
+      "zoom": [
+        1.06,
+        1.1800000000000002
+      ]
+    },
+    {
+      "word": "PROOF",
+      "shot": "hang",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.2400000000000002
+      ]
+    }
+  ],
+  "callback": {
+    "shot": "morning",
+    "impact": "DISPLAYED",
+    "warm": true
+  },
+  "payoff": [
+    {
+      "shot": "out",
+      "cy": 0.45,
+      "warm": true
+    },
+    {
+      "shot": "product",
+      "cy": 0.45,
+      "warm": true
+    }
+  ],
+  "end": {
+    "wordmark": [
+      "Founder's ",
+      "Print"
+    ],
+    "tagline": "Turn negative into positive.",
+    "cta": "SCAN TO SHOP",
+    "lines": [
+      "$65  \u00b7  STRAIGHT TO CHECKOUT",
+      "HSW365.NET"
+    ],
+    "fine": "",
+    "link": "https://hsw365.net/cart/46662923419809:1"
+  },
+  "caption": "Every piece started as something he survived. Now twenty-five of each. Signed. Survivor Collection \u2014 Founder's Print Series (Limited Edition of 25), $65. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25 (link in bio).",
+  "hashtags": [
+    "artprint",
+    "limitededition",
+    "survivorcollection",
+    "veteranowned",
+    "turnnegativeintopositive",
+    "hsw365",
+    "hsw365net"
+  ],
+  "vo": [
+    {
+      "file": "assets/voice/shop-survivor-collection-founders-print-serie/vo1.wav",
+      "at": 0.3,
+      "text": "Every piece started as something he survived."
+    },
+    {
+      "file": "assets/voice/shop-survivor-collection-founders-print-serie/vo2.wav",
+      "at": 4.0,
+      "text": "Bleached by hand. One of one."
+    },
+    {
+      "file": "assets/voice/shop-survivor-collection-founders-print-serie/vo3.wav",
+      "at": 8.0,
+      "text": "Now twenty-five of each. Signed."
+    },
+    {
+      "file": "assets/voice/shop-survivor-collection-founders-print-serie/vo4.wav",
+      "at": 12.4,
+      "text": "Hang it where you need the reminder."
+    },
+    {
+      "file": "assets/voice/shop-survivor-collection-founders-print-serie/vo5.wav",
+      "at": 15.6,
+      "text": "Founder's Print. Scan to own one."
+    }
+  ],
+  "vo_captions": true,
+  "duck": 0.55
+}
