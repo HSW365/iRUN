@@ -145,6 +145,89 @@ PLAYBOOKS = {
                [12.4, "Just the truth, out loud."], [15.6, "{short}. Scan to own it."]],
         "fine": "",
     },
+    "hands": {
+        "match": ["hand massager", "hand", "palm", "arthritis", "compression"],
+        "accent": "#22d3ee",
+        "presents": "HSW365 PRESENTS",
+        "open_impact": "STIFF", "callback_impact": "WARM",
+        "slams": ["HANDS", "OFF", "DUTY"],
+        "char": ("the same couple throughout: a Black man in his late 60s with a short white beard and reading glasses, "
+                 "and his wife, a Black woman in her mid 60s with short silver natural hair"),
+        "shots": {
+            "cold": "{char}, the man alone at a kitchen table on a cold winter evening, flexing his stiff fingers over a "
+                    "mug of coffee, blue window light, quiet frustration",
+            "close": "extreme close-up of an older man's weathered hands slowly opening and closing, cold blue light, "
+                     "skin texture visible",
+            "knit": "{char}, the woman on a sofa setting down her knitting needles and rubbing her palm, lamp light, tired",
+            "night": "{char}, the woman handing the man a small wrapped gift box on the sofa, warm lamp light, "
+                     "Christmas tree lights soft in the background",
+            "relief": "{char}, the man on the sofa with his hand inside a sleek grey hand massager, eyes closed, "
+                      "relaxed smile, warm lamp light",
+            "morning": "{char}, both laughing at the kitchen table in warm morning sunlight, he holds his coffee easily",
+            "out": "{char}, the couple walking hand in hand down a snowy neighborhood street at golden hour",
+        },
+        "open": "cold", "scenes": ["close", "knit", "night"], "slam_shots": ["relief", "relief", "relief"],
+        "callback": "morning", "payoff": ["out", "product"],
+        "subs": ["", "", "", ""],
+        "tagline": "Warmth and pressure for hands that worked hard.",
+        "vo": [[0.3, "Forty years of work in these hands."], [4.0, "Cold mornings. Long evenings."],
+               [8.0, "So she gave him ten warm minutes."], [12.4, "Now his coffee's the only thing he grips."],
+               [15.6, "{short}. Scan to get yours."]],
+        "fine": "Wellness device for comfort and relaxation. Not a medical device.",
+    },
+    "home": {
+        "match": ["cleaning", "microfiber", "towel", "kitchen", "home"],
+        "accent": "#38bdf8",
+        "presents": "HSW365 PRESENTS",
+        "open_impact": "SPILLED", "callback_impact": "SPOTLESS",
+        "slams": ["RIP", "WIPE", "REPEAT"],
+        "char": "the same woman throughout: a Latina woman in her early 30s with her hair in a messy bun, grey hoodie",
+        "shots": {
+            "spill": "{char}, in a real home kitchen at night, a full glass of orange juice tipping over across the "
+                     "counter, frozen mid-splash, cold light, chaos",
+            "roll": "an almost empty paper towel roll spinning on its holder in a kitchen, cold light, dramatic",
+            "trash": "an overflowing kitchen trash can stuffed with used paper towels, cold light",
+            "night": "{char}, tearing one blue microfiber sheet off a tear-off roll on the counter, curious, warm light",
+            "wipe": "{char}, wiping the kitchen counter clean in one stroke with a blue microfiber cloth, motion, warm light",
+            "morning": "{char}, in a bright clean kitchen in morning sun, tossing a folded blue cloth into a washing "
+                       "machine, small satisfied smile",
+            "out": "{char}, wiping a car windshield streak-free in a driveway at golden hour, confident",
+        },
+        "open": "spill", "scenes": ["roll", "trash", "night"], "slam_shots": ["wipe", "wipe", "wipe"],
+        "callback": "morning", "payoff": ["out", "product"],
+        "subs": ["", "", "", ""],
+        "tagline": "Stop throwing money in the trash.",
+        "vo": [[0.3, "Another spill. Another roll gone."], [4.0, "Straight into the trash."],
+               [8.0, "Rip one. Wipe it. Wash it."], [12.4, "Use it again tomorrow."], [15.6, "{short}. Scan to grab it."]],
+        "fine": "",
+    },
+    "art": {
+        "match": ["print", "giclee", "art"],
+        "accent": "#e11d48",
+        "presents": "HSW365 PRESENTS",
+        "open_impact": "SURVIVED", "callback_impact": "DISPLAYED",
+        "slams": ["HANG", "YOUR", "PROOF"],
+        "char": "the same man throughout: a Black man in his early 60s with a short grey beard, black hoodie",
+        "shots": {
+            "studio": "{char}, in a dim garage art studio at night, bleaching a black t-shirt by hand on a worktable, "
+                      "spray bottle, single hanging bulb",
+            "close": "extreme close-up of hands spreading bleach across black fabric, crimson and purple light",
+            "wall": "an empty white apartment wall with a single nail, morning light, quiet",
+            "night": "{char}, signing the corner of a large framed art print with a pen, warm lamp light",
+            "hang": "a young woman hanging a large framed abstract crimson and purple art print on a living room wall, "
+                    "stepping back to look",
+            "morning": "a living room in morning light with a framed crimson and purple art print on the wall above a sofa",
+            "out": "a young man standing in front of a framed art print in his apartment, arms folded, nodding, golden hour",
+        },
+        "open": "studio", "scenes": ["close", "wall", "night"], "slam_shots": ["hang", "hang", "hang"],
+        "callback": "morning", "payoff": ["out", "product"],
+        "subs": ["", "", "", ""],
+        "tagline": "Turn negative into positive.",
+        "vo": [[0.3, "Every piece started as something he survived."], [4.0, "Bleached by hand. One of one."],
+               [8.0, "Now twenty-five of each. Signed."], [12.4, "Hang it where you need the reminder."],
+               [15.6, "{short}. Scan to own one."]],
+        "fine": "",
+    },
     "default": {
         "match": [],
         "accent": "#a855f7",
@@ -385,7 +468,7 @@ def make(product, store="hsw365.net", account="hoodstar365", playbook=None, seed
     env = dict(os.environ)
     voice = overrides(p["handle"]).get("voice")
     if voice:
-        env.update(IRUN_NARRATOR_BLEND=voice, IRUN_NARRATOR_TONE="bright",
+        env.update(IRUN_NARRATOR_BLEND=voice, IRUN_NARRATOR_TONE=overrides(p["handle"]).get("tone", "bright"),
                    IRUN_NARRATOR_REF=os.path.join(ROOT, "assets", "voice", slug, "ref.wav"))
     subprocess.run([sys.executable, os.path.join(HERE, "narrator.py"), os.path.join(ROOT, "assets", "voice", slug),
                     *vo_lines], check=True, env=env)

@@ -99,5 +99,92 @@
       "hsw365",
       "shopnow"
     ]
+  },
+  "hsw365-palm-heated-air-compression-hand-massager": {
+    "playbook": "hands",
+    "short": "HSW365 PALM",
+    "voice": "bm_george:0.6,am_michael:0.4",
+    "rows": [
+      [
+        "Air compression",
+        "fingers, palm, wrist"
+      ],
+      [
+        "Two heat settings",
+        "warm and relaxing"
+      ],
+      [
+        "Cordless",
+        "USB rechargeable"
+      ]
+    ],
+    "hashtags": [
+      "handmassager",
+      "giftsfordad",
+      "giftsformom",
+      "selfcare",
+      "christmasgifts",
+      "wellness",
+      "hsw365",
+      "hsw365net"
+    ],
+    "tone": "deep"
+  },
+  "hsw365-tear-off-microfiber-cleaning-roll-30-sheets": {
+    "playbook": "home",
+    "short": "HSW365 Microfiber Roll",
+    "voice": "af_nova:0.6,af_sarah:0.4",
+    "rows": [
+      [
+        "30 reusable sheets",
+        "about 10 x 10 in"
+      ],
+      [
+        "Streak-free",
+        "quick-dry, lint-free"
+      ],
+      [
+        "Machine washable",
+        "use it again"
+      ]
+    ],
+    "hashtags": [
+      "cleaninghacks",
+      "cleantok",
+      "microfiber",
+      "kitchenhacks",
+      "homeessentials",
+      "hsw365",
+      "hsw365net"
+    ]
+  },
+  "survivor-collection-founders-print-series-limited-edition-of-25": {
+    "playbook": "art",
+    "short": "Founder's Print",
+    "voice": "am_onyx:0.7,am_adam:0.3",
+    "rows": [
+      [
+        "Giclee print",
+        "of a one-of-one original"
+      ],
+      [
+        "Signed + numbered",
+        "by Elvin Torres Sr."
+      ],
+      [
+        "25 per design",
+        "never reprinted"
+      ]
+    ],
+    "hashtags": [
+      "artprint",
+      "limitededition",
+      "survivorcollection",
+      "veteranowned",
+      "turnnegativeintopositive",
+      "hsw365",
+      "hsw365net"
+    ],
+    "tone": "deep"
   }
 }
