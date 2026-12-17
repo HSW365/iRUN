@@ -36,6 +36,7 @@ def _pin_pending(it):
 
 def _post_instagram(it, now, image_url):
     account = it.get("account", "hoodstar365")
+    instagram.OWNER_OK["on"] = bool(it.get("owner_ok")) and account == "hoodstar365"
     if it.get("source_post_id"):
         source_id = int(it["source_post_id"])
         rows = db.select("irun_posts", f"id=eq.{source_id}&account=eq.hoodstar365&platform=eq.instagram&status=eq.posted&select=video_url&limit=1")

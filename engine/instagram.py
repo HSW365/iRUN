@@ -28,10 +28,15 @@ def access_token(account=accounts.MAIN):
     return tok
 
 
+# Business posts the owner approved for @hoodstar365 by name (a flyer_posts.json item with "owner_ok": true).
+OWNER_OK = {"on": False}
+
+
 def user_id(tok, account=accounts.MAIN):
     # The artist account is reserved for manual artist content. Never let a
-    # legacy scheduled advertisement or an explicit ad job publish there.
-    if account == "hoodstar365":
+    # legacy scheduled advertisement or an explicit ad job publish there,
+    # unless the owner approved that exact post batch for it.
+    if account == "hoodstar365" and not OWNER_OK["on"]:
         raise RuntimeError("Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.")
     profile = requests.get(f"{GRAPH}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=30)
     profile.raise_for_status()
