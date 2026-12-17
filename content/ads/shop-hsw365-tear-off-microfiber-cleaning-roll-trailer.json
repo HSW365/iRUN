@@ -1,0 +1,168 @@
+{
+  "kind": "trailer",
+  "account": "hsw365media",
+  "product": "hsw365-tear-off-microfiber-cleaning-roll-30-sheets",
+  "platform": "instagram",
+  "shots_dir": "content/shots/shop-hsw365-tear-off-microfiber-cleaning-roll",
+  "accent": "#38bdf8",
+  "title": "HSW365 MICROFIBER ROLL",
+  "presents": "HSW365 PRESENTS",
+  "end_dur": 4.2,
+  "open": {
+    "shot": "spill",
+    "impact": "SPILLED",
+    "cy": 0.42,
+    "zoom": [
+      1.0,
+      1.1
+    ],
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "roll",
+      "cy": 0.45,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "shot": "trash",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.26
+      ]
+    },
+    {
+      "card": {
+        "title": "HSW365 Microfiber Roll \u00b7 what's inside",
+        "tag": "INCLUDED",
+        "rows": [
+          [
+            "30 reusable sheets",
+            "about 10 x 10 in"
+          ],
+          [
+            "Streak-free",
+            "quick-dry, lint-free"
+          ],
+          [
+            "Machine washable",
+            "use it again"
+          ]
+        ]
+      },
+      "bg": "night"
+    },
+    {
+      "shot": "night",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "tense": true
+    }
+  ],
+  "slams": [
+    {
+      "word": "RIP",
+      "shot": "wipe",
+      "cy": 0.42,
+      "zoom": [
+        1.0,
+        1.12
+      ]
+    },
+    {
+      "word": "WIPE",
+      "shot": "wipe",
+      "cy": 0.42,
+      "zoom": [
+        1.06,
+        1.1800000000000002
+      ]
+    },
+    {
+      "word": "REPEAT",
+      "shot": "wipe",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.2400000000000002
+      ]
+    }
+  ],
+  "callback": {
+    "shot": "morning",
+    "impact": "SPOTLESS",
+    "warm": true
+  },
+  "payoff": [
+    {
+      "shot": "out",
+      "cy": 0.45,
+      "warm": true
+    },
+    {
+      "shot": "product",
+      "cy": 0.45,
+      "warm": true
+    }
+  ],
+  "end": {
+    "wordmark": [
+      "HSW365 ",
+      "Microfiber Roll"
+    ],
+    "tagline": "Stop throwing money in the trash.",
+    "cta": "SCAN TO SHOP",
+    "lines": [
+      "$10.99  \u00b7  STRAIGHT TO CHECKOUT",
+      "HSW365.NET"
+    ],
+    "fine": "",
+    "link": "https://hsw365.net/cart/48239603843233:1"
+  },
+  "caption": "Another spill. Another roll gone. Rip one. Wipe it. Wash it. HSW365 Tear-Off Microfiber Cleaning Roll \u2014 30 Sheets, $10.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets (link in bio).",
+  "hashtags": [
+    "cleaninghacks",
+    "cleantok",
+    "microfiber",
+    "kitchenhacks",
+    "homeessentials",
+    "hsw365",
+    "hsw365net"
+  ],
+  "vo": [
+    {
+      "file": "assets/voice/shop-hsw365-tear-off-microfiber-cleaning-roll/vo1.wav",
+      "at": 0.3,
+      "text": "Another spill. Another roll gone."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-tear-off-microfiber-cleaning-roll/vo2.wav",
+      "at": 4.0,
+      "text": "Straight into the trash."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-tear-off-microfiber-cleaning-roll/vo3.wav",
+      "at": 8.0,
+      "text": "Rip one. Wipe it. Wash it."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-tear-off-microfiber-cleaning-roll/vo4.wav",
+      "at": 12.4,
+      "text": "Use it again tomorrow."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-tear-off-microfiber-cleaning-roll/vo5.wav",
+      "at": 15.6,
+      "text": "HSW365 Microfiber Roll. Scan to grab it."
+    }
+  ],
+  "vo_captions": true,
+  "duck": 0.55
+}
