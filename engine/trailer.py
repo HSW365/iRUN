@@ -45,6 +45,7 @@ Style (all optional; defaults give the original look). Every ad should pick its 
   "presents": "A KLIPIT FILM"                        line above the title
   "narrator": {"blend": {"bm_george": .65, "bm_daniel": .35}, "tone": "deep"|"bright", "speed": .92, "exag": .5}
                                                      this ad's own narrator voice (see engine/narrator.py)
+Open/callback: "impact_color": "#ef4444" gives the stamp its own colour (e.g. a red threat word on a blue ad).
 Shot options: "cy"/"cx" focus point (0-1), "zoom" [from, to], "warm" true for golden scenes, "sat" saturation.
 Panel: {"label": "APP", "title": "3 ERRORS FOUND", "working": "WRITING...", "done": "3 LETTERS READY", "steps": ["LETTER 1", ...]}
 
@@ -220,7 +221,7 @@ class Trailer:
             tile = Image.new("RGBA", (lg.width + 28, lh + 28), (0, 0, 0, 0))
             ImageDraw.Draw(tile).rounded_rectangle((0, 0, tile.width - 1, tile.height - 1), radius=18, fill=(8, 8, 10, 235))
             tile.alpha_composite(lg, (14, 14)); self.logo = tile
-        self.impact = {g["impact"]: self.stamp_word(g["impact"]) for g in self.segs if g.get("impact")}
+        self.impact = {g["impact"]: self.stamp_word(g["impact"], color=g.get("impact_color")) for g in self.segs if g.get("impact")}
         self.hook = None
         hk = self.s.get("hook")
         if hk and hk.get("text"):     # scroll-stopping hook caption: black words on white boxes, first ~2s
@@ -271,11 +272,12 @@ class Trailer:
             gl.alpha_composite(lay); lay = gl
         return lay
 
-    def stamp_word(self, word, size=200):
+    def stamp_word(self, word, size=200, color=None):
+        col = hexrgb(color) if color else self.acc
         k = size / 200; f = FB(XB, size); word = word.upper(); tw = int(f.getlength(word) + 120 * k); th = int(300 * k)
         lay = Image.new("RGBA", (tw, th), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        d.rounded_rectangle((10, 10, tw - 10, th - 10), radius=int(18 * k), outline=self.acc + (255,), width=int(16 * k))
-        d.text((int(60 * k), int(18 * k)), word, font=f, fill=self.acc + (255,))
+        d.rounded_rectangle((10, 10, tw - 10, th - 10), radius=int(18 * k), outline=col + (255,), width=int(16 * k))
+        d.text((int(60 * k), int(18 * k)), word, font=f, fill=col + (255,))
         a = np.asarray(lay).copy()
         noise = cv2.GaussianBlur(np.random.default_rng(len(word)).random((th, tw)).astype(np.float32), (0, 0), 1.6)
         a[..., 3] = (a[..., 3] * np.clip((noise - 0.30) * 3.2, 0.15, 1)).astype(np.uint8)

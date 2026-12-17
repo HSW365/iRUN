@@ -9,6 +9,7 @@ The spec is a normal engine/trailer.py spec plus two optional build keys:
   "vo_speed":     1.15  (faster owner read)  "vo_exag": 0.8 (more energy)
   "voice":        "owner"                                       VO in Elvin's own cloned voice (engine/myvoice.py)
   "look":         "bright"                                      daylight/high-key grade instead of the dark one
+  "poster":       {"src": "...", "shots": {...}}                 shots cut from a real photo (engine/poster_shots.py)
   "vo_lines":     [[at_seconds, "narrator line", "optional caption spelling"], ...]            recorded with engine/narrator.py (ElevenLabs when
                                                                  IRUN_NARRATOR=elevenlabs, else free Kokoro) and wired in
                                                                  as spec["vo"] with burned-in captions
@@ -33,6 +34,13 @@ def shots(spec, seed):
     import visuals
     d = os.path.join(ROOT, spec["shots_dir"])
     os.makedirs(d, exist_ok=True)
+    if spec.get("poster"):  # shots cut from the owner's own photo/poster (engine/poster_shots.py), no generated pictures
+        import poster_shots
+        names = spec["poster"]["shots"]
+        if os.environ.get("IRUN_FRESH_SHOTS") or not all(os.path.exists(os.path.join(d, f"{n}.jpg")) for n in names):
+            poster_shots.build(spec)
+        else:
+            print("[shots] poster shots: cached")
     look = BRIGHT if spec.get("look") == "bright" else LOOK
     refs = spec.get("shot_refs", {})
     for i, (name, prompt) in enumerate(spec.get("shot_prompts", {}).items()):
