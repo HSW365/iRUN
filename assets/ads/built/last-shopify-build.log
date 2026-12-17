@@ -1,19 +1,28 @@
-[narrator:kokoro] vo1.wav  Every scar has a sound.
-[narrator:kokoro] vo2.wav  Years of real life. Nobody listening.
-[narrator:kokoro] vo3.wav  No label. No filter.
-[narrator:kokoro] vo4.wav  Just the truth, out loud.
-[narrator:kokoro] vo5.wav  CAN I LIVE Ep.2. Scan to own it.
+[0;93m2026-12-17 01:15:42.126649098 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  Your neck ages first.
+[narrator:kokoro] vo2.wav  And most routines skip it.
+[narrator:kokoro] vo3.wav  Light, warmth and vibration.
+[narrator:kokoro] vo4.wav  A few minutes a day.
+[narrator:kokoro] vo5.wav  H S W three sixty five SCULPT. Scan to get yours.
+[hoodstar365/instagram] publish failed: Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
+[hoodstar365/instagram] failed Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.
 {
-  "product": "CAN I LIVE Ep.2 \u2014 HOODSTAR365 (Full Album Download)",
-  "price": 14.99,
-  "playbook": "music",
-  "spec": "/home/runner/work/iRUN/iRUN/engine/../content/ads/shop-can-i-live-ep-2-hoodstar365-full-album-d-trailer.json",
-  "qr": "https://hsw365.net/cart/48208787669153:1",
-  "caption": "Every scar has a sound. No label. No filter. CAN I LIVE Ep.2 \u2014 HOODSTAR365 (Full Album Download), $14.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/can-i-live-ep-2-hoodstar365-full-album-download (link in bio).\n\n#music #hsw365 #hsw365co #shopnow"
+  "product": "HSW365 SCULPT \u2014 LED Neck & Jawline Device",
+  "price": 21.99,
+  "playbook": "beauty",
+  "spec": "/home/runner/work/iRUN/iRUN/engine/../content/ads/shop-neck-massager-trailer.json",
+  "qr": "https://hsw365.net/cart/46872893784225:1",
+  "caption": "Your neck ages first. Light, warmth and vibration. HSW365 SCULPT \u2014 LED Neck & Jawline Device, $21.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/neck-massager (link in bio).\n\n#skincare #neckcare #jawline #ledlighttherapy #selfcare #beautyroutine #hsw365 #shopnow"
 }
-[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/the%20same%20man%20throughout%3A%20a%20Black%20man%20in%20his%20late%2050s%20with%20a%20short%20grey%20beard%2C%20black%20knit%20beanie%2C%20dark%20hoodie%2C%20sitting%20alone%20in%20a%20parked%20car%20at%20night%2C%20rain%20on%20the%20windshield%2C%20blurred%20city%20lights%2C%20earbuds%20in%2C%20eyes%20closed%2C%20dark%20moody%20grade%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20tasteful%2C%20fully%20clothed%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=6107&nologo=true&private=true&model=flux); using a plain backdrop for this scene
-[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/the%20same%20man%20throughout%3A%20a%20Black%20man%20in%20his%20late%2050s%20with%20a%20short%20grey%20beard%2C%20black%20knit%20beanie%2C%20dark%20hoodie%2C%20extreme%20close-up%20of%20his%20face%20lit%20by%20a%20dashboard%20glow%2C%20rain%20shadows%20on%20his%20skin%2C%20thinking%20back%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20tasteful%2C%20fully%20clothed%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=6107&nologo=true&private=true&model=flux); using a plain backdrop for this scene
-[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/the%20same%20man%20throughout%3A%20a%20Black%20man%20in%20his%20late%2050s%20with%20a%20short%20grey%20beard%2C%20black%20knit%20beanie%2C%20dark%20hoodie%2C%20in%20a%20small%20home%20recording%20booth%2C%20foam%20panels%2C%20microphone%20with%20pop%20filter%2C%20headphones%20on%2C%20writing%20lyrics%20in%20a%20worn%20notebook%2C%20warm%20lamp%2C%20blue%20rim%20light%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20tasteful%2C%20fully%20clothed%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=6107&nologo=true&private=true&model=flux); using a plain backdrop for this scene
-[visuals] image failed after 8 tries (402 Client Error: Payment Required for url: https://image.pollinations.ai/prompt/the%20same%20man%20throughout%3A%20a%20Black%20man%20in%20his%20late%2050s%20with%20a%20short%20grey%20beard%2C%20black%20knit%20beanie%2C%20dark%20hoodie%2C%20in%20a%20small%20home%20recording%20booth%2C%20headphones%20on%2C%20singing%20hard%20into%20a%20studio%20microphone%20with%20a%20pop%20filter%2C%20eyes%20shut%2C%20veins%20in%20his%20neck%2C%20blue%20rim%20light%2C%20haze%2C%20cinematic%20film%20still%2C%20anamorphic%2C%20high-contrast%20grade%2C%20shallow%20depth%20of%20field%2C%20film%20grain%2C%20photoreal%2C%2035mm%2C%20vertical%20composition%2C%20tasteful%2C%20fully%20clothed%2C%20no%20text%2C%20no%20logos%2C%20no%20watermark.%20photorealistic%20documentary%20photograph%2C%20natural%20light%2C%20candid%20moment%2C%20sharp%20detail%2C%20true-to-life%20color.%20Vertical%20composition.%20no%20text%2C%20no%20words%2C%20no%20letters%2C%20no%20captions%2C%20no%20watermark%2C%20no%20logo.?width=1080&height=1920&seed=6107&nologo=true&private=true&model=flux); using a plain backdrop for this scene
-{"shots": {"car": "store photo (fallback)", "stare": "store photo (fallback)", "block": "pollinations", "night": "store photo (fallback)", "booth": "store photo (fallback)", "morning": "pollinations", "out": "pollinations", "product": "store photo"}}
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/shop-can-i-live-ep-2-hoodstar365-full-album-d-ad.mp4", "seconds": 19.65}
+{"shots": {"mirror": "cached", "shelf": "cached", "closeup": "cached", "night": "cached", "morning": "cached", "out": "cached", "product": "store photo"}}
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/shop-neck-massager-ad.mp4", "seconds": 18.55}
+Traceback (most recent call last):
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 421, in <module>
+    main()
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 417, in main
+    make(a.product, a.store, a.account, a.playbook, a.seed, a.out, a.post, a.spec_only)
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 400, in make
+    subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--account", account, "--platform", platform,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/iRUN/iRUN/engine/run.py', '--account', 'hoodstar365', '--platform', 'instagram', '--video', '/home/runner/work/iRUN/iRUN/engine/../out/shop-neck-massager-ad.mp4', '--caption', 'Your neck ages first. Light, warmth and vibration. HSW365 SCULPT — LED Neck & Jawline Device, $21.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/neck-massager (link in bio).\n\n#skincare #neckcare #jawline #ledlighttherapy #selfcare #beautyroutine #hsw365 #shopnow', '--mode', 'live']' returned non-zero exit status 1.
