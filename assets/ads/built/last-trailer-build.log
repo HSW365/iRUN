@@ -1,7 +1,7 @@
-[0;93m2026-12-17 16:33:37.046906937 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-17 16:42:46.117136947 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 [narrator:kokoro] vo1.wav  Cyber threats know no borders.
-[narrator:kokoro] vo2.wav  Oregon. Ohio. Texas. One bad click can lock any business out.
-[narrator:kokoro] vo3.wav  Secured three sixty five guards your devices and accounts around the clock.
+[narrator:kokoro] vo2.wav  One bad click can lock any business out.
+[narrator:kokoro] vo3.wav  Secured three sixty five watches your business around the clock.
 [narrator:kokoro] vo4.wav  Scam links blocked. Real help when it hits.
 [narrator:kokoro] vo5.wav  Scan to sign up today.
 [shots] poster shots: cached
