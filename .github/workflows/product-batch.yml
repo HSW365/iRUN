@@ -9,7 +9,7 @@ on:
     paths: ["config/product_batch_run.json"]
   workflow_dispatch:
     inputs:
-      trailers: {description: "comma-separated handles for trailers (blank = config)", default: ""}
+      trailers: {description: "comma-separated handles for trailers (blank = config, skip = statics only)", default: ""}
 
 permissions:
   contents: write
@@ -51,6 +51,7 @@ jobs:
         run: |
           mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
           LIST="${{ inputs.trailers }}"
+          [ "$LIST" = "skip" ] && exit 0
           [ -z "$LIST" ] && LIST=$(jq -r '.trailers | join(",")' config/product_batch_run.json)
           mkdir -p assets/ads/built
           for h in ${LIST//,/ }; do

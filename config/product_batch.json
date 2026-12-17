@@ -5,115 +5,349 @@
       "short": "HSW365 SCULPT",
       "cta": "Shop now",
       "kicker": "LED NECK & JAWLINE",
-      "palette": {"bg": "#12060f", "bg2": "#1a0a16", "a1": "#ff4d8d", "a2": "#a855f7", "on_a1": "#ffffff", "ink": "#3b0a24", "soft1": "#ffe4ef", "soft2": "#f3e8ff"},
-      "launch": ["YOUR NECK", "AGES FIRST."],
-      "features": ["Red · Blue · Green LED", "45°C warmth + vibration", "Cordless · 8 modes"],
+      "palette": {
+        "bg": "#12060f",
+        "bg2": "#1a0a16",
+        "a1": "#ff4d8d",
+        "a2": "#a855f7",
+        "on_a1": "#ffffff",
+        "ink": "#3b0a24",
+        "soft1": "#ffe4ef",
+        "soft2": "#f3e8ff"
+      },
+      "launch": [
+        "YOUR NECK",
+        "AGES FIRST."
+      ],
+      "features": [
+        "Red · Blue · Green LED",
+        "45°C warmth + vibration",
+        "Cordless · 8 modes"
+      ],
       "clean": "Most routines skip the neck.",
-      "bullets": ["Three-color LED in one curved head", "Warm 45°C compress with micro-vibration", "Cordless, a few minutes a day"],
+      "bullets": [
+        "Three-color LED in one curved head",
+        "Warm 45°C compress with micro-vibration",
+        "Cordless, a few minutes a day"
+      ],
       "split": "MOST ROUTINES SKIP IT.",
       "sub": "Light, warmth and micro-vibration in one curved head that follows your jawline.",
-      "grid": ["ONE DEVICE.", "THREE LIGHTS."],
+      "grid": [
+        "ONE DEVICE.",
+        "THREE LIGHTS."
+      ],
       "spec_title": "HOW TO USE IT",
-      "spec": ["Apply your serum or cream", "Pick red, blue or green light", "Glide along the neck and jawline", "A few minutes a day"],
+      "spec": [
+        "Apply your serum or cream",
+        "Pick red, blue or green light",
+        "Glide along the neck and jawline",
+        "A few minutes a day"
+      ],
       "gift": "A SELF-CARE GIFT UNDER $25.",
       "gift_sub": "LED light, warmth and vibration in one cordless device.",
       "fine": "For cosmetic use. Not a medical device. Results vary.",
-      "hashtags": ["neckcare", "jawline", "ledlighttherapy", "skincareroutine", "selfcare", "giftsforher", "hsw365", "hsw365net"]
+      "hashtags": [
+        "neckcare",
+        "jawline",
+        "ledlighttherapy",
+        "skincareroutine",
+        "selfcare",
+        "giftsforher",
+        "hsw365",
+        "hsw365net"
+      ],
+      "use_images": [
+        0,
+        2,
+        4,
+        5,
+        3
+      ]
     },
     "hsw365-palm-heated-air-compression-hand-massager": {
       "short": "HSW365 PALM",
       "cta": "Get yours",
       "kicker": "HEATED HAND MASSAGER",
-      "palette": {"bg": "#04141a", "bg2": "#061a22", "a1": "#22d3ee", "a2": "#3b82f6", "on_a1": "#04141a", "ink": "#06323d", "soft1": "#e0f7fb", "soft2": "#e3ecff"},
-      "launch": ["TIRED HANDS", "DESERVE A RESET."],
-      "features": ["Air compression", "Dual heat settings", "Cordless · USB"],
+      "palette": {
+        "bg": "#04141a",
+        "bg2": "#061a22",
+        "a1": "#22d3ee",
+        "a2": "#3b82f6",
+        "on_a1": "#04141a",
+        "ink": "#06323d",
+        "soft1": "#e0f7fb",
+        "soft2": "#e3ecff"
+      },
+      "launch": [
+        "TIRED HANDS",
+        "DESERVE A RESET."
+      ],
+      "features": [
+        "Air compression",
+        "Dual heat settings",
+        "Cordless · USB"
+      ],
       "clean": "Warmth and pressure for tired hands.",
-      "bullets": ["Air compression for fingers, palm and wrist", "Two heat settings", "Cordless and quiet"],
+      "bullets": [
+        "Air compression for fingers, palm and wrist",
+        "Two heat settings",
+        "Cordless and quiet"
+      ],
       "split": "BUILT FOR LONG SHIFTS.",
       "sub": "Desk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.",
-      "grid": ["TYPE. GAME. DRIVE.", "THEN UNWIND."],
+      "grid": [
+        "TYPE. GAME. DRIVE.",
+        "THEN UNWIND."
+      ],
       "spec_title": "WHAT PALM DOES",
-      "spec": ["Squeezes fingers, palm and wrist in gentle waves", "Two heat settings for a warm, relaxing feel", "Several intensity levels and modes", "Cordless and rechargeable, quiet enough for TV"],
+      "spec": [
+        "Squeezes fingers, palm and wrist in gentle waves",
+        "Two heat settings for a warm, relaxing feel",
+        "Several intensity levels and modes",
+        "Cordless and rechargeable, quiet enough for TV"
+      ],
       "gift": "THE GIFT FOR HANDS THAT WORK HARD.",
       "gift_sub": "For mom, dad, grandparents, gamers, nurses and drivers.",
       "fine": "Wellness device for comfort and relaxation. Not a medical device.",
-      "hashtags": ["handmassager", "selfcare", "giftideas", "giftsforhim", "giftsformom", "wellness", "hsw365", "hsw365net"]
+      "hashtags": [
+        "handmassager",
+        "selfcare",
+        "giftideas",
+        "giftsforhim",
+        "giftsformom",
+        "wellness",
+        "hsw365",
+        "hsw365net"
+      ],
+      "use_images": [
+        0,
+        3,
+        2
+      ]
     },
     "hsw365-glow-led-red-light-therapy-mask": {
       "short": "HSW365 GLOW",
       "cta": "Shop now",
       "kicker": "LED LIGHT MASK",
-      "palette": {"bg": "#14040a", "bg2": "#1c0710", "a1": "#ff2d55", "a2": "#ff8a5c", "on_a1": "#ffffff", "ink": "#4a0a1c", "soft1": "#ffe5ea", "soft2": "#fff0e8"},
-      "launch": ["THE SPA,", "AT HOME."],
-      "features": ["Red + near-infrared", "Hands-free, ~10 min", "Auto shut-off"],
+      "palette": {
+        "bg": "#14040a",
+        "bg2": "#1c0710",
+        "a1": "#ff2d55",
+        "a2": "#ff8a5c",
+        "on_a1": "#ffffff",
+        "ink": "#4a0a1c",
+        "soft1": "#ffe5ea",
+        "soft2": "#fff0e8"
+      },
+      "launch": [
+        "THE SPA,",
+        "AT HOME."
+      ],
+      "features": [
+        "Red + near-infrared",
+        "Hands-free, ~10 min",
+        "Auto shut-off"
+      ],
       "clean": "Your routine, upgraded to a device.",
-      "bullets": ["Red and near-infrared LED array", "Flexible silicone that fits the face", "Rechargeable controller, auto shut-off"],
+      "bullets": [
+        "Red and near-infrared LED array",
+        "Flexible silicone that fits the face",
+        "Rechargeable controller, auto shut-off"
+      ],
       "split": "TEN MINUTES. HANDS FREE.",
       "sub": "Strap it on, press start, relax. GLOW shuts itself off when the session ends.",
-      "grid": ["PRESS START.", "RELAX."],
+      "grid": [
+        "PRESS START.",
+        "RELAX."
+      ],
       "spec_title": "WHAT'S IN THE BOX",
-      "spec": ["Flexible silicone LED mask", "Rechargeable controller with timer", "Adjustable head strap", "USB-C cable and travel pouch"],
+      "spec": [
+        "Flexible silicone LED mask",
+        "Rechargeable controller with timer",
+        "Adjustable head strap",
+        "USB-C cable and travel pouch"
+      ],
       "gift": "THE GIFT THAT GETS USED EVERY NIGHT.",
       "gift_sub": "A full-face LED session at home in about ten minutes.",
       "fine": "For cosmetic use. Not a medical device. Results vary.",
-      "hashtags": ["ledmask", "redlighttherapy", "skincare", "selfcare", "giftsforher", "athomespa", "hsw365", "hsw365net"]
+      "hashtags": [
+        "ledmask",
+        "redlighttherapy",
+        "skincare",
+        "selfcare",
+        "giftsforher",
+        "athomespa",
+        "hsw365",
+        "hsw365net"
+      ]
     },
     "hsw365-tear-off-microfiber-cleaning-roll-30-sheets": {
       "short": "HSW365 Microfiber Roll",
       "cta": "Grab it",
       "kicker": "30 REUSABLE SHEETS",
-      "palette": {"bg": "#04101f", "bg2": "#06162a", "a1": "#38bdf8", "a2": "#34d399", "on_a1": "#04101f", "ink": "#0b2a4a", "soft1": "#e6f4ff", "soft2": "#e6fbf2"},
-      "launch": ["RIP. WIPE.", "WASH. REPEAT."],
-      "features": ["30 sheets, ~10\" x 10\"", "Streak-free", "Machine washable"],
+      "palette": {
+        "bg": "#04101f",
+        "bg2": "#06162a",
+        "a1": "#38bdf8",
+        "a2": "#34d399",
+        "on_a1": "#04101f",
+        "ink": "#0b2a4a",
+        "soft1": "#e6f4ff",
+        "soft2": "#e6fbf2"
+      },
+      "launch": [
+        "RIP. WIPE.",
+        "WASH. REPEAT."
+      ],
+      "features": [
+        "30 sheets, ~10\" x 10\"",
+        "Streak-free",
+        "Machine washable"
+      ],
       "clean": "The paper towel you wash and reuse.",
-      "bullets": ["30 lint-free sheets on one tear-off roll", "Absorbent, quick-dry, streak-free", "Machine washable"],
+      "bullets": [
+        "30 lint-free sheets on one tear-off roll",
+        "Absorbent, quick-dry, streak-free",
+        "Machine washable"
+      ],
       "split": "STOP THROWING MONEY IN THE TRASH.",
       "sub": "30 microfiber cloths on one tear-off roll. Wipe, wash, use again.",
-      "grid": ["KITCHEN. CAR. GLASS.", "GARAGE."],
+      "grid": [
+        "KITCHEN. CAR. GLASS.",
+        "GARAGE."
+      ],
       "spec_title": "ONE ROLL, EVERY ROOM",
-      "spec": ["Kitchen counters and spills", "Car interior and detailing", "Glass and mirrors, streak-free", "Toss it in the wash, use it again"],
+      "spec": [
+        "Kitchen counters and spills",
+        "Car interior and detailing",
+        "Glass and mirrors, streak-free",
+        "Toss it in the wash, use it again"
+      ],
       "gift": "THE $11 UPGRADE FOR EVERY KITCHEN.",
       "gift_sub": "30 reusable sheets that stand in for rolls of paper towels.",
       "fine": "",
-      "hashtags": ["cleaninghacks", "microfiber", "cleantok", "kitchenhacks", "cardetailing", "homeessentials", "hsw365", "hsw365net"]
+      "hashtags": [
+        "cleaninghacks",
+        "microfiber",
+        "cleantok",
+        "kitchenhacks",
+        "cardetailing",
+        "homeessentials",
+        "hsw365",
+        "hsw365net"
+      ]
     },
     "survivor-collection-founders-print-series-limited-edition-of-25": {
       "short": "Founder's Print",
       "cta": "Own one",
       "kicker": "LIMITED EDITION OF 25",
-      "palette": {"bg": "#10050a", "bg2": "#170811", "a1": "#e11d48", "a2": "#a855f7", "on_a1": "#ffffff", "ink": "#3d0a1a", "soft1": "#fde7ec", "soft2": "#efe6ff"},
-      "launch": ["DON'T JUST WEAR IT.", "DISPLAY IT."],
-      "features": ["Museum-quality giclee", "Signed + numbered", "25 per design"],
+      "palette": {
+        "bg": "#10050a",
+        "bg2": "#170811",
+        "a1": "#e11d48",
+        "a2": "#a855f7",
+        "on_a1": "#ffffff",
+        "ink": "#3d0a1a",
+        "soft1": "#fde7ec",
+        "soft2": "#efe6ff"
+      },
+      "launch": [
+        "DON'T JUST WEAR IT.",
+        "DISPLAY IT."
+      ],
+      "features": [
+        "Museum-quality giclee",
+        "Signed + numbered",
+        "25 per design"
+      ],
       "clean": "The Survivor story, framed for your wall.",
-      "bullets": ["Giclee print of an original one-of-one", "Signed by Elvin Torres Sr.", "25 per design, never reprinted"],
+      "bullets": [
+        "Giclee print of an original one-of-one",
+        "Signed by Elvin Torres Sr.",
+        "25 per design, never reprinted"
+      ],
       "split": "25 PER DESIGN. NO REPRINTS.",
       "sub": "Each design retires when its 25 prints are gone. Hang it where you need the reminder.",
-      "grid": ["CHOOSE YOUR", "DESIGN."],
+      "grid": [
+        "CHOOSE YOUR",
+        "DESIGN."
+      ],
       "spec_title": "WHAT YOU'RE OWNING",
-      "spec": ["Giclee reproduction of a hand-bleached original", "Signed by founder Elvin Torres Sr.", "Numbered, 25 per design", "Retired for good once it sells out"],
+      "spec": [
+        "Giclee reproduction of a hand-bleached original",
+        "Signed by founder Elvin Torres Sr.",
+        "Numbered, 25 per design",
+        "Retired for good once it sells out"
+      ],
       "gift": "A GIFT WITH A STORY BEHIND IT.",
       "gift_sub": "Turn negative into positive. Signed by the artist.",
       "fine": "",
-      "hashtags": ["artprint", "limitededition", "survivorcollection", "turnnegativeintopositive", "veteranowned", "wallart", "hsw365", "hsw365net"]
+      "hashtags": [
+        "artprint",
+        "limitededition",
+        "survivorcollection",
+        "turnnegativeintopositive",
+        "veteranowned",
+        "wallart",
+        "hsw365",
+        "hsw365net"
+      ]
     },
     "survivor-print-edition-002-gold-rush": {
       "short": "Survivor #002 Tee",
       "cta": "Cop it",
       "kicker": "SURVIVOR PRINT EDITION",
-      "palette": {"bg": "#0c0716", "bg2": "#120a20", "a1": "#a855f7", "a2": "#22d3ee", "on_a1": "#ffffff", "ink": "#2a0f4a", "soft1": "#f1e8ff", "soft2": "#e3f8fc"},
-      "launch": ["WEAR THE STORY.", "TURN NEGATIVE INTO POSITIVE."],
-      "features": ["Artwork from original #002", "Premium black cotton", "Printed to order"],
+      "palette": {
+        "bg": "#0c0716",
+        "bg2": "#120a20",
+        "a1": "#a855f7",
+        "a2": "#22d3ee",
+        "on_a1": "#ffffff",
+        "ink": "#2a0f4a",
+        "soft1": "#f1e8ff",
+        "soft2": "#e3f8fc"
+      },
+      "launch": [
+        "WEAR THE STORY.",
+        "TURN NEGATIVE INTO POSITIVE."
+      ],
+      "features": [
+        "Artwork from original #002",
+        "Premium black cotton",
+        "Printed to order"
+      ],
       "clean": "The one-of-one, printed so everyone can wear it.",
-      "bullets": ["Exact artwork of Survivor #002", "Premium black cotton tee", "By Army veteran Elvin Torres Sr."],
+      "bullets": [
+        "Exact artwork of Survivor #002",
+        "Premium black cotton tee",
+        "By Army veteran Elvin Torres Sr."
+      ],
       "split": "SURVIVED IT. WEAR IT.",
       "sub": "The hand-bleached Survivor #002 artwork, reproduced on a premium black cotton tee.",
-      "grid": ["ONE STORY.", "ON YOUR CHEST."],
+      "grid": [
+        "ONE STORY.",
+        "ON YOUR CHEST."
+      ],
       "spec_title": "THE TEE",
-      "spec": ["Artwork from the hand-bleached original", "Premium black cotton", "Printed to order for you", "The signed original lives in the Survivor Collection"],
+      "spec": [
+        "Artwork from the hand-bleached original",
+        "Premium black cotton",
+        "Printed to order for you",
+        "The signed original lives in the Survivor Collection"
+      ],
       "gift": "A TEE WITH A REAL STORY.",
       "gift_sub": "Designed by Army veteran and HSW365 founder Elvin Torres Sr.",
       "fine": "",
-      "hashtags": ["streetwear", "graphictee", "survivorcollection", "veteranowned", "turnnegativeintopositive", "hoodstarworld", "hsw365", "hsw365net"]
+      "hashtags": [
+        "streetwear",
+        "graphictee",
+        "survivorcollection",
+        "veteranowned",
+        "turnnegativeintopositive",
+        "hoodstarworld",
+        "hsw365",
+        "hsw365net"
+      ]
     }
   }
 }

@@ -93,13 +93,30 @@ def wrap(d, text, f, width):
     return lines
 
 
-def fit(d, text, kind, width, max_size, max_lines, min_size=28):
+def balance(d, lines, f):
+    """Two uneven lines -> split where the longer line is shortest (no one-word orphans)."""
+    if len(lines) != 2:
+        return lines
+    words = (lines[0] + " " + lines[1]).split()
+    best = min(range(1, len(words)), key=lambda i: max(d.textlength(" ".join(words[:i]), font=f),
+                                                      d.textlength(" ".join(words[i:]), font=f)))
+    return [" ".join(words[:best]), " ".join(words[best:])]
+
+
+def fit(d, text, kind, width, max_size, max_lines, min_size=28, one_line_min=None):
+    if one_line_min:  # prefer one line if it still reads big
+        size = max_size
+        while size >= one_line_min:
+            f = font(kind, size)
+            if d.textlength(text, font=f) <= width:
+                return f, [text]
+            size -= 4
     size = max_size
     while size > min_size:
         f = font(kind, size)
         lines = wrap(d, text, f, width)
         if len(lines) <= max_lines and all(d.textlength(l, font=f) <= width for l in lines):
-            return f, lines
+            return f, balance(d, lines, f)
         size -= 4
     f = font(kind, min_size)
     return f, wrap(d, text, f, width)[:max_lines]
@@ -272,8 +289,13 @@ def photo_card(im, w, h, radius=36, bg=(255, 255, 255, 255)):
     if white_bg(im):
         p = contain(im.convert("RGB"), int(w * 0.9), int(h * 0.9))
         card.paste(p, ((w - p.width) // 2, (h - p.height) // 2))
-    else:
+    elif abs((im.width / im.height) / (w / h) - 1) < 0.18:
         card.paste(cover(im.convert("RGB"), w, h), (0, 0))
+    else:  # keep the whole photo (its own text included): fit it over a blurred, dimmed copy of itself
+        fill = cover(im.convert("RGB"), w, h).filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.55))
+        card.paste(fill, (0, 0))
+        p = contain(im.convert("RGB"), w, h)
+        card.paste(p, ((w - p.width) // 2, (h - p.height) // 2))
     return rounded(card, radius)
 
 
@@ -290,14 +312,19 @@ def look_launch(W, H, P, C, pal, imgs, seed):
     k = font("condsemi", 34)
     d.text((W - 48 - d.textlength(C["kicker"], font=k), 74), C["kicker"], font=k, fill=rgb(pal["a1"]))
     l1, l2 = C["launch"]
-    f1, ln1 = fit(d, l1, "cond", W - 120, 150 if story else 132, 2)
+    f1, ln1 = fit(d, l1, "cond", W - 120, 150 if story else 118, 2, one_line_min=92)
     y = draw_lines(cv, (W // 2, top), ln1, f1, (255, 255, 255, 255), 0.92, anchor="ma")
-    f2, ln2 = fit(d, l2, "cond", W - 120, f1.size, 2)
+    f2, ln2 = fit(d, l2, "cond", W - 120, f1.size, 2, one_line_min=min(f1.size, 96))
     y = draw_lines(cv, (W // 2, y), ln2, f2, None, 0.92, grad=(pal["a1"], pal["a2"]), anchor="ma")
     # product in a glowing frame
-    fw = int(W * 0.74)
-    fh = int(H * (0.44 if story else 0.37))
-    fx, fy = (W - fw) // 2, y + (60 if story else 34)
+    q = qr_card(P["url"], 196 if not story else 220, pal["a1"])
+    qy = H - q.height - (70 if story else 48)
+    chip_h = 62
+    fy = y + (60 if story else 24)
+    room = qy - 104 - chip_h - (54 if story else 34) - fy  # leave the name + price clear of the chips
+    fh = max(300, min(int(H * (0.44 if story else 0.37)), room))
+    fw = min(int(W * 0.8), int(fh * 1.7)) if not story else int(W * 0.74)
+    fx = (W - fw) // 2
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(glow).rounded_rectangle((fx - 10, fy - 10, fx + fw + 10, fy + fh + 10), 48, fill=rgb(pal["a1"], 230))
     cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(46)))
@@ -314,7 +341,7 @@ def look_launch(W, H, P, C, pal, imgs, seed):
     frame = rounded(frame, 40)
     cv.alpha_composite(frame, (fx, fy))
     # feature chips
-    y = fy + fh + (54 if story else 34)
+    y = fy + fh + (54 if story else 26)
     cf = font("semi", 27 if not story else 30)
     chips = C["features"][:3]
     widths = [d.textlength(c, font=cf) + 56 for c in chips]
@@ -332,8 +359,6 @@ def look_launch(W, H, P, C, pal, imgs, seed):
         d.text((x + (w - d.textlength(c, font=cf)) / 2, y + 13), c, font=cf, fill=(255, 255, 255, 235))
         x += w + gap
     # price + qr
-    q = qr_card(P["url"], 196 if not story else 220, pal["a1"])
-    qy = H - q.height - (70 if story else 48)
     cv.alpha_composite(q, (W - q.width - 48, qy))
     pb_y = qy + q.height - 96
     pf = font("cond", 40)
@@ -390,7 +415,7 @@ def look_split(W, H, P, C, pal, imgs, seed):
         p = contain(im.convert("RGB"), int(W * 0.86), int(ph * 0.86)).convert("RGBA")
         top.alpha_composite(p, ((W - p.width) // 2, (ph - p.height) // 2 + 30))
     else:
-        top = cover(im.convert("RGB"), W, ph).convert("RGBA")
+        top = photo_card(im, W, ph, 0)
     cv.alpha_composite(top, (0, 0))
     fade = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
     for i in range(420):
@@ -429,15 +454,16 @@ def look_grid(W, H, P, C, pal, imgs, seed):
     if len(imgs) >= 4:
         views = [cover(i.convert("RGB"), tile_w, tile_h) if not white_bg(i) else None for i in imgs[:4]]
         views = [v if v is not None else photo_card(imgs[k], tile_w, tile_h, 0) for k, v in enumerate(views)]
-    else:  # detail crops of the same photo, each framed differently
-        base = imgs[0].convert("RGB")
-        spots = [((0.5, 0.5), 1.0), ((0.2, 0.3), 1.7), ((0.8, 0.6), 1.9), ((0.5, 0.85), 1.5)]
-        for (fx, fy), z in spots:
-            if white_bg(base) and z == 1.0:
-                views.append(photo_card(base, tile_w, tile_h, 0))
-            else:
-                views.append(cover(base, tile_w, tile_h, (fx, fy), z))
+    else:  # one or two photos: two wide panels, the whole product up top and a close detail below
+        wide = W - g * 2
+        a = imgs[0]
+        b = imgs[1] if len(imgs) > 1 else imgs[0]
+        views = [photo_card(a, wide, tile_h, 0)]
+        views.append(photo_card(b, wide, tile_h, 0) if b is not a else
+                     cover(a.convert("RGB"), wide, tile_h, (0.5, 0.5), 1.6))
     pos = [(g, g), (g * 2 + tile_w, g), (g, g * 2 + tile_h + band), (g * 2 + tile_w, g * 2 + tile_h + band)]
+    if len(views) == 2:
+        pos = [(g, g), (g, g * 2 + tile_h + band)]
     for v, (x, y) in zip(views, pos):
         cv.alpha_composite(rounded(v.convert("RGBA"), 26), (x, y))
     by = g * 2 + tile_h
@@ -578,7 +604,10 @@ def build(handle, cfg, local=None, seed=7):
         live = {"title": C["short"], "price": C.get("test_price", 21.99), "compare": 0}
     else:
         live = fetch(store, handle)
-        imgs = load_images(live["images"], 4)
+        urls = live["images"]
+        if C.get("use_images"):  # skip supplier photos that print claims the product page doesn't make
+            urls = [urls[i] for i in C["use_images"] if i < len(urls)] or urls[:1]
+        imgs = load_images(urls, 4)
         if not imgs:
             raise SystemExit(f"{handle}: no product photos could be loaded")
     P = {"handle": handle, "short": C["short"], "title": live["title"], "price": live["price"],
