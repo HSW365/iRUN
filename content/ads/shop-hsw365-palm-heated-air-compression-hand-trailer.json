@@ -1,0 +1,169 @@
+{
+  "kind": "trailer",
+  "account": "hsw365media",
+  "product": "hsw365-palm-heated-air-compression-hand-massager",
+  "platform": "instagram",
+  "shots_dir": "content/shots/shop-hsw365-palm-heated-air-compression-hand",
+  "accent": "#22d3ee",
+  "title": "HSW365 PALM",
+  "presents": "HSW365 PRESENTS",
+  "end_dur": 4.2,
+  "open": {
+    "shot": "cold",
+    "impact": "STIFF",
+    "cy": 0.42,
+    "zoom": [
+      1.0,
+      1.1
+    ],
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "close",
+      "cy": 0.45,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "shot": "knit",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.26
+      ]
+    },
+    {
+      "card": {
+        "title": "HSW365 PALM \u00b7 what's inside",
+        "tag": "INCLUDED",
+        "rows": [
+          [
+            "Air compression",
+            "fingers, palm, wrist"
+          ],
+          [
+            "Two heat settings",
+            "warm and relaxing"
+          ],
+          [
+            "Cordless",
+            "USB rechargeable"
+          ]
+        ]
+      },
+      "bg": "night"
+    },
+    {
+      "shot": "night",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "tense": true
+    }
+  ],
+  "slams": [
+    {
+      "word": "HANDS",
+      "shot": "relief",
+      "cy": 0.42,
+      "zoom": [
+        1.0,
+        1.12
+      ]
+    },
+    {
+      "word": "OFF",
+      "shot": "relief",
+      "cy": 0.42,
+      "zoom": [
+        1.06,
+        1.1800000000000002
+      ]
+    },
+    {
+      "word": "DUTY",
+      "shot": "relief",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.2400000000000002
+      ]
+    }
+  ],
+  "callback": {
+    "shot": "morning",
+    "impact": "WARM",
+    "warm": true
+  },
+  "payoff": [
+    {
+      "shot": "out",
+      "cy": 0.45,
+      "warm": true
+    },
+    {
+      "shot": "product",
+      "cy": 0.45,
+      "warm": true
+    }
+  ],
+  "end": {
+    "wordmark": [
+      "HSW365 ",
+      "PALM"
+    ],
+    "tagline": "Warmth and pressure for hands that worked hard.",
+    "cta": "SCAN TO SHOP",
+    "lines": [
+      "$64.99  \u00b7  STRAIGHT TO CHECKOUT",
+      "HSW365.NET"
+    ],
+    "fine": "Wellness device for comfort and relaxation. Not a medical device.",
+    "link": "https://hsw365.net/cart/49000421621921:1"
+  },
+  "caption": "Forty years of work in these hands. So she gave him ten warm minutes. HSW365 PALM \u2014 Heated Air Compression Hand Massager, $64.99. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).",
+  "hashtags": [
+    "handmassager",
+    "giftsfordad",
+    "giftsformom",
+    "selfcare",
+    "christmasgifts",
+    "wellness",
+    "hsw365",
+    "hsw365net"
+  ],
+  "vo": [
+    {
+      "file": "assets/voice/shop-hsw365-palm-heated-air-compression-hand/vo1.wav",
+      "at": 0.3,
+      "text": "Forty years of work in these hands."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-palm-heated-air-compression-hand/vo2.wav",
+      "at": 4.0,
+      "text": "Cold mornings. Long evenings."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-palm-heated-air-compression-hand/vo3.wav",
+      "at": 8.0,
+      "text": "So she gave him ten warm minutes."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-palm-heated-air-compression-hand/vo4.wav",
+      "at": 12.4,
+      "text": "Now his coffee's the only thing he grips."
+    },
+    {
+      "file": "assets/voice/shop-hsw365-palm-heated-air-compression-hand/vo5.wav",
+      "at": 15.6,
+      "text": "HSW365 PALM. Scan to get yours."
+    }
+  ],
+  "vo_captions": true,
+  "duck": 0.55
+}
