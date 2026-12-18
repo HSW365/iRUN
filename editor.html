@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Cut, grade, title and master your videos to a Hollywood finish.">
 <meta name="theme-color" content="#08080c">
 <link rel="icon" href="assets/brand/hsw365media-logo.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"iRun Edit Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Web","url":"https://hsw365.github.io/iRUN/editor.html","creator":{"@type":"Organization","name":"HSW365 Media LLC","sameAs":["https://www.instagram.com/hoodstar365/"]},"description":"Browser video editor with a multi-track timeline, transitions, cinematic 3D LUT color grades, film grain, halation, trailer titles, lower thirds, captions, music ducking, loudness mastering, stabilization and vertical, square, widescreen and cinemascope exports.","featureList":["Timeline cuts, trims and splits","20+ transitions","Cinematic color grades with real 3D LUTs","Film grain, halation, vignette","Trailer titles, lower thirds, captions, end cards","Music ducking under voices","-14 LUFS loudness mastering","Video stabilization","9:16, 16:9, 1:1, 4:5 and 2.39:1 exports"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"iRun Edit Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Web","url":"https://hsw365.github.io/iRUN/editor.html","creator":{"@type":"Organization","name":"HSW365 Media LLC","sameAs":["https://www.instagram.com/hoodstar365/"]},"description":"Browser video editor with a multi-track timeline, transitions, cinematic 3D LUT color grades, film grain, halation, trailer titles, lower thirds, captions, music ducking, loudness mastering, stabilization and vertical, square, widescreen and cinemascope exports.","featureList":["Timeline cuts, trims and splits","20+ transitions","Cinematic color grades with real 3D LUTs","Film grain, halation, vignette","Trailer titles, lower thirds, captions, end cards","Music ducking under voices","One Box vocal chain on voice tracks","-14 LUFS loudness mastering","Video stabilization","9:16, 16:9, 1:1, 4:5 and 2.39:1 exports"]}</script>
 <link rel="stylesheet" href="assets/hsw/hsw.css">
 <style>
 :root{--acc:#ff4757;--acc2:#ff8a5b;--ink:#08080c;--p1:#0e0e14;--p2:#13131b;--p3:#1a1a24;--ln:#23232f;--ln2:#33333f;--vid:#2b6cb0;--img:#7c3aed;--ttl:#d97706;--aud:#059669}
@@ -222,7 +222,7 @@ button{cursor:pointer;border:0;background:none}
     <img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media logo" width="64" height="64" style="margin:0 auto;border-radius:12px">
     <h1>iRun Edit Studio<em>Hollywood finish</em></h1>
     <p>A timeline video editor built into iRun. Cut and trim your footage, add transitions, grade it with real film looks, slam trailer titles, mix and master the sound, then export vertical, widescreen and cinemascope in one render.</p>
-    <ul><li>Timeline cuts and splits</li><li>20+ transitions</li><li>Film color grades</li><li>Grain, halation, vignette</li><li>Trailer titles and captions</li><li>Music ducking</li><li>Stabilization</li><li>-14 LUFS mastering</li></ul>
+    <ul><li>Timeline cuts and splits</li><li>20+ transitions</li><li>Film color grades</li><li>Grain, halation, vignette</li><li>Trailer titles and captions</li><li>Music ducking</li><li>One Box vocal chain</li><li>Stabilization</li><li>-14 LUFS mastering</li></ul>
     <button class="cta" onclick="window.HSW_OWNER_OPEN&&HSW_OWNER_OPEN()">Owner login</button>
     <p style="margin-top:18px;font-size:13px;color:var(--mut)">More from iRun: <a href="books.html" style="color:var(--text2)">Book to Movie</a> · <a href="admaker.html" style="color:var(--text2)">AI Ad Maker</a> · <a href="clone.html" style="color:var(--text2)">Clone Studio</a></p>
   </div>
@@ -471,7 +471,7 @@ button{cursor:pointer;border:0;background:none}
     if (b.kind === "audio") {
       var vo = /voice|vo\b|narrat/i.test(b.name);
       P.audio.push({ id: uid(), src: b.src, name: b.name, kind: vo ? "vo" : "music", start: r2(atTime != null ? atTime : 0), in: 0, dur: null, srcDur: b.dur || 0,
-        volume: vo ? 1 : 0.7, fade_in: vo ? 0.05 : 0.8, fade_out: vo ? 0.2 : 2.5, duck: true });
+        volume: vo ? 1 : 0.7, fade_in: vo ? 0.05 : 0.8, fade_out: vo ? 0.2 : 2.5, duck: true, chain: vo ? "one-box-dry" : "" });
       sel = { t: "a", id: P.audio[P.audio.length - 1].id };
     } else {
       var c = { id: uid(), src: b.src, name: b.name, kind: b.kind, srcDur: b.dur || 0, in: 0, out: b.kind === "video" ? r2(b.dur || 5) : null, dur: 4,
@@ -758,6 +758,7 @@ button{cursor:pointer;border:0;background:none}
         field("Volume", "volume", o.volume, "range", { min: 0, max: 2, step: 0.05, fmt: pct }) +
         '<div class="two">' + field("Fade in (s)", "fade_in", o.fade_in, "number", { step: 0.1, min: 0, max: 10 }) + field("Fade out (s)", "fade_out", o.fade_out, "number", { step: 0.1, min: 0, max: 15 }) + "</div>" +
         (o.kind === "music" ? field("Duck under dialogue and voiceover", "duck", o.duck, "check") : "") +
+        (o.kind !== "music" ? '<div class="sect">Vocal chain</div>' + field("Run the voice through", "chain", o.chain || "", "select", { opts: [["", "Off (as recorded)"], ["one-box", "One Box chain: gate, low cut, compressor, de-esser, room, limiter"], ["one-box-dry", "One Box chain, dry (no room)"]] }) : "") +
         '<div class="btnrow"><button class="sm" data-cmd="dup">Duplicate</button><button class="sm danger" data-cmd="del">Delete</button></div>';
     }
     $("inspector").innerHTML = h;
@@ -974,7 +975,7 @@ button{cursor:pointer;border:0;background:none}
       sharpen: P.sharpen, halation: P.halation, letterbox: P.letterbox, logo: P.logo, fade_ends: P.fade_ends, loudness: Number(P.loudness),
       clips: P.clips.map(function (c) { var r = cl(c, ["src", "in", "out", "dur", "speed", "stabilize", "fit", "motion", "volume", "exposure", "contrast", "saturation", "temp", "reverse", "transition"]); if (c.kind === "image") { delete r.in; delete r.out; } return r; }),
       titles: P.titles.map(function (t) { return cl(t, ["text", "sub", "start", "dur", "style", "accent"]); }),
-      audio: P.audio.map(function (a) { return cl(a, ["src", "kind", "start", "in", "dur", "volume", "fade_in", "fade_out", "duck"]); })
+      audio: P.audio.map(function (a) { return cl(a, ["src", "kind", "start", "in", "dur", "volume", "fade_in", "fade_out", "duck", "chain"]); })
     };
   }
   function startRender() {

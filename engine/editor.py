@@ -13,7 +13,8 @@ A spec (edit decision list) looks like:
    "titles": [{"text": "FIGHT IT BACK", "start": 1.2, "dur": 2, "style": "trailer|lower|caption|end|subtitle",
                "sub": "optional second line", "accent": "#ff4757"}],
    "audio":  [{"src": "...mp3|.wav|.m4a", "kind": "music|vo|sfx", "start": 0, "in": 0, "dur": null,
-               "volume": 0.8, "fade_in": 0.5, "fade_out": 2, "duck": true}]}
+               "volume": 0.8, "fade_in": 0.5, "fade_out": 2, "duck": true,
+               "chain": "" | "one-box" | "one-box-dry"}]}   # chain: run a voice through engine/vocalchain.py
 
 Everything runs offline once the sources are downloaded. Public CI logs: never print titles, text or URLs.
 """
@@ -166,7 +167,8 @@ def sanitize(spec):
                              "dur": None if d in (None, "") else num(d, 0.2, 36000, None),
                              "volume": num(a.get("volume"), 0, 2, 0.8 if a.get("kind") == "music" else 1),
                              "fade_in": num(a.get("fade_in"), 0, 10, 0.4), "fade_out": num(a.get("fade_out"), 0, 15, 1.5),
-                             "duck": a.get("duck") is not False})
+                             "duck": a.get("duck") is not False,
+                             "chain": pick(a.get("chain"), ["", "one-box", "one-box-dry"], "")})
     return out
 
 
@@ -688,7 +690,15 @@ def render(spec, fetch, out_dir, work, progress=lambda pct, msg: None):
     for a in spec["audio"]:
         if a["src"] not in cache:
             cache[a["src"]] = fetch(a["src"], os.path.join(work, f"src{len(cache)}"))
-        audio.append((a, cache[a["src"]]))
+        path = cache[a["src"]]
+        if a.get("chain"):  # voice track through the iRun vocal chain (engine/vocalchain.py) before the mix
+            import vocalchain
+            key = (a["src"], a["chain"])
+            if key not in cache:
+                progress(5, "Running the vocal chain")
+                cache[key] = vocalchain.process(path, os.path.join(work, f"chain{len(cache)}.wav"), a["chain"])
+            path = cache[key]
+        audio.append((a, path))
     results = []
     n_ex = len(spec["exports"])
     for e, aspect in enumerate(spec["exports"]):
