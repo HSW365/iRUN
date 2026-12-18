@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T14:17:30Z",
+ "started": "2026-12-18T17:46:31Z",
  "agents": [],
  "checks": [
   {
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 1311.5,
+   "value": 1391.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:17:33Z",
+ "finished": "2026-12-18T17:46:35Z",
  "log": {
   "item": "palm",
   "fmt": "beforeafter",

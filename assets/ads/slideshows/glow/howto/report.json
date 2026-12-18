@@ -1,7 +1,7 @@
 {
  "id": "howto",
  "kind": "slideshow",
- "started": "2026-12-18T14:25:51Z",
+ "started": "2026-12-18T17:46:42Z",
  "agents": [],
  "checks": [
   {
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 522.2,
+   "value": 511.7,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 853.7,
+   "value": 931.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1367.6,
+   "value": 1453.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:25:55Z",
+ "finished": "2026-12-18T17:46:46Z",
  "log": {
   "item": "glow",
   "fmt": "howto",

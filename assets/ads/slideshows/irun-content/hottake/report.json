@@ -1,13 +1,13 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T15:08:39Z",
+ "started": "2026-12-18T17:56:46Z",
  "agents": [],
  "checks": [
   {
    "check": "real photos on every slide",
-   "ok": false,
-   "value": false,
+   "ok": true,
+   "value": true,
    "need": true,
    "hard": true,
    "weight": 1.0
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 708.9,
+   "value": 723.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -45,7 +45,7 @@
   {
    "check": "01.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.912,
+   "value": 0.894,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 382.4,
+   "value": 371.8,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.912,
+   "value": 0.896,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 387.9,
+   "value": 373.3,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -105,7 +105,7 @@
   {
    "check": "03.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.944,
+   "value": 0.909,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -127,7 +127,7 @@
   {
    "check": "04.jpg: crisp",
    "ok": true,
-   "value": 499.6,
+   "value": 519.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -135,7 +135,7 @@
   {
    "check": "04.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.926,
+   "value": 0.956,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 984.6,
+   "value": 1028.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -165,7 +165,7 @@
   {
    "check": "05.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.92,
+   "value": 0.953,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1349.0,
+   "value": 1478.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -212,18 +212,16 @@
   }
  ],
  "attempts": 0,
- "score": 95,
- "passed": false,
- "hard_fails": [
-  "real photos on every slide"
- ],
- "finished": "2026-12-18T15:08:42Z",
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T17:56:50Z",
  "log": {
   "item": "irun-content",
   "fmt": "hottake",
   "photos": {
    "counter": "cache",
-   "late": "pollinations",
+   "late": "cache",
    "phone": "cache"
   }
  },

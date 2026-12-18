@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T15:57:30Z",
+ "started": "2026-12-18T18:18:09Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 586.7,
+   "value": 556.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -45,7 +45,7 @@
   {
    "check": "01.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.913,
+   "value": 0.94,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 474.3,
+   "value": 452.1,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.92,
+   "value": 0.944,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 203.8,
+   "value": 220.8,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -105,7 +105,7 @@
   {
    "check": "03.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.924,
+   "value": 0.95,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -127,7 +127,7 @@
   {
    "check": "04.jpg: crisp",
    "ok": true,
-   "value": 339.2,
+   "value": 264.5,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -135,7 +135,7 @@
   {
    "check": "04.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.886,
+   "value": 0.899,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 1121.4,
+   "value": 1151.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -165,7 +165,7 @@
   {
    "check": "05.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.887,
+   "value": 0.897,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1258.2,
+   "value": 1349.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,13 +215,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T15:57:34Z",
+ "finished": "2026-12-18T18:18:14Z",
  "log": {
   "item": "front-office",
   "fmt": "hottake",
   "photos": {
    "roof": "cache",
-   "office": "pollinations",
+   "office": "cache",
    "truck": "cache"
   }
  },

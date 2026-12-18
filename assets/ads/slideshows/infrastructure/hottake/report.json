@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T15:49:31Z",
+ "started": "2026-12-18T18:11:42Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 518.9,
+   "value": 499.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -45,7 +45,7 @@
   {
    "check": "01.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.957,
+   "value": 0.955,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 291.4,
+   "value": 285.0,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.958,
+   "value": 0.949,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 355.4,
+   "value": 378.8,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -105,7 +105,7 @@
   {
    "check": "03.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.935,
+   "value": 0.912,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -127,7 +127,7 @@
   {
    "check": "04.jpg: crisp",
    "ok": true,
-   "value": 552.2,
+   "value": 564.1,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -135,7 +135,7 @@
   {
    "check": "04.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.957,
+   "value": 0.954,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 1250.7,
+   "value": 1323.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1381.2,
+   "value": 1491.7,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T15:49:34Z",
+ "finished": "2026-12-18T18:11:46Z",
  "log": {
   "item": "infrastructure",
   "fmt": "hottake",

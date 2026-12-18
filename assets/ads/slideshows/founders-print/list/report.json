@@ -1,13 +1,13 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T14:43:43Z",
+ "started": "2026-12-18T17:50:15Z",
  "agents": [],
  "checks": [
   {
    "check": "real photos on every slide",
-   "ok": false,
-   "value": false,
+   "ok": true,
+   "value": true,
    "need": true,
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 588.9,
+   "value": 623.5,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.921,
+   "value": 0.919,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 1013.5,
+   "value": 1051.1,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1436.1,
+   "value": 1535.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -212,19 +212,17 @@
   }
  ],
  "attempts": 0,
- "score": 95,
- "passed": false,
- "hard_fails": [
-  "real photos on every slide"
- ],
- "finished": "2026-12-18T14:43:47Z",
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T17:50:19Z",
  "log": {
   "item": "founders-print",
   "fmt": "list",
   "photos": {
    "wall": "cache",
-   "studio": "failed",
-   "desk": "pollinations",
+   "studio": "cache",
+   "desk": "cache",
    "hallway": "cache"
   }
  },

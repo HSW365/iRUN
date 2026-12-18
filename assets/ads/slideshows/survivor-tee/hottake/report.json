@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T14:51:44Z",
+ "started": "2026-12-18T17:53:24Z",
  "agents": [],
  "checks": [
   {
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 351.3,
+   "value": 428.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -105,7 +105,7 @@
   {
    "check": "03.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.948,
+   "value": 0.94,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 845.9,
+   "value": 910.1,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1346.6,
+   "value": 1429.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:51:48Z",
+ "finished": "2026-12-18T17:53:28Z",
  "log": {
   "item": "survivor-tee",
   "fmt": "hottake",

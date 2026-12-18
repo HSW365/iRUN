@@ -1,7 +1,7 @@
 {
  "id": "story",
  "kind": "slideshow",
- "started": "2026-12-18T14:50:24Z",
+ "started": "2026-12-18T17:53:13Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 367.5,
+   "value": 387.0,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -45,7 +45,7 @@
   {
    "check": "01.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.954,
+   "value": 0.937,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 583.8,
+   "value": 689.1,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.949,
+   "value": 0.94,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 901.3,
+   "value": 961.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1317.9,
+   "value": 1438.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,13 +215,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:50:27Z",
+ "finished": "2026-12-18T17:53:17Z",
  "log": {
   "item": "survivor-tee",
   "fmt": "story",
   "photos": {
    "studio": "cache",
-   "rack": "pollinations",
+   "rack": "cache",
    "folded": "cache"
   }
  },

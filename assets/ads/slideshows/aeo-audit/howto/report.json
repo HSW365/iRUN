@@ -1,7 +1,7 @@
 {
  "id": "howto",
  "kind": "slideshow",
- "started": "2026-12-18T16:06:24Z",
+ "started": "2026-12-18T18:31:27Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 674.6,
+   "value": 724.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -45,7 +45,7 @@
   {
    "check": "01.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.89,
+   "value": 0.909,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 292.6,
+   "value": 311.0,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.892,
+   "value": 0.915,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 403.6,
+   "value": 411.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -105,7 +105,7 @@
   {
    "check": "03.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.934,
+   "value": 0.884,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -127,7 +127,7 @@
   {
    "check": "04.jpg: crisp",
    "ok": true,
-   "value": 534.5,
+   "value": 541.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -135,7 +135,7 @@
   {
    "check": "04.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.958,
+   "value": 0.946,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 740.6,
+   "value": 763.7,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -165,7 +165,7 @@
   {
    "check": "05.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.96,
+   "value": 0.946,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1318.6,
+   "value": 1426.5,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T16:06:27Z",
+ "finished": "2026-12-18T18:31:31Z",
  "log": {
   "item": "aeo-audit",
   "fmt": "howto",

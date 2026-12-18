@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T14:25:45Z",
+ "started": "2026-12-18T17:46:36Z",
  "agents": [],
  "checks": [
   {
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 1112.8,
+   "value": 1257.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1367.6,
+   "value": 1453.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,14 +215,14 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:25:49Z",
+ "finished": "2026-12-18T17:46:41Z",
  "log": {
   "item": "glow",
   "fmt": "hottake",
   "photos": {
    "spa": "cache",
-   "bed": "pollinations",
-   "travel": "pollinations",
+   "bed": "cache",
+   "travel": "cache",
    "relax": "cache"
   }
  },

@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T14:34:29Z",
+ "started": "2026-12-18T17:49:58Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 642.5,
+   "value": 569.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -45,7 +45,7 @@
   {
    "check": "01.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.943,
+   "value": 0.957,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 397.8,
+   "value": 364.2,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.947,
+   "value": 0.953,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 349.6,
+   "value": 342.0,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -105,7 +105,7 @@
   {
    "check": "03.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.905,
+   "value": 0.872,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -127,7 +127,7 @@
   {
    "check": "04.jpg: crisp",
    "ok": true,
-   "value": 428.8,
+   "value": 407.5,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -135,7 +135,7 @@
   {
    "check": "04.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.955,
+   "value": 0.943,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 343.8,
+   "value": 322.7,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -165,7 +165,7 @@
   {
    "check": "05.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.949,
+   "value": 0.959,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1020.4,
+   "value": 1158.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -195,7 +195,7 @@
   {
    "check": "06.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.948,
+   "value": 0.959,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -217,7 +217,7 @@
   {
    "check": "07.jpg: crisp",
    "ok": true,
-   "value": 1369.4,
+   "value": 1448.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -245,14 +245,14 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:34:33Z",
+ "finished": "2026-12-18T17:50:03Z",
  "log": {
   "item": "microfiber",
   "fmt": "list",
   "photos": {
    "spill": "cache",
    "car": "pollinations",
-   "mirror": "pollinations",
+   "mirror": "cache",
    "laundry": "cache"
   }
  },

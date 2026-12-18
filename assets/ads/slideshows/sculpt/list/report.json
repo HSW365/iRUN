@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T14:05:27Z",
+ "started": "2026-12-18T17:46:02Z",
  "agents": [],
  "checks": [
   {
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 1203.7,
+   "value": 1373.0,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1188.3,
+   "value": 1242.1,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,13 +215,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:05:31Z",
+ "finished": "2026-12-18T17:46:07Z",
  "log": {
   "item": "sculpt",
   "fmt": "list",
   "photos": {
    "vanity": "cache",
-   "neck": "pollinations",
+   "neck": "cache",
    "routine": "cache",
    "couch": "cache"
   }

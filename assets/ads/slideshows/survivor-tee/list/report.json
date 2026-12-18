@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T14:51:39Z",
+ "started": "2026-12-18T17:53:18Z",
  "agents": [],
  "checks": [
   {
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 842.5,
+   "value": 757.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -157,7 +157,7 @@
   {
    "check": "05.jpg: crisp",
    "ok": true,
-   "value": 715.5,
+   "value": 770.3,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 1345.5,
+   "value": 1428.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:51:43Z",
+ "finished": "2026-12-18T17:53:23Z",
  "log": {
   "item": "survivor-tee",
   "fmt": "list",

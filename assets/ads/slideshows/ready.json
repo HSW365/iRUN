@@ -221,6 +221,25 @@
  },
  {
   "item": "founders-print",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/founders-print/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 reasons this print will never be reprinted\n\nThe Survivor Collection Founder's Print Series. Museum-quality giclee, signed and numbered.\n\nFounder's Print, $65. Scan the QR on the last slide or tap the link in bio to shop.\n\n#artprint #limitededition #wallart #signedprint #veteranowned #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25",
+  "price": "$65",
+  "name": "Founder's Print"
+ },
+ {
+  "item": "founders-print",
   "fmt": "story",
   "dir": "assets/ads/slideshows/founders-print/story",
   "slides": [
@@ -371,6 +390,25 @@
   "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
   "price": "$500 setup, then $99/mo",
   "name": "CallTwin"
+ },
+ {
+  "item": "irun-content",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/irun-content/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: you don't have a content problem, you have a time problem\n\niRun's AI team makes your videos, captions and hashtags, and posts them for you.\n\niRun Content Engine, From $99/mo \u2022 30 posts a month. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/irun-content-engine",
+  "price": "From $99/mo \u2022 30 posts a month",
+  "name": "iRun Content Engine"
  },
  {
   "item": "irun-content",
@@ -706,25 +744,6 @@
  },
  {
   "item": "front-office",
-  "fmt": "list",
-  "dir": "assets/ads/slideshows/front-office/list",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "What an AI front office does for a contractor\n\nAI Front Office for contractors. See if you qualify.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
-  "price": "$997/mo",
-  "name": "AI Front Office"
- },
- {
-  "item": "front-office",
   "fmt": "story",
   "dir": "assets/ads/slideshows/front-office/story",
   "slides": [
@@ -798,25 +817,6 @@
   "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
   "price": "Free \u2022 no card, no call",
   "name": "Free AI Visibility Audit"
- },
- {
-  "item": "lead-network",
-  "fmt": "hottake",
-  "dir": "assets/ads/slideshows/lead-network/hottake",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "Unpopular opinion: shared leads are a race to the bottom\n\nHSW365 Lead Network sends each request to one partner per county. Never shared. Never resold.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
-  "price": "$125 a lead \u2022 South Jersey",
-  "name": "HSW365 Lead Network"
  },
  {
   "item": "lead-network",

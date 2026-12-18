@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T14:16:09Z",
+ "started": "2026-12-18T17:46:19Z",
  "agents": [],
  "checks": [
   {
@@ -187,7 +187,7 @@
   {
    "check": "06.jpg: crisp",
    "ok": true,
-   "value": 997.1,
+   "value": 1083.5,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -217,7 +217,7 @@
   {
    "check": "07.jpg: crisp",
    "ok": true,
-   "value": 1328.5,
+   "value": 1408.9,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -245,15 +245,15 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:16:13Z",
+ "finished": "2026-12-18T17:46:24Z",
  "log": {
   "item": "palm",
   "fmt": "list",
   "photos": {
    "hands": "cache",
-   "desk": "pollinations",
-   "game": "pollinations",
-   "drive": "pollinations"
+   "desk": "cache",
+   "game": "cache",
+   "drive": "cache"
   }
  },
  "link": "https://hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager",

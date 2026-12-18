@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T14:25:55Z",
+ "started": "2026-12-18T17:46:47Z",
  "agents": [],
  "checks": [
   {
@@ -97,7 +97,7 @@
   {
    "check": "03.jpg: crisp",
    "ok": true,
-   "value": 1360.3,
+   "value": 1446.0,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T14:25:59Z",
+ "finished": "2026-12-18T17:46:51Z",
  "log": {
   "item": "glow",
   "fmt": "beforeafter",
