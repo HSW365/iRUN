@@ -36,7 +36,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt kokoro-onnx soundfile
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
+          python -c "import open_clip, torch, torchvision; print('scene judge ready', torch.__version__, torchvision.__version__)"
       - name: Narrator model
         uses: actions/cache@v4
         with: {path: assets/voice/models, key: kokoro-v1.0}
