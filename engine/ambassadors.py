@@ -426,7 +426,8 @@ def reel(cfg, ad, amb, item, stills, avatar, endcard, workdir, out_path):
 def caption(ad, amb, item):
     tags = " ".join("#" + t for t in (item["tags"] + ["AIambassador", "hsw365media"]))
     fine = f" {item['fine']}" if item["fine"] else ""
-    return (f"{ad['hook'][0].upper() + ad['hook'][1:]}\n\n{' '.join(ad['lines'])}\n\n{item['name']}, {item['price']}. "
+    hook = "POV" + ad["hook"][3:] if ad["hook"].lower().startswith("pov") else ad["hook"][0].upper() + ad["hook"][1:]
+    return (f"{hook}\n\n{' '.join(ad['lines'])}\n\n{item['name']}, {item['price']}. "
             f"Scan the QR in the post or tap the link in bio.\n\nPresented by {amb['name']}, an AI-generated HSW365 "
             f"brand ambassador.{fine}\n\n{tags}")
 
