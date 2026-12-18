@@ -455,13 +455,15 @@
   "account": "hoodstar365",
   "caption": "Your neck ages first.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
   "at": "2026-12-18T17:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-18T18:32:20.504701+00:00",
+  "post_id": "18293888773293963"
  },
  {
   "id": "push-01-feed-neck-massager-split",
@@ -1370,13 +1372,15 @@
   "at": "2026-12-18T15:00:00Z",
   "account": "hoodstar365",
   "caption": "Every missed call is a missed job\n\nWhen you can't pick up, that caller calls the next business. CallTwin answers your line twenty-four seven, takes the job details, and texts you the lead. Five hundred to set up, then ninety-nine a month.\n\nCallTwin, $500 setup, then $99/mo. Scan the QR in the post or tap the link in bio.\n\nPresented by Sofia, an AI-generated HSW365 brand ambassador.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365 #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-18T18:32:20.504701+00:00",
+  "post_id": "18136274521684107"
  },
  {
   "id": "amb-02-reel-sculpt",
@@ -1617,5 +1621,39 @@
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
   "repeat_every_days": 17
+ },
+ {
+  "video": "assets/ads/built/branded/shop-neck-massager-trailer.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Your neck ages first.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-01-reel-neck-massager-r2",
+  "base_id": "push-01-reel-neck-massager",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-01T17:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/calltwin/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Every missed call is a missed job\n\nWhen you can't pick up, that caller calls the next business. CallTwin answers your line twenty-four seven, takes the job details, and texts you the lead. Five hundred to set up, then ninety-nine a month.\n\nCallTwin, $500 setup, then $99/mo. Scan the QR in the post or tap the link in bio.\n\nPresented by Sofia, an AI-generated HSW365 brand ambassador.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365 #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-01-reel-calltwin-r2",
+  "base_id": "amb-01-reel-calltwin",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-04T15:00:00Z"
  }
 ]
