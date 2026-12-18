@@ -8,6 +8,7 @@ Pinterest: add "pinterest": {"title": "...", "link": "https://sign-up page", "bo
 "description": "<optional, defaults to the caption>", "alt": "<optional>"} and the same image or video also posts once
 as a Pin on the account's Pinterest (connected on pinterest.html), tracked with pin_done / pin_id.
 "instagram": false makes an item Pinterest only.
+"repeat_every_days": N keeps a post running forever: once it posts, the same post is queued again N days later.
 Run by .github/workflows/flyer-post.yml on a push to the file and every 15 minutes.
 """
 import datetime as dt
@@ -74,6 +75,7 @@ def main():
         and now - dt.datetime.fromisoformat(x["posted_at"].replace("Z", "+00:00")) < dt.timedelta(hours=12)
         for x in items
     )
+    again = []
     for it in items:
         ig, pin = _ig_pending(it), _pin_pending(it)
         if not (ig or pin):
@@ -125,6 +127,16 @@ def main():
             try:
                 res = _post_instagram(it, now, image_url)
                 it.update(done=True, posted_at=now.isoformat(), **res)
+                if it.get("repeat_every_days"):  # evergreen: queue the same post again, never expires
+                    n = int(it.get("round", 1)) + 1
+                    nxt = {k: v for k, v in it.items() if k in ("image", "video", "kind", "account", "caption", "hold",
+                           "keep_cadence", "campaign", "owner_ok", "approved", "repeat_every_days", "pinterest",
+                           "instagram", "source_post_id")}
+                    base = it.get("base_id", it["id"])
+                    nxt.update(id=f"{base}-r{n}", base_id=base, round=n, done=False,
+                               at=(dt.datetime.fromisoformat(it["at"].replace("Z", "+00:00"))
+                                   + dt.timedelta(days=int(it["repeat_every_days"]))).strftime("%Y-%m-%dT%H:%M:%SZ"))
+                    again.append(nxt)
                 if it.get("migration_repost"):
                     reposted_recently = True
                 print(f"{it['id']}: posted {res}")
@@ -147,6 +159,7 @@ def main():
                     it["pin_done"] = "failed"
                 print(f"{it['id']}: pin failed {e}")
             changed = True
+    items.extend(again)
     if changed:
         with open(CFG, "w") as f:
             json.dump(items, f, indent=1)
