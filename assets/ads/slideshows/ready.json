@@ -724,44 +724,6 @@
   "name": "Business Infrastructure Package"
  },
  {
-  "item": "front-office",
-  "fmt": "hottake",
-  "dir": "assets/ads/slideshows/front-office/hottake",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "Unpopular opinion: contractors don't lose jobs on price\n\nYour AI front office answers, chats and posts for you: website, 24/7 AI receptionist, content posted.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
-  "price": "$997/mo",
-  "name": "AI Front Office"
- },
- {
-  "item": "front-office",
-  "fmt": "story",
-  "dir": "assets/ads/slideshows/front-office/story",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "POV: your office runs while you're on the job\n\nHSW365 AI Front Office.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
-  "price": "$997/mo",
-  "name": "AI Front Office"
- },
- {
   "item": "aeo-audit",
   "fmt": "hottake",
   "dir": "assets/ads/slideshows/aeo-audit/hottake",
@@ -819,41 +781,6 @@
   "name": "Free AI Visibility Audit"
  },
  {
-  "item": "lead-network",
-  "fmt": "list",
-  "dir": "assets/ads/slideshows/lead-network/list",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "3 rules of our lead network\n\nPay only for leads. South Jersey.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
-  "price": "$125 a lead \u2022 South Jersey",
-  "name": "HSW365 Lead Network"
- },
- {
-  "item": "lead-network",
-  "fmt": "beforeafter",
-  "dir": "assets/ads/slideshows/lead-network/beforeafter",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg"
-  ],
-  "caption": "Shared leads: five contractors, one job.\n\nShared leads: five contractors, one job.\nOur leads: one county, one partner.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
-  "price": "$125 a lead \u2022 South Jersey",
-  "name": "HSW365 Lead Network"
- },
- {
   "item": "social-promo",
   "fmt": "hottake",
   "dir": "assets/ads/slideshows/social-promo/hottake",
@@ -906,5 +833,116 @@
   "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
   "price": "$30 for your first 30 days",
   "name": "$1 a Day Social Promo"
+ },
+ {
+  "item": "front-office",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/front-office/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: contractors don't lose jobs on price\n\nYour AI front office answers, chats and posts for you: website, 24/7 AI receptionist, content posted.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+  "price": "$997/mo",
+  "name": "AI Front Office"
+ },
+ {
+  "item": "front-office",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/front-office/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What an AI front office does for a contractor\n\nAI Front Office for contractors. See if you qualify.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+  "price": "$997/mo",
+  "name": "AI Front Office"
+ },
+ {
+  "item": "front-office",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/front-office/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "POV: your office runs while you're on the job\n\nHSW365 AI Front Office.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+  "price": "$997/mo",
+  "name": "AI Front Office"
+ },
+ {
+  "item": "lead-network",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/lead-network/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: shared leads are a race to the bottom\n\nHSW365 Lead Network sends each request to one partner per county. Never shared. Never resold.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+  "price": "$125 a lead \u2022 South Jersey",
+  "name": "HSW365 Lead Network"
+ },
+ {
+  "item": "lead-network",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/lead-network/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 rules of our lead network\n\nPay only for leads. South Jersey.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+  "price": "$125 a lead \u2022 South Jersey",
+  "name": "HSW365 Lead Network"
+ },
+ {
+  "item": "lead-network",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/lead-network/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Shared leads: five contractors, one job.\n\nShared leads: five contractors, one job.\nOur leads: one county, one partner.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+  "price": "$125 a lead \u2022 South Jersey",
+  "name": "HSW365 Lead Network"
  }
 ]

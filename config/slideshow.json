@@ -1,6 +1,6 @@
 {
  "_about": "iRun Slideshows: viral carousel formats (list, hot take, before/after, how-to, POV story) for every product and service. engine/slideshow.py renders them; nothing here posts. Products read their live price from hsw365.net; services copy the price from their live page (config/service_ads.json). Copy only says what the product or service page says.",
- "rev": 2,
+ "rev": 3,
  "look": "candid vertical smartphone photo, shot on iPhone, natural window light, real everyday place, unretouched, slight grain, authentic social media photo, photorealistic, sharp focus, no text, no words, no letters, no logos, no watermark",
  "people": "adults only, fully clothed in a modest everyday outfit, real skin texture, not CGI, not a 3D render, not doll-like",
  "items": {
@@ -793,7 +793,7 @@
      "slides": [
       [
        "A customer searched for you.",
-       "search"
+       "storefront"
       ],
       [
        "You weren't there.",
@@ -813,7 +813,7 @@
      "slides": [
       [
        "Show up when people search",
-       "search"
+       "storefront"
       ],
       [
        "Answer questions with chat",

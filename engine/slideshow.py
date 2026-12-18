@@ -286,7 +286,8 @@ def slide_hook(photo, I, text, fmt):
     if fmt == "hottake" and text.lower().startswith("unpopular opinion:"):
         y = 210
         tag(cv, "UNPOPULAR OPINION", (W // 2, y), I["accent"], size=36, dark_ink=luminance(a1) > 150)
-        box_lines(cv, text.split(":", 1)[1].strip(), y + 70, size=64)
+        rest = text.split(":", 1)[1].strip()
+        box_lines(cv, rest[:1].upper() + rest[1:], y + 70, size=64)
     elif fmt == "story" and text.startswith("POV:"):
         box_lines(cv, text, 200, size=64, first=(rgb(a1), (12, 12, 16, 255) if luminance(a1) > 150 else (255, 255, 255, 255)))
     else:

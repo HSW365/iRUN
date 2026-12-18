@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T18:44:29Z",
+ "started": "2026-12-18T19:02:33Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:44:34Z",
+ "finished": "2026-12-18T19:02:38Z",
  "log": {
   "item": "lead-network",
   "fmt": "beforeafter",

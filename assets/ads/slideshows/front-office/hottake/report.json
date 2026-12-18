@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T18:18:09Z",
+ "started": "2026-12-18T19:01:57Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:18:14Z",
+ "finished": "2026-12-18T19:02:04Z",
  "log": {
   "item": "front-office",
   "fmt": "hottake",

@@ -1,13 +1,13 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T18:26:17Z",
+ "started": "2026-12-18T19:02:05Z",
  "agents": [],
  "checks": [
   {
    "check": "real photos on every slide",
-   "ok": false,
-   "value": false,
+   "ok": true,
+   "value": true,
    "need": true,
    "hard": true,
    "weight": 1.0
@@ -127,7 +127,7 @@
   {
    "check": "04.jpg: crisp",
    "ok": true,
-   "value": 312.7,
+   "value": 318.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -135,7 +135,7 @@
   {
    "check": "04.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.896,
+   "value": 0.93,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -212,12 +212,10 @@
   }
  ],
  "attempts": 0,
- "score": 95,
- "passed": false,
- "hard_fails": [
-  "real photos on every slide"
- ],
- "finished": "2026-12-18T18:26:21Z",
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T19:02:11Z",
  "log": {
   "item": "front-office",
   "fmt": "list",
@@ -225,7 +223,7 @@
    "truck": "cache",
    "office": "cache",
    "roof": "cache",
-   "crew": "pollinations"
+   "crew": "cache"
   }
  },
  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",

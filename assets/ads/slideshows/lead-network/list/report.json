@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T18:44:24Z",
+ "started": "2026-12-18T19:02:27Z",
  "agents": [],
  "checks": [
   {
@@ -215,13 +215,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:44:29Z",
+ "finished": "2026-12-18T19:02:33Z",
  "log": {
   "item": "lead-network",
   "fmt": "list",
   "photos": {
    "house": "cache",
-   "phone": "pollinations",
+   "phone": "cache",
    "handshake": "cache"
   }
  },
