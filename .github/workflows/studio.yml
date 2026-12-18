@@ -1,0 +1,63 @@
+name: iRun Studio (every agent, one workflow, quality gate)
+
+# One entry point for iRun content: brief -> script -> casting -> visuals -> statics -> voice -> reel -> master ->
+# brand/QR -> quality gate -> package (engine/studio.py). Rejected ads never reach assets/ads/studio/ready.json.
+# Never posts: scheduling still goes through config/flyer_posts.json by hand. The per-engine workflows keep working.
+on:
+  workflow_dispatch:
+    inputs:
+      kind: {description: "service | product | gate", default: "service"}
+      ids: {description: "space-separated ids (gate: folders like assets/ads/services/calltwin); blank = all", default: ""}
+      tries: {description: "full re-renders allowed when the gate rejects", default: "2"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-studio
+  cancel-in-progress: false
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      IRUN_NARRATOR: kokoro
+      IRUN_IMAGE_TRIES: "8"
+      STUDIO_REQUIRE_QR: "1"
+      STUDIO_TRIES: ${{ inputs.tries }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt kokoro-onnx soundfile
+      - name: Narrator model
+        uses: actions/cache@v4
+        with: {path: assets/voice/models, key: kokoro-v1.0}
+      - name: Run the Studio
+        env:
+          KIND: ${{ inputs.kind }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
+          case "$KIND" in service|product|gate) ;; *) echo "kind must be service, product or gate"; exit 1;; esac
+          read -r -a ARGS <<< "$IDS"
+          python engine/studio.py "$KIND" "${ARGS[@]}" 2>&1 | tee out-studio.log
+      - name: Save
+        if: always() && inputs.kind != 'gate'
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add assets/ads/studio config/studio_ledger.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -qm "iRun Studio: gated ads [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-${{ inputs.kind }}
+          path: |
+            out-studio.log
+            assets/ads/studio/*/report.json
