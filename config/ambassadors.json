@@ -1,145 +1,413 @@
 {
   "_about": "iRun AI Brand Ambassadors (engine/ambassadors.py). A fixed cast of fictional AI models of every race and age, each with one look, one seed and one narrator voice, presenting every HSW365 product and service in a real-looking phone-shot (UGC) style. They are AI and every ad says so: a handle bar reading 'AI brand ambassador' on every frame and in every caption. They present the product; they never claim to be customers, never give testimonials or results. Products show the real store photo and live store price; services use the price copied from their live page in config/service_ads.json. Nothing here posts: posting goes through config/flyer_posts.json with the owner's OK.",
-  "rev": 1,
-  "photo_look": "candid vertical smartphone photo, adult, fully clothed in a modest everyday outfit, shot on iPhone, natural window and lamp light, real skin texture with pores, unretouched, slight grain, everyday real home or workplace, authentic social media UGC, photorealistic, sharp focus on the face, no text, no logos, no watermark",
+  "rev": 2,
+  "photo_look": "candid vertical smartphone photo of a real person, adult, fully clothed in a modest everyday outfit, shot on iPhone, natural window and lamp light, real skin texture with pores and small natural imperfections, unretouched, not airbrushed, not CGI, not a 3D render, not doll-like, slight grain, everyday real home or workplace, authentic social media UGC, photorealistic, sharp focus on the face, no text, no logos, no watermark",
   "cast": {
-    "amara": {"name": "Amara", "who": "a beautiful Black woman in her late twenties with natural coily hair in a high puff, gold hoop earrings, cream ribbed knit top", "voice": "af_heart:0.6,af_bella:0.4", "seed": 7101},
-    "jalen": {"name": "Jalen", "who": "a handsome Black man in his early thirties with a short wavy haircut and neat trimmed beard, black heavyweight hoodie", "voice": "am_onyx:0.55,am_michael:0.45", "seed": 7202},
-    "sofia": {"name": "Sofia", "who": "a beautiful Latina woman around thirty with long dark wavy hair and warm brown eyes, terracotta blouse, small gold necklace", "voice": "af_sky:0.6,af_nicole:0.4", "seed": 7303},
-    "diego": {"name": "Diego", "who": "a friendly Mexican-American man in his mid thirties with short dark hair and a light mustache, olive canvas work jacket over a grey tee", "voice": "am_eric:0.6,am_puck:0.4", "seed": 7404},
-    "mei": {"name": "Mei", "who": "a beautiful Chinese-American woman in her mid twenties with a sleek straight black bob, minimal makeup, white oversized tee", "voice": "af_aoede:0.6,af_kore:0.4", "seed": 7505},
-    "arjun": {"name": "Arjun", "who": "a handsome Indian-American man around thirty with neat dark hair and thin black-rimmed glasses, navy overshirt", "voice": "am_liam:0.6,am_adam:0.4", "seed": 7606},
-    "layla": {"name": "Layla", "who": "a beautiful Lebanese-American woman in her late twenties with long dark curly hair, soft beige blazer over a white top", "voice": "bf_emma:0.55,af_sarah:0.45", "seed": 7707},
-    "ethan": {"name": "Ethan", "who": "a rugged white man in his early thirties with short sandy hair and light stubble, grey crewneck sweatshirt", "voice": "am_adam:0.55,am_fenrir:0.45", "seed": 7808},
-    "hannah": {"name": "Hannah", "who": "a beautiful white woman around thirty with auburn hair in a loose low bun and light freckles, sage green sweater", "voice": "af_sarah:0.6,af_river:0.4", "seed": 7909},
-    "kai": {"name": "Kai", "who": "a handsome Native Hawaiian man in his late twenties with long dark hair tied back, white linen shirt", "voice": "am_echo:0.6,am_michael:0.4", "seed": 8010},
-    "nayeli": {"name": "Nayeli", "who": "a beautiful Native American Navajo woman in her early thirties with long straight black hair and turquoise earrings, chambray denim shirt", "voice": "af_jessica:0.55,af_alloy:0.45", "seed": 8111},
-    "jun": {"name": "Jun", "who": "a handsome Korean-American man in his late twenties with textured black hair, black bomber jacket over a white tee", "voice": "am_puck:0.6,am_echo:0.4", "seed": 8212},
-    "zara": {"name": "Zara", "who": "a beautiful mixed-race Black and white woman in her mid twenties with big curly honey-brown hair, soft pink top", "voice": "af_nova:0.6,af_bella:0.4", "seed": 8313},
-    "grace": {"name": "Grace", "who": "an elegant Black woman in her late fifties with short silver natural hair and a warm smile, burgundy cardigan", "voice": "af_nicole:0.5,af_heart:0.5", "seed": 8414},
-    "robert": {"name": "Robert", "who": "a distinguished white man in his early sixties with silver hair and a neat grey beard, light blue oxford shirt", "voice": "bm_george:0.6,bm_daniel:0.4", "seed": 8515},
-    "omar": {"name": "Omar", "who": "a handsome Somali-American man in his mid thirties with a close-cropped haircut and full beard, charcoal quarter-zip pullover", "voice": "am_michael:0.6,am_onyx:0.4", "seed": 8616}
+    "amara": {
+      "name": "Amara",
+      "who": "a beautiful Black woman in her late twenties with natural coily hair in a high puff, gold hoop earrings, cream ribbed knit top",
+      "voice": "af_heart:0.6,af_bella:0.4",
+      "seed": 7101
+    },
+    "jalen": {
+      "name": "Jalen",
+      "who": "a handsome Black man in his early thirties with a short wavy haircut and neat trimmed beard, black heavyweight hoodie",
+      "voice": "am_onyx:0.55,am_michael:0.45",
+      "seed": 7202
+    },
+    "sofia": {
+      "name": "Sofia",
+      "who": "a beautiful Latina woman around thirty with long dark wavy hair and warm brown eyes, terracotta blouse, small gold necklace",
+      "voice": "af_sky:0.6,af_nicole:0.4",
+      "seed": 7303
+    },
+    "diego": {
+      "name": "Diego",
+      "who": "a friendly Mexican-American man in his mid thirties with short dark hair and a light mustache, olive canvas work jacket over a grey tee",
+      "voice": "am_eric:0.6,am_puck:0.4",
+      "seed": 7404
+    },
+    "mei": {
+      "name": "Mei",
+      "who": "a natural-looking Chinese-American woman in her mid twenties with a sleek straight black bob, real skin with light freckles, minimal makeup, white oversized tee",
+      "voice": "af_aoede:0.6,af_kore:0.4",
+      "seed": 7505
+    },
+    "arjun": {
+      "name": "Arjun",
+      "who": "a handsome Indian-American man around thirty with neat dark hair and thin black-rimmed glasses, navy overshirt",
+      "voice": "am_liam:0.6,am_adam:0.4",
+      "seed": 7606
+    },
+    "layla": {
+      "name": "Layla",
+      "who": "a beautiful Lebanese-American woman in her late twenties with long dark curly hair, soft beige blazer over a white top",
+      "voice": "bf_emma:0.55,af_sarah:0.45",
+      "seed": 7707
+    },
+    "ethan": {
+      "name": "Ethan",
+      "who": "a rugged white man in his early thirties with short sandy hair and light stubble, grey crewneck sweatshirt",
+      "voice": "am_adam:0.55,am_fenrir:0.45",
+      "seed": 7808
+    },
+    "hannah": {
+      "name": "Hannah",
+      "who": "a beautiful white woman around thirty with auburn hair in a loose low bun and light freckles, sage green sweater",
+      "voice": "af_sarah:0.6,af_river:0.4",
+      "seed": 7909
+    },
+    "kai": {
+      "name": "Kai",
+      "who": "a masculine Native Hawaiian man around thirty with tan brown skin, broad shoulders, a short dark beard and long dark hair tied back in a bun, white linen shirt",
+      "voice": "am_echo:0.6,am_michael:0.4",
+      "seed": 8010
+    },
+    "nayeli": {
+      "name": "Nayeli",
+      "who": "a beautiful Native American Dine (Navajo) woman in her early thirties with warm brown skin, high cheekbones, long straight black hair and turquoise earrings, chambray denim shirt",
+      "voice": "af_jessica:0.55,af_alloy:0.45",
+      "seed": 8111
+    },
+    "jun": {
+      "name": "Jun",
+      "who": "a handsome Korean-American man in his late twenties with textured black hair, black bomber jacket over a white tee",
+      "voice": "am_puck:0.6,am_echo:0.4",
+      "seed": 8212
+    },
+    "zara": {
+      "name": "Zara",
+      "who": "a beautiful mixed-race Black and white woman in her mid twenties with big curly honey-brown hair, soft pink crewneck sweater",
+      "voice": "af_nova:0.6,af_bella:0.4",
+      "seed": 8313
+    },
+    "grace": {
+      "name": "Grace",
+      "who": "an elegant Black grandmother aged sixty with short silver-grey natural hair, visible laugh lines and a warm smile, burgundy cardigan",
+      "voice": "af_nicole:0.5,af_heart:0.5",
+      "seed": 8414
+    },
+    "robert": {
+      "name": "Robert",
+      "who": "a distinguished white man in his early sixties with silver hair and a neat grey beard, light blue oxford shirt",
+      "voice": "bm_george:0.6,bm_daniel:0.4",
+      "seed": 8515
+    },
+    "omar": {
+      "name": "Omar",
+      "who": "a handsome Somali-American man in his mid thirties with a close-cropped haircut and full beard, charcoal quarter-zip pullover",
+      "voice": "am_michael:0.6,am_onyx:0.4",
+      "seed": 8616
+    }
   },
   "ads": [
-    {"id": "sculpt", "kind": "product", "ref": "neck-massager", "amb": "amara",
-     "setting": "a cozy bathroom vanity with soft evening light and skincare bottles",
-     "hook": "the step your skincare routine skips",
-     "lines": ["Most routines stop at the chin. Your neck shows it first.",
-               "This is SCULPT. Red, blue and green LED, warmth and micro-vibration in one curved head.",
-               "Cordless, a few minutes a day, and it's under twenty-five dollars."],
-     "chips": ["3-color LED", "45°C warmth", "Cordless"]},
-    {"id": "glow", "kind": "product", "ref": "hsw365-glow-led-red-light-therapy-mask", "amb": "mei",
-     "setting": "a calm minimalist bedroom with a ring light and white sheets",
-     "hook": "pov: your self-care night got an upgrade",
-     "lines": ["Self-care night, but make it a device.",
-               "This is GLOW. Red and near-infrared LED in a flexible mask that fits your face.",
-               "Strap it on, press start, relax. It shuts itself off when the session ends."],
-     "chips": ["Red + near-infrared", "Flexible fit", "Auto shut-off"]},
-    {"id": "palm", "kind": "product", "ref": "hsw365-palm-heated-air-compression-hand-massager", "amb": "grace",
-     "setting": "a warm living room with a reading lamp, a soft sofa and a knitted throw",
-     "hook": "for hands that work all day",
-     "lines": ["Typing, gardening, long drives. Your hands do a lot.",
-               "This is PALM. Warm air compression for your fingers, palm and wrist.",
-               "Two heat settings, cordless and quiet. Sit back and let it work."],
-     "chips": ["Air compression", "2 heat settings", "Cordless + quiet"]},
-    {"id": "microfiber", "kind": "product", "ref": "hsw365-tear-off-microfiber-cleaning-roll-30-sheets", "amb": "diego",
-     "setting": "a bright clean kitchen counter with morning light",
-     "hook": "stop buying paper towels every week",
-     "lines": ["How many paper towel rolls did you throw away this month?",
-               "This roll has thirty microfiber sheets. Tear one off, wipe, wash, use it again.",
-               "Lint-free, streak-free, machine washable. Around eleven dollars."],
-     "chips": ["30 sheets", "Streak-free", "Machine washable"]},
-    {"id": "founders-print", "kind": "product", "ref": "survivor-collection-founders-print-series-limited-edition-of-25", "amb": "jalen",
-     "setting": "an art loft with exposed brick walls and gallery lighting",
-     "hook": "only 25 of these will ever exist",
-     "lines": ["Some art is decoration. This one is a reminder.",
-               "The Founder's Print. A giclee of an original one-of-one, signed by Army veteran Elvin Torres Sr.",
-               "Twenty-five per design. When they're gone, the design retires for good."],
-     "chips": ["Signed", "Limited to 25", "Never reprinted"]},
-    {"id": "survivor-tee", "kind": "product", "ref": "survivor-print-edition-002-gold-rush", "amb": "zara",
-     "setting": "a city street at golden hour with blurred storefronts",
-     "hook": "a one-of-one you can actually wear",
-     "lines": ["The original was hand-bleached, one of one.",
-               "Survivor number two, Gold Rush. The exact artwork on a premium black cotton tee.",
-               "By Army veteran Elvin Torres Sr. Turn negative into positive."],
-     "chips": ["Exact artwork", "Premium cotton", "Survivor Collection"]},
-    {"id": "calltwin", "kind": "service", "ref": "calltwin", "amb": "sofia",
-     "setting": "the front desk of a small local business with a phone and plants",
-     "hook": "every missed call is a missed job",
-     "lines": ["When you can't pick up, that caller calls the next business.",
-               "CallTwin answers your line twenty-four seven, takes the job details, and texts you the lead.",
-               "Five hundred to set up, then ninety-nine a month."],
-     "chips": ["Answers 24/7", "Takes job details", "Texts you the lead"]},
-    {"id": "irun-content", "kind": "service", "ref": "irun-content", "amb": "kai",
-     "setting": "a creator desk with a laptop, a phone on a small tripod and warm string lights",
-     "hook": "pov: your posts make themselves",
-     "lines": ["Posting every day is a full-time job. You already have one.",
-               "The iRun Content Engine makes your videos, captions and hashtags, and posts them for you.",
-               "Plans start at ninety-nine a month for thirty posts."],
-     "chips": ["Videos", "Captions + hashtags", "Posted for you"]},
-    {"id": "estimates365", "kind": "service", "ref": "estimates365", "amb": "ethan",
-     "setting": "a residential job site with lumber and a truck tailgate, holding a hard hat",
-     "hook": "contractors: stop bidding at midnight",
-     "lines": ["You finish the job, then you spend the night writing the estimate.",
-               "Estimates365 writes it for you. Line items, takeoffs and a proposal PDF.",
-               "Software starts at forty-nine dollars a month."],
-     "chips": ["Line items", "Takeoffs", "Proposal PDF"]},
-    {"id": "secured365", "kind": "service", "ref": "secured365", "amb": "arjun",
-     "setting": "a home office with a laptop and a second monitor, evening lamp light",
-     "hook": "hackers don't take days off",
-     "lines": ["Small businesses get hit because they look like easy targets.",
-               "SECURED365 Shield Pro watches your systems with AI and alerts you the moment something looks wrong.",
-               "Shield Pro is twenty-nine ninety-nine a month."],
-     "chips": ["AI monitoring", "Instant alerts", "Data protection"]},
-    {"id": "queenee", "kind": "service", "ref": "queenee", "amb": "layla",
-     "setting": "a small boutique shop with clothing racks and soft daylight",
-     "hook": "no website means no new customers",
-     "lines": ["If people can't find you online, they buy from someone they can find.",
-               "QUEENEE builds your custom site on your own domain, with chat and request forms built in.",
-               "A full website build is fifteen hundred dollars."],
-     "chips": ["Custom site", "Your domain", "Chat + forms"]},
-    {"id": "elite-build", "kind": "service", "ref": "elite-build", "amb": "jun",
-     "setting": "a modern design studio with large monitors and concrete walls",
-     "hook": "look like the big dogs online",
-     "lines": ["Your work is top tier. Does your website look like it?",
-               "The HSW365 Elite Build is a custom-designed, AI-ready site with launch support.",
-               "Forty-nine ninety-nine, with half to start."],
-     "chips": ["Custom design", "AI-ready site", "Launch support"]},
-    {"id": "infrastructure", "kind": "service", "ref": "infrastructure", "amb": "robert",
-     "setting": "a business owner's office with wood shelves and a window",
-     "hook": "four systems. one build.",
-     "lines": ["Most owners juggle a website, a phone line, estimates and security from four places.",
-               "The Business Infrastructure Package builds all four into one AI front office.",
-               "Fifteen thousand dollars, with seventy-five hundred to start."],
-     "chips": ["Website", "AI receptionist", "Estimates + security"]},
-    {"id": "front-office", "kind": "service", "ref": "front-office", "amb": "nayeli",
-     "setting": "a contractor's office with blueprints on the wall and a work truck outside the window",
-     "hook": "contractors: stop losing jobs",
-     "lines": ["Jobs slip away when nobody answers and nobody follows up.",
-               "The AI Front Office gives you a website, a twenty-four seven AI receptionist, and content posted for you.",
-               "Nine ninety-seven a month. Scan to see if you qualify."],
-     "chips": ["Website", "24/7 AI receptionist", "Content posted"]},
-    {"id": "aeo-audit", "kind": "service", "ref": "aeo-audit", "amb": "hannah",
-     "setting": "a cozy coffee shop table with a laptop and a latte",
-     "hook": "does ChatGPT know your business?",
-     "lines": ["More people ask AI for recommendations now. Does it ever say your name?",
-               "This free audit checks one AI answer and twelve things on your site in about a minute.",
-               "It's free. No card, no call."],
-     "chips": ["1 AI answer check", "12 site checks", "About a minute"]},
-    {"id": "lead-network", "kind": "service", "ref": "lead-network", "amb": "omar",
-     "setting": "a contractor's work van open with tools, in a South Jersey neighborhood",
-     "hook": "pay only for the leads you get",
-     "lines": ["Tired of paying for ads that never ring your phone?",
-               "The HSW365 Lead Network sends leads to one partner per county. Never shared, never resold.",
-               "One hundred twenty-five dollars a lead, in South Jersey."],
-     "chips": ["One partner per county", "Never shared", "Never resold"]},
-    {"id": "social-promo", "kind": "service", "ref": "social-promo", "amb": "zara",
-     "setting": "a sunny apartment balcony with plants and a coffee mug",
-     "hook": "get promoted every day for $1",
-     "lines": ["Your business deserves to be seen every single day.",
-               "One promo post a day, with a short video, for thirty days.",
-               "Thirty dollars for your first thirty days. That's a dollar a day."],
-     "chips": ["1 post a day", "Short video", "30 days"]}
+    {
+      "id": "sculpt",
+      "kind": "product",
+      "ref": "neck-massager",
+      "amb": "amara",
+      "setting": "a cozy bathroom vanity with soft evening light and skincare bottles",
+      "hook": "the step your skincare routine skips",
+      "lines": [
+        "Most routines stop at the chin. Your neck shows it first.",
+        "This is SCULPT. Red, blue and green LED, warmth and micro-vibration in one curved head.",
+        "Cordless, a few minutes a day, and it's under twenty-five dollars."
+      ],
+      "chips": [
+        "3-color LED",
+        "45°C warmth",
+        "Cordless"
+      ],
+      "card_image": 1
+    },
+    {
+      "id": "glow",
+      "kind": "product",
+      "ref": "hsw365-glow-led-red-light-therapy-mask",
+      "amb": "mei",
+      "setting": "a calm minimalist bedroom with a ring light and white sheets",
+      "hook": "pov: your self-care night got an upgrade",
+      "lines": [
+        "Self-care night, but make it a device.",
+        "This is GLOW. Red and near-infrared LED in a flexible mask that fits your face.",
+        "Strap it on, press start, relax. It shuts itself off when the session ends."
+      ],
+      "chips": [
+        "Red + near-infrared",
+        "Flexible fit",
+        "Auto shut-off"
+      ]
+    },
+    {
+      "id": "palm",
+      "kind": "product",
+      "ref": "hsw365-palm-heated-air-compression-hand-massager",
+      "amb": "grace",
+      "setting": "a warm living room with a reading lamp, a soft sofa and a knitted throw",
+      "hook": "for hands that work all day",
+      "lines": [
+        "Typing, gardening, long drives. Your hands do a lot.",
+        "This is PALM. Warm air compression for your fingers, palm and wrist.",
+        "Two heat settings, cordless and quiet. Sit back and let it work."
+      ],
+      "chips": [
+        "Air compression",
+        "2 heat settings",
+        "Cordless + quiet"
+      ]
+    },
+    {
+      "id": "microfiber",
+      "kind": "product",
+      "ref": "hsw365-tear-off-microfiber-cleaning-roll-30-sheets",
+      "amb": "diego",
+      "setting": "a bright clean kitchen counter with morning light",
+      "hook": "stop buying paper towels every week",
+      "lines": [
+        "How many paper towel rolls did you throw away this month?",
+        "This roll has thirty microfiber sheets. Tear one off, wipe, wash, use it again.",
+        "Lint-free, streak-free, machine washable. Around eleven dollars."
+      ],
+      "chips": [
+        "30 sheets",
+        "Streak-free",
+        "Machine washable"
+      ]
+    },
+    {
+      "id": "founders-print",
+      "kind": "product",
+      "ref": "survivor-collection-founders-print-series-limited-edition-of-25",
+      "amb": "jalen",
+      "setting": "an art loft with exposed brick walls and gallery lighting",
+      "hook": "only 25 of these will ever exist",
+      "lines": [
+        "Some art is decoration. This one is a reminder.",
+        "The Founder's Print. A giclee of an original one-of-one, signed by Army veteran Elvin Torres Sr.",
+        "Twenty-five per design. When they're gone, the design retires for good."
+      ],
+      "chips": [
+        "Signed",
+        "Limited to 25",
+        "Never reprinted"
+      ]
+    },
+    {
+      "id": "survivor-tee",
+      "kind": "product",
+      "ref": "survivor-print-edition-002-gold-rush",
+      "amb": "zara",
+      "setting": "a city street at golden hour with blurred storefronts",
+      "hook": "a one-of-one you can actually wear",
+      "lines": [
+        "The original was hand-bleached, one of one.",
+        "Survivor number two, Gold Rush. The exact artwork on a premium black cotton tee.",
+        "By Army veteran Elvin Torres Sr. Turn negative into positive."
+      ],
+      "chips": [
+        "Exact artwork",
+        "Premium cotton",
+        "Survivor Collection"
+      ]
+    },
+    {
+      "id": "calltwin",
+      "kind": "service",
+      "ref": "calltwin",
+      "amb": "sofia",
+      "setting": "the front desk of a small local business with a phone and plants",
+      "hook": "every missed call is a missed job",
+      "lines": [
+        "When you can't pick up, that caller calls the next business.",
+        "CallTwin answers your line twenty-four seven, takes the job details, and texts you the lead.",
+        "Five hundred to set up, then ninety-nine a month."
+      ],
+      "chips": [
+        "Answers 24/7",
+        "Takes job details",
+        "Texts you the lead"
+      ]
+    },
+    {
+      "id": "irun-content",
+      "kind": "service",
+      "ref": "irun-content",
+      "amb": "kai",
+      "setting": "a creator desk with a laptop, a phone on a small tripod and warm string lights",
+      "hook": "pov: your posts make themselves",
+      "lines": [
+        "Posting every day is a full-time job. You already have one.",
+        "The iRun Content Engine makes your videos, captions and hashtags, and posts them for you.",
+        "Plans start at ninety-nine a month for thirty posts."
+      ],
+      "chips": [
+        "Videos",
+        "Captions + hashtags",
+        "Posted for you"
+      ]
+    },
+    {
+      "id": "estimates365",
+      "kind": "service",
+      "ref": "estimates365",
+      "amb": "ethan",
+      "setting": "a residential job site with lumber and a truck tailgate, holding a hard hat",
+      "hook": "contractors: stop bidding at midnight",
+      "lines": [
+        "You finish the job, then you spend the night writing the estimate.",
+        "Estimates365 writes it for you. Line items, takeoffs and a proposal PDF.",
+        "Software starts at forty-nine dollars a month."
+      ],
+      "chips": [
+        "Line items",
+        "Takeoffs",
+        "Proposal PDF"
+      ]
+    },
+    {
+      "id": "secured365",
+      "kind": "service",
+      "ref": "secured365",
+      "amb": "arjun",
+      "setting": "a home office with a laptop and a second monitor, evening lamp light",
+      "hook": "hackers don't take days off",
+      "lines": [
+        "Small businesses get hit because they look like easy targets.",
+        "SECURED365 Shield Pro watches your systems with AI and alerts you the moment something looks wrong.",
+        "Shield Pro is twenty-nine ninety-nine a month."
+      ],
+      "chips": [
+        "AI monitoring",
+        "Instant alerts",
+        "Data protection"
+      ]
+    },
+    {
+      "id": "queenee",
+      "kind": "service",
+      "ref": "queenee",
+      "amb": "layla",
+      "setting": "a small boutique shop with clothing racks and soft daylight",
+      "hook": "no website means no new customers",
+      "lines": [
+        "If people can't find you online, they buy from someone they can find.",
+        "QUEENEE builds your custom site on your own domain, with chat and request forms built in.",
+        "A full website build is fifteen hundred dollars."
+      ],
+      "chips": [
+        "Custom site",
+        "Your domain",
+        "Chat + forms"
+      ]
+    },
+    {
+      "id": "elite-build",
+      "kind": "service",
+      "ref": "elite-build",
+      "amb": "jun",
+      "setting": "a modern design studio with large monitors and concrete walls",
+      "hook": "look like the big dogs online",
+      "lines": [
+        "Your work is top tier. Does your website look like it?",
+        "The HSW365 Elite Build is a custom-designed, AI-ready site with launch support.",
+        "Forty-nine ninety-nine, with half to start."
+      ],
+      "chips": [
+        "Custom design",
+        "AI-ready site",
+        "Launch support"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "kind": "service",
+      "ref": "infrastructure",
+      "amb": "robert",
+      "setting": "a business owner's office with wood shelves and a window",
+      "hook": "four systems. one build.",
+      "lines": [
+        "Most owners juggle a website, a phone line, estimates and security from four places.",
+        "The Business Infrastructure Package builds all four into one AI front office.",
+        "Fifteen thousand dollars, with seventy-five hundred to start."
+      ],
+      "chips": [
+        "Website",
+        "AI receptionist",
+        "Estimates + security"
+      ]
+    },
+    {
+      "id": "front-office",
+      "kind": "service",
+      "ref": "front-office",
+      "amb": "nayeli",
+      "setting": "a contractor's office with blueprints on the wall and a work truck outside the window",
+      "hook": "contractors: stop losing jobs",
+      "lines": [
+        "Jobs slip away when nobody answers and nobody follows up.",
+        "The AI Front Office gives you a website, a twenty-four seven AI receptionist, and content posted for you.",
+        "Nine ninety-seven a month. Scan to see if you qualify."
+      ],
+      "chips": [
+        "Website",
+        "24/7 AI receptionist",
+        "Content posted"
+      ]
+    },
+    {
+      "id": "aeo-audit",
+      "kind": "service",
+      "ref": "aeo-audit",
+      "amb": "hannah",
+      "setting": "a cozy coffee shop table with a laptop and a latte",
+      "hook": "does ChatGPT know your business?",
+      "lines": [
+        "More people ask AI for recommendations now. Does it ever say your name?",
+        "This free audit checks one AI answer and twelve things on your site in about a minute.",
+        "It's free. No card, no call."
+      ],
+      "chips": [
+        "1 AI answer check",
+        "12 site checks",
+        "About a minute"
+      ]
+    },
+    {
+      "id": "lead-network",
+      "kind": "service",
+      "ref": "lead-network",
+      "amb": "omar",
+      "setting": "a contractor's work van open with tools, in a South Jersey neighborhood",
+      "hook": "pay only for the leads you get",
+      "lines": [
+        "Tired of paying for ads that never ring your phone?",
+        "The HSW365 Lead Network sends leads to one partner per county. Never shared, never resold.",
+        "One hundred twenty-five dollars a lead, in South Jersey."
+      ],
+      "chips": [
+        "One partner per county",
+        "Never shared",
+        "Never resold"
+      ]
+    },
+    {
+      "id": "social-promo",
+      "kind": "service",
+      "ref": "social-promo",
+      "amb": "zara",
+      "setting": "a sunny apartment balcony with plants and a coffee mug",
+      "hook": "get promoted every day for $1",
+      "lines": [
+        "Your business deserves to be seen every single day.",
+        "One promo post a day, with a short video, for thirty days.",
+        "Thirty dollars for your first thirty days. That's a dollar a day."
+      ],
+      "chips": [
+        "1 post a day",
+        "Short video",
+        "30 days"
+      ]
+    }
   ],
   "poses": [
     "taking a selfie, looking straight into the front camera with raised eyebrows and a knowing half smile, mouth closed, head and shoulders, arm-length framing",

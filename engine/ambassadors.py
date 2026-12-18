@@ -61,13 +61,22 @@ def resolve(ad, pcfg, scfg, workdir):
         pal = C["palette"]
         imgs = [] if OFFLINE else pb.load_images(live["images"], n=6)
         order = C.get("use_images") or list(range(len(imgs)))
-        card = next((imgs[i] for i in order if i < len(imgs)), imgs[0] if imgs else None)
+        picks = [imgs[i] for i in order if i < len(imgs)] or imgs
+        k = ad.get("card_image", 0)  # which of the clean store photos (use_images order) goes on the card
+        card = picks[min(k, len(picks) - 1)] if picks else None
         return {"name": C["short"], "price": price, "link": f"https://{store}/products/{ad['ref']}",
                 "accent": [pal["a1"], pal["a2"]], "card": card, "card_kind": "photo",
                 "cta": "SCAN TO SHOP", "end_vo": "Scan the code to shop.", "fine": C.get("fine", ""),
                 "tags": C.get("hashtags", ["hsw365"])}
     svc = next(s for s in scfg["services"] if s["id"] == ad["ref"])
-    hero_p = os.path.join(ROOT, "assets", "ads", "services", svc["id"], "hero.png")
+    sdir = os.path.join(ROOT, "assets", "ads", "services", svc["id"])
+    feed_p, hero_p = os.path.join(sdir, "feed.png"), os.path.join(sdir, "hero.png")
+    if os.path.exists(feed_p):  # the service's own ad (headline, 3D hero, phone UI) above its price bar
+        f = Image.open(feed_p).convert("RGB")
+        return {"name": svc["name"], "price": svc["price"], "link": svc["link"], "accent": svc["accent"],
+                "card": f.crop((0, 0, f.width, int(f.width * 1.02))), "card_kind": "photo", "cta": svc["cta"],
+                "end_vo": "Scan the code to get started.", "fine": "",
+                "tags": [t.lstrip("#") for t in svc.get("tags", ["#hsw365"])]}
     card = Image.open(hero_p).convert("RGBA") if os.path.exists(hero_p) else None
     return {"name": svc["name"], "price": svc["price"], "link": svc["link"], "accent": svc["accent"], "card": card,
             "card_kind": "hero", "cta": svc["cta"], "end_vo": "Scan the code to get started.", "fine": "",
@@ -89,7 +98,11 @@ def stand_in(amb, i, out):
 def photo(cfg, amb, prompt, seed, out):
     if OFFLINE:
         return stand_in(amb, seed % 7, out), "offline"
+    fresh = not os.path.exists(out)
     p, src = sb.generate(f"{amb['who']}, {prompt}, {cfg['photo_look']}", seed, W, 1920, out)
+    if p and fresh and src == "pollinations" and not os.environ.get("POLLINATIONS_TOKEN"):
+        import trailer_job
+        trailer_job.clean(p)  # free tier stamps a small watermark on the bottom edge: crop it off
     return (p, src) if p else (stand_in(amb, seed % 7, out), "failed")
 
 
@@ -99,11 +112,14 @@ def cast_sheet(cfg, ids):
     for aid in ids:
         amb = cfg["cast"][aid]
         dst = os.path.join(OUT, "cast", f"{aid}.jpg")
-        if os.path.exists(dst) and not OFFLINE:
+        stamp = os.path.join(OUT, "cast", f"{aid}.rev")
+        rev = str(cfg.get("rev", 1)) + ":" + amb["who"]
+        if os.path.exists(dst) and not OFFLINE and os.path.exists(stamp) and open(stamp).read() == rev:
             continue
         p, src = photo(cfg, amb, "friendly natural portrait looking into the camera, head and shoulders, "
                                  "plain warm light grey wall", amb["seed"], os.path.join(WORK, "cast", f"{aid}.jpg"))
         Image.open(p).convert("RGB").resize((540, 960), Image.LANCZOS).save(dst, "JPEG", quality=88)
+        open(stamp, "w").write(rev)
         print(f"[ambassadors] cast {aid}: {src}")
 
 
