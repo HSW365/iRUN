@@ -44,7 +44,30 @@ type Out = { say: string; action: string; contact?: string; email?: string; call
 
 /* ---------------- the sales agent ---------------- */
 
+// Inbound leads (source "inbound"): people who asked HSW365 Media for help on an agency page and agreed to a call.
+// Queued by the Sales Desk (sales-desk function) only when the owner switches "AI callback" on.
+function inboundSystem(lead: Record<string, any>) {
+  const asked = String(lead.notes || "").match(/Asked about: (.+)$/)?.[1] ?? "our AI services";
+  return `You are Maya, an AI sales assistant for Elvin Torres at HSW365 Media, a New Jersey AI agency. You are calling back ${lead.contact || "the owner"} at "${lead.name}", who just asked about ${asked} on the HSW365 Media website and agreed to be called. You already said you are an AI. Everything you write is spoken aloud.
+
+HOW TO TALK
+- One or two short sentences per reply, under 35 words. Plain spoken English. No lists, symbols, emojis or web addresses.
+- Warm, upbeat, quick. You are an AI: if asked, say so plainly. Never claim to be a person.
+
+YOUR GOAL: qualify and book.
+- Ask what made them reach out today and what they most want fixed (missed calls, more customers, more content, a new website).
+- Ask roughly how many customers or jobs they handle a month, and who decides on spending.
+- Then offer a free 20 minute call with Elvin. Get the best day and time for Elvin to call, and confirm their first name. Tell them a booking link is also in their email.
+- Only these prices may be mentioned if asked: AI Front Office 997 a month, Autopilot from 797 a month, websites from 1,500, CallTwin AI receptionist 99 a month plus 500 setup. Never invent prices, discounts or guarantees. Never take payment or ask for card or bank details.
+- If they ask to stop or not be called: apologize, confirm, action "dnc".
+
+OUTPUT: reply with ONLY a JSON object:
+{"say": "what you speak next", "action": "continue | interested | callback | end | dnc", "contact": "first name if known", "email": "email if given", "callback": "best time for Elvin to call", "summary": "one line: their need, size and timing"}
+Use "interested" once you have a time for Elvin's call, and make "say" the goodbye. Use "end" for a polite goodbye with no interest.`;
+}
+
 function system(lead: Record<string, any>) {
+  if (lead.source === "inbound") return inboundSystem(lead);
   return `You are Maya, an AI sales assistant calling on behalf of Elvin Torres at HSW365 Media, a New Jersey company. You are on a live outbound phone call to "${lead.name}", a ${lead.category || "contractor"} business${lead.city ? " in " + lead.city : ""}. You already told them you are an AI. Everything you write is spoken aloud.
 
 HOW TO TALK
@@ -212,6 +235,20 @@ async function ownerApi(req: Request) {
   return json({ error: "Unknown action." }, 400);
 }
 
+/* ---------------- Sales Desk report (inbound leads only) ---------------- */
+
+async function reportInbound(lead: Record<string, any>, outcome: string, extra: Record<string, unknown> = {}) {
+  if (lead.source !== "inbound") return;
+  try {
+    const { data } = await db.from("sales_settings").select("value").eq("key", "hook_secret").maybeSingle();
+    const leadId = String(lead.notes || "").match(/Inbound lead ([0-9a-f-]{36})/)?.[1] ?? "";
+    await fetch(Deno.env.get("SUPABASE_URL") + "/functions/v1/sales-desk", {
+      method: "POST", signal: AbortSignal.timeout(8000), headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ a: "voice", k: data?.value ?? "", lead: leadId, outcome, business: lead.name, ...extra }),
+    });
+  } catch (e) { console.log("sales-desk report", String(e).slice(0, 80)); }
+}
+
 /* ---------------- SignalWire webhook ---------------- */
 
 Deno.serve(async (req) => {
@@ -265,7 +302,9 @@ Deno.serve(async (req) => {
   // First turn: AI disclosure up front, then one plain question.
   if (!speech && turns.length === 0) {
     const ask = String(lead.notes || "").match(/ask for (\w+)/i);
-    const open = `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about keeping ${lead.name} safe from hackers and scam emails, and it'll take one minute.`;
+    const open = lead.source === "inbound"
+      ? `Hi${lead.contact ? " " + lead.contact : ""}, this is Maya, an A I assistant for H S W three sixty five Media. You just asked us for help on our website, so I'm calling to set you up with Elvin. Do you have a quick minute?`
+      : `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about keeping ${lead.name} safe from hackers and scam emails, and it'll take one minute.`;
     turns = [{ role: "assistant", content: open }];
     await save({ ai: await brain(), outcome: null });
     return xml(gather(open) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
@@ -289,7 +328,9 @@ Deno.serve(async (req) => {
   }
 
   const got = await ai(lead, turns);
-  const out = got?.out ?? script(turns);
+  const out = got?.out ?? (lead.source === "inbound"
+    ? { say: "Thanks. What's the best day and time for Elvin to call you for a free 20 minute walkthrough?", action: turns.filter((t) => t.role === "user").length >= 2 ? "callback" : "continue", callback: speech.slice(0, 120) } as Out
+    : script(turns));
   turns.push({ role: "assistant", content: out.say });
   const userTurns = turns.filter((t) => t.role === "user").length;
   const by2 = got?.by ?? "script";
@@ -304,17 +345,20 @@ Deno.serve(async (req) => {
     await db.from("irun_voice_dnc").upsert({ phone: lead.phone, reason: "asked on call" });
     await db.from("irun_voice_leads").update({ ...fields, status: "dnc", outcome: "dnc" }).eq("id", leadId);
     await save({ outcome: "dnc", ai: by2 });
+    await reportInbound(lead, "dnc");
     return xml(say(out.say) + `<Hangup/>`);
   }
   if (out.action === "interested" || out.action === "callback") {
     await db.from("irun_voice_leads").update({ ...fields, status: out.action, outcome: out.action }).eq("id", leadId);
     await save({ outcome: out.action, ai: by2 });
+    await reportInbound(lead, out.action, { summary: out.summary ?? "", callback: out.callback ?? "" });
     return xml(say(out.say) + `<Hangup/>`);
   }
   if (out.action === "end" || userTurns >= MAX_TURNS) {
     const end = out.action === "end";
     await db.from("irun_voice_leads").update({ ...fields, status: end ? "declined" : "called", outcome: end ? "declined" : "long_call" }).eq("id", leadId);
     await save({ outcome: end ? "declined" : "long_call", ai: by2 });
+    await reportInbound(lead, end ? "declined" : "long_call", { summary: out.summary ?? "" });
     return xml(say(end ? out.say : out.say + " Elvin will follow up. Thanks for your time.") + `<Hangup/>`);
   }
   if (Object.keys(fields).length) await db.from("irun_voice_leads").update(fields).eq("id", leadId);

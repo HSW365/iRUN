@@ -195,8 +195,9 @@ RETRY = ("no-answer", "busy", "voicemail", "no_response", "failed")
 
 
 def queue(scope):
-    """Call-sheet leads first (highest priority), then retries of call-sheet numbers we missed, then (scope=all) the rest."""
-    src = "&source=eq.callsheet" if scope != "all" else ""
+    """Inbound callbacks (Sales Desk, priority 50) and call-sheet leads first, then retries of call-sheet numbers we missed,
+    then (scope=all) the rest."""
+    src = "&source=in.(callsheet,inbound)" if scope != "all" else ""
     fresh = db.select("irun_voice_leads", f"status=eq.new&attempts=eq.0{src}&select=*&order=priority.desc,id.asc&limit=200")
     today = dt.datetime.now(ET).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()
     again = [x for x in db.select("irun_voice_leads", f"status=eq.called&source=eq.callsheet&attempts=lt.3&select=*&order=priority.desc,id.asc&limit=200")
