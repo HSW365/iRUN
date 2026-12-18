@@ -1,11 +1,17 @@
 {
  "_about": "iRun Slideshows: viral carousel formats (list, hot take, before/after, how-to, POV story) for every product and service. engine/slideshow.py renders them; nothing here posts. Products read their live price from hsw365.net; services copy the price from their live page (config/service_ads.json). Copy only says what the product or service page says.",
- "rev": 1,
+ "rev": 2,
  "look": "candid vertical smartphone photo, shot on iPhone, natural window light, real everyday place, unretouched, slight grain, authentic social media photo, photorealistic, sharp focus, no text, no words, no letters, no logos, no watermark",
  "people": "adults only, fully clothed in a modest everyday outfit, real skin texture, not CGI, not a 3D render, not doll-like",
  "items": {
   "sculpt": {
-   "kind": "product", "ref": "neck-massager", "name": "HSW365 SCULPT", "accent": ["#ff4d8d", "#a855f7"],
+   "kind": "product",
+   "ref": "neck-massager",
+   "name": "HSW365 SCULPT",
+   "accent": [
+    "#ff4d8d",
+    "#a855f7"
+   ],
    "photos": {
     "vanity": "a bathroom vanity at night with skincare bottles, a serum dropper and a small towel, warm lamp light",
     "neck": "an adult woman in a white bathrobe touching her jawline in front of a bathroom mirror, seen from the side, warm evening light",
@@ -13,22 +19,79 @@
     "couch": "a cozy living room sofa at night with a blanket, a mug of tea and a phone, soft lamp light, nobody in frame"
    },
    "carousels": [
-    {"fmt": "list", "hook": "3 things your skincare routine forgets", "photo": "vanity",
-     "slides": [["Your neck. Most routines stop at the chin.", "neck"],
-                ["Warmth. A warm compress feels like a real reset.", "routine"],
-                ["Five quiet minutes for yourself.", "couch"]],
-     "reveal": "SCULPT does all three: red, blue and green LED, 45°C warmth and micro-vibration in one cordless head."},
-    {"fmt": "howto", "hook": "How to use an LED neck device in 4 steps", "photo": "vanity",
-     "slides": [["Apply your serum or cream", "routine"], ["Pick red, blue or green light", "product:1"],
-                ["Glide along the neck and jawline", "neck"], ["A few minutes a day", "couch"]],
-     "reveal": "That's SCULPT. Cordless, 8 modes, {price}."},
-    {"fmt": "beforeafter", "before": ["Your routine: cleanser, serum, done.", "vanity"],
-     "after": ["The upgrade: LED, warmth and vibration on the neck too.", "routine"]}
+    {
+     "fmt": "list",
+     "hook": "3 things your skincare routine forgets",
+     "photo": "vanity",
+     "slides": [
+      [
+       "Your neck. Most routines stop at the chin.",
+       "neck"
+      ],
+      [
+       "Warmth. A warm compress feels like a real reset.",
+       "routine"
+      ],
+      [
+       "Five quiet minutes for yourself.",
+       "couch"
+      ]
+     ],
+     "reveal": "SCULPT does all three: red, blue and green LED, 45°C warmth and micro-vibration in one cordless head."
+    },
+    {
+     "fmt": "howto",
+     "hook": "How to use an LED neck device in 4 steps",
+     "photo": "vanity",
+     "slides": [
+      [
+       "Apply your serum or cream",
+       "routine"
+      ],
+      [
+       "Pick red, blue or green light",
+       "product:1"
+      ],
+      [
+       "Glide along the neck and jawline",
+       "neck"
+      ],
+      [
+       "A few minutes a day",
+       "couch"
+      ]
+     ],
+     "reveal": "That's SCULPT. Cordless, 8 modes, {price}."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Your routine: cleanser, serum, done.",
+      "vanity"
+     ],
+     "after": [
+      "The upgrade: LED, warmth and vibration on the neck too.",
+      "routine"
+     ]
+    }
    ],
-   "hashtags": ["neckcare", "jawline", "ledlighttherapy", "skincareroutine", "selfcare", "hsw365"]
+   "hashtags": [
+    "neckcare",
+    "jawline",
+    "ledlighttherapy",
+    "skincareroutine",
+    "selfcare",
+    "hsw365"
+   ]
   },
   "palm": {
-   "kind": "product", "ref": "hsw365-palm-heated-air-compression-hand-massager", "name": "HSW365 PALM", "accent": ["#22d3ee", "#3b82f6"],
+   "kind": "product",
+   "ref": "hsw365-palm-heated-air-compression-hand-massager",
+   "name": "HSW365 PALM",
+   "accent": [
+    "#22d3ee",
+    "#3b82f6"
+   ],
    "photos": {
     "desk": "a home office desk late at night with a laptop, a keyboard and a cold coffee mug, lamp light, no person",
     "hands": "close-up of an adult's tired hands resting on a desk next to a keyboard, rubbing a palm, warm lamp light",
@@ -37,21 +100,83 @@
     "tv": "a cozy living room in the evening, a blanket on the sofa, the TV softly lit, nobody in frame"
    },
    "carousels": [
-    {"fmt": "list", "hook": "4 jobs that wreck your hands that nobody talks about", "photo": "hands",
-     "slides": [["Desk work. 8 hours on a keyboard.", "desk"], ["Gaming. One more match, every night.", "game"],
-                ["Long drives. Gripping the wheel for hours.", "drive"], ["Lifting, nursing, cooking, building.", "hands"]],
-     "reveal": "PALM wraps your hand in warm, rhythmic air compression. Two heat settings. Cordless."},
-    {"fmt": "howto", "hook": "How to unwind your hands in one TV episode", "photo": "tv",
-     "slides": [["Slide your hand into PALM", "product:0"], ["Pick a heat setting", "product:1"],
-                ["Let it squeeze fingers, palm and wrist in gentle waves", "hands"], ["Quiet enough to keep watching", "tv"]],
-     "reveal": "HSW365 PALM. Air compression, two heat settings, cordless and rechargeable."},
-    {"fmt": "beforeafter", "before": ["After an 8-hour shift on the keyboard.", "desk"],
-     "after": ["After 15 minutes of warmth and compression.", "tv"]}
+    {
+     "fmt": "list",
+     "hook": "4 jobs that wreck your hands that nobody talks about",
+     "photo": "hands",
+     "slides": [
+      [
+       "Desk work. 8 hours on a keyboard.",
+       "desk"
+      ],
+      [
+       "Gaming. One more match, every night.",
+       "game"
+      ],
+      [
+       "Long drives. Gripping the wheel for hours.",
+       "drive"
+      ],
+      [
+       "Lifting, nursing, cooking, building.",
+       "hands"
+      ]
+     ],
+     "reveal": "PALM wraps your hand in warm, rhythmic air compression. Two heat settings. Cordless."
+    },
+    {
+     "fmt": "howto",
+     "hook": "How to unwind your hands in one TV episode",
+     "photo": "tv",
+     "slides": [
+      [
+       "Slide your hand into PALM",
+       "product:0"
+      ],
+      [
+       "Pick a heat setting",
+       "product:1"
+      ],
+      [
+       "Let it squeeze fingers, palm and wrist in gentle waves",
+       "hands"
+      ],
+      [
+       "Quiet enough to keep watching",
+       "tv"
+      ]
+     ],
+     "reveal": "HSW365 PALM. Air compression, two heat settings, cordless and rechargeable."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "After an 8-hour shift on the keyboard.",
+      "desk"
+     ],
+     "after": [
+      "After 15 minutes of warmth and compression.",
+      "tv"
+     ]
+    }
    ],
-   "hashtags": ["handmassager", "selfcare", "giftideas", "wellness", "deskjob", "hsw365"]
+   "hashtags": [
+    "handmassager",
+    "selfcare",
+    "giftideas",
+    "wellness",
+    "deskjob",
+    "hsw365"
+   ]
   },
   "glow": {
-   "kind": "product", "ref": "hsw365-glow-led-red-light-therapy-mask", "name": "HSW365 GLOW", "accent": ["#ff2d55", "#ff8a5c"],
+   "kind": "product",
+   "ref": "hsw365-glow-led-red-light-therapy-mask",
+   "name": "HSW365 GLOW",
+   "accent": [
+    "#ff2d55",
+    "#ff8a5c"
+   ],
    "photos": {
     "bed": "a made bed at night with a book, a glass of water and a phone on the nightstand, warm lamp light, nobody in frame",
     "spa": "a calm bathroom with candles, a rolled towel and skincare bottles, soft warm light, nobody in frame",
@@ -59,327 +184,1068 @@
     "travel": "a small travel pouch and a USB-C cable on a hotel bed, morning light, nobody in frame"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: self-care night doesn't need a spa booking", "photo": "spa",
-     "slides": [["You book, you drive, you wait.", "bed"], ["Then you drive home and it's gone.", "travel"],
-                ["The best part was lying still for ten minutes.", "relax"]],
-     "reveal": "GLOW is a flexible LED mask with red and near-infrared light. Strap it on, press start, relax. It shuts itself off."},
-    {"fmt": "howto", "hook": "How to set up an at-home LED night in 3 steps", "photo": "spa",
-     "slides": [["Charge the controller (USB-C)", "travel"], ["Strap on the flexible silicone mask", "product:0"],
-                ["Press start, lie back, about 10 minutes", "relax"]],
-     "reveal": "HSW365 GLOW. Red + near-infrared LED, hands-free, auto shut-off."},
-    {"fmt": "beforeafter", "before": ["Self-care night, before:", "bed"],
-     "after": ["Self-care night, now: lights off, GLOW on.", "relax"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: self-care night doesn't need a spa booking",
+     "photo": "spa",
+     "slides": [
+      [
+       "You book, you drive, you wait.",
+       "bed"
+      ],
+      [
+       "Then you drive home and it's gone.",
+       "travel"
+      ],
+      [
+       "The best part was lying still for ten minutes.",
+       "relax"
+      ]
+     ],
+     "reveal": "GLOW is a flexible LED mask with red and near-infrared light. Strap it on, press start, relax. It shuts itself off."
+    },
+    {
+     "fmt": "howto",
+     "hook": "How to set up an at-home LED night in 3 steps",
+     "photo": "spa",
+     "slides": [
+      [
+       "Charge the controller (USB-C)",
+       "travel"
+      ],
+      [
+       "Strap on the flexible silicone mask",
+       "product:0"
+      ],
+      [
+       "Press start, lie back, about 10 minutes",
+       "relax"
+      ]
+     ],
+     "reveal": "HSW365 GLOW. Red + near-infrared LED, hands-free, auto shut-off."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Self-care night, before:",
+      "bed"
+     ],
+     "after": [
+      "Self-care night, now: lights off, GLOW on.",
+      "relax"
+     ]
+    }
    ],
-   "hashtags": ["ledmask", "redlighttherapy", "skincare", "selfcare", "athomespa", "hsw365"]
+   "hashtags": [
+    "ledmask",
+    "redlighttherapy",
+    "skincare",
+    "selfcare",
+    "athomespa",
+    "hsw365"
+   ]
   },
   "microfiber": {
-   "kind": "product", "ref": "hsw365-tear-off-microfiber-cleaning-roll-30-sheets", "name": "HSW365 Microfiber Roll", "accent": ["#38bdf8", "#34d399"],
+   "kind": "product",
+   "ref": "hsw365-tear-off-microfiber-cleaning-roll-30-sheets",
+   "name": "HSW365 Microfiber Roll",
+   "accent": [
+    "#38bdf8",
+    "#34d399"
+   ],
    "photos": {
-    "spill": "spilled coffee on a kitchen counter next to a pile of used paper towels, morning light",
-    "trash": "an overflowing kitchen trash can full of crumpled paper towels, daylight",
-    "car": "the clean dashboard and center console of a car interior, daylight, nobody in frame",
-    "mirror": "a hand wiping a bathroom mirror with a light blue microfiber cloth, streak-free shine, daylight",
-    "laundry": "folded light blue microfiber cloths on top of a washing machine in a bright laundry room"
+    "spill": "spilled coffee and a tipped-over mug on a white kitchen counter, morning light, no people",
+    "trash": "a kitchen trash can overflowing with crumpled white paper towels, daylight, no people",
+    "car": "a clean car dashboard and center console, daylight, no people",
+    "mirror": "a light blue microfiber cloth folded on a bathroom sink in front of a spotless mirror, daylight, no people",
+    "laundry": "a stack of folded light blue microfiber cloths on top of a white washing machine, bright laundry room, no people"
    },
    "carousels": [
-    {"fmt": "list", "hook": "5 places one tear-off roll replaces paper towels", "photo": "spill",
-     "slides": [["Kitchen counters and spills", "spill"], ["Car interior and detailing", "car"],
-                ["Glass and mirrors, streak-free", "mirror"], ["Then toss it in the wash", "laundry"]],
-     "reveal": "30 lint-free microfiber sheets on one tear-off roll. Wipe, wash, use again."},
-    {"fmt": "hottake", "hook": "Unpopular opinion: paper towels are a subscription you never signed up for", "photo": "trash",
-     "slides": [["You buy them. You throw them out.", "trash"], ["Then you buy them again.", "spill"],
-                ["And they still leave streaks on glass.", "mirror"]],
-     "reveal": "One roll, 30 reusable microfiber sheets. Absorbent, quick-dry, machine washable."},
-    {"fmt": "beforeafter", "before": ["One spill. Half a roll of paper towels.", "trash"],
-     "after": ["One sheet. Wash it. Use it again.", "laundry"]}
+    {
+     "fmt": "list",
+     "hook": "5 places one tear-off roll replaces paper towels",
+     "photo": "spill",
+     "slides": [
+      [
+       "Kitchen counters and spills",
+       "spill"
+      ],
+      [
+       "Car interior and detailing",
+       "car"
+      ],
+      [
+       "Glass and mirrors, streak-free",
+       "mirror"
+      ],
+      [
+       "Then toss it in the wash",
+       "laundry"
+      ]
+     ],
+     "reveal": "30 lint-free microfiber sheets on one tear-off roll. Wipe, wash, use again."
+    },
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: paper towels are a subscription you never signed up for",
+     "photo": "trash",
+     "slides": [
+      [
+       "You buy them. You throw them out.",
+       "trash"
+      ],
+      [
+       "Then you buy them again.",
+       "spill"
+      ],
+      [
+       "And they still leave streaks on glass.",
+       "mirror"
+      ]
+     ],
+     "reveal": "One roll, 30 reusable microfiber sheets. Absorbent, quick-dry, machine washable."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "One spill. Half a roll of paper towels.",
+      "trash"
+     ],
+     "after": [
+      "One sheet. Wash it. Use it again.",
+      "laundry"
+     ]
+    }
    ],
-   "hashtags": ["cleaninghacks", "microfiber", "cleantok", "carcleaning", "reusable", "hsw365"]
+   "hashtags": [
+    "cleaninghacks",
+    "microfiber",
+    "cleantok",
+    "carcleaning",
+    "reusable",
+    "hsw365"
+   ]
   },
   "founders-print": {
-   "kind": "product", "ref": "survivor-collection-founders-print-series-limited-edition-of-25", "name": "Founder's Print", "accent": ["#e11d48", "#a855f7"],
+   "kind": "product",
+   "ref": "survivor-collection-founders-print-series-limited-edition-of-25",
+   "name": "Founder's Print",
+   "accent": [
+    "#e11d48",
+    "#a855f7"
+   ],
    "photos": {
     "wall": "a framed abstract art print hanging on a living room wall above a sofa, daylight, nobody in frame",
-    "studio": "an artist's work table with bleach bottles, brushes and a dark fabric canvas, daylight from a window",
+    "studio": "an artist's wooden work table with bleach spray bottles, brushes and a piece of dark fabric, window light, no people",
     "hallway": "a framed art print on a narrow hallway wall in an apartment, warm evening light",
     "desk": "a framed art print leaning on a home office desk next to a notebook, morning light"
    },
    "carousels": [
-    {"fmt": "list", "hook": "3 reasons this print will never be reprinted", "photo": "wall",
-     "slides": [["It's a giclee of a hand-bleached one-of-one original.", "studio"],
-                ["Signed by founder Elvin Torres Sr.", "desk"], ["25 per design. Then it retires for good.", "hallway"]],
-     "reveal": "The Survivor Collection Founder's Print Series. Museum-quality giclee, signed and numbered."},
-    {"fmt": "story", "hook": "POV: the art on your wall has a story", "photo": "studio",
-     "slides": [["Every original starts as a hand-bleached one-of-one.", "studio"],
-                ["Made by Army veteran Elvin Torres Sr.", "desk"],
-                ["Turn negative into positive.", "hallway"]],
-     "reveal": "Now 25 signed giclee prints per design. Hang it where you need the reminder."},
-    {"fmt": "hottake", "hook": "Unpopular opinion: your wall shouldn't look like everyone else's", "photo": "hallway",
-     "slides": [["Mass-produced prints are on every wall.", "wall"], ["They have no story and no number.", "desk"],
-                ["This one has both.", "studio"]],
-     "reveal": "Founder's Print: signed, numbered, 25 per design, never reprinted."}
+    {
+     "fmt": "list",
+     "hook": "3 reasons this print will never be reprinted",
+     "photo": "wall",
+     "slides": [
+      [
+       "It's a giclee of a hand-bleached one-of-one original.",
+       "studio"
+      ],
+      [
+       "Signed by founder Elvin Torres Sr.",
+       "desk"
+      ],
+      [
+       "25 per design. Then it retires for good.",
+       "hallway"
+      ]
+     ],
+     "reveal": "The Survivor Collection Founder's Print Series. Museum-quality giclee, signed and numbered."
+    },
+    {
+     "fmt": "story",
+     "hook": "POV: the art on your wall has a story",
+     "photo": "studio",
+     "slides": [
+      [
+       "Every original starts as a hand-bleached one-of-one.",
+       "studio"
+      ],
+      [
+       "Made by Army veteran Elvin Torres Sr.",
+       "desk"
+      ],
+      [
+       "Turn negative into positive.",
+       "hallway"
+      ]
+     ],
+     "reveal": "Now 25 signed giclee prints per design. Hang it where you need the reminder."
+    },
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: your wall shouldn't look like everyone else's",
+     "photo": "hallway",
+     "slides": [
+      [
+       "Mass-produced prints are on every wall.",
+       "wall"
+      ],
+      [
+       "They have no story and no number.",
+       "desk"
+      ],
+      [
+       "This one has both.",
+       "studio"
+      ]
+     ],
+     "reveal": "Founder's Print: signed, numbered, 25 per design, never reprinted."
+    }
    ],
-   "hashtags": ["artprint", "limitededition", "wallart", "signedprint", "veteranowned", "hsw365"]
+   "hashtags": [
+    "artprint",
+    "limitededition",
+    "wallart",
+    "signedprint",
+    "veteranowned",
+    "hsw365"
+   ]
   },
   "survivor-tee": {
-   "kind": "product", "ref": "survivor-print-edition-002-gold-rush", "name": "Survivor #002 Tee", "accent": ["#a855f7", "#22d3ee"],
+   "kind": "product",
+   "ref": "survivor-print-edition-002-gold-rush",
+   "name": "Survivor #002 Tee",
+   "accent": [
+    "#a855f7",
+    "#22d3ee"
+   ],
    "photos": {
-    "studio": "an artist's work table with bleach bottles, brushes and a black cotton t-shirt laid flat, daylight from a window",
+    "studio": "an artist's wooden work table with bleach spray bottles, brushes and a black t-shirt laid flat, window light, no people",
     "street": "an adult man in a black graphic t-shirt walking down a city sidewalk on a sunny afternoon, seen from behind",
     "rack": "a black t-shirt on a wooden hanger against a white brick wall, daylight",
     "folded": "a folded black cotton t-shirt on a bed next to a shipping box, morning light"
    },
    "carousels": [
-    {"fmt": "story", "hook": "POV: your tee started as a one-of-one artwork", "photo": "studio",
-     "slides": [["Survivor #002 was hand-bleached as an original.", "studio"],
-                ["By Army veteran Elvin Torres Sr.", "rack"], ["Now the exact artwork is on premium black cotton.", "folded"]],
-     "reveal": "Printed to order for you. The signed original lives in the Survivor Collection."},
-    {"fmt": "list", "hook": "3 things that make this tee different", "photo": "rack",
-     "slides": [["The exact artwork from original #002", "product:0"], ["Premium black cotton", "folded"],
-                ["Printed to order, just for you", "street"]],
-     "reveal": "Survivor Print Edition #002 by Elvin Torres Sr."},
-    {"fmt": "hottake", "hook": "Unpopular opinion: a graphic tee should mean something", "photo": "street",
-     "slides": [["Most graphic tees are a logo and a slogan.", "rack"], ["This one is a survivor's story.", "studio"],
-                ["Turn negative into positive.", "street"]],
-     "reveal": "Survivor #002: hand-bleached artwork on premium black cotton."}
+    {
+     "fmt": "story",
+     "hook": "POV: your tee started as a one-of-one artwork",
+     "photo": "studio",
+     "slides": [
+      [
+       "Survivor #002 was hand-bleached as an original.",
+       "studio"
+      ],
+      [
+       "By Army veteran Elvin Torres Sr.",
+       "rack"
+      ],
+      [
+       "Now the exact artwork is on premium black cotton.",
+       "folded"
+      ]
+     ],
+     "reveal": "Printed to order for you. The signed original lives in the Survivor Collection."
+    },
+    {
+     "fmt": "list",
+     "hook": "3 things that make this tee different",
+     "photo": "rack",
+     "slides": [
+      [
+       "The exact artwork from original #002",
+       "product:0"
+      ],
+      [
+       "Premium black cotton",
+       "folded"
+      ],
+      [
+       "Printed to order, just for you",
+       "street"
+      ]
+     ],
+     "reveal": "Survivor Print Edition #002 by Elvin Torres Sr."
+    },
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: a graphic tee should mean something",
+     "photo": "street",
+     "slides": [
+      [
+       "Most graphic tees are a logo and a slogan.",
+       "rack"
+      ],
+      [
+       "This one is a survivor's story.",
+       "studio"
+      ],
+      [
+       "Turn negative into positive.",
+       "street"
+      ]
+     ],
+     "reveal": "Survivor #002: hand-bleached artwork on premium black cotton."
+    }
    ],
-   "hashtags": ["streetwear", "graphictee", "veteranowned", "wearableart", "survivor", "hsw365"]
+   "hashtags": [
+    "streetwear",
+    "graphictee",
+    "veteranowned",
+    "wearableart",
+    "survivor",
+    "hsw365"
+   ]
   },
-
   "calltwin": {
-   "kind": "service", "ref": "calltwin",
+   "kind": "service",
+   "ref": "calltwin",
    "photos": {
-    "sink": "an open red metal toolbox and pipe wrenches on a kitchen floor next to an open under-sink cabinet with pipes, work light",
-    "van": "the open back of a contractor's work van full of tools and pipes at sunrise",
-    "roof": "work boots and a tool belt on a shingled roof on a sunny day, nobody's face in frame",
-    "texts": "an adult contractor in work clothes smiling at his phone while leaning on a pickup truck at sunrise, screen not visible",
-    "office": "a small business front desk with an empty chair and a desk phone, daylight"
+    "sink": "an open red metal toolbox and pipe wrenches on a kitchen floor beside an open under-sink cabinet, work light, no people",
+    "van": "the open back doors of a white work van full of tools and copper pipes, sunrise, no people",
+    "roof": "an aluminum ladder leaning against a house roof with asphalt shingles, blue sky, no people",
+    "texts": "a pickup truck parked in a driveway at sunrise with a toolbox in the bed, no people",
+    "office": "a small business front desk with an empty office chair and a desk phone, daylight, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: voicemail is where jobs go to die", "photo": "sink",
-     "slides": [["You're under a sink. The phone rings.", "sink"], ["They don't leave a message.", "roof"],
-                ["They call the next contractor on Google.", "van"]],
-     "reveal": "CallTwin answers your line 24/7, takes the job details and texts you the lead."},
-    {"fmt": "story", "hook": "POV: you never miss a caller again", "photo": "roof",
-     "slides": [["You're on a roof. Phone rings.", "roof"], ["CallTwin picks up when you can't.", "office"],
-                ["It takes the name, the job and the address.", "sink"], ["The lead lands in your texts.", "texts"]],
-     "reveal": "CallTwin: your 24/7 AI receptionist."},
-    {"fmt": "list", "hook": "3 calls you're losing every week", "photo": "van",
-     "slides": [["The one that came in while you were on a job.", "sink"], ["The one after 5 PM.", "office"],
-                ["The one on Sunday morning.", "roof"]],
-     "reveal": "CallTwin answers all three, day and night, and texts you the details."}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: voicemail is where jobs go to die",
+     "photo": "sink",
+     "slides": [
+      [
+       "You're under a sink. The phone rings.",
+       "sink"
+      ],
+      [
+       "They don't leave a message.",
+       "roof"
+      ],
+      [
+       "They call the next contractor on Google.",
+       "van"
+      ]
+     ],
+     "reveal": "CallTwin answers your line 24/7, takes the job details and texts you the lead."
+    },
+    {
+     "fmt": "story",
+     "hook": "POV: you never miss a caller again",
+     "photo": "roof",
+     "slides": [
+      [
+       "You're on a roof. Phone rings.",
+       "roof"
+      ],
+      [
+       "CallTwin picks up when you can't.",
+       "office"
+      ],
+      [
+       "It takes the name, the job and the address.",
+       "sink"
+      ],
+      [
+       "The lead lands in your texts.",
+       "texts"
+      ]
+     ],
+     "reveal": "CallTwin: your 24/7 AI receptionist."
+    },
+    {
+     "fmt": "list",
+     "hook": "3 calls you're losing every week",
+     "photo": "van",
+     "slides": [
+      [
+       "The one that came in while you were on a job.",
+       "sink"
+      ],
+      [
+       "The one after 5 PM.",
+       "office"
+      ],
+      [
+       "The one on Sunday morning.",
+       "roof"
+      ]
+     ],
+     "reveal": "CallTwin answers all three, day and night, and texts you the details."
+    }
    ]
   },
   "irun-content": {
-   "kind": "service", "ref": "irun-content",
+   "kind": "service",
+   "ref": "irun-content",
    "photos": {
-    "counter": "a small coffee shop owner wiping the counter in an empty cafe in the afternoon, seen from the side",
-    "phone": "a phone lying face down on a cluttered small business desk next to receipts and a calculator, daylight",
-    "late": "a laptop open on a kitchen table late at night next to a cold cup of coffee, nobody in frame",
-    "busy": "a busy barbershop on a Saturday with customers waiting, natural light, faces soft",
-    "shop": "a small boutique storefront with an open sign in the window, sunny street"
+    "counter": "an empty small coffee shop counter with an espresso machine and pastries, afternoon light, no people",
+    "phone": "a smartphone lying face down on a cluttered small business desk next to receipts and a calculator, daylight, no people",
+    "late": "a laptop open on a kitchen table late at night next to a cold cup of coffee, lamp light, no people",
+    "busy": "a ring light and a smartphone on a tripod set up in a small boutique, daylight, no people",
+    "shop": "a small boutique storefront with an open sign in the window, sunny street, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: you don't have a content problem, you have a time problem", "photo": "counter",
-     "slides": [["You run the business all day.", "counter"], ["At night you're too tired to film.", "late"],
-                ["So another week goes by with zero posts.", "phone"]],
-     "reveal": "iRun's AI team makes your videos, captions and hashtags, and posts them for you."},
-    {"fmt": "list", "hook": "What 30 posts a month looks like when you never film", "photo": "shop",
-     "slides": [["Videos made for your business", "busy"], ["Captions and hashtags written", "late"],
-                ["Posted for you, every week", "shop"]],
-     "reveal": "iRun Content Engine: 30 posts a month, made and posted for you."},
-    {"fmt": "beforeafter", "before": ["Your page this month: 0 posts.", "phone"],
-     "after": ["Your page with iRun: 30 posts, done for you.", "busy"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: you don't have a content problem, you have a time problem",
+     "photo": "counter",
+     "slides": [
+      [
+       "You run the business all day.",
+       "counter"
+      ],
+      [
+       "At night you're too tired to film.",
+       "late"
+      ],
+      [
+       "So another week goes by with zero posts.",
+       "phone"
+      ]
+     ],
+     "reveal": "iRun's AI team makes your videos, captions and hashtags, and posts them for you."
+    },
+    {
+     "fmt": "list",
+     "hook": "What 30 posts a month looks like when you never film",
+     "photo": "shop",
+     "slides": [
+      [
+       "Videos made for your business",
+       "busy"
+      ],
+      [
+       "Captions and hashtags written",
+       "late"
+      ],
+      [
+       "Posted for you, every week",
+       "shop"
+      ]
+     ],
+     "reveal": "iRun Content Engine: 30 posts a month, made and posted for you."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Your page this month: 0 posts.",
+      "phone"
+     ],
+     "after": [
+      "Your page with iRun: 30 posts, done for you.",
+      "busy"
+     ]
+    }
    ]
   },
   "estimates365": {
-   "kind": "service", "ref": "estimates365",
+   "kind": "service",
+   "ref": "estimates365",
    "photos": {
-    "night": "a contractor's kitchen table at 1 AM with blueprints, a calculator and a laptop, lamp light, nobody in frame",
-    "site": "a residential job site with framing lumber and a ladder, morning light",
-    "truck": "a pickup truck parked at a house at golden hour with a ladder on the rack",
-    "plans": "rolled blueprints and a tape measure on a truck tailgate, daylight"
+    "night": "a kitchen table at night with blueprints, a calculator, a pencil and a laptop, lamp light, no people",
+    "site": "a residential construction site with wood framing and a ladder, morning light, no people",
+    "truck": "a pickup truck parked in front of a house at golden hour with a ladder on the rack, no people",
+    "plans": "rolled blueprints and a yellow tape measure on a pickup truck tailgate, daylight, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: writing bids at midnight is costing you jobs", "photo": "night",
-     "slides": [["You work the job all day.", "site"], ["Then you write estimates until 1 AM.", "night"],
-                ["Miss one line item and the job pays you nothing.", "plans"]],
-     "reveal": "Estimates365 builds the line items, takeoffs and the proposal PDF for you."},
-    {"fmt": "howto", "hook": "How to send a full estimate and go home on time", "photo": "truck",
-     "slides": [["Enter the job", "site"], ["Get the line items and takeoffs", "plans"],
-                ["Send the proposal PDF", "night"], ["Go home", "truck"]],
-     "reveal": "Estimates365: AI estimate software for contractors."},
-    {"fmt": "beforeafter", "before": ["Bids, before: 1 AM at the kitchen table.", "night"],
-     "after": ["Bids, now: sent from the truck, home by 6.", "truck"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: writing bids at midnight is costing you jobs",
+     "photo": "night",
+     "slides": [
+      [
+       "You work the job all day.",
+       "site"
+      ],
+      [
+       "Then you write estimates until 1 AM.",
+       "night"
+      ],
+      [
+       "Miss one line item and the job pays you nothing.",
+       "plans"
+      ]
+     ],
+     "reveal": "Estimates365 builds the line items, takeoffs and the proposal PDF for you."
+    },
+    {
+     "fmt": "howto",
+     "hook": "How to send a full estimate and go home on time",
+     "photo": "truck",
+     "slides": [
+      [
+       "Enter the job",
+       "site"
+      ],
+      [
+       "Get the line items and takeoffs",
+       "plans"
+      ],
+      [
+       "Send the proposal PDF",
+       "night"
+      ],
+      [
+       "Go home",
+       "truck"
+      ]
+     ],
+     "reveal": "Estimates365: AI estimate software for contractors."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Bids, before: 1 AM at the kitchen table.",
+      "night"
+     ],
+     "after": [
+      "Bids, now: sent from the truck, home by 6.",
+      "truck"
+     ]
+    }
    ]
   },
   "secured365": {
-   "kind": "service", "ref": "secured365",
+   "kind": "service",
+   "ref": "secured365",
    "photos": {
-    "office": "a small business office at night with the lights off and computer screens glowing, nobody in frame",
-    "laptop": "an adult's hand hovering over a laptop trackpad on a desk, email inbox open but blurred, daylight",
-    "server": "a small office network closet with a router and blinking lights, dim",
-    "sleep": "a quiet bedroom at night with a phone charging on the nightstand, nobody in frame"
+    "office": "a dark small business office at night with computer monitors glowing blue, no people",
+    "laptop": "a laptop on an office desk with a coffee mug and a sticky note, daylight, screen dark, no people",
+    "server": "a small office network cabinet with a router and blinking green lights, dim light, no people",
+    "sleep": "a quiet dark bedroom at night with a phone charging on the nightstand, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: small businesses are the easiest target", "photo": "office",
-     "slides": [["You go to sleep. They don't.", "sleep"], ["One bad click can cost you everything.", "laptop"],
-                ["Most small shops have nobody watching.", "server"]],
-     "reveal": "SECURED365 Shield Pro: AI monitoring, instant alerts and data protection, around the clock."},
-    {"fmt": "list", "hook": "3 things every small business should have", "photo": "server",
-     "slides": [["Monitoring that never sleeps", "office"], ["Instant alerts when something's wrong", "laptop"],
-                ["Your data protected", "server"]],
-     "reveal": "SECURED365 Shield Pro covers all three."},
-    {"fmt": "story", "hook": "POV: you close up shop and someone else is watching", "photo": "office",
-     "slides": [["Lights off. Doors locked.", "office"], ["SECURED365 keeps watching.", "server"],
-                ["You sleep easy.", "sleep"]],
-     "reveal": "SECURED365: AI cyber defense for your business."}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: small businesses are the easiest target",
+     "photo": "office",
+     "slides": [
+      [
+       "You go to sleep. They don't.",
+       "sleep"
+      ],
+      [
+       "One bad click can cost you everything.",
+       "laptop"
+      ],
+      [
+       "Most small shops have nobody watching.",
+       "server"
+      ]
+     ],
+     "reveal": "SECURED365 Shield Pro: AI monitoring, instant alerts and data protection, around the clock."
+    },
+    {
+     "fmt": "list",
+     "hook": "3 things every small business should have",
+     "photo": "server",
+     "slides": [
+      [
+       "Monitoring that never sleeps",
+       "office"
+      ],
+      [
+       "Instant alerts when something's wrong",
+       "laptop"
+      ],
+      [
+       "Your data protected",
+       "server"
+      ]
+     ],
+     "reveal": "SECURED365 Shield Pro covers all three."
+    },
+    {
+     "fmt": "story",
+     "hook": "POV: you close up shop and someone else is watching",
+     "photo": "office",
+     "slides": [
+      [
+       "Lights off. Doors locked.",
+       "office"
+      ],
+      [
+       "SECURED365 keeps watching.",
+       "server"
+      ],
+      [
+       "You sleep easy.",
+       "sleep"
+      ]
+     ],
+     "reveal": "SECURED365: AI cyber defense for your business."
+    }
    ]
   },
   "queenee": {
-   "kind": "service", "ref": "queenee",
+   "kind": "service",
+   "ref": "queenee",
    "photos": {
-    "salon": "an empty hair salon chair in a quiet salon in the afternoon, daylight",
-    "search": "an adult's hands holding a phone on a city sidewalk, screen not visible, daylight",
-    "full": "a busy salon with clients in the chairs and a stylist working, natural light, faces soft",
-    "storefront": "a small storefront with an open sign, sunny street, nobody in frame"
+    "salon": "an empty hair salon chair facing a mirror in a quiet salon, afternoon light, no people",
+    "search": "a smartphone held in a hand on a city sidewalk, screen dark, daylight",
+    "full": "a hair salon with styling chairs, hair dryers and fresh flowers at the front desk, bright daylight, no people",
+    "storefront": "a small salon storefront with an open sign, sunny street, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: a Facebook page is not a website", "photo": "salon",
-     "slides": [["A customer searched for you.", "search"], ["You weren't there.", "salon"],
-                ["They booked with the shop that had a site.", "storefront"]],
-     "reveal": "QUEENEE builds your custom website on your own domain, with chat and request forms."},
-    {"fmt": "list", "hook": "What your website should do while you work", "photo": "storefront",
-     "slides": [["Show up when people search", "search"], ["Answer questions with chat", "salon"],
-                ["Take requests through a form", "full"]],
-     "reveal": "QUEENEE Website Build: custom site, your domain, chat and request forms."},
-    {"fmt": "beforeafter", "before": ["No website: empty chairs.", "salon"], "after": ["Custom website: they find you.", "full"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: a Facebook page is not a website",
+     "photo": "salon",
+     "slides": [
+      [
+       "A customer searched for you.",
+       "search"
+      ],
+      [
+       "You weren't there.",
+       "salon"
+      ],
+      [
+       "They booked with the shop that had a site.",
+       "storefront"
+      ]
+     ],
+     "reveal": "QUEENEE builds your custom website on your own domain, with chat and request forms."
+    },
+    {
+     "fmt": "list",
+     "hook": "What your website should do while you work",
+     "photo": "storefront",
+     "slides": [
+      [
+       "Show up when people search",
+       "search"
+      ],
+      [
+       "Answer questions with chat",
+       "salon"
+      ],
+      [
+       "Take requests through a form",
+       "full"
+      ]
+     ],
+     "reveal": "QUEENEE Website Build: custom site, your domain, chat and request forms."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "No website: empty chairs.",
+      "salon"
+     ],
+     "after": [
+      "Custom website: they find you.",
+      "full"
+     ]
+    }
    ]
   },
   "elite-build": {
-   "kind": "service", "ref": "elite-build",
+   "kind": "service",
+   "ref": "elite-build",
    "photos": {
-    "meeting": "two adults in business casual reviewing a laptop together in a bright modern office, faces soft",
-    "office": "a clean modern office lobby with plants and a reception desk, daylight, nobody in frame",
-    "coffee": "an adult's hand holding a coffee next to a laptop on a cafe table, screen not visible, morning light",
-    "team": "a small business team smiling in a bright office, natural light, faces soft"
+    "meeting": "a modern conference table with two laptops and coffee cups, bright office, no people",
+    "office": "a clean modern office lobby with plants and a reception desk, daylight, no people",
+    "coffee": "a laptop and a cup of coffee on a cafe table, morning light, screen dark, no people",
+    "team": "a bright modern open office with desks and large windows, daylight, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: a cheap website costs you more", "photo": "office",
-     "slides": [["Your website is your first impression.", "coffee"], ["People decide in seconds.", "meeting"],
-                ["A template tells them you're small.", "office"]],
-     "reveal": "The HSW365 Elite Build: custom design, AI-ready site, launch support."},
-    {"fmt": "list", "hook": "3 signs your site is losing you clients", "photo": "coffee",
-     "slides": [["It looks like every other template.", "office"], ["It's not ready for AI search.", "coffee"],
-                ["Nobody helped you launch it.", "meeting"]],
-     "reveal": "Elite Build fixes all three: custom design, AI-ready, launch support."},
-    {"fmt": "story", "hook": "POV: your website finally looks like the big dogs", "photo": "team",
-     "slides": [["Custom design, made for your brand.", "office"], ["Built AI-ready from day one.", "coffee"],
-                ["Launched with support.", "team"]],
-     "reveal": "HSW365 Elite Build. Start with 50% down."}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: a cheap website costs you more",
+     "photo": "office",
+     "slides": [
+      [
+       "Your website is your first impression.",
+       "coffee"
+      ],
+      [
+       "People decide in seconds.",
+       "meeting"
+      ],
+      [
+       "A template tells them you're small.",
+       "office"
+      ]
+     ],
+     "reveal": "The HSW365 Elite Build: custom design, AI-ready site, launch support."
+    },
+    {
+     "fmt": "list",
+     "hook": "3 signs your site is losing you clients",
+     "photo": "coffee",
+     "slides": [
+      [
+       "It looks like every other template.",
+       "office"
+      ],
+      [
+       "It's not ready for AI search.",
+       "coffee"
+      ],
+      [
+       "Nobody helped you launch it.",
+       "meeting"
+      ]
+     ],
+     "reveal": "Elite Build fixes all three: custom design, AI-ready, launch support."
+    },
+    {
+     "fmt": "story",
+     "hook": "POV: your website finally looks like the big dogs",
+     "photo": "team",
+     "slides": [
+      [
+       "Custom design, made for your brand.",
+       "office"
+      ],
+      [
+       "Built AI-ready from day one.",
+       "coffee"
+      ],
+      [
+       "Launched with support.",
+       "team"
+      ]
+     ],
+     "reveal": "HSW365 Elite Build. Start with 50% down."
+    }
    ]
   },
   "infrastructure": {
-   "kind": "service", "ref": "infrastructure",
+   "kind": "service",
+   "ref": "infrastructure",
    "photos": {
-    "desk": "a cluttered small business desk with several open bills, two phones and a laptop, daylight, nobody in frame",
-    "owner": "an adult business owner rubbing his temples at a desk covered in paperwork, afternoon light",
-    "calm": "a tidy modern small business office with one laptop and a plant, morning light, nobody in frame",
-    "team": "a small business owner shaking hands with a client in a bright shop, natural light, faces soft"
+    "desk": "a cluttered office desk with open bills, two phones, sticky notes and a laptop, daylight, no people",
+    "owner": "a messy desk covered in paperwork and invoices with a cold coffee, afternoon light, no people",
+    "calm": "a tidy modern small business office with one laptop and a plant, morning light, no people",
+    "team": "a bright small shop counter with a card reader and a plant, daylight, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: five apps that don't talk is not a system", "photo": "desk",
-     "slides": [["Five apps. Five bills.", "desk"], ["Nothing talks to each other.", "owner"],
-                ["Something always falls through the cracks.", "desk"]],
-     "reveal": "The Business Infrastructure Package builds your website, AI receptionist, estimates and security, connected."},
-    {"fmt": "list", "hook": "The 4 systems every service business needs", "photo": "calm",
-     "slides": [["A website", "calm"], ["An AI receptionist", "team"], ["Estimates", "desk"], ["Security", "calm"]],
-     "reveal": "One build. Four systems. Your AI front office."},
-    {"fmt": "beforeafter", "before": ["Before: five apps, five logins, five bills.", "desk"],
-     "after": ["After: one connected AI front office.", "calm"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: five apps that don't talk is not a system",
+     "photo": "desk",
+     "slides": [
+      [
+       "Five apps. Five bills.",
+       "desk"
+      ],
+      [
+       "Nothing talks to each other.",
+       "owner"
+      ],
+      [
+       "Something always falls through the cracks.",
+       "desk"
+      ]
+     ],
+     "reveal": "The Business Infrastructure Package builds your website, AI receptionist, estimates and security, connected."
+    },
+    {
+     "fmt": "list",
+     "hook": "The 4 systems every service business needs",
+     "photo": "calm",
+     "slides": [
+      [
+       "A website",
+       "calm"
+      ],
+      [
+       "An AI receptionist",
+       "team"
+      ],
+      [
+       "Estimates",
+       "desk"
+      ],
+      [
+       "Security",
+       "calm"
+      ]
+     ],
+     "reveal": "One build. Four systems. Your AI front office."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Before: five apps, five logins, five bills.",
+      "desk"
+     ],
+     "after": [
+      "After: one connected AI front office.",
+      "calm"
+     ]
+    }
    ]
   },
   "front-office": {
-   "kind": "service", "ref": "front-office",
+   "kind": "service",
+   "ref": "front-office",
    "photos": {
-    "roof": "work boots and a tool belt on a shingled roof on a sunny day, nobody's face in frame",
-    "truck": "a contractor's pickup truck at a job site at sunrise",
-    "office": "an empty small contractor office with a desk phone, daylight",
-    "crew": "a small construction crew taking a break at a job site, natural light, faces soft"
+    "roof": "an aluminum ladder leaning against a house roof with asphalt shingles, blue sky, no people",
+    "truck": "a contractor's pickup truck at a job site at sunrise, no people",
+    "office": "an empty small contractor office with a desk phone and a whiteboard, daylight, no people",
+    "crew": "a residential job site with lumber stacks, a wheelbarrow and a ladder, morning light, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: contractors don't lose jobs on price", "photo": "roof",
-     "slides": [["You're on a roof. The phone is ringing.", "roof"], ["They hang up.", "office"],
-                ["And call the next guy.", "truck"]],
-     "reveal": "Your AI front office answers, chats and posts for you: website, 24/7 AI receptionist, content posted."},
-    {"fmt": "list", "hook": "What an AI front office does for a contractor", "photo": "truck",
-     "slides": [["Your website", "office"], ["A 24/7 AI receptionist", "roof"], ["Content posted for you", "crew"]],
-     "reveal": "AI Front Office for contractors. See if you qualify."},
-    {"fmt": "story", "hook": "POV: your office runs while you're on the job", "photo": "crew",
-     "slides": [["You're on site all day.", "crew"], ["The AI answers your calls.", "office"],
-                ["Your posts go up on their own.", "truck"]],
-     "reveal": "HSW365 AI Front Office."}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: contractors don't lose jobs on price",
+     "photo": "roof",
+     "slides": [
+      [
+       "You're on a roof. The phone is ringing.",
+       "roof"
+      ],
+      [
+       "They hang up.",
+       "office"
+      ],
+      [
+       "And call the next guy.",
+       "truck"
+      ]
+     ],
+     "reveal": "Your AI front office answers, chats and posts for you: website, 24/7 AI receptionist, content posted."
+    },
+    {
+     "fmt": "list",
+     "hook": "What an AI front office does for a contractor",
+     "photo": "truck",
+     "slides": [
+      [
+       "Your website",
+       "office"
+      ],
+      [
+       "A 24/7 AI receptionist",
+       "roof"
+      ],
+      [
+       "Content posted for you",
+       "crew"
+      ]
+     ],
+     "reveal": "AI Front Office for contractors. See if you qualify."
+    },
+    {
+     "fmt": "story",
+     "hook": "POV: your office runs while you're on the job",
+     "photo": "crew",
+     "slides": [
+      [
+       "You're on site all day.",
+       "crew"
+      ],
+      [
+       "The AI answers your calls.",
+       "office"
+      ],
+      [
+       "Your posts go up on their own.",
+       "truck"
+      ]
+     ],
+     "reveal": "HSW365 AI Front Office."
+    }
    ]
   },
   "aeo-audit": {
-   "kind": "service", "ref": "aeo-audit",
+   "kind": "service",
+   "ref": "aeo-audit",
    "photos": {
-    "phone": "an adult on a sofa asking a question to an AI assistant on her phone, screen not visible, evening light",
-    "shop": "a small local business storefront on a quiet street, daylight, nobody in frame",
-    "laptop": "a laptop on a cafe table next to a coffee, screen not visible, morning light",
-    "owner": "an adult small business owner behind a counter looking at a laptop, afternoon light"
+    "phone": "a smartphone on a sofa cushion next to a cup of tea, evening lamp light, screen dark, no people",
+    "shop": "a small local business storefront on a quiet street, daylight, no people",
+    "laptop": "a laptop on a cafe table next to a coffee, morning light, screen dark, no people",
+    "owner": "a small shop counter with a laptop and a card reader, afternoon light, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: Google isn't the only place customers look anymore", "photo": "phone",
-     "slides": [["Customers ask AI who to hire now.", "phone"], ["Does it name you?", "shop"],
-                ["Or your competitor?", "laptop"]],
-     "reveal": "Our free AI Visibility Audit checks one AI answer and 12 parts of your site."},
-    {"fmt": "howto", "hook": "How to check if ChatGPT knows your business in 1 minute", "photo": "laptop",
-     "slides": [["Open the free audit", "laptop"], ["Enter your business and site", "owner"],
-                ["Get your AI answer check + 12 site checks", "phone"]],
-     "reveal": "Free. No card, no call. About a minute."},
-    {"fmt": "list", "hook": "What the free AI audit checks", "photo": "owner",
-     "slides": [["1 real AI answer about your business", "phone"], ["12 parts of your website", "laptop"],
-                ["About a minute, no card, no call", "owner"]],
-     "reveal": "HSW365 Free AI Visibility Audit."}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: Google isn't the only place customers look anymore",
+     "photo": "phone",
+     "slides": [
+      [
+       "Customers ask AI who to hire now.",
+       "phone"
+      ],
+      [
+       "Does it name you?",
+       "shop"
+      ],
+      [
+       "Or your competitor?",
+       "laptop"
+      ]
+     ],
+     "reveal": "Our free AI Visibility Audit checks one AI answer and 12 parts of your site."
+    },
+    {
+     "fmt": "howto",
+     "hook": "How to check if ChatGPT knows your business in 1 minute",
+     "photo": "laptop",
+     "slides": [
+      [
+       "Open the free audit",
+       "laptop"
+      ],
+      [
+       "Enter your business and site",
+       "owner"
+      ],
+      [
+       "Get your AI answer check + 12 site checks",
+       "phone"
+      ]
+     ],
+     "reveal": "Free. No card, no call. About a minute."
+    },
+    {
+     "fmt": "list",
+     "hook": "What the free AI audit checks",
+     "photo": "owner",
+     "slides": [
+      [
+       "1 real AI answer about your business",
+       "phone"
+      ],
+      [
+       "12 parts of your website",
+       "laptop"
+      ],
+      [
+       "About a minute, no card, no call",
+       "owner"
+      ]
+     ],
+     "reveal": "HSW365 Free AI Visibility Audit."
+    }
    ]
   },
   "lead-network": {
-   "kind": "service", "ref": "lead-network",
+   "kind": "service",
+   "ref": "lead-network",
    "photos": {
-    "clicks": "an adult contractor frowning at a laptop on a truck tailgate, screen not visible, daylight",
-    "phone": "a contractor's phone on a truck dashboard, screen not visible, daylight",
-    "house": "a suburban South Jersey house with a contractor's van parked in front, sunny day",
-    "handshake": "a contractor shaking hands with a homeowner on a front porch, natural light, faces soft"
+    "clicks": "a laptop on a pickup truck tailgate at a job site, screen dark, daylight, no people",
+    "phone": "a smartphone on a pickup truck dashboard, screen dark, daylight, no people",
+    "house": "a suburban house with a white work van parked in front, sunny day, no people",
+    "handshake": "a front porch of a suburban house with a toolbox by the door, sunny day, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: shared leads are a race to the bottom", "photo": "clicks",
-     "slides": [["Still paying for clicks that never call?", "clicks"], ["Or buying leads five other guys get too?", "phone"],
-                ["First to call wins. Everyone else pays.", "house"]],
-     "reveal": "HSW365 Lead Network sends each request to one partner per county. Never shared. Never resold."},
-    {"fmt": "list", "hook": "3 rules of our lead network", "photo": "house",
-     "slides": [["One partner per county", "house"], ["Never shared", "phone"], ["Never resold", "handshake"]],
-     "reveal": "Pay only for leads. South Jersey."},
-    {"fmt": "beforeafter", "before": ["Shared leads: five contractors, one job.", "clicks"],
-     "after": ["Our leads: one county, one partner.", "handshake"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: shared leads are a race to the bottom",
+     "photo": "clicks",
+     "slides": [
+      [
+       "Still paying for clicks that never call?",
+       "clicks"
+      ],
+      [
+       "Or buying leads five other guys get too?",
+       "phone"
+      ],
+      [
+       "First to call wins. Everyone else pays.",
+       "house"
+      ]
+     ],
+     "reveal": "HSW365 Lead Network sends each request to one partner per county. Never shared. Never resold."
+    },
+    {
+     "fmt": "list",
+     "hook": "3 rules of our lead network",
+     "photo": "house",
+     "slides": [
+      [
+       "One partner per county",
+       "house"
+      ],
+      [
+       "Never shared",
+       "phone"
+      ],
+      [
+       "Never resold",
+       "handshake"
+      ]
+     ],
+     "reveal": "Pay only for leads. South Jersey."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Shared leads: five contractors, one job.",
+      "clicks"
+     ],
+     "after": [
+      "Our leads: one county, one partner.",
+      "handshake"
+     ]
+    }
    ]
   },
   "social-promo": {
-   "kind": "service", "ref": "social-promo",
+   "kind": "service",
+   "ref": "social-promo",
    "photos": {
-    "bakery": "a small bakery counter with fresh bread and no customers, afternoon light",
-    "phone": "an adult small business owner looking at her phone behind a shop counter, screen not visible, daylight",
-    "busy": "a small bakery with a line of customers at the counter, natural light, faces soft",
-    "street": "a sunny main street with small shops, nobody in focus"
+    "bakery": "a small bakery counter with fresh bread, afternoon light, no people",
+    "phone": "a smartphone on a bakery counter next to a coffee cup, screen dark, daylight, no people",
+    "busy": "a bakery display case full of pastries and a chalkboard menu, bright daylight, no people",
+    "street": "a sunny main street with small shops, no people"
    },
    "carousels": [
-    {"fmt": "hottake", "hook": "Unpopular opinion: great businesses still go broke being invisible", "photo": "bakery",
-     "slides": [["Great business.", "bakery"], ["Nobody knows about it.", "street"], ["Zero likes. Again.", "phone"]],
-     "reveal": "We make and post a promo for your business every day."},
-    {"fmt": "list", "hook": "What $1 a day gets your business", "photo": "busy",
-     "slides": [["1 promo post a day", "phone"], ["A short video", "bakery"], ["30 days in a row", "busy"]],
-     "reveal": "$1 a Day Social Promo."},
-    {"fmt": "beforeafter", "before": ["Your page: posted twice this year.", "bakery"],
-     "after": ["Your page: a new promo every day.", "busy"]}
+    {
+     "fmt": "hottake",
+     "hook": "Unpopular opinion: great businesses still go broke being invisible",
+     "photo": "bakery",
+     "slides": [
+      [
+       "Great business.",
+       "bakery"
+      ],
+      [
+       "Nobody knows about it.",
+       "street"
+      ],
+      [
+       "Zero likes. Again.",
+       "phone"
+      ]
+     ],
+     "reveal": "We make and post a promo for your business every day."
+    },
+    {
+     "fmt": "list",
+     "hook": "What $1 a day gets your business",
+     "photo": "busy",
+     "slides": [
+      [
+       "1 promo post a day",
+       "phone"
+      ],
+      [
+       "A short video",
+       "bakery"
+      ],
+      [
+       "30 days in a row",
+       "busy"
+      ]
+     ],
+     "reveal": "$1 a Day Social Promo."
+    },
+    {
+     "fmt": "beforeafter",
+     "before": [
+      "Your page: posted twice this year.",
+      "bakery"
+     ],
+     "after": [
+      "Your page: a new promo every day.",
+      "busy"
+     ]
+    }
    ]
   }
  }

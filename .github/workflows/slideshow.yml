@@ -30,7 +30,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: Install
-        run: pip install -q -r requirements.txt
+        run: |
+          pip install -q -r requirements.txt
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
       - name: Render carousels
         run: |
           ITEMS="${{ inputs.items }}"

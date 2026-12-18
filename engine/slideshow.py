@@ -127,7 +127,7 @@ def photo_path(item_id, key):
     return os.path.join(d, f"{key}.jpg")
 
 
-def make_photo(cfg, item_id, key, prompt, seed):
+def make_photo(cfg, item_id, key, prompt, seed, all_shots=None):
     """A real-looking phone photo for one slide. Cached under assets/ads/slideshows/<item>/photos/."""
     out = photo_path(item_id, key)
     if os.path.exists(out) and os.path.getsize(out) > 30000:
@@ -139,7 +139,7 @@ def make_photo(cfg, item_id, key, prompt, seed):
     full = f"{prompt}, {cfg['people'] + ', ' if people else ''}{cfg['look']}"
     import studio
     best, best_sharp = None, -1
-    for k in range(2):  # up to 2 different renders; keep the first that passes, else the sharpest
+    for k in range(3):  # up to 3 different renders; keep the first that passes (quality + shows its shot)
         tmp = out + f".try{k}.jpg"
         p, src = sb.generate(full, seed + 101 * k, 1080, 1350, tmp)
         print(f"[slideshow]   photo {item_id}/{key}: {src}", flush=True)
@@ -150,6 +150,12 @@ def make_photo(cfg, item_id, key, prompt, seed):
             im = im.crop((0, 0, im.width, int(im.height * 0.945)))  # free tier watermark sits on the bottom edge
         im.save(tmp, "JPEG", quality=93)
         ok, m = studio.still_quality(tmp, 432, 540)
+        if ok and all_shots:  # free CLIP: the photo must fit its own line better than the item's other shots
+            seen, jm = studio.judge_scene(tmp, prompt, list(all_shots))
+            print(f"[slideshow]     judge {item_id}/{key}: {jm}", flush=True)
+            if seen is False:
+                ok = False
+                m["sharp"] = m.get("sharp", 0) * 0.5  # a sharp photo of the wrong thing ranks below a match
         if m.get("sharp", 0) > best_sharp:
             best, best_sharp = tmp, m.get("sharp", 0)
         if ok:
@@ -361,11 +367,11 @@ def slide_reveal(photo, I, P, text, prod_img):
     cv = base(photo, 1.08)
     cv = cv.filter(ImageFilter.GaussianBlur(3))
     scrim(cv, top=0.55, bottom=0.25)
-    yb = box_lines(cv, text, 150, size=50, max_lines=4, width=960)
-    ch = 560 if prod_img is not None else 470
+    yb = box_lines(cv, text, 150, size=54, max_lines=4, width=980)
+    ch = 680 if prod_img is not None else 500
     top = max(yb + 50, (H - ch) // 2 + 120)
     top = min(top, H - ch - 70)
-    product_card(cv, I, P, prod_img, (190, top, W - 190, top + ch))
+    product_card(cv, I, P, prod_img, (150, top, W - 150, top + ch))
     logo_bug(cv)
     return cv
 
@@ -390,7 +396,7 @@ def slide_end(photo, I, P):
         ty += int(f.size * 1.1)
     pf = font("bold", 40)
     cd.text((w / 2, ty + 12), P["price_label"], font=pf, fill=rgb(a1) if luminance(a1) < 170 else (20, 24, 36), anchor="ma")
-    qs = 360
+    qs = 420
     q = sb.qr_img(P["link"], qs)
     qy = ty + 90
     cd.rounded_rectangle(((w - qs) // 2 - 14, qy - 14, (w + qs) // 2 + 14, qy + qs + 14), 40, outline=rgb(a1), width=6)
@@ -459,15 +465,15 @@ def resolve(cfg, item_id, it, I, key, seed, log):
             bed = cover(im, W, H).filter(ImageFilter.GaussianBlur(30))
             bed = ImageEnhance.Brightness(bed).enhance(0.75)
             fg = im.copy()
-            s = min((W - 120) / fg.width, (H - 420) / fg.height)
+            s = min((W - 200) / fg.width, (H - 560) / fg.height)
             fg = fg.resize((int(fg.width * s), int(fg.height * s)), Image.LANCZOS)
             bed = bed.convert("RGBA")
-            x, y = (W - fg.width) // 2, H - fg.height - 90
+            x, y = (W - fg.width) // 2, H - fg.height - 100
             shadow(bed, (x, y + 10, x + fg.width, y + fg.height + 10), 30, blur=28, alpha=130)
             bed.paste(fg, (x, y), rounded_mask(fg.width, fg.height, 30))
             return bed.convert("RGB"), True
         key = next(iter(it["photos"]))
-    p, src = make_photo(cfg, item_id, key, it["photos"][key], seed + sum(map(ord, key)))
+    p, src = make_photo(cfg, item_id, key, it["photos"][key], seed + sum(map(ord, key)), it["photos"].values())
     log.setdefault("photos", {})[key] = src
     if not p:
         return stand_in(seed + len(key), I["accent"]), False
@@ -569,6 +575,24 @@ def main():
     ready_p = os.path.join(OUT, "ready.json")
     ready = json.load(open(ready_p)) if os.path.exists(ready_p) else []
     done = []
+    if not OFFLINE:  # make every missing photo first, a few at a time (each one is a slow free render)
+        from concurrent.futures import ThreadPoolExecutor
+        jobs = []
+        for item_id in ids:
+            it = cfg["items"][item_id]
+            for n, (key, prompt) in enumerate(it["photos"].items()):
+                if not os.path.exists(photo_path(item_id, key)):
+                    jobs.append((item_id, key, prompt, 7000 + 37 * n + sum(map(ord, item_id)) + sum(map(ord, key)),
+                                 list(it["photos"].values())))
+        print(f"[slideshow] {len(jobs)} photos to make", flush=True)
+        import studio
+        studio.clip_ready()  # load the judge once, before the threads share it
+        with ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_SLIDESHOW_WORKERS", "3"))) as ex:
+            for f in [ex.submit(make_photo, cfg, *j) for j in jobs]:
+                try:
+                    f.result()
+                except Exception as e:  # noqa: BLE001
+                    print(f"[slideshow] photo failed: {e}", flush=True)
     for item_id in ids:
         it = cfg["items"][item_id]
         try:
