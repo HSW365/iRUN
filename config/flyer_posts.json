@@ -877,13 +877,15 @@
   "at": "2026-12-18T21:00:00Z",
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-18T22:21:29.777618+00:00",
+  "post_id": "18476609194138481"
  },
  {
   "id": "svc-01-story-calltwin",
@@ -2652,5 +2654,22 @@
   "keep_cadence": true,
   "campaign": "slideshow-push",
   "repeat_every_days": 30
+ },
+ {
+  "video": "assets/ads/services/calltwin/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Your phone rang. You were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-01-reel-calltwin-r2",
+  "base_id": "svc-01-reel-calltwin",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-09T21:00:00Z"
  }
 ]
