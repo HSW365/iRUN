@@ -292,7 +292,7 @@ footer img{width:30px;height:30px;border-radius:7px}
     var ask = $("ask").value.trim(), sys = $("sys").value.trim() || "You are iRun Brain for HSW365 Media.";
     if (!ask) { $("ask").focus(); return Promise.resolve(); }
     var job = $("job").value;
-    return window.IRUN_BRAIN({ system: sys, messages: [{ role: "user", content: ask }], max: 2500, job: job || undefined, team: team, show_work: true }).then(function (d) {
+    return window.IRUN_BRAIN({ system: sys, messages: [{ role: "user", content: ask }], max: 1200, job: job || undefined, team: team, show_work: true }).then(function (d) {
       var labels = {}; (d.team || []).forEach(function (t) { labels[t.lane] = t; });
       var answers = (d.answers || []).map(function (a) { var t = labels[a.lane] || {}; return { label: t.label || a.model, model: a.model, text: a.text, ms: t.ms, ok: true }; });
       (d.team || []).filter(function (t) { return t.ok === false; }).forEach(function (t) { answers.push({ label: t.label || t.model, ok: false, error: t.error }); });

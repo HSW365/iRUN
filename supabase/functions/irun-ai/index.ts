@@ -246,6 +246,7 @@ async function callLane(l: Lane, system: string, messages: Msg[], max: number, t
         // The free writer allows one reply every 45 seconds per network and answers 402 when it is busy.
         if (r.status === 429 || (l.provider === "free" && r.status === 402)) down.set(l.id, Date.now() + (l.provider === "free" ? 45000 : 30000));
         else if (r.status === 401 || r.status === 402 || r.status === 403) down.set(l.id, Date.now() + 15 * 60_000);
+        else if (l.provider === "free" && r.status === 400) down.set(l.id, Date.now() + 120_000); // the free writer's own model mix-ups
         throw new Error(`HTTP ${r.status} ${String(j?.error?.message ?? j?.error ?? "").slice(0, 120)}`);
       }
       text = String(j?.choices?.[0]?.message?.content ?? "");
@@ -261,9 +262,10 @@ async function callLane(l: Lane, system: string, messages: Msg[], max: number, t
 
 // One lane after another until one answers.
 async function firstGood(lanes: Lane[], system: string, messages: Msg[], max: number, until: number, errors: string[]) {
-  for (const l of lanes) {
+  // Short-reply lanes go last on long jobs: a short answer beats no answer when every other lane is busy.
+  const order = max > 1200 ? [...lanes.filter((l) => !l.shortOnly), ...lanes.filter((l) => l.shortOnly)] : lanes;
+  for (const l of order) {
     if (Date.now() > until - 5000) { errors.push("out of time"); break; }
-    if (l.shortOnly && max > 1200) continue;
     if ((down.get(l.id) ?? 0) > Date.now()) continue;
     try { return await callLane(l, system, messages, max, Math.min(70000, until - Date.now() - 3000)); }
     catch (e) { errors.push(String(e instanceof Error ? e.message : e)); }
