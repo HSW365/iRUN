@@ -136,6 +136,16 @@ def main():
     state = load(STATE, {"cursor": 0, "used": {}, "voices": [], "log": []})
     os.makedirs(a.out, exist_ok=True)
 
+    campaign = None
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (a.app or a.cap or a.account):
+        from shop_week import scheduled_post
+        campaign = scheduled_post(state)
+        if campaign:
+            account, count = "hsw365media", 1
+        elif account == "hoodstar365":
+            print("No business campaign due. Artist account reserved.")
+            return
+
     made, failed, skip = 0, 0, set()
     for n in range(1 if (a.app or a.cap) else count):
         app_id, cap = pick(state, cfg, apps, a.app, a.cap, skip)
@@ -143,6 +153,9 @@ def main():
         spec = compose(app_id, app, cap)
         voice = next_voice(state, n)
         cap_text = caption(app, cap)
+        if campaign:
+            marker, spec, cap_text = campaign
+            app_id, cap, app = "shop_week", {"id": marker}, spec
         stamp = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y%m%d-%H%M")
         out = os.path.join(a.out, f"{app_id}-{cap['id']}-{stamp}.mp4")
         print(f"[daily] {n + 1}/{count}: {app['name']} / {cap['id']}  voice={voice}")
@@ -179,6 +192,13 @@ def main():
             skip.add(app_id)  # dry runs don't advance state, so walk forward manually to show the next apps
             continue
         # advance state only for ads that were built/posted
+        if campaign:
+            state.setdefault("log", []).append({"at": stamp, "app": app_id, "cap": marker,
+                                                "voice": voice, "posted": not a.no_post})
+            state["log"] = state["log"][-60:]
+            save(STATE, state)
+            made += 1
+            continue
         used = state.setdefault("used", {}).setdefault(app_id, [])
         if cap["id"] in used:
             used.remove(cap["id"])
