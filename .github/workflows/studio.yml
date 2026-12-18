@@ -27,6 +27,7 @@ jobs:
       IRUN_IMAGE_TRIES: "8"
       STUDIO_REQUIRE_QR: "1"
       STUDIO_TRIES: ${{ inputs.tries }}
+      STUDIO_ROLLS: "4"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,9 +36,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt kokoro-onnx soundfile
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
       - name: Narrator model
         uses: actions/cache@v4
         with: {path: assets/voice/models, key: kokoro-v1.0}
+      - name: Scene judge model
+        uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: open-clip-vitb32-laion2b}
       - name: Run the Studio
         env:
           KIND: ${{ inputs.kind }}

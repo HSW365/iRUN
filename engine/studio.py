@@ -14,7 +14,9 @@ The agents, in order (each one is an existing iRun engine; the Studio only orche
   1  Brief      loads the service/product, live price and sign-up link (config + live page)
   2  Script     lints the micro-drama script: 3-5 scenes, short spoken lines, a hit word per caption, brand said, CTA
   3  Casting    picks this ad's own look and narrator voice; never repeats a recent combination (config/studio_ledger.json)
-  4  Visuals    hero object + scene stills (service_batch / Pollinations); every still is graded and re-rolled if weak
+  4  Visuals    hero object + scene stills (service_batch / Pollinations); every still is graded (size, light, sharpness,
+                no duplicate) and judged against its own script line with free CLIP (shows the action, adults not kids,
+                no people in object-only shots); weak or off-script stills are re-rolled and the best one is kept
   5  Statics    feed 1080x1350 + story 1080x1920 (service_batch.static_ad / product_batch looks)
   6  Voice      narrator per scene (narrator.py, Kokoro blend), checked for silence and length
   7  Reel       captions, logo bug, beat bed, ducking, end card with QR (service_batch.reel)
@@ -139,6 +141,61 @@ def still_quality(path, w_need, h_need):
     ok = (im.width >= w_need * 0.5 and im.height >= h_need * 0.5 and 22 <= m["mean"] <= 228 and m["std"] >= 24
           and m["sharp"] >= 35)
     return ok, m
+
+
+_CLIP = None
+
+
+def clip_ready():
+    """Free open-source CLIP (open_clip, LAION weights) when installed. CI installs it; locally it is skipped."""
+    global _CLIP
+    if _CLIP is None:
+        try:
+            import open_clip
+            import torch
+            m, _, pre = open_clip.create_model_and_transforms("ViT-B-32", pretrained="laion2b_s34b_b79k")
+            m.eval()
+            _CLIP = (m, pre, open_clip.get_tokenizer("ViT-B-32"), torch)
+        except Exception as e:  # noqa: BLE001
+            log("scene judge unavailable:", str(e)[:120])
+            _CLIP = False
+    return _CLIP or None
+
+
+def _probs(img_feat, texts):
+    m, _, tok, torch = _CLIP
+    with torch.no_grad():
+        t = m.encode_text(tok(texts))
+        t = t / t.norm(dim=-1, keepdim=True)
+        return (100 * img_feat @ t.T).softmax(dim=-1)[0].tolist()
+
+
+def judge_scene(path, shot, all_shots):
+    """Does the still show what the script asks for? Returns (ok, metrics) or (None, {}) without CLIP.
+    match: the still must fit its own shot better than the other scenes' shots.
+    people: object-only shots must not show a person.  adults: character shots must not read as kids or teens."""
+    if not clip_ready():
+        return None, {}
+    m, pre, _, torch = _CLIP
+    with torch.no_grad():
+        f = m.encode_image(pre(Image.open(path).convert("RGB")).unsqueeze(0))
+        f = f / f.norm(dim=-1, keepdim=True)
+    own = all_shots.index(shot) if shot in all_shots else 0
+    p = _probs(f, [s[:300] for s in all_shots])
+    out = {"match": round(p[own], 3)}
+    ok = p[own] == max(p) and p[own] >= 0.3
+    low = shot.lower()
+    if "no people" in low or "object shot" in low or "object-only" in low:
+        q = _probs(f, ["an object on its own in a room, no people", "a person or a cartoon character"])
+        out["no_person"] = round(q[0], 3)
+        ok = ok and q[0] >= 0.5
+    elif re.search(r"\b(character|man|woman|owner|worker|plumber|contractor|people|person)\b", low):
+        q = _probs(f, ["a cartoon grown man or woman, adult aged 30 to 55",
+                       "a cartoon child, kid or teenager with a young face"])
+        out["adult"] = round(q[0], 3)
+        ok = ok and q[0] >= 0.55
+    out["scene_ok"] = bool(ok)
+    return bool(ok), out
 
 
 def upscale(src, out, size=(1080, 1920)):
@@ -475,14 +532,21 @@ def run_service(svc, cfg, args, led):
                 if not p:
                     break
                 ok, m = still_quality(p, 1080, 1920)
+                fits, jm = judge_scene(p, sc["shot"], [x["shot"] for x in svc["scenes"]])
+                m.update(jm)
+                if fits is False:
+                    ok = False
                 h = dhash(Image.open(p))
                 dup = any(int((h != o).sum()) < 8 for o in hashes)
                 m.update(roll=roll + 1, ok=ok and not dup)
                 if dup:
                     m["rejected"] = "duplicate of an earlier scene"
+                elif fits is False:
+                    m["rejected"] = "does not show what the script asks for"
                 elif not ok:
                     m["rejected"] = "weak still"
-                if best is None or (m["ok"], m.get("sharp", 0)) > (best[1]["ok"], best[1].get("sharp", 0)):
+                rank = (m["ok"], m.get("match", 0), m.get("sharp", 0))
+                if best is None or rank > (best[1]["ok"], best[1].get("match", 0), best[1].get("sharp", 0)):
                     best = (p, m, h)
                 if m["ok"]:
                     break
@@ -531,8 +595,14 @@ def run_service(svc, cfg, args, led):
 
         # 9 Brand + 10 Gate
         rep.check("voice: narrator recorded every line", vo_ok, vo_ok, True)
-        rep.check("visuals: real renders, no fallbacks", good == len(svc["scenes"]) and hsrc != "drawn",
-                  f"{good}/{len(svc['scenes'])} scenes, hero {hsrc}", "all rendered")
+        rep.check("visuals: every scene rendered, sharp and on-script", good == len(svc["scenes"]) and hsrc != "drawn",
+                  f"{good}/{len(svc['scenes'])} scenes, hero {hsrc}", "all scenes pass")
+        if clip_ready():
+            rep.check("visuals: scenes match the script", all(x.get("scene_ok") for x in vis["scenes"]),
+                      [x.get("match") for x in vis["scenes"]], "each still fits its own shot best")
+        else:
+            rep.check("visuals: scenes match the script", False if REQUIRE_QR else None, "scene judge not installed",
+                      "open_clip in CI")
         gate_static(rep, os.path.join(wd, "feed.png"), sb.SIZES["feed"], svc["link"], "feed")
         gate_static(rep, os.path.join(wd, "story.png"), sb.SIZES["story"], svc["link"], "story")
         gate_reel(rep, final, svc["link"], wd)
@@ -649,7 +719,7 @@ def write_index():
         media = ""
         if ok and os.path.exists(os.path.join(OUT, i, "reel.mp4")):
             media += f'<video src="{i}/reel.mp4" controls playsinline preload="none" poster="{i}/poster.jpg"></video>'
-        for n in ("story.png", "feed.png", "rejected-story.png"):
+        for n in (("story.png", "feed.png") if ok else ("rejected-story.png",)):
             if os.path.exists(os.path.join(OUT, i, n)):
                 media += f'<img src="{i}/{n}" alt="{html.escape(i)} {n}">'
         fails = "".join(f"<li>{html.escape(c['check'])}: {html.escape(str(c['value']))[:90]}</li>"
