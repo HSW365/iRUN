@@ -135,9 +135,23 @@ def still_quality(path, w_need, h_need):
     g = gray(im, 270)
     m = {"size": list(im.size), "mean": round(float(g.mean()), 1), "std": round(float(g.std()), 1),
          "sharp": round(sharpness(im), 1)}
-    ok = (im.width >= w_need * 0.9 and im.height >= h_need * 0.9 and 22 <= m["mean"] <= 228 and m["std"] >= 24
+    # the free image tier serves 576x1024; anything under half the target size is a broken render
+    ok = (im.width >= w_need * 0.5 and im.height >= h_need * 0.5 and 22 <= m["mean"] <= 228 and m["std"] >= 24
           and m["sharp"] >= 35)
     return ok, m
+
+
+def upscale(src, out, size=(1080, 1920)):
+    """Bring a free-tier still up to reel size: Lanczos to the target, then a light detail unsharp."""
+    from PIL import ImageFilter
+    im = Image.open(src).convert("RGB")
+    if im.size != size:
+        r = max(size[0] / im.width, size[1] / im.height)
+        im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        x, y = (im.width - size[0]) // 2, (im.height - size[1]) // 2
+        im = im.crop((x, y, x + size[0], y + size[1])).filter(ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=2))
+    im.save(out, "JPEG", quality=95)
+    return out
 
 
 def find_template(hay, tile, heights, region=None, step=3):
@@ -454,25 +468,33 @@ def run_service(svc, cfg, args, led):
         hashes = []
         for i, sc in enumerate(svc["scenes"]):
             out = os.path.join(wd, f"scene{i + 1}.jpg")
-            m, src = {}, "none"
+            best, src = None, "none"
             for roll in range(args.rolls):
-                if os.path.exists(out):
-                    os.remove(out)
-                p, src = sb.generate(f"{sc['shot']}, {scene_look}", seed + i * 101 + roll * 1009, 1080, 1920, out)
+                rp = os.path.join(wd, f"scene{i + 1}-roll{roll + 1}.jpg")
+                p, src = sb.generate(f"{sc['shot']}, {scene_look}", seed + i * 101 + roll * 1009, 1080, 1920, rp)
                 if not p:
                     break
                 ok, m = still_quality(p, 1080, 1920)
                 h = dhash(Image.open(p))
                 dup = any(int((h != o).sum()) < 8 for o in hashes)
-                if ok and not dup:
-                    hashes.append(h)
+                m.update(roll=roll + 1, ok=ok and not dup)
+                if dup:
+                    m["rejected"] = "duplicate of an earlier scene"
+                elif not ok:
+                    m["rejected"] = "weak still"
+                if best is None or (m["ok"], m.get("sharp", 0)) > (best[1]["ok"], best[1].get("sharp", 0)):
+                    best = (p, m, h)
+                if m["ok"]:
                     break
-                m["rejected"] = "duplicate of an earlier scene" if dup else "weak still"
                 log(f"visuals  scene {i + 1} roll {roll + 1} rejected: {m}")
-                os.remove(p)
-                src = "rejected"
-            vis["scenes"].append({"scene": i + 1, "src": src, **m})
-        good = sum(1 for s in vis["scenes"] if s["src"] in ("pollinations", "cache"))
+            if best:
+                upscale(best[0], out)          # keep the best roll, sized for the 1080x1920 reel
+                hashes.append(best[2])
+                src = "pollinations" if best[1]["ok"] else "weak"
+                vis["scenes"].append({"scene": i + 1, "src": src, **best[1]})
+            else:
+                vis["scenes"].append({"scene": i + 1, "src": src})
+        good = sum(1 for s in vis["scenes"] if s["src"] == "pollinations")
         rep.agent("visuals", "ok" if good == len(svc["scenes"]) and hsrc != "drawn" else "weak", **vis)
 
         # 5 Statics
@@ -669,7 +691,8 @@ def main():
             r = run_gate(folder, link)
             results.append(r)
             print(json.dumps({"id": r["id"], "passed": r["passed"], "score": r["score"],
-                              "fails": [c["check"] for c in r["checks"] if not c["ok"]]}))
+                              "fails": [c["check"] for c in r["checks"] if c["ok"] is False],
+                              "skipped": [c["check"] for c in r["checks"] if c["ok"] is None]}))
         return 0
     if a.kind == "service":
         cfg = json.load(open(os.path.join(ROOT, "config", "service_ads.json")))
