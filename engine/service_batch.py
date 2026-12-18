@@ -303,8 +303,9 @@ def hero_layer(svc, look, size, workdir, seed):
     if not path:
         return drawn_hero(svc, size), "drawn"
     im = Image.open(path).convert("RGB")
-    s = min(im.size)
-    im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2))
+    # free renders carry a small mark along the bottom edge: take the square from above it
+    s = int(min(im.width, im.height * 0.9))
+    im = im.crop(((im.width - s) // 2, int(im.height * 0.9) - s, (im.width + s) // 2, int(im.height * 0.9)))
     im = im.resize((size, size), Image.LANCZOS)
     # Feather into the background: soft round mask, plus luminance so the dark studio backdrop falls away.
     yy, xx = np.mgrid[0:size, 0:size]
@@ -763,7 +764,7 @@ def reel(svc, look, workdir, endcard_path, out_path, seed):
         zin = i % 2 == 0
         z = "min(1+0.0011*on,1.14)" if zin else "max(1.14-0.0011*on,1)"
         px = "iw/2-(iw/zoom/2)" if i % 3 else "(iw-iw/zoom)*on/%d" % nf
-        flt = [f"[0:v]scale=1296:2304,zoompan=z='{z}':x='{px}':y='ih/2-(ih/zoom/2)':d={nf}:s=1080x1920:fps={FPS},"
+        flt = [f"[0:v]crop=iw*0.9:ih*0.9:iw*0.05:0,scale=1296:2304,zoompan=z='{z}':x='{px}':y='ih/2-(ih/zoom/2)':d={nf}:s=1080x1920:fps={FPS},"
                f"eq=contrast=1.05:saturation=1.08,vignette=PI/5[bg]"]
         last = "bg"
         for j, cp in enumerate(caps):
