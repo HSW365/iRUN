@@ -1,0 +1,470 @@
+{
+ "id": "calltwin",
+ "kind": "service",
+ "started": "2026-12-18T07:07:26Z",
+ "agents": [
+  {
+   "agent": "brief",
+   "status": "ok",
+   "at": "2026-12-18T07:07:26Z",
+   "name": "CallTwin",
+   "price": "$500 setup, then $99/mo",
+   "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant"
+  },
+  {
+   "agent": "script",
+   "status": "ok",
+   "at": "2026-12-18T07:07:26Z",
+   "notes": [],
+   "auto_fixed": false
+  },
+  {
+   "agent": "casting",
+   "status": "ok",
+   "at": "2026-12-18T07:07:26Z",
+   "look": "warm-interior",
+   "voice": "af_heart:0.7,af_bella:0.3",
+   "voice_shared_recently": false
+  },
+  {
+   "agent": "visuals",
+   "status": "weak",
+   "at": "2026-12-18T07:25:34Z",
+   "hero": "pollinations",
+   "scenes": [
+    {
+     "scene": 1,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 60.2,
+     "std": 40.4,
+     "sharp": 98.2,
+     "rejected": "weak still"
+    },
+    {
+     "scene": 2,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 106.7,
+     "std": 55.1,
+     "sharp": 78.1,
+     "rejected": "weak still"
+    },
+    {
+     "scene": 3,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 123.2,
+     "std": 55.1,
+     "sharp": 75.1,
+     "rejected": "weak still"
+    },
+    {
+     "scene": 4,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 74.6,
+     "std": 61.3,
+     "sharp": 82.2,
+     "rejected": "weak still"
+    }
+   ]
+  },
+  {
+   "agent": "statics",
+   "status": "ok",
+   "at": "2026-12-18T07:25:43Z",
+   "files": [
+    "feed.png",
+    "story.png"
+   ]
+  },
+  {
+   "agent": "voice",
+   "status": "ok",
+   "at": "2026-12-18T07:29:32Z",
+   "lines": 5,
+   "voice": "af_heart:0.7,af_bella:0.3"
+  },
+  {
+   "agent": "reel",
+   "status": "ok",
+   "at": "2026-12-18T07:29:32Z",
+   "seconds": 17.2
+  },
+  {
+   "agent": "master",
+   "status": "ok",
+   "at": "2026-12-18T07:29:46Z",
+   "target": "-14 LUFS, -1 dBTP"
+  },
+  {
+   "agent": "gate",
+   "status": "reject",
+   "at": "2026-12-18T07:30:00Z",
+   "score": 92,
+   "hard_fails": [
+    "visuals: real renders, no fallbacks"
+   ]
+  },
+  {
+   "agent": "casting",
+   "status": "ok",
+   "at": "2026-12-18T07:30:00Z",
+   "look": "sunrise",
+   "voice": "af_heart:0.7,af_bella:0.3",
+   "voice_shared_recently": false
+  },
+  {
+   "agent": "visuals",
+   "status": "weak",
+   "at": "2026-12-18T07:43:59Z",
+   "hero": "pollinations",
+   "scenes": [
+    {
+     "scene": 1,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 66.8,
+     "std": 50.0,
+     "sharp": 91.1,
+     "rejected": "weak still"
+    },
+    {
+     "scene": 2,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 111.9,
+     "std": 68.4,
+     "sharp": 83.4,
+     "rejected": "weak still"
+    },
+    {
+     "scene": 3,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 91.6,
+     "std": 52.0,
+     "sharp": 83.1,
+     "rejected": "weak still"
+    },
+    {
+     "scene": 4,
+     "src": "rejected",
+     "size": [
+      576,
+      1024
+     ],
+     "mean": 54.3,
+     "std": 50.2,
+     "sharp": 76.2,
+     "rejected": "weak still"
+    }
+   ]
+  },
+  {
+   "agent": "statics",
+   "status": "ok",
+   "at": "2026-12-18T07:44:08Z",
+   "files": [
+    "feed.png",
+    "story.png"
+   ]
+  },
+  {
+   "agent": "voice",
+   "status": "ok",
+   "at": "2026-12-18T07:46:22Z",
+   "lines": 5,
+   "voice": "af_heart:0.7,af_bella:0.3"
+  },
+  {
+   "agent": "reel",
+   "status": "ok",
+   "at": "2026-12-18T07:46:22Z",
+   "seconds": 17.2
+  },
+  {
+   "agent": "master",
+   "status": "ok",
+   "at": "2026-12-18T07:46:36Z",
+   "target": "-14 LUFS, -1 dBTP"
+  },
+  {
+   "agent": "gate",
+   "status": "reject",
+   "at": "2026-12-18T07:46:49Z",
+   "score": 96,
+   "hard_fails": [
+    "visuals: real renders, no fallbacks"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "voice: narrator recorded every line",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "visuals: real renders, no fallbacks",
+   "ok": false,
+   "value": "0/4 scenes, hero pollinations",
+   "need": "all rendered",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "feed: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "feed: crisp",
+   "ok": true,
+   "value": 1840.7,
+   "need": ">= 120",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "feed: contrast",
+   "ok": true,
+   "value": 63.5,
+   "need": ">= 30",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "feed: HSW365 Media logo",
+   "ok": true,
+   "value": 0.842,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "feed: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/calltwin-24-7-virtual-assistant"
+   ],
+   "need": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "story: size",
+   "ok": true,
+   "value": [
+    1080,
+    1920
+   ],
+   "need": [
+    1080,
+    1920
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "story: crisp",
+   "ok": true,
+   "value": 1375.1,
+   "need": ">= 120",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "story: contrast",
+   "ok": true,
+   "value": 62.2,
+   "need": ">= 30",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "story: HSW365 Media logo",
+   "ok": true,
+   "value": 0.774,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "story: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/calltwin-24-7-virtual-assistant"
+   ],
+   "need": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: vertical 1080x1920",
+   "ok": true,
+   "value": "1080x1920",
+   "need": "1080x1920",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: 30 fps",
+   "ok": true,
+   "value": 30.0,
+   "need": 30,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: length 14-35 s",
+   "ok": true,
+   "value": 17.2,
+   "need": "14-35 s",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: has audio",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: loudness -14 LUFS",
+   "ok": true,
+   "value": -13.9,
+   "need": "-15.5 to -12.5 LUFS",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: no clipping",
+   "ok": true,
+   "value": -1.1,
+   "need": "<= -0.5 dBFS peak",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: narration covers the ad",
+   "ok": true,
+   "value": 0.567,
+   "need": ">= 0.45 of the runtime",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: no black gaps",
+   "ok": true,
+   "value": [],
+   "need": "none after the first 0.3 s",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: never frozen before the end card",
+   "ok": true,
+   "value": [],
+   "need": "no still stretch > 2.5 s",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: logo on every sampled frame",
+   "ok": true,
+   "value": [
+    0.71,
+    0.73,
+    0.74,
+    0.74,
+    0.7,
+    0.7
+   ],
+   "need": ">= 0.55 each",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: frames crisp",
+   "ok": true,
+   "value": 282.3,
+   "need": ">= 60 median",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "reel: shots look different",
+   "ok": true,
+   "value": 12,
+   "need": ">= 8 bits apart",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "reel end card: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/calltwin-24-7-virtual-assistant"
+   ],
+   "need": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+   "hard": true,
+   "weight": 1.0
+  }
+ ],
+ "attempts": 2,
+ "reel_probe": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0,
+  "audio": true,
+  "dur": 17.233333
+ },
+ "score": 96,
+ "passed": false,
+ "hard_fails": [
+  "visuals: real renders, no fallbacks"
+ ],
+ "finished": "2026-12-18T07:46:49Z",
+ "meta": {
+  "name": "CallTwin",
+  "price": "$500 setup, then $99/mo",
+  "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant"
+ }
+}
