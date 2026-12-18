@@ -1,0 +1,202 @@
+{
+  "at": "2026-12-18T23:35:13.726343Z",
+  "service_key": true,
+  "status": {
+    "lanes": [
+      "GPT-6 Luna (free)",
+      "GPT-OSS 120B (CallTwin)"
+    ],
+    "providers": {
+      "pollinations_catalog": false,
+      "groq": false,
+      "free_writer": true,
+      "relay": true,
+      "claude": false
+    },
+    "image_models": [
+      "sana"
+    ],
+    "routes": {
+      "write": {
+        "team": [
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "sales": {
+        "team": [
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "script": {
+        "team": [
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "caption": {
+        "team": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "code": {
+        "team": [
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "plan": {
+        "team": [
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "chat": {
+        "team": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      },
+      "judge": {
+        "team": [
+          "GPT-6 Luna (free)"
+        ],
+        "order": [
+          "GPT-OSS 120B (CallTwin)",
+          "GPT-6 Luna (free)"
+        ]
+      }
+    }
+  },
+  "jobs": [
+    {
+      "job": "script",
+      "ok": true,
+      "mode": "team",
+      "model": "openai/gpt-oss-120b",
+      "judge": null,
+      "team": [
+        {
+          "lane": "relay:calltwin",
+          "label": "GPT-OSS 120B (CallTwin)",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "ms": 1317
+        },
+        {
+          "lane": "free:openai",
+          "label": "GPT-6 Luna (free)",
+          "model": "openai",
+          "ok": false,
+          "error": "GPT-6 Luna (free): HTTP 400 Invalid model or alias: \"openai/gpt-6-luna:classic\". Must be a valid model name or alias."
+        }
+      ],
+      "final": "{\n  \"hook\": \"Ever missed a call and lost a job? Meet the AI that turns that loss into a win.\",\n  \"beats\": [\n    \"Plumbers are on the go\u2014when a call comes in while they're on a job, the line goes straight to voicemail, and that potential job disappears.\",\n    \"Enter CallTwin: an AI that answers the call, asks the right questions, and instantly books the appointment\u2014all while the plumber is still under the sink.\",\n    \"It works 24/7, handles the paperwork, sends confirmations, and frees up the plumber to focus on the work that matters, not the phone.\",\n    \"I\u2019m Hoodstar365, a U.S. Army veteran who knows the power of turning a setback into a victory. With CallTwin, missed calls become booked jobs, and the day\u2019s revenue stays on track.\"\n  ],\n  \"cta\": \"Tap the link now to try CallTwin and start turning every missed call into a booked job.\"\n}",
+      "answers": [
+        {
+          "lane": "relay:calltwin",
+          "model": "openai/gpt-oss-120b",
+          "text": "{\n  \"hook\": \"Ever missed a call and lost a job? Meet the AI that turns that loss into a win.\",\n  \"beats\": [\n    \"Plumbers are on the go\u2014when a call comes in while they're on a job, the line goes straight to voicemail, and that potential job disappears.\",\n    \"Enter CallTwin: an AI that answers the call, asks the right questions, and instantly books the appointment\u2014all while the plumber is still under the sink.\",\n    \"It works 24/7, handles the paperwork, sends confirmations, and frees up the plumber to focus on the work that matters, not the phone.\",\n    \"I\u2019m Hoodstar365, a U.S. Army veteran who knows the power of turning a setback into a victory. With CallTwin, missed calls become booked jobs, and the day\u2019s revenue stays on track.\"\n  ],\n  \"cta\": \"Tap the link now to try CallTwin and start turning every missed call into a booked job.\"\n}"
+        }
+      ],
+      "secs": 1.5,
+      "json_ok": true
+    },
+    {
+      "job": "caption",
+      "ok": true,
+      "mode": "team",
+      "model": "openai/gpt-oss-120b",
+      "judge": null,
+      "team": [
+        {
+          "lane": "relay:calltwin",
+          "label": "GPT-OSS 120B (CallTwin)",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "ms": 935
+        },
+        {
+          "lane": "free:openai",
+          "label": "GPT-6 Luna (free)",
+          "model": "openai",
+          "ok": false,
+          "error": "GPT-6 Luna (free): HTTP 402 Free limit reached: 1 reply every 45 seconds per network. Retry after 44s, or get unlimited replies with a Pollinations "
+        }
+      ],
+      "final": "Watch iRun turn ideas into eye\u2011catching promos\u2014auto\u2011created, auto\u2011posted, all in seconds. \ud83c\udfac\ud83d\ude80 #iRunMagic #AutoPromo #VideoAutomation #HSW365",
+      "answers": [
+        {
+          "lane": "relay:calltwin",
+          "model": "openai/gpt-oss-120b",
+          "text": "Watch iRun turn ideas into eye\u2011catching promos\u2014auto\u2011created, auto\u2011posted, all in seconds. \ud83c\udfac\ud83d\ude80 #iRunMagic #AutoPromo #VideoAutomation #HSW365"
+        }
+      ],
+      "secs": 1.0
+    },
+    {
+      "job": "sales",
+      "ok": true,
+      "mode": "team",
+      "model": "openai/gpt-oss-120b",
+      "judge": null,
+      "team": [
+        {
+          "lane": "relay:calltwin",
+          "label": "GPT-OSS 120B (CallTwin)",
+          "model": "openai/gpt-oss-120b",
+          "ok": true,
+          "ms": 625
+        }
+      ],
+      "final": "1. Never miss a service call again with CallTwin  \n2. CallTwin handles your missed HVAC calls  \n3. Let CallTwin answer calls while you\u2019re on the job",
+      "answers": [
+        {
+          "lane": "relay:calltwin",
+          "model": "openai/gpt-oss-120b",
+          "text": "1. Never miss a service call again with CallTwin  \n2. CallTwin handles your missed HVAC calls  \n3. Let CallTwin answer calls while you\u2019re on the job"
+        }
+      ],
+      "secs": 0.7
+    }
+  ],
+  "image": {
+    "ok": true,
+    "images": [
+      {
+        "url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-ads/brain/2026-12-18/5f7b0b7b-09d8-4ad6-ba69-5658edf1d7f5.jpg",
+        "model": "sana",
+        "ms": 4687
+      }
+    ],
+    "best": 0,
+    "judge": null,
+    "prompt": "Photorealistic 35mm shot of a blue plumber's work van parked in front of a sleek modern home at golden hour, warm sunlight bathing the scene, a smartphone glowing softly on the dashboard, shallow depth of field, tranquil professional mood.",
+    "secs": 6.1
+  }
+}
