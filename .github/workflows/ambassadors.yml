@@ -1,0 +1,56 @@
+name: iRun AI Brand Ambassadors
+
+# A fixed cast of AI models of every race and age presents every HSW365 product and service (engine/ambassadors.py):
+# cast sheet, feed + story ads and a phone-shot style Reel per ad, labeled as AI on every frame and caption.
+# Bump "rev" in config/ambassadors.json or run it from the Actions tab. Never posts: posting goes through
+# config/flyer_posts.json with the owner's OK.
+on:
+  push:
+    branches: [main]
+    paths: ["config/ambassadors.json", "engine/ambassadors.py"]
+  workflow_dispatch:
+    inputs:
+      ids: {description: "space-separated ad ids (blank = all)", default: ""}
+      statics_only: {description: "skip the Reels", type: boolean, default: false}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-ambassadors
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      IRUN_NARRATOR: kokoro
+      IRUN_IMAGE_TRIES: "8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt segno numpy pillow requests kokoro-onnx soundfile
+      - name: Narrator model
+        uses: actions/cache@v4
+        with: {path: assets/voice/models, key: kokoro-v1.0}
+      - name: Build
+        run: |
+          mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
+          ARGS="${{ inputs.ids }}"
+          [ "${{ inputs.statics_only }}" = "true" ] && ARGS="$ARGS --statics-only"
+          python engine/ambassadors.py $ARGS 2>&1 | tee out-ambassadors.log
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add assets/ads/ambassadors && (git diff --cached --quiet || git commit -qm "iRun AI brand ambassadors: cast, statics and Reels [skip ci]")
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ambassadors-log, path: out-ambassadors.log}
