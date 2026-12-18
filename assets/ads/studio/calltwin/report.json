@@ -1,12 +1,12 @@
 {
  "id": "calltwin",
  "kind": "service",
- "started": "2026-12-18T07:07:26Z",
+ "started": "2026-12-18T07:51:25Z",
  "agents": [
   {
    "agent": "brief",
    "status": "ok",
-   "at": "2026-12-18T07:07:26Z",
+   "at": "2026-12-18T07:51:25Z",
    "name": "CallTwin",
    "price": "$500 setup, then $99/mo",
    "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant"
@@ -14,78 +14,82 @@
   {
    "agent": "script",
    "status": "ok",
-   "at": "2026-12-18T07:07:26Z",
+   "at": "2026-12-18T07:51:25Z",
    "notes": [],
    "auto_fixed": false
   },
   {
    "agent": "casting",
    "status": "ok",
-   "at": "2026-12-18T07:07:26Z",
-   "look": "warm-interior",
+   "at": "2026-12-18T07:51:25Z",
+   "look": "golden-hour",
    "voice": "af_heart:0.7,af_bella:0.3",
    "voice_shared_recently": false
   },
   {
    "agent": "visuals",
-   "status": "weak",
-   "at": "2026-12-18T07:25:34Z",
+   "status": "ok",
+   "at": "2026-12-18T07:56:54Z",
    "hero": "pollinations",
    "scenes": [
     {
      "scene": 1,
-     "src": "rejected",
+     "src": "pollinations",
      "size": [
       576,
       1024
      ],
-     "mean": 60.2,
-     "std": 40.4,
-     "sharp": 98.2,
-     "rejected": "weak still"
+     "mean": 74.8,
+     "std": 50.9,
+     "sharp": 76.6,
+     "roll": 1,
+     "ok": true
     },
     {
      "scene": 2,
-     "src": "rejected",
+     "src": "pollinations",
      "size": [
       576,
       1024
      ],
-     "mean": 106.7,
-     "std": 55.1,
-     "sharp": 78.1,
-     "rejected": "weak still"
+     "mean": 103.5,
+     "std": 70.5,
+     "sharp": 89.9,
+     "roll": 1,
+     "ok": true
     },
     {
      "scene": 3,
-     "src": "rejected",
+     "src": "pollinations",
      "size": [
       576,
       1024
      ],
-     "mean": 123.2,
-     "std": 55.1,
-     "sharp": 75.1,
-     "rejected": "weak still"
+     "mean": 99.7,
+     "std": 55.5,
+     "sharp": 74.1,
+     "roll": 1,
+     "ok": true
     },
     {
      "scene": 4,
-     "src": "rejected",
+     "src": "pollinations",
      "size": [
       576,
       1024
      ],
-     "mean": 74.6,
-     "std": 61.3,
-     "sharp": 82.2,
-     "rejected": "weak still"
+     "mean": 46.7,
+     "std": 47.2,
+     "sharp": 70.0,
+     "roll": 1,
+     "ok": true
     }
    ]
   },
   {
    "agent": "statics",
    "status": "ok",
-   "at": "2026-12-18T07:25:43Z",
+   "at": "2026-12-18T07:57:06Z",
    "files": [
     "feed.png",
     "story.png"
@@ -94,131 +98,28 @@
   {
    "agent": "voice",
    "status": "ok",
-   "at": "2026-12-18T07:29:32Z",
+   "at": "2026-12-18T07:57:39Z",
    "lines": 5,
    "voice": "af_heart:0.7,af_bella:0.3"
   },
   {
    "agent": "reel",
    "status": "ok",
-   "at": "2026-12-18T07:29:32Z",
+   "at": "2026-12-18T07:57:39Z",
    "seconds": 17.2
   },
   {
    "agent": "master",
    "status": "ok",
-   "at": "2026-12-18T07:29:46Z",
+   "at": "2026-12-18T07:58:01Z",
    "target": "-14 LUFS, -1 dBTP"
   },
   {
    "agent": "gate",
-   "status": "reject",
-   "at": "2026-12-18T07:30:00Z",
-   "score": 92,
-   "hard_fails": [
-    "visuals: real renders, no fallbacks"
-   ]
-  },
-  {
-   "agent": "casting",
-   "status": "ok",
-   "at": "2026-12-18T07:30:00Z",
-   "look": "sunrise",
-   "voice": "af_heart:0.7,af_bella:0.3",
-   "voice_shared_recently": false
-  },
-  {
-   "agent": "visuals",
-   "status": "weak",
-   "at": "2026-12-18T07:43:59Z",
-   "hero": "pollinations",
-   "scenes": [
-    {
-     "scene": 1,
-     "src": "rejected",
-     "size": [
-      576,
-      1024
-     ],
-     "mean": 66.8,
-     "std": 50.0,
-     "sharp": 91.1,
-     "rejected": "weak still"
-    },
-    {
-     "scene": 2,
-     "src": "rejected",
-     "size": [
-      576,
-      1024
-     ],
-     "mean": 111.9,
-     "std": 68.4,
-     "sharp": 83.4,
-     "rejected": "weak still"
-    },
-    {
-     "scene": 3,
-     "src": "rejected",
-     "size": [
-      576,
-      1024
-     ],
-     "mean": 91.6,
-     "std": 52.0,
-     "sharp": 83.1,
-     "rejected": "weak still"
-    },
-    {
-     "scene": 4,
-     "src": "rejected",
-     "size": [
-      576,
-      1024
-     ],
-     "mean": 54.3,
-     "std": 50.2,
-     "sharp": 76.2,
-     "rejected": "weak still"
-    }
-   ]
-  },
-  {
-   "agent": "statics",
-   "status": "ok",
-   "at": "2026-12-18T07:44:08Z",
-   "files": [
-    "feed.png",
-    "story.png"
-   ]
-  },
-  {
-   "agent": "voice",
-   "status": "ok",
-   "at": "2026-12-18T07:46:22Z",
-   "lines": 5,
-   "voice": "af_heart:0.7,af_bella:0.3"
-  },
-  {
-   "agent": "reel",
-   "status": "ok",
-   "at": "2026-12-18T07:46:22Z",
-   "seconds": 17.2
-  },
-  {
-   "agent": "master",
-   "status": "ok",
-   "at": "2026-12-18T07:46:36Z",
-   "target": "-14 LUFS, -1 dBTP"
-  },
-  {
-   "agent": "gate",
-   "status": "reject",
-   "at": "2026-12-18T07:46:49Z",
-   "score": 96,
-   "hard_fails": [
-    "visuals: real renders, no fallbacks"
-   ]
+   "status": "pass",
+   "at": "2026-12-18T07:58:22Z",
+   "score": 100,
+   "hard_fails": []
   }
  ],
  "checks": [
@@ -232,8 +133,8 @@
   },
   {
    "check": "visuals: real renders, no fallbacks",
-   "ok": false,
-   "value": "0/4 scenes, hero pollinations",
+   "ok": true,
+   "value": "4/4 scenes, hero pollinations",
    "need": "all rendered",
    "hard": true,
    "weight": 1.0
@@ -255,7 +156,7 @@
   {
    "check": "feed: crisp",
    "ok": true,
-   "value": 1840.7,
+   "value": 1834.4,
    "need": ">= 120",
    "hard": false,
    "weight": 1.0
@@ -303,7 +204,7 @@
   {
    "check": "story: crisp",
    "ok": true,
-   "value": 1375.1,
+   "value": 1362.3,
    "need": ">= 120",
    "hard": false,
    "weight": 1.0
@@ -411,11 +312,11 @@
    "ok": true,
    "value": [
     0.71,
-    0.73,
-    0.74,
-    0.74,
     0.7,
-    0.7
+    0.7,
+    0.72,
+    0.7,
+    0.71
    ],
    "need": ">= 0.55 each",
    "hard": true,
@@ -424,7 +325,7 @@
   {
    "check": "reel: frames crisp",
    "ok": true,
-   "value": 282.3,
+   "value": 284.0,
    "need": ">= 60 median",
    "hard": false,
    "weight": 1.0
@@ -432,7 +333,7 @@
   {
    "check": "reel: shots look different",
    "ok": true,
-   "value": 12,
+   "value": 11,
    "need": ">= 8 bits apart",
    "hard": false,
    "weight": 1.0
@@ -448,7 +349,7 @@
    "weight": 1.0
   }
  ],
- "attempts": 2,
+ "attempts": 1,
  "reel_probe": {
   "w": 1080,
   "h": 1920,
@@ -456,12 +357,10 @@
   "audio": true,
   "dur": 17.233333
  },
- "score": 96,
- "passed": false,
- "hard_fails": [
-  "visuals: real renders, no fallbacks"
- ],
- "finished": "2026-12-18T07:46:49Z",
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T07:58:22Z",
  "meta": {
   "name": "CallTwin",
   "price": "$500 setup, then $99/mo",

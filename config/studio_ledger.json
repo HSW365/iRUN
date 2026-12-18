@@ -1,4 +1,11 @@
 {
  "_about": "iRun Studio casting history: the look and voice every ad used, newest last. Casting skips anything in the last few entries so no two ads share a template.",
- "recent": []
+ "recent": [
+  {
+   "id": "calltwin",
+   "look": "golden-hour",
+   "voice": "af_heart:0.7,af_bella:0.3",
+   "at": "2026-12-18T07:58:22Z"
+  }
+ ]
 }
