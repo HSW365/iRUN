@@ -1,15 +1,4 @@
 {
  "_about": "Ads that passed the iRun Studio gate. Nothing here posts by itself.",
- "ready": [
-  {
-   "id": "calltwin",
-   "kind": "service",
-   "score": 100,
-   "dir": "assets/ads/studio/calltwin",
-   "name": "CallTwin",
-   "price": "$500 setup, then $99/mo",
-   "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
-   "passed_at": "2026-12-18T07:58:22Z"
-  }
- ]
+ "ready": []
 }
