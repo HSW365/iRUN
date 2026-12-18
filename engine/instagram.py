@@ -110,3 +110,36 @@ def publish_image(image_url, caption="", account=accounts.MAIN, story=False):
         raise RuntimeError(f"IG publish failed: {p}")
     link = requests.get(f"{GRAPH}/{p['id']}", params={"fields": "permalink", "access_token": tok}, timeout=30).json()
     return {"post_id": p["id"], "permalink": link.get("permalink")}
+
+
+def publish_carousel(image_urls, caption="", account=accounts.MAIN):
+    """Post an Instagram carousel (2-10 JPEG slides, public URLs, in order) with one caption."""
+    if not 2 <= len(image_urls) <= 10:
+        raise RuntimeError(f"IG carousel needs 2-10 images, got {len(image_urls)}")
+    tok = access_token(account)
+    uid = user_id(tok, account)
+    children = []
+    for u in image_urls:
+        c = requests.post(f"{GRAPH}/{uid}/media", timeout=60,
+                          data={"image_url": u, "is_carousel_item": "true", "access_token": tok}).json()
+        if "id" not in c:
+            raise RuntimeError(f"IG carousel slide failed: {c}")
+        children.append(c["id"])
+    parent = requests.post(f"{GRAPH}/{uid}/media", timeout=60, data={
+        "media_type": "CAROUSEL", "children": ",".join(children), "caption": caption[:2200], "access_token": tok}).json()
+    if "id" not in parent:
+        raise RuntimeError(f"IG carousel container failed: {parent}")
+    cid = parent["id"]
+    for _ in range(30):
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=30).json()
+        code = st.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"IG processing failed: {st}")
+        time.sleep(4)
+    p = requests.post(f"{GRAPH}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60).json()
+    if "id" not in p:
+        raise RuntimeError(f"IG publish failed: {p}")
+    link = requests.get(f"{GRAPH}/{p['id']}", params={"fields": "permalink", "access_token": tok}, timeout=30).json()
+    return {"post_id": p["id"], "permalink": link.get("permalink")}

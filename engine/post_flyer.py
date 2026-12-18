@@ -2,6 +2,7 @@
   {"id": "...", "image": "assets/flyers/x.png", "kind": "feed" | "story", "account": "hoodstar365",
    "caption": "...", "at": "2026-12-12T00:30:00Z", "done": false}
 or a scheduled Reel: {"id": "...", "video": "assets/ads/built/x.mp4", "kind": "reel", "caption": "...", "at": "...", "done": false}
+or a carousel: {"id": "...", "images": ["assets/ads/slideshows/x/list/01.jpg", ...], "kind": "carousel", ...}
 Every item whose time has come is posted once to Instagram (feed photo or Story) and marked done with its post id.
 
 Pinterest: add "pinterest": {"title": "...", "link": "https://sign-up page", "board": "<optional board id>",
@@ -44,6 +45,13 @@ def _post_instagram(it, now, image_url):
         if not rows or not rows[0].get("video_url"):
             raise RuntimeError("Original promotional video is unavailable")
         return instagram.publish(rows[0]["video_url"], it.get("caption", ""), account=account)
+    if it.get("images"):  # carousel: every slide uploaded as a public JPEG, posted in order with one caption
+        urls = []
+        for n, rel in enumerate(it["images"], 1):
+            jpg = os.path.join("/tmp", f"{it['id']}-{n:02d}.jpg")
+            Image.open(os.path.join(ROOT, rel)).convert("RGB").save(jpg, "JPEG", quality=92)
+            urls.append(db.upload_public(jpg, f"flyers/{it['id']}/{n:02d}.jpg", content_type="image/jpeg"))
+        return instagram.publish_carousel(urls, it.get("caption", ""), account=account)
     if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
         url = db.upload_public(os.path.join(ROOT, it["video"]), f"{account}/ads/{it['id']}.mp4",
                                "video/mp4", bucket="irun-media")
@@ -129,7 +137,7 @@ def main():
                 it.update(done=True, posted_at=now.isoformat(), **res)
                 if it.get("repeat_every_days"):  # evergreen: queue the same post again, never expires
                     n = int(it.get("round", 1)) + 1
-                    nxt = {k: v for k, v in it.items() if k in ("image", "video", "kind", "account", "caption", "hold",
+                    nxt = {k: v for k, v in it.items() if k in ("image", "images", "video", "kind", "account", "caption", "hold",
                            "keep_cadence", "campaign", "owner_ok", "approved", "repeat_every_days", "pinterest",
                            "instagram", "source_post_id")}
                     base = it.get("base_id", it["id"])

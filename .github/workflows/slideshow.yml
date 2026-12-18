@@ -1,0 +1,44 @@
+name: iRun Slideshows
+
+# Viral slideshow formats (list, hot take, before/after, how-to, POV story) as Instagram carousels for every
+# product and service in config/slideshow.json. Commit config/slideshow_run.json (bump "rev") or run it from the
+# Actions tab. Renders and grades only; it never posts (posting is config/flyer_posts.json, held until the owner's go).
+on:
+  push:
+    branches: [main]
+    paths: ["config/slideshow_run.json"]
+  workflow_dispatch:
+    inputs:
+      items: {description: "space-separated item ids (blank = config/slideshow_run.json items, or all)", default: ""}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-slideshow
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      IRUN_IMAGE_TRIES: "6"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: pip install -q -r requirements.txt
+      - name: Render carousels
+        run: |
+          ITEMS="${{ inputs.items }}"
+          [ -z "$ITEMS" ] && ITEMS=$(jq -r '(.items // []) | join(" ")' config/slideshow_run.json)
+          python engine/slideshow.py $ITEMS 2>&1 | tee out-slideshow.log
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add assets/ads/slideshows && (git diff --cached --quiet || git commit -qm "iRun slideshows: carousels [skip ci]")
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
