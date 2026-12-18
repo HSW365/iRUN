@@ -43,13 +43,8 @@ def build(slug):
     user = f"Title: {req['title']}\nEpisodes: {n}\nStory: {req['story']}\n"
     if ids:
         user += "Use these cast ids for the leads: " + ", ".join(f"{k} ({v['name']})" for k, v in ids.items())
-    r = requests.post("https://api.anthropic.com/v1/messages", timeout=600,
-                      headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
-                      json={"model": MODEL, "max_tokens": 16000, "system": SYSTEM,
-                            "messages": [{"role": "user", "content": user}]})
-    r.raise_for_status()
-    text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
-    data = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+    import llm  # iRun Brain: several top models write it, a judge merges them
+    data = llm.ask_json(SYSTEM, user, max_tokens=8000, job="script")
     check(data)
     cast = {"film": req["title"].upper(), "look": LOOK, "grades": GRADES, "cast": data["cast"]}
     json.dump(cast, open(os.path.join(d, "cast.json"), "w"), indent=2)

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Multi-Model AI: Top Models Working as One | iRun Brain</title>
+<meta name="description" content="iRun Brain sends every job to the best AI model for it, has several top models answer at once and a judge merge them into one answer. Free, inside iRun.">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/brain.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="iRun Brain: Every Top AI Model Working as One">
+<meta property="og:description" content="Writing, scripts, captions, sales copy, code and images, each sent to the best model, answered by a team of models and merged by a judge.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/brain.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hsw365.github.io/iRUN/assets/brand/hsw365media-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iRun Brain | HSW365 Media">
+<meta name="twitter:description" content="All the top AI models working as one brain inside iRun.">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="assets/brand/hsw365media-logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"iRun Brain","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://hsw365.github.io/iRUN/brain.html","description":"A multi-model AI engine inside iRun. Each job is routed to the best AI model for it; for important work several models answer and a judge model merges them into one answer.","publisher":{"@type":"Organization","name":"HSW365 Media LLC","url":"https://hsw365.github.io/iRUN/","logo":"https://hsw365.github.io/iRUN/assets/brand/hsw365media-logo.jpg","sameAs":["https://www.instagram.com/hoodstar365/"]}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a multi-model AI engine?","acceptedAnswer":{"@type":"Answer","text":"It is one AI that uses many AI models. iRun Brain picks the model that is strongest at each job, asks several models at once for important work, and has a judge model combine their best parts into one final answer."}},{"@type":"Question","name":"Which AI models does iRun Brain use?","acceptedAnswer":{"@type":"Answer","text":"It uses the free models it can reach live, such as GPT-6 Luna and GPT-OSS 120B today, and adds Llama, Kimi, Qwen, Grok, DeepSeek, Mistral, GLM and Flux image models as soon as their free keys are connected. The live list is shown on this page."}},{"@type":"Question","name":"Does iRun Brain cost extra?","acceptedAnswer":{"@type":"Answer","text":"No. iRun Brain runs on free model access first, so iRun keeps working without paid AI credits."}}]}]}</script>
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+:root{--acc:#22d3ee;--acc2:#a78bfa;--glow:rgba(34,211,238,.14)}
+body{background:var(--bg);color:var(--text);font-family:var(--body,Inter,system-ui,sans-serif);margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.brand img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--line2)}
+.brand span{background:linear-gradient(92deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--text2)}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--text)}
+.hero{position:relative;overflow:hidden;padding:84px 0 56px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:620px;background:radial-gradient(520px 340px at 72% 30%,rgba(167,139,250,.20),transparent 70%),radial-gradient(560px 360px at 25% 10%,var(--glow),transparent 70%);pointer-events:none}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+h1{font:900 clamp(46px,7.6vw,96px)/.9 var(--disp);text-transform:uppercase;margin:16px 0 18px;letter-spacing:.005em}
+h1 em{font-style:normal;display:block;background:linear-gradient(92deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:640px;font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 26px}
+.heroGrid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
+.stat b{display:block;font:900 40px/1 var(--disp)}.stat small{color:var(--mut);font-size:13px}
+.orbit{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
+.orbit .core{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 40% 35%,#1f2140,#0e0e18);border:1px solid var(--line2);box-shadow:0 0 80px rgba(167,139,250,.25),inset 0 0 40px rgba(34,211,238,.10)}
+.orbit .core img{width:46%;border-radius:12px}
+.orbit .ring{position:absolute;inset:4%;border-radius:50%;border:1px dashed var(--line2);animation:spin 60s linear infinite}
+.orbit .ring.r2{inset:18%;animation-duration:40s;animation-direction:reverse}
+.node{position:absolute;transform:translate(-50%,-50%);padding:7px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line2);font:700 12px var(--mono);white-space:nowrap;color:var(--text2)}
+.node.live{border-color:rgba(52,211,153,.55);color:var(--text)}
+.node.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 10px var(--ok)}
+.node.off{opacity:.45}
+@keyframes spin{to{transform:rotate(360deg)}}
+section.band{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font:900 clamp(34px,4.6vw,54px)/.95 var(--disp);text-transform:uppercase;margin:0 0 12px}
+h2+p{color:var(--text2);max-width:680px;margin:0 0 30px;font-size:16px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .n{font:700 12px var(--mono);color:var(--acc)}.step h3{font:800 22px/1.05 var(--disp);text-transform:uppercase;margin:10px 0 8px}.step p{margin:0;color:var(--text2);font-size:14px;line-height:1.55}
+table.routes{width:100%;border-collapse:collapse;font-size:14px}
+.routes th,.routes td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.routes th{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.routes td:first-child{font:800 18px var(--disp);text-transform:uppercase;white-space:nowrap}
+.chip{display:inline-block;margin:2px 6px 2px 0;padding:4px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);font-size:12px}
+.chip.lead{border-color:rgba(34,211,238,.6);color:#bff5fd}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+/* console */
+.console{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 7px}
+label:first-child{margin-top:0}
+select,textarea,input[type=text]{width:100%;box-sizing:border-box;background:var(--raise);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:11px 12px;font:15px/1.45 var(--body,Inter,sans-serif)}
+textarea{resize:vertical;min-height:110px}
+select:focus,textarea:focus,input:focus{outline:none;border-color:var(--acc)}
+.seg{display:flex;background:var(--raise);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:var(--text2);padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.go{width:100%;margin-top:16px;border:0;border-radius:11px;padding:14px;cursor:pointer;background:linear-gradient(92deg,var(--acc),var(--acc2));color:#07070c;font:900 18px var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.go:disabled{opacity:.55;cursor:wait}
+.hint{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:8px}
+.final{border:1px solid rgba(167,139,250,.45);background:linear-gradient(180deg,rgba(167,139,250,.08),transparent 60%),var(--card);border-radius:16px;padding:20px;margin-bottom:16px}
+.final .hd{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.final .hd b{font:900 22px var(--disp);text-transform:uppercase}
+.badge{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--text2)}
+pre.out{white-space:pre-wrap;word-wrap:break-word;margin:0;font:14.5px/1.6 var(--body,Inter,sans-serif);color:var(--text)}
+.copy{border:1px solid var(--line2);background:none;color:var(--text2);border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card .who{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:8px}
+.card .who b{font-weight:800}.card .who span{color:var(--mut);font-family:var(--mono);font-size:11.5px}
+.card pre{max-height:240px;overflow:auto;font-size:13px}
+.card.bad{border-color:rgba(239,68,68,.35)}.card.bad pre{color:#fca5a5}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.imgs figure{margin:0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.imgs figure.win{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.imgs img{display:block;width:100%;height:auto}
+.imgs figcaption{padding:8px 10px;font:700 11.5px var(--mono);color:var(--text2);display:flex;justify-content:space-between}
+.empty{border:1.5px dashed var(--line2);border-radius:16px;padding:46px 20px;text-align:center;color:var(--mut)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:8px}
+.err{color:#fca5a5;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+#lockedConsole{text-align:center;padding:44px 20px}
+#lockedConsole p{color:var(--text2);max-width:520px;margin:10px auto 18px}
+.recent{width:100%;border-collapse:collapse;font-size:13px}
+.recent td{padding:8px 6px;border-bottom:1px solid var(--line);color:var(--text2)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font:800 20px var(--disp);text-transform:uppercase}
+.faq p{color:var(--text2);line-height:1.6;margin:10px 0 0;max-width:760px}
+footer{padding:36px 0;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer img{width:30px;height:30px;border-radius:7px}
+@media (max-width:900px){.heroGrid,.console{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.orbit{margin:0 auto;max-width:360px}.top nav{display:none}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.routes td:first-child{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" title="iRun home"><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media logo" width="34" height="34">iRun <span>Brain</span></a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#models">Live models</a><a href="#console">Console</a><a href="#faq">FAQ</a><a href="editor.html">Edit Studio</a><a href="admaker.html">AI Ad Maker</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap heroGrid">
+  <div>
+    <div class="eyebrow">Multi-model AI engine · built into iRun</div>
+    <h1>All the top AI models<em>working as one</em></h1>
+    <p class="lede">iRun Brain sends every job to the AI model that is strongest at it. For scripts, captions, sales copy, plans and code, several top models answer at the same time, then a judge model keeps the best parts of each and hands you one finished answer. Every iRun agent thinks with it.</p>
+    <div class="stats">
+      <div class="stat"><b id="sModels">…</b><small>models live now</small></div>
+      <div class="stat"><b id="sJobs">7</b><small>kinds of jobs routed</small></div>
+      <div class="stat"><b>$0</b><small>free models first</small></div>
+    </div>
+  </div>
+  <div class="orbit" id="orbit" aria-label="Models connected to iRun Brain">
+    <div class="ring"></div><div class="ring r2"></div>
+    <div class="core"><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media" width="120" height="120"></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How the brain thinks</h2>
+  <p>One request goes in. iRun Brain decides what kind of job it is, picks the models built for it, runs them together and merges the result, all in one call.</p>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Reads the job</h3><p>Script, caption, sales email, plan, code, chat or image. Each kind has its own ranked list of models.</p></div>
+    <div class="step"><div class="n">02</div><h3>Picks the team</h3><p>The strongest models for that job, one per model family, so their answers really differ.</p></div>
+    <div class="step"><div class="n">03</div><h3>All answer at once</h3><p>The team works in parallel. A busy or failing model is skipped and the next one steps in.</p></div>
+    <div class="step"><div class="n">04</div><h3>Judge merges</h3><p>A reasoning model keeps the best lines, fixes mistakes and returns one answer in the exact format asked for.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="models"><div class="wrap">
+  <h2>Live models and routes</h2>
+  <p>Read live from iRun's AI server. The first chip in each row leads that job; the rest back it up or join the team.</p>
+  <div id="routes"><div class="empty"><span class="spinner"></span>Checking which models are live…</div></div>
+  <p class="note" id="imgModels"></p>
+  <p class="note" id="unlock"></p>
+</div></section>
+
+<section class="band" id="console"><div class="wrap">
+  <h2>Brain console</h2>
+  <p>Give the brain a job and watch every model's answer next to the merged one. Owner only.</p>
+  <div id="lockedConsole" class="panel">
+    <img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media logo" width="56" height="56" style="border-radius:12px">
+    <p>Sign in with your owner PIN to run jobs through iRun Brain.</p>
+    <button class="go" style="max-width:260px" onclick="window.HSW_OWNER_OPEN&&HSW_OWNER_OPEN()">Owner login</button>
+  </div>
+  <div class="console" id="appConsole" hidden>
+    <div class="panel">
+      <div class="seg" role="tablist" aria-label="Mode"><button class="on" data-kind="text" type="button">Text</button><button data-kind="image" type="button">Image</button></div>
+      <div id="textForm">
+        <label for="job">Job</label>
+        <select id="job">
+          <option value="">Auto (brain decides)</option>
+          <option value="script">Video script</option>
+          <option value="caption">Caption + hashtags</option>
+          <option value="sales">Sales copy / outreach</option>
+          <option value="write">Writing</option>
+          <option value="plan">Plan / strategy</option>
+          <option value="code">Code help</option>
+          <option value="chat">Quick chat</option>
+        </select>
+        <label>How to answer</label>
+        <div class="seg" id="modeSeg"><button class="on" data-team="1" type="button">Team + judge</button><button data-team="0" type="button">Best single model</button></div>
+        <label for="sys">Instructions</label>
+        <textarea id="sys" rows="4">You work for HSW365 Media (founder Hoodstar365, U.S. Army veteran, "Turn Negative Into Positive"). Write direct, confident and street-smart. No fake stats, no prices unless given.</textarea>
+        <label for="ask">Request</label>
+        <textarea id="ask" rows="6" placeholder="Example: A 20-second Reel script for CallTwin, the AI that answers a plumber's missed calls and books the job."></textarea>
+      </div>
+      <div id="imageForm" hidden>
+        <label for="iprompt">Describe the image</label>
+        <textarea id="iprompt" rows="6" placeholder="Example: A plumber's van outside a modern home at golden hour, phone on the dashboard showing a booked job."></textarea>
+        <label for="isize">Size</label>
+        <select id="isize"><option value="768x1344">Vertical 9:16</option><option value="1024x1024">Square</option><option value="1344x768">Wide 16:9</option><option value="896x1120">Feed 4:5</option></select>
+        <label for="icount">Versions</label>
+        <select id="icount"><option>2</option><option selected>3</option><option>4</option></select>
+        <p class="hint">The writing team sharpens your idea into an art-director prompt, the image models each paint it, and a vision model picks the strongest one when a vision model is live.</p>
+      </div>
+      <button class="go" id="run" type="button">Run the brain</button>
+      <p class="hint" id="runHint">Team mode takes about 15 to 60 seconds.</p>
+    </div>
+    <div id="results"><div class="empty">Results show here: the merged answer first, then every model's own answer.</div></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <label>Recent jobs</label>
+    <table class="recent"><tbody id="recent"><tr><td>Loading…</td></tr></tbody></table>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details open><summary>What is a multi-model AI engine?</summary><p>It is one AI that uses many AI models. iRun Brain picks the model that is strongest at each job, asks several models at once for important work, and has a judge model combine their best parts into one final answer.</p></details>
+  <details><summary>Which AI models does it use?</summary><p>Every free model it can reach right now, listed live above. More models join the moment their free keys are connected: Llama, Kimi, Qwen and GPT-OSS through Groq, and GPT-6, Grok, DeepSeek, Mistral, GLM and Flux images through Pollinations.</p></details>
+  <details><summary>Which iRun tools use it?</summary><p>All of iRun's AI agents: the agent team, toolkit, creator and app chat, the video script writer behind the daily posts, the movie story writer and the podcast title writer. Learn how iRun posts for you on the <a href="index.html">iRun home page</a>, or make ads with the <a href="admaker.html">AI Ad Maker</a>.</p></details>
+  <details><summary>Does it cost extra?</summary><p>No. iRun Brain runs on free model access first, so iRun keeps working without paid AI credits.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media logo" width="30" height="30" loading="lazy"><span>iRun Brain by HSW365 Media LLC · Hoodstar365 · <a href="https://www.instagram.com/hoodstar365/">@hoodstar365</a></span><span style="margin-left:auto"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div></footer>
+
+<script src="owner-login.js?v=4"></script>
+<script src="assets/irun-ai.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var JOBS = { write: "Writing", sales: "Sales copy", script: "Video scripts", caption: "Captions", code: "Code", plan: "Plans", chat: "Quick chat", judge: "Judge" };
+  var kind = "text", team = true, busy = false;
+
+  function ago(t) { var s = Math.max(1, (Date.now() - new Date(t).getTime()) / 1000); return s < 60 ? Math.round(s) + "s ago" : s < 3600 ? Math.round(s / 60) + "m ago" : s < 86400 ? Math.round(s / 3600) + "h ago" : Math.round(s / 86400) + "d ago"; }
+
+  function drawOrbit(lanes) {
+    var o = $("orbit");
+    o.querySelectorAll(".node").forEach(function (n) { n.remove(); });
+    var names = lanes.map(function (l) { return { t: l.label, live: true }; });
+    ["Llama", "Kimi", "Qwen", "Grok", "DeepSeek", "Mistral", "Flux"].forEach(function (n) {
+      if (!names.some(function (x) { return x.t.toLowerCase().indexOf(n.toLowerCase()) >= 0; })) names.push({ t: n, live: false });
+    });
+    names = names.slice(0, 12);
+    names.forEach(function (n, i) {
+      var a = (i / names.length) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 37 : 46;
+      var el = document.createElement("div");
+      el.className = "node " + (n.live ? "live" : "off");
+      el.style.left = (50 + r * Math.cos(a)) + "%"; el.style.top = (50 + r * Math.sin(a)) + "%";
+      el.textContent = n.t.length > 22 ? n.t.slice(0, 21) + "…" : n.t;
+      el.title = n.live ? "Live now" : "Joins when its free key is connected";
+      o.appendChild(el);
+    });
+  }
+
+  function drawStatus(s) {
+    $("sModels").textContent = (s.lanes || []).length;
+    drawOrbit(s.lanes || []);
+    var rows = Object.keys(JOBS).map(function (j) {
+      var r = (s.routes || {})[j] || { team: [], order: [] };
+      var order = r.order.length ? r.order : r.team;
+      return "<tr><td>" + esc(JOBS[j]) + "</td><td>" + order.map(function (m, i) { return '<span class="chip' + (i === 0 ? " lead" : "") + '">' + esc(m) + "</span>"; }).join("") +
+        "</td><td>" + (r.team.length > 1 ? esc(r.team.length) + " models + judge" : j === "judge" ? "merges team answers" : "single model") + "</td></tr>";
+    }).join("");
+    $("routes").innerHTML = '<table class="routes"><thead><tr><th>Job</th><th>Models, best first</th><th>Team</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    $("imgModels").textContent = "Image models live: " + ((s.image_models || []).join(", ") || "none");
+    var p = s.providers || {}, more = [];
+    if (!p.groq) more.push("Groq (Llama, Kimi, Qwen, GPT-OSS)");
+    if (!p.pollinations_catalog) more.push("Pollinations (GPT-6, Grok, DeepSeek, Mistral, GLM, Flux)");
+    $("unlock").textContent = more.length ? "Waiting on a free key: " + more.join(" and ") + ". They join automatically once their key is saved on iRun's AI server." : "";
+    var rec = s.recent || [];
+    $("recent").innerHTML = rec.length ? rec.map(function (r) {
+      return "<tr><td>" + esc(r.job || "") + "</td><td>" + esc(r.mode || "") + "</td><td>" + esc(String(r.winner || "").replace(/^judge:/, "judge · ").replace(/^\w+:/, "")) + "</td><td>" + (r.ms ? (r.ms / 1000).toFixed(1) + "s" : "") + "</td><td>" + (r.ok ? "✓" : "failed") + "</td><td>" + esc(ago(r.created_at)) + "</td></tr>";
+    }).join("") : "<tr><td>No jobs yet.</td></tr>";
+  }
+
+  function loadStatus() {
+    window.IRUN_BRAIN_STATUS().then(drawStatus).catch(function () {
+      $("routes").innerHTML = '<div class="err">Could not reach iRun\'s AI server. Refresh to try again.</div>';
+    });
+  }
+
+  function setKind(k) {
+    kind = k;
+    document.querySelectorAll("[data-kind]").forEach(function (b) { b.classList.toggle("on", b.dataset.kind === k); });
+    $("textForm").hidden = k !== "text"; $("imageForm").hidden = k !== "image";
+    $("runHint").textContent = k === "image" ? "Images take about 20 to 90 seconds." : team ? "Team mode takes about 15 to 60 seconds." : "Single model takes a few seconds.";
+  }
+  document.querySelectorAll("[data-kind]").forEach(function (b) { b.onclick = function () { setKind(b.dataset.kind); }; });
+  document.querySelectorAll("#modeSeg button").forEach(function (b) {
+    b.onclick = function () { team = b.dataset.team === "1"; document.querySelectorAll("#modeSeg button").forEach(function (x) { x.classList.toggle("on", x === b); }); setKind(kind); };
+  });
+
+  function card(a) {
+    return '<div class="card' + (a.ok === false ? " bad" : "") + '"><div class="who"><b>' + esc(a.label || a.model) + "</b><span>" + (a.ms ? (a.ms / 1000).toFixed(1) + "s" : a.ok === false ? "did not answer" : "") + "</span></div><pre class=\"out\">" + esc(a.text || a.error || "") + "</pre></div>";
+  }
+
+  function runText() {
+    var ask = $("ask").value.trim(), sys = $("sys").value.trim() || "You are iRun Brain for HSW365 Media.";
+    if (!ask) { $("ask").focus(); return Promise.resolve(); }
+    var job = $("job").value;
+    return window.IRUN_BRAIN({ system: sys, messages: [{ role: "user", content: ask }], max: 2500, job: job || undefined, team: team, show_work: true }).then(function (d) {
+      var labels = {}; (d.team || []).forEach(function (t) { labels[t.lane] = t; });
+      var answers = (d.answers || []).map(function (a) { var t = labels[a.lane] || {}; return { label: t.label || a.model, model: a.model, text: a.text, ms: t.ms, ok: true }; });
+      (d.team || []).filter(function (t) { return t.ok === false; }).forEach(function (t) { answers.push({ label: t.label || t.model, ok: false, error: t.error }); });
+      var badge = d.judge ? (answers.filter(function (a) { return a.ok; }).length + " models + judge") : (d.mode === "team" ? "1 model answered" : "single model");
+      $("results").innerHTML = '<div class="final"><div class="hd"><b>Final answer</b><span><span class="badge">' + esc(JOBS[d.job] || d.job) + '</span> <span class="badge">' + esc(badge) + '</span> <span class="badge">' + ((d.ms || 0) / 1000).toFixed(1) + 's</span> <button class="copy" id="copyFinal" type="button">Copy</button></span></div><pre class="out" id="finalText">' + esc(d.text) + "</pre></div>" +
+        (answers.length > 1 || (d.mode === "team") ? '<label>What each model said</label><div class="cards">' + answers.map(card).join("") + "</div>" : "");
+      var cp = $("copyFinal"); if (cp) cp.onclick = function () { navigator.clipboard.writeText(d.text).then(function () { cp.textContent = "Copied"; }); };
+    });
+  }
+
+  function runImage() {
+    var p = $("iprompt").value.trim();
+    if (!p) { $("iprompt").focus(); return Promise.resolve(); }
+    var wh = $("isize").value.split("x");
+    return window.IRUN_BRAIN_IMAGE({ prompt: p, n: Number($("icount").value), width: Number(wh[0]), height: Number(wh[1]) }).then(function (d) {
+      $("results").innerHTML = '<div class="final"><div class="hd"><b>Art-director prompt</b><span class="badge">' + ((d.ms || 0) / 1000).toFixed(1) + 's</span></div><pre class="out">' + esc(d.prompt) + "</pre>" + (d.why ? '<p class="hint">Pick by ' + esc(d.judge) + ": " + esc(d.why) + "</p>" : "") + '</div><div class="imgs">' +
+        (d.images || []).map(function (im, i) { return '<figure class="' + (i === d.best && d.judge ? "win" : "") + '"><a href="' + esc(im.url) + '" target="_blank" rel="noopener"><img src="' + esc(im.url) + '" alt="' + esc(p.slice(0, 90)) + '" loading="lazy"></a><figcaption><span>' + esc(im.model) + "</span><span>" + (i === d.best && d.judge ? "Best pick" : "Version " + (i + 1)) + "</span></figcaption></figure>"; }).join("") + "</div>";
+    });
+  }
+
+  $("run").onclick = function () {
+    if (busy) return;
+    busy = true; $("run").disabled = true;
+    $("results").innerHTML = '<div class="empty"><span class="spinner"></span>' + (kind === "image" ? "The image team is painting…" : team ? "The model team is answering, then the judge merges…" : "Asking the best model…") + "</div>";
+    (kind === "image" ? runImage() : runText()).catch(function (e) {
+      $("results").innerHTML = '<div class="err">' + esc(e && e.message || e) + "</div>";
+    }).then(function () { busy = false; $("run").disabled = false; loadStatus(); });
+  };
+
+  function owner(on) { $("lockedConsole").hidden = !!on; $("appConsole").hidden = !on; }
+  window.addEventListener("hsw-owner", function (e) { owner(e.detail && e.detail.owner); });
+  owner(window.HSW_OWNER === true);
+  loadStatus();
+})();
+</script>
+</body>
+</html>

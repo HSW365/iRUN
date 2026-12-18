@@ -1,9 +1,10 @@
-"""Script writer: Claude turns a product + angle into a short-form video script."""
+"""Script writer: iRun Brain (several top models + a judge) turns a product + angle into a short-form video script."""
 import json
 import os
 import re
 import requests
 
+import llm
 import seo
 
 MODEL = os.environ.get("IRUN_MODEL", "claude-sonnet-5-5")
@@ -30,7 +31,6 @@ Caption: 1-3 sentences, ends with the CTA line provided. 4-6 relevant hashtags w
 
 
 def write_script(product, angle, platform, cta, avoid_hooks=(), voice=None):
-    key = os.environ["ANTHROPIC_API_KEY"]
     user = (
         f"Product: {product['name']}\nWhat it does: {product['pitch']}\nWho it's for: {product['audience']}\n"
         f"Angle for this video: {angle}\nPlatform: {platform}\nKeyword: {product['keyword']}\n"
@@ -38,16 +38,7 @@ def write_script(product, angle, platform, cta, avoid_hooks=(), voice=None):
         f"Call to action to use (spoken as last beat, adapted naturally): {cta}\n"
         + (f"Do not reuse these recent hooks: {list(avoid_hooks)}\n" if avoid_hooks else "")
     )
-    r = requests.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 1200, "system": SYSTEM.replace("{voice}", voice or DEFAULT_VOICE), "messages": [{"role": "user", "content": user}]},
-        timeout=120,
-    )
-    r.raise_for_status()
-    text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
-    m = re.search(r"\{.*\}", text, re.S)
-    data = json.loads(m.group(0))
+    data = llm.ask_json(SYSTEM.replace("{voice}", voice or DEFAULT_VOICE), user, max_tokens=1200, job="script")
     beats = [re.sub(r"[^\x00-\x7F]+", "", b).strip() for b in data["beats"] if b.strip()]
     emph = data.get("emphasis") or []
     emph = (emph + [""] * len(beats))[: len(beats)]
@@ -78,21 +69,11 @@ Return ONLY JSON: {"title": "under 60 characters", "scenes": [{"say": "...", "vi
 
 
 def write_faceless(series, idea, cta, avoid_hooks=(), voice=None, episode=None):
-    """Claude turns an idea (or a series angle) into a faceless video script."""
-    key = os.environ["ANTHROPIC_API_KEY"]
+    """iRun Brain turns an idea (or a series angle) into a faceless video script."""
     user = (
         f"Series: {series['name']}\nWhat the series is about: {series['topic']}\nWho watches: {series['audience']}\n"
         f"Idea for this video: {idea}\nCall to action (last scene, word for word): {cta}\n"
         + (f"Do not reuse these recent hooks: {list(avoid_hooks)}\n" if avoid_hooks else "")
         + (f"This is episode {episode} of the series. Next episode is {episode + 1}.\n" if episode else "")
     )
-    r = requests.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 2000, "system": FACELESS_SYSTEM.replace("{voice}", voice or DEFAULT_VOICE),
-              "messages": [{"role": "user", "content": user}]},
-        timeout=120,
-    )
-    r.raise_for_status()
-    text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
-    return json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+    return llm.ask_json(FACELESS_SYSTEM.replace("{voice}", voice or DEFAULT_VOICE), user, max_tokens=2000, job="script")

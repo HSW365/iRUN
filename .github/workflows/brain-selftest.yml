@@ -1,0 +1,35 @@
+name: iRun Brain self-test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [irun-brain]
+    paths:
+      - "engine/brain.py"
+      - "engine/brain_selftest.py"
+      - ".github/workflows/brain-selftest.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Run real jobs through iRun Brain
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python engine/brain_selftest.py
+      - name: Save results
+        run: |
+          git config user.name "iRun Brain"
+          git config user.email "hsw365media@gmail.com"
+          git add assets/brain/selftest.json
+          git commit -m "iRun Brain: self-test results [skip ci]" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}

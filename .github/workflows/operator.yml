@@ -46,6 +46,7 @@ jobs:
       - name: Operate
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
+          IRUN_BRAIN_OFF: "1"  # stays on its old path until the owner switches it to iRun Brain
           SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

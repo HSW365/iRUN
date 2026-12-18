@@ -104,10 +104,16 @@ def local_title(user):
 
 
 def write_title(user):
-    """Claude first (a few models, in case one isn't on this key), then a free open model run on the runner."""
+    """iRun Brain first, Claude only when IRUN_BRAIN_CLAUDE=on, then a free open model run on the runner."""
     errs = []
+    try:  # iRun Brain first: free top models, merged by a judge
+        import brain
+        if brain.configured():
+            return _json(brain.ask_text(SYSTEM, user, max_tokens=600, job="caption"))
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"brain: {str(e)[:150]}")
     key = os.environ.get("ANTHROPIC_API_KEY")
-    if key:
+    if key and os.environ.get("IRUN_BRAIN_CLAUDE", "").lower() == "on":
         for model in dict.fromkeys([os.environ.get("IRUN_MODEL", ""), "claude-sonnet-4-5", "claude-haiku-4-5"]):
             if not model:
                 continue
