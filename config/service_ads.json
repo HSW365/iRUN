@@ -1,8 +1,8 @@
 {
   "_about": "iRun Service Ads: one ad set per HSW365 service (feed + story static in the 3D-hero sales-call style, plus a 3D animated micro-drama Reel with viral captions and its own narrator). Prices are copied from the live pages/store on 2026-12-18 and are never changed here. QR opens each service's own sign-up page. engine/service_batch.py builds them; .github/workflows/service-batch.yml runs it. Nothing here posts by itself.",
-  "rev": 2,
+  "rev": 3,
   "look3d": "single glossy 3D icon render, translucent glass and polished chrome, soft studio reflections, one object centered and floating, large in frame, isolated on a plain very dark navy background, cinematic rim light, octane render, ultra detailed, no people, no text, no letters, no logos, no watermark",
-  "scene_look": "3D animated feature film still in the style of a big-studio animated movie, all characters are adults with stylized proportions and big expressive eyes, detailed skin and fabric textures, cinematic lighting, cozy night-time brick loft or real location, shallow depth of field, vertical composition, no text, no letters, no logos, no watermark",
+  "scene_look": "3D animated movie still in Pixar and DreamWorks style, stylized cartoon adults aged 30 to 55 in everyday work clothes, fully clothed and modest, medium-wide shot that clearly shows the action described, expressive faces, cinematic lighting, detailed set, vertical composition, no text, no letters, no logos, no watermark",
   "services": [
     {
       "id": "calltwin",
@@ -37,22 +37,22 @@
       "voice": "af_heart:0.7,af_bella:0.3",
       "scenes": [
         {
-          "shot": "a tired plumber character in work overalls under a kitchen sink at night, his phone buzzing on the floor out of reach, frustrated face",
+          "shot": "a tired plumber cartoon character in work overalls under a kitchen sink at night, his phone buzzing on the floor out of reach, frustrated face",
           "cap": "PHONE RINGS. *HANDS* FULL.",
           "vo": "You're under a sink. The phone rings."
         },
         {
-          "shot": "close-up of a smartphone on a tiled floor showing a missed call, the plumber character staring at it in shock",
+          "shot": "close-up of a smartphone on a tiled floor showing a missed call, the plumber cartoon character staring at it in shock",
           "cap": "THAT WAS THE *JOB*.",
           "vo": "Missed call. That was the job."
         },
         {
-          "shot": "a friendly glowing holographic AI assistant orb answering a floating phone call in a cozy office, warm light",
+          "shot": "a friendly glowing holographic AI assistant orb answering a floating phone call in a cozy office, warm light, object shot only, no people",
           "cap": "CALLTWIN *ANSWERS* FOR YOU.",
           "vo": "CallTwin answers every call, day and night."
         },
         {
-          "shot": "the plumber character smiling and reading a text message on his phone while packing tools into a van at sunrise",
+          "shot": "the plumber cartoon character smiling and reading a text message on his phone while packing tools into a van at sunrise",
           "cap": "THE LEAD LANDS IN YOUR *TEXTS*.",
           "vo": "You get the details by text. Never miss a caller again."
         }
@@ -104,22 +104,22 @@
       "voice": "af_nova:0.6,af_sarah:0.4",
       "scenes": [
         {
-          "shot": "a stressed bakery owner character in an apron holding a phone at midnight, empty social media screen glowing on her face",
+          "shot": "a stressed bakery owner cartoon character in an apron holding a phone at midnight, empty social media screen glowing on her face",
           "cap": "*ZERO* POSTS THIS WEEK.",
           "vo": "Another week. Zero posts."
         },
         {
-          "shot": "the bakery owner character slumped over a counter full of cupcakes, a camera tripod knocked over, comedic despair",
+          "shot": "the bakery owner cartoon character slumped over a counter full of cupcakes, a camera tripod knocked over, comedic despair",
           "cap": "NO *TIME* TO CREATE.",
           "vo": "You run the business. Who has time to make content?"
         },
         {
-          "shot": "a team of small friendly glowing robot characters filming, editing and posting videos on floating screens in a cozy loft",
+          "shot": "a team of small friendly glowing robot cartoon characters filming, editing and posting videos on floating screens in a cozy loft",
           "cap": "IRUN'S AI TEAM *POSTS* FOR YOU.",
           "vo": "iRun's AI team makes the videos and posts them for you."
         },
         {
-          "shot": "the bakery owner character smiling at her phone full of new posts while customers line up at her counter, morning light",
+          "shot": "the bakery owner cartoon character smiling at her phone full of new posts while customers line up at her counter, morning light",
           "cap": "*30* POSTS A MONTH. DONE.",
           "vo": "Thirty posts a month, from ninety-nine dollars."
         }
@@ -170,22 +170,22 @@
       "voice": "am_michael:0.7,am_puck:0.3",
       "scenes": [
         {
-          "shot": "a contractor character at a kitchen table at 1 AM buried in blueprints, calculators and coffee cups, exhausted eyes",
+          "shot": "a contractor cartoon character at a kitchen table at 1 AM buried in blueprints, calculators and coffee cups, exhausted eyes",
           "cap": "1 AM. STILL *BIDDING*.",
           "vo": "One in the morning. Still writing bids."
         },
         {
-          "shot": "the contractor character tearing up a crumpled estimate page, papers flying, comedic frustration",
+          "shot": "the contractor cartoon character tearing up a crumpled estimate page, papers flying, comedic frustration",
           "cap": "MISSED A *LINE ITEM* AGAIN.",
           "vo": "Miss one line item and the job pays you nothing."
         },
         {
-          "shot": "a glowing orange holographic blueprint turning into a neat itemized estimate on a floating screen above a laptop",
+          "shot": "a glowing orange holographic blueprint turning into a neat itemized estimate on a floating screen above a laptop, object shot only, no people",
           "cap": "*AI* BUILDS THE ESTIMATE.",
           "vo": "Estimates365 builds the estimate and the proposal for you."
         },
         {
-          "shot": "the contractor character relaxing in a truck at sunset, sending a proposal on a tablet with a satisfied grin",
+          "shot": "the contractor cartoon character relaxing in a truck at sunset, sending a proposal on a tablet with a satisfied grin",
           "cap": "SEND IT. GO *HOME*.",
           "vo": "Send it and go home. Software from forty-nine a month."
         }
@@ -237,22 +237,22 @@
       "voice": "bm_george:0.6,bm_fable:0.4",
       "scenes": [
         {
-          "shot": "a small business owner character asleep at his desk at night, laptop open, a shadowy hooded hacker silhouette reflected in the screen",
+          "shot": "a middle-aged man in a flannel shirt asleep face-down on his office desk at night next to an open laptop, a faceless dark hooded silhouette visible only as a reflection in the laptop screen",
           "cap": "YOU SLEEP. *THEY* DON'T.",
           "vo": "You go to sleep. They don't."
         },
         {
-          "shot": "the business owner character waking up in panic, laptop screen flashing red warnings, papers scattered",
+          "shot": "the business owner cartoon character waking up in panic, laptop screen flashing red warnings, papers scattered",
           "cap": "ONE CLICK. *EVERYTHING* GONE.",
           "vo": "One bad click can cost you everything."
         },
         {
-          "shot": "a giant glowing blue glass shield appearing over the laptop and pushing the shadowy hacker silhouette away, dramatic light",
+          "shot": "a giant glowing blue glass shield appearing over the laptop and pushing the shadowy hacker silhouette away, dramatic light, object shot only, no people",
           "cap": "SECURED365 *STANDS GUARD*.",
           "vo": "SECURED365 watches your business around the clock."
         },
         {
-          "shot": "the business owner character sleeping peacefully with a soft blue shield glow over his laptop, calm night",
+          "shot": "the business owner cartoon character sleeping peacefully with a soft blue shield glow over his laptop, calm night",
           "cap": "SLEEP *EASY*.",
           "vo": "Sleep easy. Shield Pro, twenty-nine ninety-nine a month."
         }
@@ -301,22 +301,22 @@
       "voice": "af_sky:0.6,af_nicole:0.4",
       "scenes": [
         {
-          "shot": "a customer character on a couch searching on her phone for a local business, confused face, blank results",
+          "shot": "a customer cartoon character on a couch searching on her phone for a local business, confused face, blank results",
           "cap": "THEY SEARCHED. *YOU* WEREN'T THERE.",
           "vo": "A customer searched for you. You weren't there."
         },
         {
-          "shot": "a salon owner character staring at an empty waiting room with empty chairs, sad lighting",
+          "shot": "a salon owner cartoon character staring at an empty waiting room with empty chairs, sad lighting",
           "cap": "EMPTY *CHAIRS*.",
           "vo": "No website means empty chairs."
         },
         {
-          "shot": "glowing lime green glass website panels assembling themselves in the air in a cozy loft, magical build moment",
+          "shot": "glowing lime green glass website panels assembling themselves in the air in a cozy loft, magical build moment, object shot only, no people",
           "cap": "QUEENEE *BUILDS* YOUR SITE.",
           "vo": "QUEENEE builds your custom website on your own domain."
         },
         {
-          "shot": "the salon owner character smiling as a phone on the counter shows a new booking request, full waiting room behind her",
+          "shot": "the salon owner cartoon character smiling as a phone on the counter shows a new booking request, full waiting room behind her",
           "cap": "NOW THEY *FIND* YOU.",
           "vo": "Now they find you. Builds start at fifteen hundred."
         }
@@ -364,22 +364,22 @@
       "voice": "am_onyx:0.6,am_fenrir:0.4",
       "scenes": [
         {
-          "shot": "a confident founder character presenting an ugly outdated website on a big screen to unimpressed investors in a boardroom",
+          "shot": "a confident founder cartoon character presenting an ugly outdated website on a big screen to unimpressed investors in a boardroom",
           "cap": "FIRST *IMPRESSION*?",
           "vo": "Your website is your first impression."
         },
         {
-          "shot": "the investors characters yawning and checking their phones, the founder sweating, comedic",
+          "shot": "the investors cartoon characters yawning and checking their phones, the founder sweating, comedic",
           "cap": "THEY *LEFT* IN 3 SECONDS.",
           "vo": "And people decide in seconds."
         },
         {
-          "shot": "a glowing violet glass diamond transforming into a stunning modern website on a floating screen, prismatic light",
+          "shot": "a glowing violet glass diamond transforming into a stunning modern website on a floating screen, prismatic light, object shot only, no people",
           "cap": "THE *ELITE* BUILD.",
           "vo": "The HSW365 Elite Build is a custom, AI-ready site."
         },
         {
-          "shot": "the founder character standing proudly in front of a sleek new website on a giant screen, investors applauding",
+          "shot": "the founder cartoon character standing proudly in front of a sleek new website on a giant screen, investors applauding",
           "cap": "NOW YOU LOOK *BIG*.",
           "vo": "Start with fifty percent down."
         }
@@ -432,22 +432,22 @@
       "voice": "bm_daniel:0.6,bm_lewis:0.4",
       "scenes": [
         {
-          "shot": "a business owner character juggling five different glowing app windows and phones at once in a chaotic office, overwhelmed",
+          "shot": "a business owner cartoon character juggling five different glowing app windows and phones at once in a chaotic office, overwhelmed",
           "cap": "FIVE APPS. *FIVE* BILLS.",
           "vo": "Five apps. Five bills. Nothing talks to each other."
         },
         {
-          "shot": "the business owner character tangled in cables and sticky notes, comedic chaos",
+          "shot": "the business owner cartoon character tangled in cables and sticky notes, comedic chaos",
           "cap": "NOTHING *CONNECTS*.",
           "vo": "Something always falls through the cracks."
         },
         {
-          "shot": "four glowing coral glass cubes flying together and locking into one shining block above a desk, dramatic light",
+          "shot": "four glowing coral glass cubes flying together and locking into one shining block above a desk, dramatic light, object shot only, no people",
           "cap": "*ONE* BUILD. ALL CONNECTED.",
           "vo": "We build all four systems and connect them."
         },
         {
-          "shot": "the business owner character calmly sipping coffee while a clean dashboard shows calls, estimates and security all green",
+          "shot": "the business owner cartoon character calmly sipping coffee while a clean dashboard shows calls, estimates and security all green",
           "cap": "RUN IT *CALM*.",
           "vo": "Fifteen thousand. Seventy-five hundred to start."
         }
@@ -485,7 +485,7 @@
         "24/7 AI receptionist",
         "Content posted for you"
       ],
-      "hero": "a construction hard hat made of translucent sky blue glass with a chrome headset microphone attached, object only",
+      "hero": "a glossy translucent sky-blue glass construction hard hat sitting on top of a chrome desk telephone, product shot, object only, no face, no head, no person",
       "glyph": "hardhat",
       "ui": {
         "type": "booking",
@@ -497,22 +497,22 @@
       "voice": "am_eric:0.6,am_liam:0.4",
       "scenes": [
         {
-          "shot": "an HVAC contractor character on a rooftop next to an AC unit, sweating in the sun, phone ringing in his tool belt",
+          "shot": "an HVAC contractor cartoon character on a rooftop next to an AC unit, sweating in the sun, phone ringing in his tool belt",
           "cap": "ON THE *ROOF*. PHONE RINGING.",
           "vo": "You're on a roof. The phone is ringing."
         },
         {
-          "shot": "a homeowner character hanging up a phone and calling a competitor van parked outside, disappointed",
+          "shot": "a middle-aged homeowner man in a sweater on his porch hanging up his phone, a different contractor's van pulling into his driveway",
           "cap": "THEY CALLED THE *NEXT* GUY.",
           "vo": "They hang up and call the next guy."
         },
         {
-          "shot": "a friendly glowing AI front desk hologram answering calls, chatting on a website and posting videos at once, cozy office",
+          "shot": "a friendly glowing AI front desk hologram answering calls, chatting on a website and posting videos at once, cozy office, object shot only, no people",
           "cap": "YOUR *AI* FRONT OFFICE.",
           "vo": "Your AI front office answers, chats and posts for you."
         },
         {
-          "shot": "the HVAC contractor character climbing down the ladder smiling at a booked job on his phone screen, van in the driveway",
+          "shot": "the HVAC contractor cartoon character climbing down the ladder smiling at a booked job on his phone screen, van in the driveway",
           "cap": "JOB *BOOKED*.",
           "vo": "Nine ninety-seven a month. See if you qualify."
         }
@@ -550,7 +550,7 @@
         "12 site checks",
         "About a minute"
       ],
-      "hero": "a big chat speech bubble made of translucent emerald green glass with a chrome magnifying glass leaning on it",
+      "hero": "a glossy translucent emerald glass chat speech bubble with three glowing white dots inside, a polished chrome magnifying glass leaning in front of it, object only",
       "glyph": "chat",
       "ui": {
         "type": "chat",
@@ -561,22 +561,22 @@
       "voice": "af_aoede:0.6,af_kore:0.4",
       "scenes": [
         {
-          "shot": "a homeowner character asking a glowing AI chat assistant on her phone a question on a couch at night",
+          "shot": "a homeowner cartoon character asking a glowing AI chat assistant on her phone a question on a couch at night",
           "cap": "THEY ASK *AI* NOW.",
           "vo": "Customers ask AI who to hire now."
         },
         {
-          "shot": "a roofer business owner character staring at a phone screen showing a competitor's name, jaw dropped",
+          "shot": "a roofer business owner cartoon character staring at a phone screen showing a competitor's name, jaw dropped",
           "cap": "IT NAMED YOUR *COMPETITOR*.",
           "vo": "Does it name you, or your competitor?"
         },
         {
-          "shot": "a glowing green magnifying glass scanning a floating website, check marks appearing around it, cozy loft",
+          "shot": "a glowing green magnifying glass scanning a floating website, check marks appearing around it, cozy loft, object shot only, no people",
           "cap": "FIND OUT IN *ONE MINUTE*.",
           "vo": "Our free audit checks one AI answer and twelve parts of your site."
         },
         {
-          "shot": "the roofer business owner character grinning, holding a phone with a green score, thumbs up",
+          "shot": "the roofer business owner cartoon character grinning, holding a phone with a green score, thumbs up",
           "cap": "*FREE*. NO CARD.",
           "vo": "It's free. No card. About a minute."
         }
@@ -626,22 +626,22 @@
       "voice": "am_adam:0.6,am_echo:0.4",
       "scenes": [
         {
-          "shot": "a roofing contractor character throwing money into a giant glowing slot machine labeled with ad icons, getting nothing back",
+          "shot": "a roofing contractor cartoon character throwing money into a giant glowing slot machine labeled with ad icons, getting nothing back",
           "cap": "PAYING FOR *CLICKS*?",
           "vo": "Still paying for clicks that never call?"
         },
         {
-          "shot": "the roofing contractor character holding a stack of shared lead papers while five other contractors grab the same paper",
+          "shot": "the roofing contractor cartoon character holding a stack of shared lead papers while five other contractors grab the same paper",
           "cap": "SHARED WITH *5* OTHER GUYS.",
           "vo": "Or buying leads that five other guys get too?"
         },
         {
-          "shot": "a glowing red glass map pin dropping onto a miniature South Jersey town, one house lighting up, cozy night",
+          "shot": "a glowing red glass map pin dropping onto a miniature South Jersey town, one house lighting up, cozy night, object shot only, no people",
           "cap": "ONE LEAD. *ONE* PARTNER.",
           "vo": "Our sites send each request to one partner per county."
         },
         {
-          "shot": "the roofing contractor character shaking hands with a happy homeowner character in front of a house at sunset",
+          "shot": "the roofing contractor cartoon character shaking hands with a happy homeowner cartoon character in front of a house at sunset",
           "cap": "*$125* A LEAD.",
           "vo": "Never shared. Never resold. A hundred twenty-five a lead."
         }
@@ -691,22 +691,22 @@
       "voice": "af_jessica:0.6,af_river:0.4",
       "scenes": [
         {
-          "shot": "a food truck owner character waving at an empty street at noon, nobody around, comedic sad",
+          "shot": "a food truck owner cartoon character waving at an empty street at noon, nobody around, comedic sad",
           "cap": "GREAT FOOD. *NOBODY* KNOWS.",
           "vo": "Great business. Nobody knows about it."
         },
         {
-          "shot": "the food truck owner character staring at a phone showing a post with zero likes, a single tumbleweed rolling by",
+          "shot": "the food truck owner cartoon character staring at a phone showing a post with zero likes, a single tumbleweed rolling by",
           "cap": "*0* LIKES.",
           "vo": "Zero likes. Again."
         },
         {
-          "shot": "a glowing yellow glass megaphone blasting colorful video posts into the sky over a small town, cozy evening",
+          "shot": "a glowing yellow glass megaphone blasting colorful video posts into the sky over a small town, cozy evening, object shot only, no people",
           "cap": "WE *PROMOTE* YOU DAILY.",
           "vo": "We make and post a promo for you every day."
         },
         {
-          "shot": "the food truck owner character serving a long line of happy customers at night under string lights",
+          "shot": "the food truck owner cartoon character serving a long line of happy customers at night under string lights",
           "cap": "FOR *$1 A DAY*.",
           "vo": "Your first thirty days, one dollar a day."
         }
