@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T17:50:09Z",
+ "started": "2026-12-18T19:10:12Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:50:13Z",
+ "finished": "2026-12-18T19:10:17Z",
  "log": {
   "item": "microfiber",
   "fmt": "beforeafter",

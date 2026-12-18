@@ -724,117 +724,6 @@
   "name": "Business Infrastructure Package"
  },
  {
-  "item": "aeo-audit",
-  "fmt": "hottake",
-  "dir": "assets/ads/slideshows/aeo-audit/hottake",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "Unpopular opinion: Google isn't the only place customers look anymore\n\nOur free AI Visibility Audit checks one AI answer and 12 parts of your site.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
-  "price": "Free \u2022 no card, no call",
-  "name": "Free AI Visibility Audit"
- },
- {
-  "item": "aeo-audit",
-  "fmt": "howto",
-  "dir": "assets/ads/slideshows/aeo-audit/howto",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "How to check if ChatGPT knows your business in 1 minute\n\nFree. No card, no call. About a minute.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
-  "price": "Free \u2022 no card, no call",
-  "name": "Free AI Visibility Audit"
- },
- {
-  "item": "aeo-audit",
-  "fmt": "list",
-  "dir": "assets/ads/slideshows/aeo-audit/list",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "What the free AI audit checks\n\nHSW365 Free AI Visibility Audit.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
-  "price": "Free \u2022 no card, no call",
-  "name": "Free AI Visibility Audit"
- },
- {
-  "item": "social-promo",
-  "fmt": "hottake",
-  "dir": "assets/ads/slideshows/social-promo/hottake",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "Unpopular opinion: great businesses still go broke being invisible\n\nWe make and post a promo for your business every day.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
-  "price": "$30 for your first 30 days",
-  "name": "$1 a Day Social Promo"
- },
- {
-  "item": "social-promo",
-  "fmt": "list",
-  "dir": "assets/ads/slideshows/social-promo/list",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg",
-   "04.jpg",
-   "05.jpg",
-   "06.jpg"
-  ],
-  "caption": "What $1 a day gets your business\n\n$1 a Day Social Promo.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
-  "price": "$30 for your first 30 days",
-  "name": "$1 a Day Social Promo"
- },
- {
-  "item": "social-promo",
-  "fmt": "beforeafter",
-  "dir": "assets/ads/slideshows/social-promo/beforeafter",
-  "slides": [
-   "01.jpg",
-   "02.jpg",
-   "03.jpg"
-  ],
-  "caption": "Your page: posted twice this year.\n\nYour page: posted twice this year.\nYour page: a new promo every day.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
-  "passed": true,
-  "score": 100,
-  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
-  "price": "$30 for your first 30 days",
-  "name": "$1 a Day Social Promo"
- },
- {
   "item": "front-office",
   "fmt": "hottake",
   "dir": "assets/ads/slideshows/front-office/hottake",
@@ -892,6 +781,63 @@
   "name": "AI Front Office"
  },
  {
+  "item": "aeo-audit",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/aeo-audit/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: Google isn't the only place customers look anymore\n\nOur free AI Visibility Audit checks one AI answer and 12 parts of your site.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
+  "price": "Free \u2022 no card, no call",
+  "name": "Free AI Visibility Audit"
+ },
+ {
+  "item": "aeo-audit",
+  "fmt": "howto",
+  "dir": "assets/ads/slideshows/aeo-audit/howto",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "How to check if ChatGPT knows your business in 1 minute\n\nFree. No card, no call. About a minute.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
+  "price": "Free \u2022 no card, no call",
+  "name": "Free AI Visibility Audit"
+ },
+ {
+  "item": "aeo-audit",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/aeo-audit/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What the free AI audit checks\n\nHSW365 Free AI Visibility Audit.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
+  "price": "Free \u2022 no card, no call",
+  "name": "Free AI Visibility Audit"
+ },
+ {
   "item": "lead-network",
   "fmt": "hottake",
   "dir": "assets/ads/slideshows/lead-network/hottake",
@@ -944,5 +890,59 @@
   "link": "https://hsw365.github.io/HSW365MEDIA/network/",
   "price": "$125 a lead \u2022 South Jersey",
   "name": "HSW365 Lead Network"
+ },
+ {
+  "item": "social-promo",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/social-promo/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: great businesses still go broke being invisible\n\nWe make and post a promo for your business every day.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+  "price": "$30 for your first 30 days",
+  "name": "$1 a Day Social Promo"
+ },
+ {
+  "item": "social-promo",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/social-promo/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What $1 a day gets your business\n\n$1 a Day Social Promo.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+  "price": "$30 for your first 30 days",
+  "name": "$1 a Day Social Promo"
+ },
+ {
+  "item": "social-promo",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/social-promo/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Your page: posted twice this year.\n\nYour page: posted twice this year.\nYour page: a new promo every day.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+  "price": "$30 for your first 30 days",
+  "name": "$1 a Day Social Promo"
  }
 ]

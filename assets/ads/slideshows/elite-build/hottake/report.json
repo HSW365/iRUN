@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T18:10:49Z",
+ "started": "2026-12-18T19:12:16Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 493.2,
+   "value": 496.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:10:54Z",
+ "finished": "2026-12-18T19:12:21Z",
  "log": {
   "item": "elite-build",
   "fmt": "hottake",

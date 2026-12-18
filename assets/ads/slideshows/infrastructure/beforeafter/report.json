@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T18:16:52Z",
+ "started": "2026-12-18T19:12:45Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:16:56Z",
+ "finished": "2026-12-18T19:12:49Z",
  "log": {
   "item": "infrastructure",
   "fmt": "beforeafter",

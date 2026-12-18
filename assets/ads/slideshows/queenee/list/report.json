@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T18:10:39Z",
+ "started": "2026-12-18T19:12:06Z",
  "agents": [],
  "checks": [
   {
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 402.9,
+   "value": 444.3,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.96,
+   "value": 0.891,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -215,13 +215,12 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:10:43Z",
+ "finished": "2026-12-18T19:12:11Z",
  "log": {
   "item": "queenee",
   "fmt": "list",
   "photos": {
    "storefront": "cache",
-   "search": "cache",
    "salon": "cache",
    "full": "cache"
   }

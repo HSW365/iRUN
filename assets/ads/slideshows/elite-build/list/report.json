@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T18:10:55Z",
+ "started": "2026-12-18T19:12:22Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:10:59Z",
+ "finished": "2026-12-18T19:12:27Z",
  "log": {
   "item": "elite-build",
   "fmt": "list",

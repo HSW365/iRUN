@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T17:46:02Z",
+ "started": "2026-12-18T19:09:10Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:46:07Z",
+ "finished": "2026-12-18T19:09:15Z",
  "log": {
   "item": "sculpt",
   "fmt": "list",

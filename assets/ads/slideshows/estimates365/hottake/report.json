@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T18:00:00Z",
+ "started": "2026-12-18T19:11:26Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 694.6,
+   "value": 704.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:00:05Z",
+ "finished": "2026-12-18T19:11:31Z",
  "log": {
   "item": "estimates365",
   "fmt": "hottake",

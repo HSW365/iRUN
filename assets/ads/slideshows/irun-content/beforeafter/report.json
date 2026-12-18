@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T17:56:56Z",
+ "started": "2026-12-18T19:11:21Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:57:00Z",
+ "finished": "2026-12-18T19:11:25Z",
  "log": {
   "item": "irun-content",
   "fmt": "beforeafter",

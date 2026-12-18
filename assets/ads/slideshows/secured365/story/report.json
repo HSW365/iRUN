@@ -1,7 +1,7 @@
 {
  "id": "story",
  "kind": "slideshow",
- "started": "2026-12-18T18:07:13Z",
+ "started": "2026-12-18T19:11:54Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:07:18Z",
+ "finished": "2026-12-18T19:11:59Z",
  "log": {
   "item": "secured365",
   "fmt": "story",

@@ -1,7 +1,7 @@
 {
  "id": "howto",
  "kind": "slideshow",
- "started": "2026-12-18T17:46:42Z",
+ "started": "2026-12-18T19:09:50Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:46:46Z",
+ "finished": "2026-12-18T19:09:55Z",
  "log": {
   "item": "glow",
   "fmt": "howto",

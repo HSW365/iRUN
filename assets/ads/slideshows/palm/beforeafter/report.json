@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T17:46:31Z",
+ "started": "2026-12-18T19:09:39Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:46:35Z",
+ "finished": "2026-12-18T19:09:43Z",
  "log": {
   "item": "palm",
   "fmt": "beforeafter",

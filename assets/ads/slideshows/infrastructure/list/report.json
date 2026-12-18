@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T18:16:47Z",
+ "started": "2026-12-18T19:12:39Z",
  "agents": [],
  "checks": [
   {
@@ -245,13 +245,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:16:52Z",
+ "finished": "2026-12-18T19:12:44Z",
  "log": {
   "item": "infrastructure",
   "fmt": "list",
   "photos": {
    "calm": "cache",
-   "team": "pollinations",
+   "team": "cache",
    "desk": "cache"
   }
  },

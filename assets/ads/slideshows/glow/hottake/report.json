@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T17:46:36Z",
+ "started": "2026-12-18T19:09:44Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 543.9,
+   "value": 544.8,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:46:41Z",
+ "finished": "2026-12-18T19:09:49Z",
  "log": {
   "item": "glow",
   "fmt": "hottake",

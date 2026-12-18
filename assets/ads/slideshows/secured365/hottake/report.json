@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T18:07:02Z",
+ "started": "2026-12-18T19:11:43Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 582.1,
+   "value": 584.7,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:07:06Z",
+ "finished": "2026-12-18T19:11:48Z",
  "log": {
   "item": "secured365",
   "fmt": "hottake",

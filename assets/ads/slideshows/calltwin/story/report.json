@@ -1,7 +1,7 @@
 {
  "id": "story",
  "kind": "slideshow",
- "started": "2026-12-18T17:56:34Z",
+ "started": "2026-12-18T19:10:59Z",
  "agents": [],
  "checks": [
   {
@@ -245,13 +245,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:56:39Z",
+ "finished": "2026-12-18T19:11:03Z",
  "log": {
   "item": "calltwin",
   "fmt": "story",
   "photos": {
    "roof": "cache",
-   "office": "pollinations",
+   "office": "cache",
    "sink": "cache",
    "texts": "cache"
   }

@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T17:53:18Z",
+ "started": "2026-12-18T19:10:41Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:53:23Z",
+ "finished": "2026-12-18T19:10:46Z",
  "log": {
   "item": "survivor-tee",
   "fmt": "list",

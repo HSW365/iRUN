@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T17:54:05Z",
+ "started": "2026-12-18T19:10:53Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 569.9,
+   "value": 575.3,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:54:10Z",
+ "finished": "2026-12-18T19:10:57Z",
  "log": {
   "item": "calltwin",
   "fmt": "hottake",

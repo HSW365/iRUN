@@ -1,7 +1,7 @@
 {
  "id": "howto",
  "kind": "slideshow",
- "started": "2026-12-18T17:46:08Z",
+ "started": "2026-12-18T19:09:16Z",
  "agents": [],
  "checks": [
   {
@@ -245,7 +245,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:46:13Z",
+ "finished": "2026-12-18T19:09:21Z",
  "log": {
   "item": "sculpt",
   "fmt": "howto",

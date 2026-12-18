@@ -1,7 +1,7 @@
 {
  "id": "story",
  "kind": "slideshow",
- "started": "2026-12-18T19:02:13Z",
+ "started": "2026-12-18T19:13:01Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T19:02:19Z",
+ "finished": "2026-12-18T19:13:06Z",
  "log": {
   "item": "front-office",
   "fmt": "story",

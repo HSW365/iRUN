@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T18:07:08Z",
+ "started": "2026-12-18T19:11:49Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:07:12Z",
+ "finished": "2026-12-18T19:11:53Z",
  "log": {
   "item": "secured365",
   "fmt": "list",

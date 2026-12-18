@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T17:49:58Z",
+ "started": "2026-12-18T19:10:01Z",
  "agents": [],
  "checks": [
   {
@@ -245,13 +245,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:50:03Z",
+ "finished": "2026-12-18T19:10:06Z",
  "log": {
   "item": "microfiber",
   "fmt": "list",
   "photos": {
    "spill": "cache",
-   "car": "pollinations",
+   "car": "cache",
    "mirror": "cache",
    "laundry": "cache"
   }

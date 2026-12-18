@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T18:03:18Z",
+ "started": "2026-12-18T19:11:38Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:03:22Z",
+ "finished": "2026-12-18T19:11:42Z",
  "log": {
   "item": "estimates365",
   "fmt": "beforeafter",

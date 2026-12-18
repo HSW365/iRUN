@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T19:02:20Z",
+ "started": "2026-12-18T19:13:24Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 539.1,
+   "value": 540.7,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T19:02:26Z",
+ "finished": "2026-12-18T19:13:28Z",
  "log": {
   "item": "lead-network",
   "fmt": "hottake",

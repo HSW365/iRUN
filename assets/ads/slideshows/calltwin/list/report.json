@@ -1,7 +1,7 @@
 {
  "id": "list",
  "kind": "slideshow",
- "started": "2026-12-18T17:56:40Z",
+ "started": "2026-12-18T19:11:05Z",
  "agents": [],
  "checks": [
   {
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:56:45Z",
+ "finished": "2026-12-18T19:11:09Z",
  "log": {
   "item": "calltwin",
   "fmt": "list",

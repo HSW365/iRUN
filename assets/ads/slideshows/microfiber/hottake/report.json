@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T17:50:04Z",
+ "started": "2026-12-18T19:10:07Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 638.5,
+   "value": 635.2,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:50:09Z",
+ "finished": "2026-12-18T19:10:12Z",
  "log": {
   "item": "microfiber",
   "fmt": "hottake",

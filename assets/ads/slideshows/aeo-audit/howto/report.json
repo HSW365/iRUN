@@ -1,7 +1,7 @@
 {
  "id": "howto",
  "kind": "slideshow",
- "started": "2026-12-18T18:31:27Z",
+ "started": "2026-12-18T19:13:12Z",
  "agents": [],
  "checks": [
   {
@@ -215,13 +215,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:31:31Z",
+ "finished": "2026-12-18T19:13:17Z",
  "log": {
   "item": "aeo-audit",
   "fmt": "howto",
   "photos": {
    "laptop": "cache",
-   "owner": "pollinations",
+   "owner": "cache",
    "phone": "cache"
   }
  },

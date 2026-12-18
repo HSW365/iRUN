@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T17:50:26Z",
+ "started": "2026-12-18T19:10:30Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 580.3,
+   "value": 578.2,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,7 +215,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T17:50:30Z",
+ "finished": "2026-12-18T19:10:34Z",
  "log": {
   "item": "founders-print",
   "fmt": "hottake",

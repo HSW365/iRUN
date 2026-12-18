@@ -1,7 +1,7 @@
 {
  "id": "beforeafter",
  "kind": "slideshow",
- "started": "2026-12-18T18:10:44Z",
+ "started": "2026-12-18T19:12:11Z",
  "agents": [],
  "checks": [
   {
@@ -125,7 +125,7 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:10:48Z",
+ "finished": "2026-12-18T19:12:15Z",
  "log": {
   "item": "queenee",
   "fmt": "beforeafter",

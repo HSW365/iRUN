@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T18:08:34Z",
+ "started": "2026-12-18T19:12:00Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 581.5,
+   "value": 583.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -67,7 +67,7 @@
   {
    "check": "02.jpg: crisp",
    "ok": true,
-   "value": 376.4,
+   "value": 412.4,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -75,7 +75,7 @@
   {
    "check": "02.jpg: HSW365 Media logo",
    "ok": true,
-   "value": 0.96,
+   "value": 0.891,
    "need": ">= 0.62 match",
    "hard": true,
    "weight": 1.0
@@ -215,13 +215,12 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:08:39Z",
+ "finished": "2026-12-18T19:12:05Z",
  "log": {
   "item": "queenee",
   "fmt": "hottake",
   "photos": {
    "salon": "cache",
-   "search": "pollinations",
    "storefront": "cache"
   }
  },

@@ -1,7 +1,7 @@
 {
  "id": "hottake",
  "kind": "slideshow",
- "started": "2026-12-18T18:11:42Z",
+ "started": "2026-12-18T19:12:33Z",
  "agents": [],
  "checks": [
   {
@@ -37,7 +37,7 @@
   {
    "check": "01.jpg: crisp",
    "ok": true,
-   "value": 499.9,
+   "value": 504.6,
    "need": ">= 60",
    "hard": false,
    "weight": 1.0
@@ -215,13 +215,13 @@
  "score": 100,
  "passed": true,
  "hard_fails": [],
- "finished": "2026-12-18T18:11:46Z",
+ "finished": "2026-12-18T19:12:38Z",
  "log": {
   "item": "infrastructure",
   "fmt": "hottake",
   "photos": {
    "desk": "cache",
-   "owner": "pollinations"
+   "owner": "cache"
   }
  },
  "link": "https://hsw365.net/pages/business-infrastructure-package",
