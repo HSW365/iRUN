@@ -1,0 +1,140 @@
+{
+ "id": "beforeafter",
+ "kind": "slideshow",
+ "started": "2026-12-18T15:37:07Z",
+ "agents": [],
+ "checks": [
+  {
+   "check": "real photos on every slide",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "slide count",
+   "ok": true,
+   "value": 3,
+   "need": "3-10 (Instagram carousel)",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: crisp",
+   "ok": true,
+   "value": 517.0,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.9,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: crisp",
+   "ok": true,
+   "value": 428.3,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.918,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: crisp",
+   "ok": true,
+   "value": 1444.2,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.732,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/queenee-website-build"
+   ],
+   "need": "https://hsw365.net/products/queenee-website-build",
+   "hard": true,
+   "weight": 1.0
+  }
+ ],
+ "attempts": 0,
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T15:37:11Z",
+ "log": {
+  "item": "queenee",
+  "fmt": "beforeafter",
+  "photos": {
+   "salon": "cache",
+   "full": "cache"
+  }
+ },
+ "link": "https://hsw365.net/products/queenee-website-build",
+ "price": "$1,500 website build",
+ "name": "QUEENEE Website Build"
+}

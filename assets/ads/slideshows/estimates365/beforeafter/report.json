@@ -1,0 +1,140 @@
+{
+ "id": "beforeafter",
+ "kind": "slideshow",
+ "started": "2026-12-18T15:21:04Z",
+ "agents": [],
+ "checks": [
+  {
+   "check": "real photos on every slide",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "slide count",
+   "ok": true,
+   "value": 3,
+   "need": "3-10 (Instagram carousel)",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: crisp",
+   "ok": true,
+   "value": 574.0,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.931,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: crisp",
+   "ok": true,
+   "value": 558.4,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.869,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: crisp",
+   "ok": true,
+   "value": 1308.6,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.732,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/ai-estimate-software-contractors"
+   ],
+   "need": "https://hsw365.net/products/ai-estimate-software-contractors",
+   "hard": true,
+   "weight": 1.0
+  }
+ ],
+ "attempts": 0,
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T15:21:07Z",
+ "log": {
+  "item": "estimates365",
+  "fmt": "beforeafter",
+  "photos": {
+   "night": "cache",
+   "truck": "cache"
+  }
+ },
+ "link": "https://hsw365.net/products/ai-estimate-software-contractors",
+ "price": "Software from $49/mo",
+ "name": "Estimates365"
+}

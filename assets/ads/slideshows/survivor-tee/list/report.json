@@ -1,0 +1,231 @@
+{
+ "id": "list",
+ "kind": "slideshow",
+ "started": "2026-12-18T14:51:39Z",
+ "agents": [],
+ "checks": [
+  {
+   "check": "real photos on every slide",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "slide count",
+   "ok": true,
+   "value": 6,
+   "need": "3-10 (Instagram carousel)",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: crisp",
+   "ok": true,
+   "value": 636.6,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.909,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: crisp",
+   "ok": true,
+   "value": 842.5,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.958,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: crisp",
+   "ok": true,
+   "value": 341.8,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.954,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: crisp",
+   "ok": true,
+   "value": 377.6,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.942,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: crisp",
+   "ok": true,
+   "value": 715.5,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.94,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: crisp",
+   "ok": true,
+   "value": 1345.5,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.732,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/survivor-print-edition-002-gold-rush"
+   ],
+   "need": "https://hsw365.net/products/survivor-print-edition-002-gold-rush",
+   "hard": true,
+   "weight": 1.0
+  }
+ ],
+ "attempts": 0,
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T14:51:43Z",
+ "log": {
+  "item": "survivor-tee",
+  "fmt": "list",
+  "photos": {
+   "rack": "cache",
+   "folded": "cache",
+   "street": "cache"
+  }
+ },
+ "link": "https://hsw365.net/products/survivor-print-edition-002-gold-rush",
+ "price": "$60",
+ "name": "Survivor #002 Tee"
+}

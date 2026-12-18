@@ -1,0 +1,231 @@
+{
+ "id": "story",
+ "kind": "slideshow",
+ "started": "2026-12-18T14:45:45Z",
+ "agents": [],
+ "checks": [
+  {
+   "check": "real photos on every slide",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "slide count",
+   "ok": true,
+   "value": 6,
+   "need": "3-10 (Instagram carousel)",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: crisp",
+   "ok": true,
+   "value": 336.9,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.91,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: crisp",
+   "ok": true,
+   "value": 669.7,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.909,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: crisp",
+   "ok": true,
+   "value": 523.0,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.954,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: crisp",
+   "ok": true,
+   "value": 369.8,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.908,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: crisp",
+   "ok": true,
+   "value": 893.4,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.905,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: crisp",
+   "ok": true,
+   "value": 1438.7,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.732,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25"
+   ],
+   "need": "https://hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25",
+   "hard": true,
+   "weight": 1.0
+  }
+ ],
+ "attempts": 0,
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T14:45:49Z",
+ "log": {
+  "item": "founders-print",
+  "fmt": "story",
+  "photos": {
+   "studio": "cache",
+   "desk": "cache",
+   "hallway": "cache"
+  }
+ },
+ "link": "https://hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25",
+ "price": "$65",
+ "name": "Founder's Print"
+}

@@ -1,0 +1,231 @@
+{
+ "id": "story",
+ "kind": "slideshow",
+ "started": "2026-12-18T15:58:50Z",
+ "agents": [],
+ "checks": [
+  {
+   "check": "real photos on every slide",
+   "ok": true,
+   "value": true,
+   "need": true,
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "slide count",
+   "ok": true,
+   "value": 6,
+   "need": "3-10 (Instagram carousel)",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: crisp",
+   "ok": true,
+   "value": 451.4,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "01.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.903,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: crisp",
+   "ok": true,
+   "value": 368.1,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "02.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.908,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: crisp",
+   "ok": true,
+   "value": 324.1,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "03.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.924,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: crisp",
+   "ok": true,
+   "value": 407.6,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "04.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.886,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: crisp",
+   "ok": true,
+   "value": 624.3,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "05.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.887,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: size",
+   "ok": true,
+   "value": [
+    1080,
+    1350
+   ],
+   "need": [
+    1080,
+    1350
+   ],
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: crisp",
+   "ok": true,
+   "value": 1256.5,
+   "need": ">= 60",
+   "hard": false,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: HSW365 Media logo",
+   "ok": true,
+   "value": 0.732,
+   "need": ">= 0.62 match",
+   "hard": true,
+   "weight": 1.0
+  },
+  {
+   "check": "06.jpg: QR opens the sign-up link",
+   "ok": true,
+   "value": [
+    "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html"
+   ],
+   "need": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+   "hard": true,
+   "weight": 1.0
+  }
+ ],
+ "attempts": 0,
+ "score": 100,
+ "passed": true,
+ "hard_fails": [],
+ "finished": "2026-12-18T15:58:54Z",
+ "log": {
+  "item": "front-office",
+  "fmt": "story",
+  "photos": {
+   "crew": "cache",
+   "office": "cache",
+   "truck": "cache"
+  }
+ },
+ "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+ "price": "$997/mo",
+ "name": "AI Front Office"
+}

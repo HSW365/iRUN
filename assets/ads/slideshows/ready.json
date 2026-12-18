@@ -1,0 +1,910 @@
+[
+ {
+  "item": "sculpt",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/sculpt/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 things your skincare routine forgets\n\nSCULPT does all three: red, blue and green LED, 45\u00b0C warmth and micro-vibration in one cordless head.\n\nHSW365 SCULPT, $21.99. Scan the QR on the last slide or tap the link in bio to shop.\n\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/neck-massager",
+  "price": "$21.99",
+  "name": "HSW365 SCULPT"
+ },
+ {
+  "item": "sculpt",
+  "fmt": "howto",
+  "dir": "assets/ads/slideshows/sculpt/howto",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "How to use an LED neck device in 4 steps\n\nThat's SCULPT. Cordless, 8 modes, $21.99.\n\nHSW365 SCULPT, $21.99. Scan the QR on the last slide or tap the link in bio to shop.\n\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/neck-massager",
+  "price": "$21.99",
+  "name": "HSW365 SCULPT"
+ },
+ {
+  "item": "sculpt",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/sculpt/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Your routine: cleanser, serum, done.\n\nYour routine: cleanser, serum, done.\nThe upgrade: LED, warmth and vibration on the neck too.\n\nHSW365 SCULPT, $21.99. Scan the QR on the last slide or tap the link in bio to shop.\n\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/neck-massager",
+  "price": "$21.99",
+  "name": "HSW365 SCULPT"
+ },
+ {
+  "item": "palm",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/palm/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "4 jobs that wreck your hands that nobody talks about\n\nPALM wraps your hand in warm, rhythmic air compression. Two heat settings. Cordless.\n\nHSW365 PALM, $64.99. Scan the QR on the last slide or tap the link in bio to shop.\n\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #wellness #deskjob #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager",
+  "price": "$64.99",
+  "name": "HSW365 PALM"
+ },
+ {
+  "item": "palm",
+  "fmt": "howto",
+  "dir": "assets/ads/slideshows/palm/howto",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "How to unwind your hands in one TV episode\n\nHSW365 PALM. Air compression, two heat settings, cordless and rechargeable.\n\nHSW365 PALM, $64.99. Scan the QR on the last slide or tap the link in bio to shop.\n\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #wellness #deskjob #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager",
+  "price": "$64.99",
+  "name": "HSW365 PALM"
+ },
+ {
+  "item": "palm",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/palm/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "After an 8-hour shift on the keyboard.\n\nAfter an 8-hour shift on the keyboard.\nAfter 15 minutes of warmth and compression.\n\nHSW365 PALM, $64.99. Scan the QR on the last slide or tap the link in bio to shop.\n\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #wellness #deskjob #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager",
+  "price": "$64.99",
+  "name": "HSW365 PALM"
+ },
+ {
+  "item": "glow",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/glow/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: self-care night doesn't need a spa booking\n\nGLOW is a flexible LED mask with red and near-infrared light. Strap it on, press start, relax. It shuts itself off.\n\nHSW365 GLOW, $299. Scan the QR on the last slide or tap the link in bio to shop.\n\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #athomespa #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-glow-led-red-light-therapy-mask",
+  "price": "$299",
+  "name": "HSW365 GLOW"
+ },
+ {
+  "item": "glow",
+  "fmt": "howto",
+  "dir": "assets/ads/slideshows/glow/howto",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "How to set up an at-home LED night in 3 steps\n\nHSW365 GLOW. Red + near-infrared LED, hands-free, auto shut-off.\n\nHSW365 GLOW, $299. Scan the QR on the last slide or tap the link in bio to shop.\n\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #athomespa #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-glow-led-red-light-therapy-mask",
+  "price": "$299",
+  "name": "HSW365 GLOW"
+ },
+ {
+  "item": "glow",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/glow/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Self-care night, before:\n\nSelf-care night, before:\nSelf-care night, now: lights off, GLOW on.\n\nHSW365 GLOW, $299. Scan the QR on the last slide or tap the link in bio to shop.\n\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #athomespa #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-glow-led-red-light-therapy-mask",
+  "price": "$299",
+  "name": "HSW365 GLOW"
+ },
+ {
+  "item": "microfiber",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/microfiber/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "5 places one tear-off roll replaces paper towels\n\n30 lint-free microfiber sheets on one tear-off roll. Wipe, wash, use again.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR on the last slide or tap the link in bio to shop.\n\n#cleaninghacks #microfiber #cleantok #carcleaning #reusable #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets",
+  "price": "$10.99",
+  "name": "HSW365 Microfiber Roll"
+ },
+ {
+  "item": "microfiber",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/microfiber/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: paper towels are a subscription you never signed up for\n\nOne roll, 30 reusable microfiber sheets. Absorbent, quick-dry, machine washable.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR on the last slide or tap the link in bio to shop.\n\n#cleaninghacks #microfiber #cleantok #carcleaning #reusable #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets",
+  "price": "$10.99",
+  "name": "HSW365 Microfiber Roll"
+ },
+ {
+  "item": "microfiber",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/microfiber/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "One spill. Half a roll of paper towels.\n\nOne spill. Half a roll of paper towels.\nOne sheet. Wash it. Use it again.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR on the last slide or tap the link in bio to shop.\n\n#cleaninghacks #microfiber #cleantok #carcleaning #reusable #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets",
+  "price": "$10.99",
+  "name": "HSW365 Microfiber Roll"
+ },
+ {
+  "item": "founders-print",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/founders-print/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "POV: the art on your wall has a story\n\nNow 25 signed giclee prints per design. Hang it where you need the reminder.\n\nFounder's Print, $65. Scan the QR on the last slide or tap the link in bio to shop.\n\n#artprint #limitededition #wallart #signedprint #veteranowned #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25",
+  "price": "$65",
+  "name": "Founder's Print"
+ },
+ {
+  "item": "founders-print",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/founders-print/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: your wall shouldn't look like everyone else's\n\nFounder's Print: signed, numbered, 25 per design, never reprinted.\n\nFounder's Print, $65. Scan the QR on the last slide or tap the link in bio to shop.\n\n#artprint #limitededition #wallart #signedprint #veteranowned #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25",
+  "price": "$65",
+  "name": "Founder's Print"
+ },
+ {
+  "item": "survivor-tee",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/survivor-tee/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "POV: your tee started as a one-of-one artwork\n\nPrinted to order for you. The signed original lives in the Survivor Collection.\n\nSurvivor #002 Tee, $60. Scan the QR on the last slide or tap the link in bio to shop.\n\n#streetwear #graphictee #veteranowned #wearableart #survivor #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/survivor-print-edition-002-gold-rush",
+  "price": "$60",
+  "name": "Survivor #002 Tee"
+ },
+ {
+  "item": "survivor-tee",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/survivor-tee/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 things that make this tee different\n\nSurvivor Print Edition #002 by Elvin Torres Sr.\n\nSurvivor #002 Tee, $60. Scan the QR on the last slide or tap the link in bio to shop.\n\n#streetwear #graphictee #veteranowned #wearableart #survivor #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/survivor-print-edition-002-gold-rush",
+  "price": "$60",
+  "name": "Survivor #002 Tee"
+ },
+ {
+  "item": "survivor-tee",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/survivor-tee/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: a graphic tee should mean something\n\nSurvivor #002: hand-bleached artwork on premium black cotton.\n\nSurvivor #002 Tee, $60. Scan the QR on the last slide or tap the link in bio to shop.\n\n#streetwear #graphictee #veteranowned #wearableart #survivor #hsw365 #hsw365net #hsw365media",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/survivor-print-edition-002-gold-rush",
+  "price": "$60",
+  "name": "Survivor #002 Tee"
+ },
+ {
+  "item": "calltwin",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/calltwin/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: voicemail is where jobs go to die\n\nCallTwin answers your line 24/7, takes the job details and texts you the lead.\n\nCallTwin, $500 setup, then $99/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+  "price": "$500 setup, then $99/mo",
+  "name": "CallTwin"
+ },
+ {
+  "item": "calltwin",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/calltwin/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "POV: you never miss a caller again\n\nCallTwin: your 24/7 AI receptionist.\n\nCallTwin, $500 setup, then $99/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+  "price": "$500 setup, then $99/mo",
+  "name": "CallTwin"
+ },
+ {
+  "item": "calltwin",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/calltwin/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 calls you're losing every week\n\nCallTwin answers all three, day and night, and texts you the details.\n\nCallTwin, $500 setup, then $99/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+  "price": "$500 setup, then $99/mo",
+  "name": "CallTwin"
+ },
+ {
+  "item": "irun-content",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/irun-content/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What 30 posts a month looks like when you never film\n\niRun Content Engine: 30 posts a month, made and posted for you.\n\niRun Content Engine, From $99/mo \u2022 30 posts a month. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/irun-content-engine",
+  "price": "From $99/mo \u2022 30 posts a month",
+  "name": "iRun Content Engine"
+ },
+ {
+  "item": "irun-content",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/irun-content/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Your page this month: 0 posts.\n\nYour page this month: 0 posts.\nYour page with iRun: 30 posts, done for you.\n\niRun Content Engine, From $99/mo \u2022 30 posts a month. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/irun-content-engine",
+  "price": "From $99/mo \u2022 30 posts a month",
+  "name": "iRun Content Engine"
+ },
+ {
+  "item": "estimates365",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/estimates365/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: writing bids at midnight is costing you jobs\n\nEstimates365 builds the line items, takeoffs and the proposal PDF for you.\n\nEstimates365, Software from $49/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/ai-estimate-software-contractors",
+  "price": "Software from $49/mo",
+  "name": "Estimates365"
+ },
+ {
+  "item": "estimates365",
+  "fmt": "howto",
+  "dir": "assets/ads/slideshows/estimates365/howto",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "How to send a full estimate and go home on time\n\nEstimates365: AI estimate software for contractors.\n\nEstimates365, Software from $49/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/ai-estimate-software-contractors",
+  "price": "Software from $49/mo",
+  "name": "Estimates365"
+ },
+ {
+  "item": "estimates365",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/estimates365/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Bids, before: 1 AM at the kitchen table.\n\nBids, before: 1 AM at the kitchen table.\nBids, now: sent from the truck, home by 6.\n\nEstimates365, Software from $49/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/ai-estimate-software-contractors",
+  "price": "Software from $49/mo",
+  "name": "Estimates365"
+ },
+ {
+  "item": "secured365",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/secured365/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: small businesses are the easiest target\n\nSECURED365 Shield Pro: AI monitoring, instant alerts and data protection, around the clock.\n\nSECURED365, Shield Pro $29.99/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense",
+  "price": "Shield Pro $29.99/mo",
+  "name": "SECURED365"
+ },
+ {
+  "item": "secured365",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/secured365/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 things every small business should have\n\nSECURED365 Shield Pro covers all three.\n\nSECURED365, Shield Pro $29.99/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense",
+  "price": "Shield Pro $29.99/mo",
+  "name": "SECURED365"
+ },
+ {
+  "item": "secured365",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/secured365/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "POV: you close up shop and someone else is watching\n\nSECURED365: AI cyber defense for your business.\n\nSECURED365, Shield Pro $29.99/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense",
+  "price": "Shield Pro $29.99/mo",
+  "name": "SECURED365"
+ },
+ {
+  "item": "queenee",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/queenee/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: a Facebook page is not a website\n\nQUEENEE builds your custom website on your own domain, with chat and request forms.\n\nQUEENEE Website Build, $1,500 website build. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/queenee-website-build",
+  "price": "$1,500 website build",
+  "name": "QUEENEE Website Build"
+ },
+ {
+  "item": "queenee",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/queenee/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What your website should do while you work\n\nQUEENEE Website Build: custom site, your domain, chat and request forms.\n\nQUEENEE Website Build, $1,500 website build. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/queenee-website-build",
+  "price": "$1,500 website build",
+  "name": "QUEENEE Website Build"
+ },
+ {
+  "item": "queenee",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/queenee/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "No website: empty chairs.\n\nNo website: empty chairs.\nCustom website: they find you.\n\nQUEENEE Website Build, $1,500 website build. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/queenee-website-build",
+  "price": "$1,500 website build",
+  "name": "QUEENEE Website Build"
+ },
+ {
+  "item": "elite-build",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/elite-build/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: a cheap website costs you more\n\nThe HSW365 Elite Build: custom design, AI-ready site, launch support.\n\nHSW365 Elite Build, $4,999 \u2022 50% to start. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-website-design-elite",
+  "price": "$4,999 \u2022 50% to start",
+  "name": "HSW365 Elite Build"
+ },
+ {
+  "item": "elite-build",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/elite-build/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 signs your site is losing you clients\n\nElite Build fixes all three: custom design, AI-ready, launch support.\n\nHSW365 Elite Build, $4,999 \u2022 50% to start. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-website-design-elite",
+  "price": "$4,999 \u2022 50% to start",
+  "name": "HSW365 Elite Build"
+ },
+ {
+  "item": "elite-build",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/elite-build/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "POV: your website finally looks like the big dogs\n\nHSW365 Elite Build. Start with 50% down.\n\nHSW365 Elite Build, $4,999 \u2022 50% to start. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/products/hsw365-website-design-elite",
+  "price": "$4,999 \u2022 50% to start",
+  "name": "HSW365 Elite Build"
+ },
+ {
+  "item": "infrastructure",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/infrastructure/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: five apps that don't talk is not a system\n\nThe Business Infrastructure Package builds your website, AI receptionist, estimates and security, connected.\n\nBusiness Infrastructure Package, $15,000 \u2022 $7,500 to start. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/pages/business-infrastructure-package",
+  "price": "$15,000 \u2022 $7,500 to start",
+  "name": "Business Infrastructure Package"
+ },
+ {
+  "item": "infrastructure",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/infrastructure/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg"
+  ],
+  "caption": "The 4 systems every service business needs\n\nOne build. Four systems. Your AI front office.\n\nBusiness Infrastructure Package, $15,000 \u2022 $7,500 to start. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/pages/business-infrastructure-package",
+  "price": "$15,000 \u2022 $7,500 to start",
+  "name": "Business Infrastructure Package"
+ },
+ {
+  "item": "infrastructure",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/infrastructure/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Before: five apps, five logins, five bills.\n\nBefore: five apps, five logins, five bills.\nAfter: one connected AI front office.\n\nBusiness Infrastructure Package, $15,000 \u2022 $7,500 to start. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.net/pages/business-infrastructure-package",
+  "price": "$15,000 \u2022 $7,500 to start",
+  "name": "Business Infrastructure Package"
+ },
+ {
+  "item": "front-office",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/front-office/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: contractors don't lose jobs on price\n\nYour AI front office answers, chats and posts for you: website, 24/7 AI receptionist, content posted.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+  "price": "$997/mo",
+  "name": "AI Front Office"
+ },
+ {
+  "item": "front-office",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/front-office/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What an AI front office does for a contractor\n\nAI Front Office for contractors. See if you qualify.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+  "price": "$997/mo",
+  "name": "AI Front Office"
+ },
+ {
+  "item": "front-office",
+  "fmt": "story",
+  "dir": "assets/ads/slideshows/front-office/story",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "POV: your office runs while you're on the job\n\nHSW365 AI Front Office.\n\nAI Front Office, $997/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+  "price": "$997/mo",
+  "name": "AI Front Office"
+ },
+ {
+  "item": "aeo-audit",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/aeo-audit/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: Google isn't the only place customers look anymore\n\nOur free AI Visibility Audit checks one AI answer and 12 parts of your site.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
+  "price": "Free \u2022 no card, no call",
+  "name": "Free AI Visibility Audit"
+ },
+ {
+  "item": "aeo-audit",
+  "fmt": "howto",
+  "dir": "assets/ads/slideshows/aeo-audit/howto",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "How to check if ChatGPT knows your business in 1 minute\n\nFree. No card, no call. About a minute.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
+  "price": "Free \u2022 no card, no call",
+  "name": "Free AI Visibility Audit"
+ },
+ {
+  "item": "aeo-audit",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/aeo-audit/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What the free AI audit checks\n\nHSW365 Free AI Visibility Audit.\n\nFree AI Visibility Audit, Free \u2022 no card, no call. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/aeo.html",
+  "price": "Free \u2022 no card, no call",
+  "name": "Free AI Visibility Audit"
+ },
+ {
+  "item": "lead-network",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/lead-network/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: shared leads are a race to the bottom\n\nHSW365 Lead Network sends each request to one partner per county. Never shared. Never resold.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+  "price": "$125 a lead \u2022 South Jersey",
+  "name": "HSW365 Lead Network"
+ },
+ {
+  "item": "lead-network",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/lead-network/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "3 rules of our lead network\n\nPay only for leads. South Jersey.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+  "price": "$125 a lead \u2022 South Jersey",
+  "name": "HSW365 Lead Network"
+ },
+ {
+  "item": "lead-network",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/lead-network/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Shared leads: five contractors, one job.\n\nShared leads: five contractors, one job.\nOur leads: one county, one partner.\n\nHSW365 Lead Network, $125 a lead \u2022 South Jersey. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+  "price": "$125 a lead \u2022 South Jersey",
+  "name": "HSW365 Lead Network"
+ },
+ {
+  "item": "social-promo",
+  "fmt": "hottake",
+  "dir": "assets/ads/slideshows/social-promo/hottake",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "Unpopular opinion: great businesses still go broke being invisible\n\nWe make and post a promo for your business every day.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+  "price": "$30 for your first 30 days",
+  "name": "$1 a Day Social Promo"
+ },
+ {
+  "item": "social-promo",
+  "fmt": "list",
+  "dir": "assets/ads/slideshows/social-promo/list",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg"
+  ],
+  "caption": "What $1 a day gets your business\n\n$1 a Day Social Promo.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+  "price": "$30 for your first 30 days",
+  "name": "$1 a Day Social Promo"
+ },
+ {
+  "item": "social-promo",
+  "fmt": "beforeafter",
+  "dir": "assets/ads/slideshows/social-promo/beforeafter",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg"
+  ],
+  "caption": "Your page: posted twice this year.\n\nYour page: posted twice this year.\nYour page: a new promo every day.\n\n$1 a Day Social Promo, $30 for your first 30 days. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
+  "passed": true,
+  "score": 100,
+  "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+  "price": "$30 for your first 30 days",
+  "name": "$1 a Day Social Promo"
+ }
+]
