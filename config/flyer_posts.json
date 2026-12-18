@@ -848,10 +848,11 @@
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. 📞\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-01-story-calltwin",
@@ -861,10 +862,11 @@
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. 📞\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-02-reel-irun-content",
@@ -874,10 +876,11 @@
   "account": "hoodstar365",
   "caption": "You didn't start a business to be a full-time content creator. 🎬\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-02-story-irun-content",
@@ -887,10 +890,11 @@
   "account": "hoodstar365",
   "caption": "You didn't start a business to be a full-time content creator. 🎬\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-03-reel-estimates365",
@@ -900,10 +904,11 @@
   "account": "hoodstar365",
   "caption": "Still writing estimates at 1 AM? 📐\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-03-story-estimates365",
@@ -913,10 +918,11 @@
   "account": "hoodstar365",
   "caption": "Still writing estimates at 1 AM? 📐\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-04-reel-secured365",
@@ -926,10 +932,11 @@
   "account": "hoodstar365",
   "caption": "Hackers don't take days off. Neither do we. 🛡️\n\nSECURED365 Shield Pro is AI cyber defense for small businesses: monitoring, alerts and data protection around the clock.\n\n$29.99 a month.\nScan the QR or tap the link in bio to get protected.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-04-story-secured365",
@@ -939,10 +946,11 @@
   "account": "hoodstar365",
   "caption": "Hackers don't take days off. Neither do we. 🛡️\n\nSECURED365 Shield Pro is AI cyber defense for small businesses: monitoring, alerts and data protection around the clock.\n\n$29.99 a month.\nScan the QR or tap the link in bio to get protected.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-05-reel-queenee",
@@ -952,10 +960,11 @@
   "account": "hoodstar365",
   "caption": "If they can't find you online, they can't hire you. 🌐\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-05-story-queenee",
@@ -965,10 +974,11 @@
   "account": "hoodstar365",
   "caption": "If they can't find you online, they can't hire you. 🌐\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-06-reel-elite-build",
@@ -978,10 +988,11 @@
   "account": "hoodstar365",
   "caption": "People judge your business in 3 seconds. Your website decides what they think. 💎\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-06-story-elite-build",
@@ -991,10 +1002,11 @@
   "account": "hoodstar365",
   "caption": "People judge your business in 3 seconds. Your website decides what they think. 💎\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-07-reel-infrastructure",
@@ -1004,10 +1016,11 @@
   "account": "hoodstar365",
   "caption": "Stop paying five companies that don't talk to each other. ⚙️\n\nThe HSW365 Business Infrastructure Package is four systems in one build:\nQUEENEE website, CallTwin AI receptionist, Estimates365 proposals and SECURED365 security, set up and connected.\n\n$15,000. $7,500 to start, $7,500 when it's built and you sign off.\nScan the QR or tap the link in bio to reserve your build.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-07-story-infrastructure",
@@ -1017,10 +1030,11 @@
   "account": "hoodstar365",
   "caption": "Stop paying five companies that don't talk to each other. ⚙️\n\nThe HSW365 Business Infrastructure Package is four systems in one build:\nQUEENEE website, CallTwin AI receptionist, Estimates365 proposals and SECURED365 security, set up and connected.\n\n$15,000. $7,500 to start, $7,500 when it's built and you sign off.\nScan the QR or tap the link in bio to reserve your build.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-08-reel-front-office",
@@ -1030,10 +1044,11 @@
   "account": "hoodstar365",
   "caption": "Contractors: every missed call is a job for your competitor. 🔧\n\nThe HSW365 AI Front Office gives you a website, a 24/7 AI receptionist and content made and posted every month, managed by one team.\n\n$997 a month.\nScan the QR or tap the link in bio to see if you qualify and book a 20-minute call.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-08-story-front-office",
@@ -1043,10 +1058,11 @@
   "account": "hoodstar365",
   "caption": "Contractors: every missed call is a job for your competitor. 🔧\n\nThe HSW365 AI Front Office gives you a website, a 24/7 AI receptionist and content made and posted every month, managed by one team.\n\n$997 a month.\nScan the QR or tap the link in bio to see if you qualify and book a 20-minute call.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-09-reel-aeo-audit",
@@ -1056,10 +1072,11 @@
   "account": "hoodstar365",
   "caption": "Your customers ask ChatGPT who to hire now. Does it say your name? 🤖\n\nRun the free HSW365 AI visibility audit: one AI answer check and twelve site checks, scored in about a minute.\n\nFree. No card, no call needed.\nScan the QR or tap the link in bio.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-09-story-aeo-audit",
@@ -1069,10 +1086,11 @@
   "account": "hoodstar365",
   "caption": "Your customers ask ChatGPT who to hire now. Does it say your name? 🤖\n\nRun the free HSW365 AI visibility audit: one AI answer check and twelve site checks, scored in about a minute.\n\nFree. No card, no call needed.\nScan the QR or tap the link in bio.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-10-reel-lead-network",
@@ -1082,10 +1100,11 @@
   "account": "hoodstar365",
   "caption": "Tired of paying for leads five other contractors also bought? 📍\n\nThe HSW365 Lead Network ranks local service sites in South Jersey. Each homeowner request goes to one partner contractor in that trade and county. Never shared, never resold.\n\n$125 a lead.\nScan the QR or tap the link in bio to claim your trade and county.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-10-story-lead-network",
@@ -1095,10 +1114,11 @@
   "account": "hoodstar365",
   "caption": "Tired of paying for leads five other contractors also bought? 📍\n\nThe HSW365 Lead Network ranks local service sites in South Jersey. Each homeowner request goes to one partner contractor in that trade and county. Never shared, never resold.\n\n$125 a lead.\nScan the QR or tap the link in bio to claim your trade and county.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-11-reel-social-promo",
@@ -1108,10 +1128,11 @@
   "account": "hoodstar365",
   "caption": "Great business. Nobody knows about it yet. 📣\n\nHSW365 Media makes and posts a promo for your business every day: a short video and a post for your social page.\n\nYour first 30 days: $1 a day ($30). Nothing renews without your OK.\nScan the QR or tap the link in bio to start.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-11-story-social-promo",
@@ -1121,10 +1142,11 @@
   "account": "hoodstar365",
   "caption": "Great business. Nobody knows about it yet. 📣\n\nHSW365 Media makes and posts a promo for your business every day: a short video and a post for your social page.\n\nYour first 30 days: $1 a day ($30). Nothing renews without your OK.\nScan the QR or tap the link in bio to start.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-12-feed-calltwin",
@@ -1134,10 +1156,11 @@
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. 📞\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-13-feed-irun-content",
@@ -1147,10 +1170,11 @@
   "account": "hoodstar365",
   "caption": "You didn't start a business to be a full-time content creator. 🎬\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-14-feed-estimates365",
@@ -1160,10 +1184,11 @@
   "account": "hoodstar365",
   "caption": "Still writing estimates at 1 AM? 📐\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-15-feed-secured365",
@@ -1173,10 +1198,11 @@
   "account": "hoodstar365",
   "caption": "Hackers don't take days off. Neither do we. 🛡️\n\nSECURED365 Shield Pro is AI cyber defense for small businesses: monitoring, alerts and data protection around the clock.\n\n$29.99 a month.\nScan the QR or tap the link in bio to get protected.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-16-feed-queenee",
@@ -1186,10 +1212,11 @@
   "account": "hoodstar365",
   "caption": "If they can't find you online, they can't hire you. 🌐\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-17-feed-elite-build",
@@ -1199,10 +1226,11 @@
   "account": "hoodstar365",
   "caption": "People judge your business in 3 seconds. Your website decides what they think. 💎\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-18-feed-infrastructure",
@@ -1212,10 +1240,11 @@
   "account": "hoodstar365",
   "caption": "Stop paying five companies that don't talk to each other. ⚙️\n\nThe HSW365 Business Infrastructure Package is four systems in one build:\nQUEENEE website, CallTwin AI receptionist, Estimates365 proposals and SECURED365 security, set up and connected.\n\n$15,000. $7,500 to start, $7,500 when it's built and you sign off.\nScan the QR or tap the link in bio to reserve your build.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-19-feed-front-office",
@@ -1225,10 +1254,11 @@
   "account": "hoodstar365",
   "caption": "Contractors: every missed call is a job for your competitor. 🔧\n\nThe HSW365 AI Front Office gives you a website, a 24/7 AI receptionist and content made and posted every month, managed by one team.\n\n$997 a month.\nScan the QR or tap the link in bio to see if you qualify and book a 20-minute call.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-20-feed-aeo-audit",
@@ -1238,10 +1268,11 @@
   "account": "hoodstar365",
   "caption": "Your customers ask ChatGPT who to hire now. Does it say your name? 🤖\n\nRun the free HSW365 AI visibility audit: one AI answer check and twelve site checks, scored in about a minute.\n\nFree. No card, no call needed.\nScan the QR or tap the link in bio.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-21-feed-lead-network",
@@ -1251,10 +1282,11 @@
   "account": "hoodstar365",
   "caption": "Tired of paying for leads five other contractors also bought? 📍\n\nThe HSW365 Lead Network ranks local service sites in South Jersey. Each homeowner request goes to one partner contractor in that trade and county. Never shared, never resold.\n\n$125 a lead.\nScan the QR or tap the link in bio to claim your trade and county.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  },
  {
   "id": "svc-22-feed-social-promo",
@@ -1264,9 +1296,10 @@
   "account": "hoodstar365",
   "caption": "Great business. Nobody knows about it yet. 📣\n\nHSW365 Media makes and posts a promo for your business every day: a short video and a post for your social page.\n\nYour first 30 days: $1 a day ($30). Nothing renews without your OK.\nScan the QR or tap the link in bio to start.\n\n#smallbusiness #socialmediapromotion #shoplocal #marketingtips #supportsmallbusiness #hsw365media #hsw365",
   "done": false,
-  "hold": true,
+  "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
-  "note": "waits for owner yes on account + start"
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365"
  }
 ]
