@@ -44,6 +44,7 @@ jobs:
           IDS: ${{ inputs.ids }}
         run: |
           mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
+          set -o pipefail
           case "$KIND" in service|product|gate) ;; *) echo "kind must be service, product or gate"; exit 1;; esac
           read -r -a ARGS <<< "$IDS"
           python engine/studio.py "$KIND" "${ARGS[@]}" 2>&1 | tee out-studio.log

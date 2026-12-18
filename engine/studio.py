@@ -82,9 +82,9 @@ class Report:
         self.d = {"id": ad_id, "kind": kind, "started": now(), "agents": [], "checks": [], "attempts": 0}
         self._t = None
 
-    def agent(self, name, status, **info):
-        self.d["agents"].append({"agent": name, "status": status, "at": now(), **info})
-        log(f"{name:8s} {status}", json.dumps(info)[:220] if info else "")
+    def agent(self, who, status, **info):
+        self.d["agents"].append({"agent": who, "status": status, "at": now(), **info})
+        log(f"{who:8s} {status}", json.dumps(info)[:220] if info else "")
 
     def check(self, name, ok, value=None, need=None, hard=True, weight=1.0):
         self.d["checks"].append({"check": name, "ok": None if ok is None else bool(ok), "value": value, "need": need,
