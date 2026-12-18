@@ -30,7 +30,6 @@ const cors = {
 };
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
-const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
 // ---------------------------------------------------------------- sign-in
 async function pinSession(token: string) {
@@ -235,8 +234,7 @@ async function callLane(l: Lane, system: string, messages: Msg[], max: number, t
         : l.provider === "pollinations" ? "https://gen.pollinations.ai/v1/chat/completions" : "https://text.pollinations.ai/openai";
       const auth = l.provider === "groq" ? GROQ : POLL;
       const payload: Record<string, unknown> = { model: l.model, messages: oai };
-      if (l.provider === "free") Object.assign(payload, { private: true, seed: Math.floor(Math.random() * 1e6) });
-      else payload.max_tokens = Math.min(max, l.provider === "groq" ? 8000 : 16000);
+      if (l.provider !== "free") payload.max_tokens = Math.min(max, l.provider === "groq" ? 8000 : 16000); // the free writer rejects extra fields
       if (l.provider === "groq" && /qwen3/i.test(l.model)) payload.reasoning_format = "hidden";
       const r = await fetch(url, {
         method: "POST", signal,
@@ -245,8 +243,9 @@ async function callLane(l: Lane, system: string, messages: Msg[], max: number, t
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) {
-        if (r.status === 429) down.set(l.id, Date.now() + (l.provider === "free" ? 8000 : 30000));
-        if (r.status === 401 || r.status === 402 || r.status === 403) down.set(l.id, Date.now() + 15 * 60_000);
+        // The free writer allows one reply every 45 seconds per network and answers 402 when it is busy.
+        if (r.status === 429 || (l.provider === "free" && r.status === 402)) down.set(l.id, Date.now() + (l.provider === "free" ? 45000 : 30000));
+        else if (r.status === 401 || r.status === 402 || r.status === 403) down.set(l.id, Date.now() + 15 * 60_000);
         throw new Error(`HTTP ${r.status} ${String(j?.error?.message ?? j?.error ?? "").slice(0, 120)}`);
       }
       text = String(j?.choices?.[0]?.message?.content ?? "");
@@ -260,16 +259,14 @@ async function callLane(l: Lane, system: string, messages: Msg[], max: number, t
   return { text, model, lane: l.id, ms: Date.now() - t0 };
 }
 
-// One lane after another until one answers (with retries on the free writer, which is often busy).
+// One lane after another until one answers.
 async function firstGood(lanes: Lane[], system: string, messages: Msg[], max: number, until: number, errors: string[]) {
   for (const l of lanes) {
     if (Date.now() > until - 5000) { errors.push("out of time"); break; }
     if (l.shortOnly && max > 1200) continue;
     if ((down.get(l.id) ?? 0) > Date.now()) continue;
-    for (let i = 0; i < (l.provider === "free" ? 3 : 1); i++) {
-      try { return await callLane(l, system, messages, max, Math.min(70000, until - Date.now() - 3000)); }
-      catch (e) { errors.push(String(e instanceof Error ? e.message : e)); if (l.provider === "free") await sleep(2500); }
-    }
+    try { return await callLane(l, system, messages, max, Math.min(70000, until - Date.now() - 3000)); }
+    catch (e) { errors.push(String(e instanceof Error ? e.message : e)); }
   }
   return null;
 }

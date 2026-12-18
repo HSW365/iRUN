@@ -32,14 +32,13 @@ def configured():
     return bool(_key())
 
 
-def _free(system, user, tries=4):
+def _free(system, user, tries=3):
     """Last resort: the keyless free writer, called straight from the runner."""
     err = None
     for i in range(tries):
         try:
             r = requests.post("https://text.pollinations.ai/openai", timeout=120, json={
-                "model": "openai", "private": True, "seed": int(time.time() * 1000) % 1000000,
-                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+                "model": "openai", "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
             if r.ok:
                 text = r.json()["choices"][0]["message"]["content"].strip()
                 if text:
@@ -47,7 +46,7 @@ def _free(system, user, tries=4):
             err = f"HTTP {r.status_code}"
         except Exception as e:  # noqa: BLE001
             err = str(e)[:160]
-        time.sleep(3 * (i + 1))
+        time.sleep(46)  # the free writer allows one reply every 45 seconds per network
     raise RuntimeError(f"iRun Brain unreachable and free writer failed: {err}")
 
 
