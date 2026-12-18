@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T23:40:46.229118Z",
+  "at": "2026-12-18T23:45:54.329856Z",
   "service_key": true,
   "status": {
     "lanes": [
@@ -106,7 +106,7 @@
           "label": "GPT-OSS 120B (CallTwin)",
           "model": "openai/gpt-oss-120b",
           "ok": true,
-          "ms": 1072
+          "ms": 1033
         },
         {
           "lane": "free:openai",
@@ -116,15 +116,15 @@
           "error": "GPT-6 Luna (free): HTTP 400 Invalid model or alias: \"openai/gpt-6-luna:classic\". Must be a valid model name or alias."
         }
       ],
-      "final": "{\n  \"hook\": \"Ever missed a plumbing call and lost a job?\",\n  \"beats\": [\n    \"Missed calls mean lost revenue\u2014CallTwin never sleeps, so you never miss a lead.\",\n    \"The AI answers, asks the right questions, and instantly books the job on your calendar.\",\n    \"It syncs with your dispatch system, sending the details straight to your crew in seconds.\",\n    \"Plumbers report more booked jobs, happier customers, and less stress on the phone.\"\n  ],\n  \"cta\": \"Ready to stop losing calls? Click the link in bio to get CallTwin working for you today.\"\n}",
+      "final": "{\n  \"hook\": \"Missed calls = missed money\u2014until CallTwin steps in!\",\n  \"beats\": [\n    \"A plumber\u2019s phone rings nonstop, but the crew is on the job\u2014calls go to voicemail.\",\n    \"Enter CallTwin: an AI receptionist that answers, greets, and captures every lead instantly.\",\n    \"It confirms details, schedules the job, and even sends a confirmation text\u2014no human needed.\",\n    \"Result? More booked jobs, less downtime, and the plumber can focus on fixing pipes, not phones.\"\n  ],\n  \"cta\": \"Ready to turn missed calls into booked jobs? Visit CallTwin.com and get started today.\"\n}",
       "answers": [
         {
           "lane": "relay:calltwin",
           "model": "openai/gpt-oss-120b",
-          "text": "{\n  \"hook\": \"Ever missed a plumbing call and lost a job?\",\n  \"beats\": [\n    \"Missed calls mean lost revenue\u2014CallTwin never sleeps, so you never miss a lead.\",\n    \"The AI answers, asks the right questions, and instantly books the job on your calendar.\",\n    \"It syncs with your dispatch system, sending the details straight to your crew in seconds.\",\n    \"Plumbers report more booked jobs, happier customers, and less stress on the phone.\"\n  ],\n  \"cta\": \"Ready to stop losing calls? Click the link in bio to get CallTwin working for you today.\"\n}"
+          "text": "{\n  \"hook\": \"Missed calls = missed money\u2014until CallTwin steps in!\",\n  \"beats\": [\n    \"A plumber\u2019s phone rings nonstop, but the crew is on the job\u2014calls go to voicemail.\",\n    \"Enter CallTwin: an AI receptionist that answers, greets, and captures every lead instantly.\",\n    \"It confirms details, schedules the job, and even sends a confirmation text\u2014no human needed.\",\n    \"Result? More booked jobs, less downtime, and the plumber can focus on fixing pipes, not phones.\"\n  ],\n  \"cta\": \"Ready to turn missed calls into booked jobs? Visit CallTwin.com and get started today.\"\n}"
         }
       ],
-      "secs": 2.0,
+      "secs": 1.2,
       "json_ok": true
     },
     {
@@ -139,25 +139,25 @@
           "label": "GPT-OSS 120B (CallTwin)",
           "model": "openai/gpt-oss-120b",
           "ok": true,
-          "ms": 695
+          "ms": 712
         },
         {
           "lane": "free:openai",
           "label": "GPT-6 Luna (free)",
           "model": "openai",
           "ok": false,
-          "error": "GPT-6 Luna (free): HTTP 402 Free limit reached: 1 reply every 45 seconds per network. Retry after 44s, or get unlimited replies with a Pollinations "
+          "error": "GPT-6 Luna (free): HTTP 400 Invalid model or alias: \"openai/gpt-6-luna:classic\". Must be a valid model name or alias."
         }
       ],
-      "final": "Watch iRun auto\u2011create and drop promo videos while you focus on the run. No editing, just instant hype! #iRun #AutoPromo #VideoMagic #ContentMadeEasy",
+      "final": "Watch iRun auto\u2011create and drop promo videos in seconds\u2014no editing needed! \ud83c\udfac\ud83d\ude80 #iRunMagic #AutoPromo #VideoAutomation #HSW365",
       "answers": [
         {
           "lane": "relay:calltwin",
           "model": "openai/gpt-oss-120b",
-          "text": "Watch iRun auto\u2011create and drop promo videos while you focus on the run. No editing, just instant hype! #iRun #AutoPromo #VideoMagic #ContentMadeEasy"
+          "text": "Watch iRun auto\u2011create and drop promo videos in seconds\u2014no editing needed! \ud83c\udfac\ud83d\ude80 #iRunMagic #AutoPromo #VideoAutomation #HSW365"
         }
       ],
-      "secs": 0.8
+      "secs": 1.2
     },
     {
       "job": "sales",
@@ -171,32 +171,39 @@
           "label": "GPT-OSS 120B (CallTwin)",
           "model": "openai/gpt-oss-120b",
           "ok": true,
-          "ms": 586
+          "ms": 460
+        },
+        {
+          "lane": "free:openai",
+          "label": "GPT-6 Luna (free)",
+          "model": "openai",
+          "ok": false,
+          "error": "GPT-6 Luna (free): HTTP 503 The Classic API is at its limit right now. Retry after 10s, or get full access to every model with a Pollinations API ke"
         }
       ],
-      "final": "1. Missed HVAC calls? Let CallTwin handle them  \n2. Keep your service line open with CallTwin  \n3. Reduce dropped calls for your HVAC business with CallTwin",
+      "final": "1. \u201cNever miss a service call again \u2013 CallTwin handles missed HVAC inquiries\u201d  \n2. \u201cHow CallTwin can answer your HVAC customers when you\u2019re unavailable\u201d  \n3. \u201cTurn missed HVAC calls into appointments with CallTwin\u201d",
       "answers": [
         {
           "lane": "relay:calltwin",
           "model": "openai/gpt-oss-120b",
-          "text": "1. Missed HVAC calls? Let CallTwin handle them  \n2. Keep your service line open with CallTwin  \n3. Reduce dropped calls for your HVAC business with CallTwin"
+          "text": "1. \u201cNever miss a service call again \u2013 CallTwin handles missed HVAC inquiries\u201d  \n2. \u201cHow CallTwin can answer your HVAC customers when you\u2019re unavailable\u201d  \n3. \u201cTurn missed HVAC calls into appointments with CallTwin\u201d"
         }
       ],
-      "secs": 0.7
+      "secs": 0.6
     }
   ],
   "image": {
     "ok": true,
     "images": [
       {
-        "url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-ads/brain/2026-12-18/4fe200de-cb7f-4fa2-a82f-67b4b8ed9507.jpg",
+        "url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-ads/brain/2026-12-18/a7994db4-0b0d-4086-a0a7-e4ac6ee172c2.jpg",
         "model": "sana",
-        "ms": 4095
+        "ms": 4057
       }
     ],
     "best": 0,
     "judge": null,
-    "prompt": "Photorealistic scene of a white plumber's work van parked in front of a sleek modern glass-and-concrete home at golden hour, warm sunlight casting long shadows, a smartphone on the dashboard emitting a soft blue glow, captured with a 35mm lens, shallow depth of field, calm professional mood.",
-    "secs": 5.4
+    "prompt": "Photorealistic scene of a white plumber's work van parked in front of a sleek glass-and-concrete modern house at golden hour, warm sun casting long shadows; the van's open dashboard shows a smartphone emitting a soft blue glow, captured with a 35mm lens, shallow depth of field, warm inviting mood, high detail, cinematic lighting.",
+    "secs": 5.3
   }
 }
