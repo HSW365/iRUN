@@ -1,4 +1,4 @@
-[0;93m2026-12-17 01:15:42.126649098 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-18 23:18:09.389681483 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 [narrator:kokoro] vo1.wav  Your neck ages first.
 [narrator:kokoro] vo2.wav  And most routines skip it.
 [narrator:kokoro] vo3.wav  Light, warmth and vibration.
@@ -17,11 +17,11 @@
 {"shots": {"mirror": "cached", "shelf": "cached", "closeup": "cached", "night": "cached", "morning": "cached", "out": "cached", "product": "store photo"}}
 {"video": "/home/runner/work/iRUN/iRUN/engine/../out/shop-neck-massager-ad.mp4", "seconds": 18.55}
 Traceback (most recent call last):
-  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 421, in <module>
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 504, in <module>
     main()
-  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 417, in main
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 500, in main
     make(a.product, a.store, a.account, a.playbook, a.seed, a.out, a.post, a.spec_only)
-  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 400, in make
+  File "/home/runner/work/iRUN/iRUN/engine/shopify_ad.py", line 483, in make
     subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--account", account, "--platform", platform,
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
     raise CalledProcessError(retcode, process.args,
