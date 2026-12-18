@@ -139,9 +139,10 @@ def make_photo(cfg, item_id, key, prompt, seed):
     full = f"{prompt}, {cfg['people'] + ', ' if people else ''}{cfg['look']}"
     import studio
     best, best_sharp = None, -1
-    for k in range(3):  # up to 3 different renders; keep the first that passes, else the sharpest
+    for k in range(2):  # up to 2 different renders; keep the first that passes, else the sharpest
         tmp = out + f".try{k}.jpg"
-        p, src = sb.generate(full, seed + 101 * k, 864, 1080, tmp)
+        p, src = sb.generate(full, seed + 101 * k, 1080, 1350, tmp)
+        print(f"[slideshow]   photo {item_id}/{key}: {src}", flush=True)
         if not p:
             continue
         im = Image.open(p).convert("RGB")

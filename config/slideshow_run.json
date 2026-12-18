@@ -1,1 +1,1 @@
-{"rev": 1, "items": ["sculpt", "calltwin"], "note": "Bump rev to re-render. Empty items = every item in config/slideshow.json."}
+{"rev": 2, "items": [], "note": "Bump rev to re-render. Empty items = every item in config/slideshow.json."}

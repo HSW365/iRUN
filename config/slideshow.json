@@ -8,7 +8,7 @@
    "kind": "product", "ref": "neck-massager", "name": "HSW365 SCULPT", "accent": ["#ff4d8d", "#a855f7"],
    "photos": {
     "vanity": "a bathroom vanity at night with skincare bottles, a serum dropper and a small towel, warm lamp light",
-    "neck": "close-up of an adult woman's neck and jawline in a bathroom mirror, soft evening light, face partly out of frame",
+    "neck": "an adult woman in a white bathrobe touching her jawline in front of a bathroom mirror, seen from the side, warm evening light",
     "routine": "an adult woman in a bathrobe applying cream to her neck in front of a bathroom mirror, warm light, seen from behind her shoulder",
     "couch": "a cozy living room sofa at night with a blanket, a mug of tea and a phone, soft lamp light, nobody in frame"
    },
@@ -148,7 +148,7 @@
   "calltwin": {
    "kind": "service", "ref": "calltwin",
    "photos": {
-    "sink": "a plumber's toolbox and wrenches on a kitchen floor under an open sink cabinet, a phone lighting up face down beside them, work light",
+    "sink": "an open red metal toolbox and pipe wrenches on a kitchen floor next to an open under-sink cabinet with pipes, work light",
     "van": "the open back of a contractor's work van full of tools and pipes at sunrise",
     "roof": "work boots and a tool belt on a shingled roof on a sunny day, nobody's face in frame",
     "texts": "an adult contractor in work clothes smiling at his phone while leaning on a pickup truck at sunrise, screen not visible",
