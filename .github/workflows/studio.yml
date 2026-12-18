@@ -27,7 +27,7 @@ jobs:
       IRUN_IMAGE_TRIES: "8"
       STUDIO_REQUIRE_QR: "1"
       STUDIO_TRIES: ${{ inputs.tries }}
-      STUDIO_ROLLS: "4"
+      STUDIO_ROLLS: "6"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

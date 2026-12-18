@@ -525,10 +525,12 @@ def run_service(svc, cfg, args, led):
         hashes = []
         for i, sc in enumerate(svc["scenes"]):
             out = os.path.join(wd, f"scene{i + 1}.jpg")
-            best, src = None, "none"
+            best, src, fix = None, "none", []
             for roll in range(args.rolls):
                 rp = os.path.join(wd, f"scene{i + 1}-roll{roll + 1}.jpg")
-                p, src = sb.generate(f"{sc['shot']}, {scene_look}", seed + i * 101 + roll * 1009, 1080, 1920, rp)
+                lead = " ".join(dict.fromkeys(fix))   # the judge's notes from earlier rolls steer the next prompt
+                prompt = f"{lead + ', ' if lead else ''}{sc['shot']}, {scene_look}"
+                p, src = sb.generate(prompt, seed + i * 101 + roll * 1009, 1080, 1920, rp)
                 if not p:
                     break
                 ok, m = still_quality(p, 1080, 1920)
@@ -539,6 +541,12 @@ def run_service(svc, cfg, args, led):
                 h = dhash(Image.open(p))
                 dup = any(int((h != o).sum()) < 8 for o in hashes)
                 m.update(roll=roll + 1, ok=ok and not dup)
+                if jm.get("no_person", 1) < 0.5:
+                    fix.append("empty scene, still life product shot, no humans, no characters, no faces,")
+                if jm.get("adult", 1) < 0.55:
+                    fix.append("middle-aged adult around 45 years old with a mature face and stubble,")
+                if jm and jm.get("match", 1) < 0.3:
+                    fix.append("the frame clearly shows: " + " ".join(sc["shot"].split()[:14]) + ",")
                 if dup:
                     m["rejected"] = "duplicate of an earlier scene"
                 elif fits is False:
