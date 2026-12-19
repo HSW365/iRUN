@@ -490,13 +490,15 @@
   "account": "hoodstar365",
   "caption": "Tired hands deserve a reset.\n\nDesk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.\n\nHSW365 PALM, $64.99. Scan the QR in the post or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net",
   "at": "2026-12-19T17:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-19T17:26:08.669183+00:00",
+  "post_id": "18078328373777285"
  },
  {
   "id": "push-02-feed-hsw365-palm-heated-air-c-gift",
@@ -1397,13 +1399,15 @@
   "at": "2026-12-19T15:00:00Z",
   "account": "hoodstar365",
   "caption": "The step your skincare routine skips\n\nMost routines stop at the chin. Your neck shows it first. This is SCULPT. Red, blue and green LED, warmth and micro-vibration in one curved head. Cordless, a few minutes a day, and it's under twenty-five dollars.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or tap the link in bio.\n\nPresented by Amara, an AI-generated HSW365 brand ambassador. For cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-19T17:26:08.669183+00:00",
+  "post_id": "18140108461790085"
  },
  {
   "id": "amb-03-reel-front-office",
@@ -2711,5 +2715,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-09T23:00:00Z"
+ },
+ {
+  "video": "assets/ads/built/branded/shop-hsw365-palm-heated-air-compression-hand-trailer.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Tired hands deserve a reset.\n\nDesk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.\n\nHSW365 PALM, $64.99. Scan the QR in the post or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-02-reel-hsw365-palm-heated-air-c-r2",
+  "base_id": "push-02-reel-hsw365-palm-heated-air-c",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-02T17:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/sculpt/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "The step your skincare routine skips\n\nMost routines stop at the chin. Your neck shows it first. This is SCULPT. Red, blue and green LED, warmth and micro-vibration in one curved head. Cordless, a few minutes a day, and it's under twenty-five dollars.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or tap the link in bio.\n\nPresented by Amara, an AI-generated HSW365 brand ambassador. For cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-02-reel-sculpt-r2",
+  "base_id": "amb-02-reel-sculpt",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-05T15:00:00Z"
  }
 ]
