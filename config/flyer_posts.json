@@ -472,13 +472,16 @@
   "account": "hoodstar365",
   "caption": "Most routines skip it.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
   "at": "2026-12-19T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-19T01:29:32.040901+00:00",
+  "post_id": "18361793230168002",
+  "permalink": "https://www.instagram.com/p/DhHJpB_DWq_/"
  },
  {
   "id": "push-02-reel-hsw365-palm-heated-air-c",
@@ -894,13 +897,16 @@
   "at": "2026-12-18T23:00:00Z",
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-19T01:29:32.040901+00:00",
+  "post_id": "18106032236546527",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4055252524143035984"
  },
  {
   "id": "svc-02-reel-irun-content",
@@ -2671,5 +2677,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-09T21:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/neck-massager/split-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "Most routines skip it.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-01-feed-neck-massager-split-r2",
+  "base_id": "push-01-feed-neck-massager-split",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-02T00:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/calltwin/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "Your phone rang. You were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-01-story-calltwin-r2",
+  "base_id": "svc-01-story-calltwin",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-09T23:00:00Z"
  }
 ]
