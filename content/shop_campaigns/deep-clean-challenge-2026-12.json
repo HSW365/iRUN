@@ -60,7 +60,8 @@
     "Inspect sample and obtain commercial rights for footage; verify specifications and official instruction manual.",
     "Create and approve matching product listing; insert actual product ID and safely capped stock.",
     "Use actual Shop product tag; iRUN direct posting API does not currently attach it; no auto-queue before confirmed.",
-    "Verify commercial disclosures and music/asset rights; never misrepresent performance or imply guaranteed results."
+    "Verify commercial disclosures and music/asset rights; never misrepresent performance or imply guaranteed results.",
+    "Current TikTok regular-order policy lists 2 business days dispatch and 6 business days delivery; CJ estimates may miss SLA unless verified shipping arrangement or approved handling time. Do not launch on default quote alone."
   ],
   "guardrails": [
     "$0 paid ads",
@@ -389,5 +390,38 @@
       "actual contribution net of fees and refunds"
     ],
     "decision": "Measure early organic performance and actual unit economics. No scaling until fulfillment and cash flow are proven. Revenue target is not a forecast."
-  }
+  },
+  "media_drafts": {
+    "status": "three_rendered_preview_videos_saved_to_user_library_not_posted",
+    "source": "CJ supplier Video Gallery exact product SKU; CJ help permits downloading provided media; commercial publication rights not verified and product/editor displays IP caution.",
+    "audio": "Silent captions (no supplier audio or unlicensed music); add approved commercial sound or original narration only after review.",
+    "files": [
+      "HSW365_Deep_Clean_01_Sofa_Spot_Test.mp4",
+      "HSW365_Deep_Clean_02_Unboxing.mp4",
+      "HSW365_Deep_Clean_03_Tank_Design.mp4"
+    ],
+    "note": "Source footage used, not HSW365 sample testing. Contains explicit SUPPLIER DEMO label; not a customer review."
+  },
+  "research_queue": [
+    {
+      "name": "32-inch sit-stand desk converter",
+      "sku": "CJJT226295901AZ",
+      "supplier_url": "https://cjdropshipping.com/product/32-inches-desk-converter-height-adjustable-sit-stand-lift-dual-monitor-laptop-workstation-bandwidth-keyboard-tray-black.-amazon-sales-are-prohibited-p-1876448582160662529.html",
+      "supplier_cost_public_shopify_quote": 79.14,
+      "warehouse": "US",
+      "public_inventory_snapshot": 498,
+      "price_test_hypothesis": 149.99,
+      "status": "research_only; verify live TikTok demand, warehouse stock, policy, shipping, returns, rights and working capital"
+    },
+    {
+      "name": "63-inch electric standing desk",
+      "sku": "CJJT231920101AZ",
+      "supplier_url": "https://cjdropshipping.com/product/electric-adjustable-height-standing-desk-sit-to-stand-up-desk-with-splice-board-rising-home-office-computer-table-with-2-hook-and-wire-hole-for-work-p-1898282511893753857.html",
+      "supplier_cost_public_shopify_quote": 112.06,
+      "warehouse": "US",
+      "public_inventory_snapshot": 1199,
+      "price_test_hypothesis": 199.99,
+      "status": "research_only; bulky item, capital/return risk; verify live TikTok demand and exact compliance and supplier data"
+    }
+  ]
 }
