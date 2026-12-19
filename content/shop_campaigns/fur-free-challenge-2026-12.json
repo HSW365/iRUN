@@ -3,7 +3,7 @@
   "brand": "HSW365",
   "account": "hsw365.co",
   "timezone": "America/New_York",
-  "status": "draft_not_queued",
+  "status": "paused_supplier_unavailable",
   "ad_budget_usd": 0,
   "product": {
     "working_name": "Washable Reusable Pet Hair Roller Set",
@@ -381,5 +381,6 @@
     ],
     "decision": "Review daily; prioritize hook with actual product clicks and net paid orders with positive contribution. Stop if stock, shipping, returns, or quality cannot be maintained. No promised virality.",
     "after_week": "Re-cut authentic winning hooks into distinct variants, don't repost identical spam. Confirm restock before scaling."
-  }
+  },
+  "pause_reason": "2026-12-19: Exact CJ SKU did not return a result in the live catalog after connecting hsw365.NET. Do not publish, queue or sell based on the older snapshot."
 }
