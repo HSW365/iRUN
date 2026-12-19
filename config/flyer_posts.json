@@ -917,13 +917,15 @@
   "at": "2026-12-19T21:00:00Z",
   "account": "hoodstar365",
   "caption": "You didn't start a business to be a full-time content creator. \ud83c\udfac\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-19T23:16:31.143601+00:00",
+  "post_id": "18115611062262392"
  },
  {
   "id": "svc-02-story-irun-content",
@@ -932,13 +934,16 @@
   "at": "2026-12-19T23:00:00Z",
   "account": "hoodstar365",
   "caption": "You didn't start a business to be a full-time content creator. \ud83c\udfac\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-19T23:16:31.143601+00:00",
+  "post_id": "18030564782940146",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4055910543484209718"
  },
  {
   "id": "svc-03-reel-estimates365",
@@ -2749,5 +2754,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-05T15:00:00Z"
+ },
+ {
+  "video": "assets/ads/services/irun-content/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "You didn't start a business to be a full-time content creator. \ud83c\udfac\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-02-reel-irun-content-r2",
+  "base_id": "svc-02-reel-irun-content",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-10T21:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/irun-content/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "You didn't start a business to be a full-time content creator. \ud83c\udfac\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-02-story-irun-content-r2",
+  "base_id": "svc-02-story-irun-content",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-10T23:00:00Z"
  }
 ]
