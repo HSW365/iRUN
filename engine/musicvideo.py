@@ -31,6 +31,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import movie as M  # noqa: E402
+import cinema_quality as CQ  # noqa: E402
 
 W, H, FPS = M.W, M.H, M.FPS
 # Free mode: only Pollinations' free models. Identity-locked stills of the artist in every scene (FLUX Kontext
@@ -169,7 +170,7 @@ def cut_points(length, bpm, kind):
 
 
 # ---------------------------------------------------------------- plan
-def plan(kind, desc, style, title, artist, durs):
+def plan(kind, desc, style, title, artist, durs, cinema=False):
     look = STYLES[style][0]
     n = len(durs)
     if kind == "ugc":
@@ -212,13 +213,15 @@ def plan(kind, desc, style, title, artist, durs):
         import llm
         if not llm.available():
             raise RuntimeError("no ANTHROPIC_API_KEY")
-        p = llm.ask_json(sysmsg, user, max_tokens=max(5000, min(16000, 200 * n)))
+        p = llm.ask_json(sysmsg + " " + CQ.DIRECTOR_NOTES, user, max_tokens=max(5000, min(16000, 200 * n)))
         shots = p.get("shots") or []
         if len(shots) < n:
             raise ValueError(f"plan has {len(shots)} shots, need {n}")
         p["shots"] = shots[:n]
         return p
     except Exception as e:  # noqa: BLE001
+        if cinema:
+            raise CQ.CinemaQualityError("Cinema quality: director could not produce a complete shot list.") from e
         log("plan fallback:", e)
         return fallback_plan(kind, desc, n, title)
 
@@ -328,6 +331,7 @@ def frame_for(shot, look_style, look, photo_url, work, seed):
     v = shot["v"].replace("the STAR", "the person from the reference photo").replace("STAR", "the person")
     p = (f"Cinematic vertical film still, {look_style}. {v}. {look}. {STAR} Photorealistic, real people, no text,"
          f" no captions, no watermark, no logos.")
+    p = CQ.direction(p, still=True)
     out = os.path.join(work, f"frame_{M._h(p, M.IMAGE_MODEL, seed)}.jpg")
     params = {"model": M.IMAGE_MODEL, "width": 1080, "height": 1920, "aspectRatio": "9:16", "seed": seed,
               "image": photo_url}
@@ -350,33 +354,50 @@ def el_frame_for(shot, look_style, look, photo_ref, work, seed):
     v = shot["v"].replace("the STAR", "the person from the reference photo").replace("STAR", "the person")
     p = (f"Cinematic vertical film still, {look_style}. {v}.{_lyric(shot)} {look}. {STAR} Photorealistic, real"
          " people, no gore, no text, no captions, no watermark, no logos.")
+    p = CQ.direction(p, still=True)
     out = os.path.join(work, f"elframe_{M._h(p, EL.IMAGE_MODEL, seed)}.png")
     gid = EL.image(p, out, refs=[photo_ref], aspect="9:16")
     return out, EL.ref_gen(gid)
 
 
-def el_clip_for(shot, look_style, frame_ref, work, dur, song=None, t=0.0):
+def el_clip_for(shot, look_style, frame_ref, work, dur, song=None, t=0.0, cinema=False):
     """Perform: the still sings the vocal slice (lip-sync). Story: the still comes alive (image-to-video).
     Below the credit reserve the shot stays a still with camera motion."""
     try:
         left = EL.credits()["remaining"]
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
+        if cinema:
+            raise CQ.CinemaQualityError("Cinema quality: unable to verify available provider credits.") from e
         left = EL_RESERVE + 1
     if left <= EL_RESERVE:
         return None, None, [f"credits {left} at reserve, kept as still"]
     v = shot["v"].replace("the STAR", "the person").replace("STAR", "the person")
-    out = os.path.join(work, f"elclip_{M._h(v, shot.get('lyric'), dur, shot['type'])}.mp4")
+    out = os.path.join(work, f"elclip_{M._h(v, shot.get('lyric'), dur, shot['type'], shot.get('line'), frame_ref, cinema, look_style, 'v2')}.mp4")
     try:
         if shot["type"] == "perform" and song:
             sl = os.path.join(work, f"elslice_{t:.2f}_{dur:.2f}.mp3")
             if not os.path.exists(sl):
                 M.sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-t", f"{max(4.0, dur):.3f}", "-i", song,
                       "-ac", "2", "-ar", "44100", "-b:a", "192k", sl])
-            EL.perform(frame_ref, EL.ref_file(sl, "audio/mpeg"), out)
+            EL.perform(frame_ref, EL.ref_file(sl, "audio/mpeg"), out, resolution="720p")
+            if cinema:
+                CQ.inspect_clip(out, dur, audio=True)
             return out, EL.LIPSYNC_MODEL, []
-        prompt = (f"{v}.{_lyric(shot)} Realistic cinematic movement, the person keeps walking forward, subtle camera"
-                  f" move. {look_style}. Keep the face identical to the first frame. No gore, no text on screen.")
-        EL.video(prompt, out, start=frame_ref, seconds=dur)
+        talk = shot["type"] == "talk"
+        prompt = (f"{v}.{_lyric(shot)} {look_style}. Keep the face identical to the first frame. "
+                  "No text on screen.")
+        if talk:
+            who = shot.get("who") or "star"
+            speaker = "The person" if who.lower() in ("star", "the star") else f"The {who}"
+            prompt += f' {speaker} says exactly: "{shot.get("line", "")}".'
+        else:
+            prompt += " No spoken dialogue."
+        prompt = CQ.direction(prompt, talking=talk)
+        # The existing Veo adapter accepts 4/6/8 seconds. Round UP for the planned cut.
+        seconds = next((d for d in (4, 6, 8) if d >= dur), 8) if EL.VIDEO_MODEL.startswith("veo") else math.ceil(dur)
+        EL.video(prompt, out, start=frame_ref, seconds=seconds, audio=talk)
+        if cinema:
+            CQ.inspect_clip(out, dur, audio=talk)
         return out, EL.VIDEO_MODEL, []
     except Exception as e:  # noqa: BLE001
         log("elevenlabs clip failed, keeping still:", str(e)[:200])
@@ -391,7 +412,7 @@ def slice_song(song, t0, dur, work):
     return M.public_url(out)
 
 
-def clip_for(shot, look_style, frame_url, work, seed, dur, audio_url=None):
+def clip_for(shot, look_style, frame_url, work, seed, dur, audio_url=None, cinema=False):
     if FREE:
         return None, None, []
     v = shot["v"].replace("the STAR", "the person").replace("STAR", "the person")
@@ -411,6 +432,13 @@ def clip_for(shot, look_style, frame_url, work, seed, dur, audio_url=None):
         prompt = (f"{v}. Realistic cinematic movement, natural motion, subtle camera move. {look_style}."
                   " No one talking, no text on screen.")
         models = [BROLL_MODEL] + M.FALLBACK_VIDEO
+    prompt = CQ.direction(prompt, talking=kind == "talk", performance=kind == "perform")
+    if cinema and kind == "perform":
+        if not audio_url:
+            raise CQ.CinemaQualityError("Cinema quality: vocal reference missing.")
+        models = list(LIPSYNC_MODELS)
+    elif cinema and kind == "talk":
+        models = [M.TALK_MODEL]
     errs = []
     for m in models:
         d = int(math.ceil(dur))
@@ -432,7 +460,9 @@ def clip_for(shot, look_style, frame_url, work, seed, dur, audio_url=None):
         out = os.path.join(work, f"clip_{M._h(prompt, params)}.mp4")
         try:
             M.media_job("video", prompt, params, out)
-            if M.probe_dur(out) < 1.0:
+            if cinema:
+                CQ.inspect_clip(out, dur, audio=kind in ("talk", "perform"))
+            elif M.probe_dur(out) < 1.0:
                 raise RuntimeError("empty clip")
             return out, m, errs
         except Exception as e:  # noqa: BLE001
@@ -652,12 +682,23 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     if brief and brief.get("engine"):
         ENGINE = brief["engine"]
     el = ENGINE == "elevenlabs"
+    cinema = CQ.enabled((brief or {}).get("quality"))
+    if cinema:
+        if el and not EL.enabled():
+            raise CQ.CinemaQualityError("Cinema quality: ElevenLabs motion provider is not configured.")
+        if not el and (FREE or NOKEY):
+            raise CQ.CinemaQualityError("Cinema quality: motion provider unavailable in free mode; no still fallback allowed.")
+        if el:
+            balance = EL.credits()
+            if balance["remaining"] <= EL_RESERVE:
+                raise CQ.CinemaQualityError("Cinema quality: ElevenLabs credit reserve reached.")
     style = style if style in STYLES else "cinematic"
     look_style, grade, accent = STYLES[style]
     os.makedirs(work, exist_ok=True)
     length = min(float(length), 172.0)  # footage cap; title and end cards fill out the 3 minutes
     step = progress or (lambda p, s: log(f"{p:3d}%", s))
     report = {"kind": kind, "style": style, "engine": ENGINE, "shots": [],
+              "quality": "cinema" if cinema else "standard",
               "balance_start": _credits() if el else M.balance()}
 
     step(4, "Listening to your song")
@@ -672,7 +713,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     log(f"section {t0:.1f}s +{length:.1f}s  bpm {bpm:.1f}  shots {len(durs)}")
 
     step(8, "Writing your shot list")
-    pl = brief_plan(brief, durs) if brief else plan(kind, desc, style, title, artist, durs)
+    pl = brief_plan(brief, durs) if (brief or {}).get("chapters") else plan(kind, desc, style, title, artist, durs, cinema=cinema)
     look = pl.get("look", "")
     starts = np.concatenate([[0.0], np.cumsum(durs)[:-1]])
     if el and song and kind == "music_video":
@@ -714,7 +755,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
         try:
             if el:
                 fpath, fref = el_frame_for(s, look_style, look, photo_url, work, seed)
-                clip, model, errs = el_clip_for(s, look_style, fref, work, durs[i], song, t0 + starts[i])
+                clip, model, errs = el_clip_for(s, look_style, fref, work, durs[i], song, t0 + starts[i], cinema=cinema)
                 rec.update(model=model or "still", errors=errs)
                 done[0] += 1
                 step(14 + int(66 * done[0] / len(durs)), f"Filming shot {done[0]} of {len(durs)}")
@@ -725,7 +766,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
             if s["type"] == "perform" and not FREE:
                 need = max(4.0, durs[i])
                 aurl = slice_song(song, t0 + starts[i], min(need, total - (t0 + starts[i])), work)
-            clip, model, errs = clip_for(s, look_style, furl, work, seed, durs[i], aurl)
+            clip, model, errs = clip_for(s, look_style, furl, work, seed, durs[i], aurl, cinema=cinema)
             rec.update(model=model or "still", errors=errs)
             res = (i, fpath, clip, rec)
         except Exception as e:  # noqa: BLE001
@@ -739,9 +780,13 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_ELEVEN_PARALLEL", "3") if el else os.environ.get("IRUN_MOVIE_PARALLEL", "4"))) as ex:
         results = sorted(ex.map(one, range(len(durs))), key=lambda r: r[0])
 
-    if song and kind == "music_video" and not el:
+    if song and kind == "music_video" and not el and not cinema:
         results = lipsync_pass(results, pl["shots"], durs, starts, song, t0, length, work, step)
 
+    if cinema:
+        failed = [str(i + 1) for i, frame, clip, rec in results if not frame or not clip]
+        if failed:
+            raise CQ.CinemaQualityError("Cinema quality: rejected shots " + ", ".join(failed) + "; no fallback exported.")
     good = [r for r in results if r[1]]
     if len(good) < max(2, len(durs) // 2):
         raise RuntimeError("Too many shots failed to render. Nothing was charged to your plan; try again.")
@@ -843,6 +888,8 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
         trim = out.rsplit(".", 1)[0] + "_t.mp4"
         M.sh(["ffmpeg", "-y", "-v", "error", "-i", out, "-t", "179.9", "-c", "copy", "-movflags", "+faststart", trim])
         os.replace(trim, out)
+    if cinema:
+        report["export_quality"] = CQ.inspect_clip(out, min(total_len, 179.9), audio=True, motion=False)
     poster = out.rsplit(".", 1)[0] + ".jpg"
     M.sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(1.2, body / 2):.2f}", "-i", out, "-frames:v", "1",
           "-q:v", "3", poster])
@@ -868,8 +915,11 @@ if __name__ == "__main__":
     ap.add_argument("--work", default=os.path.join(M.ROOT, "work", "video"))
     ap.add_argument("--brief", help="director's brief json (chapters with shot pools)")
     ap.add_argument("--engine", choices=["pollinations", "elevenlabs"])
+    ap.add_argument("--cinema", action="store_true", help="reject stills and require usable motion/audio")
     a = ap.parse_args()
     br = json.load(open(a.brief)) if a.brief else None
+    if a.cinema:
+        br = dict(br or {}, quality="cinema")
     if a.engine:
         ENGINE = a.engine
     build(a.photo, None if a.song == "-" else a.song, a.out, a.kind, a.desc, a.style, a.length, a.title, a.artist, a.work, brief=br)

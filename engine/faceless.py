@@ -10,6 +10,8 @@ Output is 1080x1920, 30fps, H.264 + AAC: slow camera moves over each image, cros
 big captions that light up word by word, and a call-to-action card at the end.
 """
 import os
+import math
+import cinema_quality as CQ
 import random
 import re
 import subprocess
@@ -41,17 +43,20 @@ def clean(script):
         say = re.sub(r"[^\x00-\x7F]+", "", str(s.get("say", ""))).strip()
         vis = str(s.get("visual", "")).strip()
         photo = str(s.get("photo", "")).strip()
-        if say and (vis or photo):
+        clip = str(s.get("clip", "")).strip()
+        if say and (vis or photo or clip):
             sc = {"say": say, "visual": vis or "real photo"}
             if photo:
                 sc["photo"] = photo
+            if clip:
+                sc["clip"] = clip
             scenes.append(sc)
     if not 4 <= len(scenes) <= 12:
         raise ValueError(f"needs 4-12 scenes with 'say' and 'visual', got {len(scenes)}")
     tags = [str(t).lstrip("#").replace(" ", "") for t in script.get("hashtags", [])][:6]
     return {"title": str(script.get("title") or scenes[0]["say"]).strip(), "scenes": scenes,
             "caption": str(script.get("caption", "")).strip(), "hashtags": tags,
-            "style": script.get("style")}
+            "style": script.get("style"), "quality": script.get("quality")}
 
 
 # ---------- captions ----------
@@ -221,6 +226,9 @@ def _fade(img, a):
 def build(script, style_id, workdir, out_path, cta, tag, series_name, seed=None):
     """Make the video. Returns {"voice", "seconds", "media": [{"visual", "source"}], "images": [paths]}."""
     scenes = script["scenes"]
+    cinema = CQ.enabled(script.get("quality"))
+    if cinema and not all(sc.get("clip") for sc in scenes) and not os.environ.get("POLLINATIONS_TOKEN"):
+        raise CQ.CinemaQualityError("Cinema quality: supply moving scene clips or configure a motion provider.")
     seed = seed if seed is not None else random.randrange(1, 10**6)
     rnd = random.Random(seed)
 
@@ -248,19 +256,50 @@ def build(script, style_id, workdir, out_path, cta, tag, series_name, seed=None)
                     "-t", f"{total:.3f}", wav], check=True)
 
     # 3. an image per scene
-    media, images, moves = [], [], []
+    media, images, moves, motion_paths = [], [], [], []
     last = None
     for i, sc in enumerate(scenes):
-        if sc.get("photo") and os.path.exists(sc["photo"]):  # a real photo (e.g. the client in the ad) instead of an AI image
+        if cinema and sc.get("clip"):
+            clip = sc["clip"]
+            CQ.inspect_clip(clip, clips[i]["end"] - clips[i]["start"])
+            path = os.path.join(workdir, f"motion_poster{i}.jpg")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", clip, "-frames:v", "1", path], check=True)
+            source = "supplied motion"
+        elif sc.get("photo") and os.path.exists(sc["photo"]):  # a real photo (e.g. the client in the ad) instead of an AI image
             path, source = sc["photo"], "photo"
         else:
             path, source = visuals.scene_image(sc["visual"], style_id, seed * 100 + i, os.path.join(workdir, f"img{i}.jpg"))
+        if cinema:
+            if not sc.get("clip"):
+                import movie
+                if source == "backdrop":
+                    raise CQ.CinemaQualityError("Cinema quality: scene image generation failed.")
+                seconds = clips[i]["end"] - clips[i]["start"]
+                if seconds > 10:
+                    raise CQ.CinemaQualityError("Cinema quality: scene longer than 10 seconds; supply a clip or shorten narration.")
+                url = movie.public_url(path)
+                prompt = CQ.direction(sc["visual"] + ". Natural realistic silent B-roll; retain the first frame's subjects and style.")
+                errors = []
+                for model in [movie.BROLL_MODEL] + movie.FALLBACK_VIDEO:
+                    params = {"model": model, "image": url, "duration": max(4, math.ceil(seconds)),
+                              "aspectRatio": "9:16", "resolution": "720p", "seed": seed * 100 + i}
+                    clip = os.path.join(workdir, f"motion_{movie._h(prompt, params)}.mp4")
+                    try:
+                        movie.media_job("video", prompt, params, clip)
+                        CQ.inspect_clip(clip, seconds)
+                        source = model
+                        break
+                    except Exception as exc:
+                        errors.append(str(exc))
+                else:
+                    raise CQ.CinemaQualityError(f"Cinema quality: no usable moving footage for scene {i + 1}.")
+            motion_paths.append(clip)
         media.append({"visual": sc["visual"], "source": source})
         images.append(path)
         move = rnd.choice([m for m in MOVES if m != last])
         moves.append(move)
         last = move
-    pics = [_cover(p) for p in images]
+    pics = [] if cinema else [_cover(p) for p in images]
 
     # 4. caption cards on the timeline
     cards = []
@@ -282,13 +321,23 @@ def build(script, style_id, workdir, out_path, cta, tag, series_name, seed=None)
          "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart",
          out_path], stdin=subprocess.PIPE)
     ci = 0
+    motion_iter, active_scene = None, -1
     for f in range(n):
         now = f / FPS
         si = max(i for i, c in enumerate(clips) if now >= c["start"] or i == 0)
         c = clips[si]
         span = c["end"] - c["start"] + XF
-        frame = _camera(pics[si], moves[si], (now - c["start"]) / span)
-        if si and now - c["start"] < XF:  # crossfade from the scene before, which keeps moving
+        if cinema:
+            if active_scene != si:
+                if motion_iter:
+                    motion_iter.close()
+                count = min(n, math.ceil(c["end"] * FPS)) - f
+                motion_iter = CQ.read_frames(motion_paths[si], count, W, H, FPS)
+                active_scene = si
+            frame = Image.frombytes("RGB", (W, H), next(motion_iter))
+        else:
+            frame = _camera(pics[si], moves[si], (now - c["start"]) / span)
+        if not cinema and si and now - c["start"] < XF:  # crossfade from the scene before, which keeps moving
             p = clips[si - 1]
             prev = _camera(pics[si - 1], moves[si - 1], (now - p["start"]) / (p["end"] - p["start"] + XF))
             frame = Image.blend(prev, frame, (now - c["start"]) / XF)
@@ -315,7 +364,12 @@ def build(script, style_id, workdir, out_path, cta, tag, series_name, seed=None)
         d.rectangle([70, H - 420, W - 70, H - 415], fill=(30, 30, 42))
         d.rectangle([70, H - 420, 70 + int((W - 140) * (f + 1) / n), H - 415], fill=CYAN)
         enc.stdin.write(frame.tobytes())
+    if motion_iter:
+        motion_iter.close()
     enc.stdin.close()
     if enc.wait() != 0:
         raise RuntimeError("ffmpeg failed while encoding the faceless video")
-    return {"voice": vsrc, "seconds": round(total, 1), "media": media, "images": images}
+    if cinema:
+        CQ.inspect_clip(out_path, total, audio=True, motion=False)
+    return {"voice": vsrc, "seconds": round(total, 1), "media": media, "images": images,
+            "quality": "cinema" if cinema else "standard"}

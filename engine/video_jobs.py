@@ -103,7 +103,7 @@ def run(job, work_root):
     vurl = db.upload_public(out, base + ".mp4", "video/mp4")
     purl = db.upload_public(out.rsplit(".", 1)[0] + ".jpg", base + ".jpg", "image/jpeg")
     slim = {k: rep.get(k) for k in ("duration", "bpm", "song_start", "stills", "failed", "balance_start",
-                                    "balance_end")}
+                                    "balance_end", "quality", "export_quality")}
     db.update("irun_video_jobs", {"id": jid}, {"status": "done", "progress": 100, "stage": "Ready",
                                                "video_url": vurl, "poster_url": purl, "finished_at": now(),
                                                "report": slim})
@@ -137,7 +137,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             msg = str(e)
-            friendly = msg if ("Upload" in msg or "too short" in msg or "Nothing was charged" in msg) else \
+            friendly = msg if ("Upload" in msg or "too short" in msg or "Nothing was charged" in msg or msg.startswith("Cinema quality:")) else \
                 "The render hit a problem. It didn't count against your plan. Try again, or try a different photo."
             db.update("irun_video_jobs", {"id": job["id"]},
                       {"status": "failed", "stage": None, "error": friendly, "finished_at": now(),

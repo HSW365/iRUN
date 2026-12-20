@@ -95,6 +95,10 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_NARRATOR_VOICE_ID: ${{ secrets.ELEVENLABS_NARRATOR_VOICE_ID }}
           IRUN_NARRATOR: kokoro
+          # Operator opt-in only; existing free jobs keep their current provider and cost profile.
+          IRUN_CINEMA_QUALITY: ${{ vars.IRUN_CINEMA_QUALITY || '0' }}
+          IRUN_VIDEO_FREE: ${{ vars.IRUN_VIDEO_FREE || '1' }}
+          IRUN_VIDEO_ENGINE: ${{ vars.IRUN_VIDEO_ENGINE || 'pollinations' }}
           IRUN_SCORE: ${{ vars.IRUN_SCORE }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
           IRUN_VIDEO_LIPSYNC: sadtalker

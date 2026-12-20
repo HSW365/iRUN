@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
+import cinema_quality as CQ  # noqa: E402
 FONTS = os.path.join(ROOT, "assets", "fonts")
 W, H, FPS = 1080, 1920, 30
 BOX_TOP = 520          # first caption box top (matches the reference: upper-middle of frame)
@@ -119,24 +120,33 @@ def _ken(still, work, seconds):
 
 
 def broll(spec, work, seconds):
+    cinema = CQ.enabled(spec.get("quality"))
     b = spec.get("broll") or {}
     if b.get("file") and os.path.exists(_p(b["file"])):
+        if cinema:
+            CQ.inspect_clip(_p(b["file"]), seconds)
         return _p(b["file"]), "file"
     img_prompt = b.get("image") or "handheld phone photo, moody restaurant table, open laptop glowing, iced drink"
+    if cinema and not os.environ.get("POLLINATIONS_TOKEN"):
+        raise CQ.CinemaQualityError("Cinema quality: supply full-length moving footage or configure a motion provider.")
+    if cinema and seconds > int(b.get("seconds", 10)):
+        raise CQ.CinemaQualityError("Cinema quality: supply full-length footage; repeating shorter B-roll is disabled.")
     seed = int(hashlib.sha1(img_prompt.encode()).hexdigest()[:6], 16)
     still = os.path.join(work, "broll.jpg")
     if os.environ.get("POLLINATIONS_TOKEN"):
         try:  # real motion b-roll: still frame -> image-to-video
             import movie
-            url = movie.media_job("image", img_prompt, {"model": movie.IMAGE_MODEL, "width": W, "height": H,
+            url = movie.media_job("image", CQ.direction(img_prompt, still=True), {"model": movie.IMAGE_MODEL, "width": W, "height": H,
                                                         "seed": seed}, still)
             if url:
-                clip = os.path.join(work, "broll.mp4")
                 for m in [movie.BROLL_MODEL] + movie.FALLBACK_VIDEO:
+                    clip = os.path.join(work, f"broll_{movie._h(m, img_prompt, cinema)}.mp4")
                     try:
-                        movie.media_job("video", b.get("motion") or img_prompt,
+                        movie.media_job("video", CQ.direction(b.get("motion") or img_prompt),
                                         {"model": m, "image": url, "duration": int(b.get("seconds", 10)),
                                          "aspectRatio": "9:16", "resolution": "720p", "seed": seed}, clip)
+                        if cinema:
+                            CQ.inspect_clip(clip, seconds)
                         if _dur(clip) > 1:
                             log("b-roll video", m)
                             return clip, m
@@ -144,6 +154,8 @@ def broll(spec, work, seconds):
                         log("video model failed", m, str(e)[:160])
         except Exception as e:  # noqa: BLE001
             log("b-roll generation failed", str(e)[:200])
+    if cinema:
+        raise CQ.CinemaQualityError("Cinema quality: no acceptable moving B-roll; still fallback blocked.")
     if not (os.path.exists(still) and os.path.getsize(still) > 1000):
         import visuals
         visuals.scene_image(img_prompt, "photoreal", seed, still, tries=4)
@@ -295,7 +307,9 @@ def build(spec, out):
                           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
                           out], stdin=subprocess.PIPE)
     pop_f = 0.18 * FPS
-    for i, fr in enumerate(_frames(clip, n)):
+    cinema = CQ.enabled(spec.get("quality"))
+    frames = (Image.frombytes("RGB", (W, H), raw) for raw in CQ.read_frames(clip, n, W, H, FPS)) if cinema else _frames(clip, n)
+    for i, fr in enumerate(frames):
         t = i / FPS
         img = fr.convert("RGBA")
         if t >= cta_at - 0.2:
@@ -316,6 +330,8 @@ def build(spec, out):
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg encode failed")
+    if cinema:
+        CQ.inspect_clip(out, total, audio=True, motion=False)
     return round(total, 2)
 
 

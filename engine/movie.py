@@ -38,6 +38,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cinema_quality as CQ  # noqa: E402
 FONTS = os.path.join(ROOT, "assets", "fonts")
 API = "https://gen.pollinations.ai"
 MEDIA = "https://media.pollinations.ai"
@@ -283,7 +284,7 @@ def frame_prompt(shot, cast):
     for line in wardrobe_lines(shot, cast):
         p += " " + line
     p += f" {g}. {look(cast)}. Photorealistic, real actors, no text, no captions, no watermark, no logos."
-    return p
+    return CQ.direction(p, still=True)
 
 
 def wardrobe_lines(shot, cast):
@@ -316,7 +317,7 @@ def motion_prompt(shot, cast, talk):
               " Realistic ambient room sound. No music, no subtitles, no on-screen text.")
     else:
         p += " No people talking, no text on screen."
-    return p
+    return CQ.direction(p, talking=talk)
 
 
 # ---------------------------------------------------------------- generation
@@ -364,7 +365,7 @@ def char_seed(cid):
     return int(_h("cast", cid), 16) % 1_000_000
 
 
-def make_frame(shot, cast, refs, work, seed):
+def make_frame(shot, cast, refs, work, seed, cinema=False):
     prompt = frame_prompt(shot, cast)
     if FREE:
         cs = shot.get("c") or []
@@ -382,18 +383,22 @@ def make_frame(shot, cast, refs, work, seed):
     try:
         u = media_job("image", prompt, params, out)
     except Exception as e:  # noqa: BLE001
+        if cinema and imgs:
+            raise CQ.CinemaQualityError("Cinema quality: reference-locked frame generation failed.") from e
         log("frame retry without refs:", e)
         params.pop("image", None)
         u = media_job("image", prompt, params, out)
     return out, (u or public_url(out))
 
 
-def make_clip(shot, cast, frame_url, work, seed, dur):
+def make_clip(shot, cast, frame_url, work, seed, dur, cinema=False):
     if FREE:  # free mode animates the still with camera moves in render_shot
         return None, None, []
     talk = shot["t"] == "talk"
     prompt = motion_prompt(shot, cast, talk)
     models = [TALK_MODEL if talk else BROLL_MODEL] + FALLBACK_VIDEO
+    if cinema and talk:
+        models = [TALK_MODEL]  # do not substitute a silent b-roll model for dialogue
     errs = []
     for m in models:
         d = dur
@@ -406,7 +411,9 @@ def make_clip(shot, cast, frame_url, work, seed, dur):
         out = os.path.join(work, f"clip_{_h(prompt, params)}.mp4")
         try:
             media_job("video", prompt, params, out)
-            if probe_dur(out) < 1.0:
+            if cinema:
+                CQ.inspect_clip(out, dur, audio=talk)
+            elif probe_dur(out) < 1.0:
                 raise RuntimeError("empty clip")
             return out, m, errs
         except Exception as e:  # noqa: BLE001
@@ -854,7 +861,11 @@ def build(series, n, out, work, sdir=None):
     ep = next(e for e in json.load(open(os.path.join(sdir, "episodes.json")))["episodes"] if e["n"] == n)
     work = os.path.join(work, f"{series}-ep{n:02d}-{ASPECT.replace(':', 'x')}")
     os.makedirs(work, exist_ok=True)
+    cinema = CQ.enabled(ep.get("quality", cast.get("quality")))
+    if cinema and FREE and any(not shot.get("clip") for shot in ep["shots"]):
+        raise CQ.CinemaQualityError("Cinema quality: motion provider unavailable; no still-image fallback allowed.")
     report = {"series": series, "episode": n, "title": ep["title"], "aspect": ASPECT,
+              "quality": "cinema" if cinema else "standard",
               "mode": "free" if FREE else "full", "balance_start": balance(), "shots": []}
     log(f"EPISODE {n}: {ep['title']}  balance:", report["balance_start"])
 
@@ -878,15 +889,17 @@ def build(series, n, out, work, sdir=None):
         if s.get("clip"):  # real footage supplied for this shot (e.g. filmed in ElevenLabs / Veo)
             try:
                 p = fetch(s["clip"], os.path.join(work, f"supplied_{_h(s['clip'])}.mp4"))
+                if cinema:
+                    rec["quality"] = CQ.inspect_clip(p, audio=s["t"] == "talk")
                 rec.update(model=s.get("model", "supplied"))
                 return i, p, p, rec
             except Exception as e:  # noqa: BLE001
                 rec["error"] = str(e)[:300]
                 return i, None, None, rec
         try:
-            fpath, furl = make_frame(s, cast, refs, work, seed)
+            fpath, furl = make_frame(s, cast, refs, work, seed, cinema=cinema)
             rec["frame"] = furl
-            clip, model, errs = make_clip(s, cast, furl, work, seed, s["d"])
+            clip, model, errs = make_clip(s, cast, furl, work, seed, s["d"], cinema=cinema)
             rec.update(model=model or "still", errors=errs)
             return i, fpath, clip, rec
         except Exception as e:  # noqa: BLE001
@@ -896,6 +909,10 @@ def build(series, n, out, work, sdir=None):
     with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_MOVIE_PARALLEL", "1" if FREE else "4"))) as ex:
         results = sorted(ex.map(one, enumerate(ep["shots"])), key=lambda r: r[0])
 
+    if cinema:
+        failed = [str(i + 1) for i, f, clip, rec in results if not f or not clip]
+        if failed:
+            raise CQ.CinemaQualityError("Cinema quality: rejected shots " + ", ".join(failed) + "; no fallback exported.")
     parts, vo_at, t = [], [], 0.0
     for i, fpath, clip, rec in results:
         s = ep["shots"][i]
@@ -984,6 +1001,8 @@ def build(series, n, out, work, sdir=None):
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     sh(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[mix]",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
+    if cinema:
+        report["export_quality"] = CQ.inspect_clip(out, total, audio=True, motion=False)
     poster = out.rsplit(".", 1)[0] + ".jpg"
     sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(1.5, total/2):.2f}", "-i", out, "-frames:v", "1", "-q:v", "3",
         poster])
@@ -1003,10 +1022,13 @@ if __name__ == "__main__":
     ap.add_argument("episode", nargs="?", type=int)
     ap.add_argument("out", nargs="?")
     ap.add_argument("--work", default=os.path.join(ROOT, "work"))
+    ap.add_argument("--cinema", action="store_true", help="reject stills, silent dialogue, and failed clips")
     ap.add_argument("--refs-only", action="store_true", help="generate the cast reference portraits and stop")
     ap.add_argument("--aspect", default=None, help="9:16 (default) or 16:9")
     ap.add_argument("--dir", default=None, help="series folder (default content/movie/<series>)")
     a = ap.parse_args()
+    if a.cinema:
+        os.environ["IRUN_CINEMA_QUALITY"] = "1"
     if a.aspect:
         set_aspect(a.aspect)
     if a.refs_only:
