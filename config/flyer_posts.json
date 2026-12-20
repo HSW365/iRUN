@@ -507,13 +507,16 @@
   "account": "hoodstar365",
   "caption": "The gift for hands that work hard.\n\nDesk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.\n\nHSW365 PALM, $64.99. Scan the QR in the post or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net",
   "at": "2026-12-20T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-20T01:57:19.584266+00:00",
+  "post_id": "18209083291379894",
+  "permalink": "https://www.instagram.com/p/DhJxnGyiSe0/"
  },
  {
   "id": "push-03-reel-hsw365-tear-off-microfib",
@@ -2788,5 +2791,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-10T23:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/hsw365-palm-heated-air-compression-hand-massager/gift-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "The gift for hands that work hard.\n\nDesk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.\n\nHSW365 PALM, $64.99. Scan the QR in the post or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-02-feed-hsw365-palm-heated-air-c-gift-r2",
+  "base_id": "push-02-feed-hsw365-palm-heated-air-c-gift",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-03T00:00:00Z"
  }
 ]
