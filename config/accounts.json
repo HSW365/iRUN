@@ -9,7 +9,8 @@
       "enabled": true,
       "platforms": [
         "tiktok",
-        "youtube"
+        "youtube",
+        "instagram"
       ],
       "lead_bot": true,
       "voice": "Hoodstar365 (Elvin Torres Sr.): U.S. Army veteran who served honorably, former college basketball player, published author, recording artist, podcast host and motivational speaker. His message is \"Turn Negative Into Positive\". Real, raw, faith-driven, motivational, speaks from lived experience.",
@@ -410,6 +411,31 @@
               "$15,000 | $7,500 TO START"
             ],
             "caption": "Explore the $15,000 HSW365 Business Infrastructure Package. $7,500 deposit, $7,500 on completion and sign-off. Pay via Cash App, Zelle or credit card. Ongoing costs quoted separately before work starts. https://hsw365.net/pages/business-infrastructure-package"
+          }
+        },
+        {
+          "id": "music-monetization-ebook",
+          "name": "HSW365 MUSIC MONETIZATION EBOOK",
+          "keyword": "OWN",
+          "link": "https://www.hsw365media.com/l/ugepgo",
+          "audience": "Independent musicians, producers, songwriters and content creators who want to sell directly to fans",
+          "pitch": "How to Take Back Monetization Control of Your Music & Content is a $27 downloadable ebook covering direct-to-fan sales, artist branding, domains, business setup, home recording, storefronts and audience building. Educational only; no earnings promises.",
+          "angles": [
+            "give your listeners a direct way to buy from you",
+            "build a direct-to-fan storefront",
+            "own your artist brand and customer relationships",
+            "sell music, merch and digital releases directly"
+          ],
+          "cta": {
+            "spoken": "Get the ebook at HSW365 Media dot com",
+            "screen": [
+              "MUSIC MONETIZATION EBOOK",
+              "$27 | SCAN TO GET YOUR COPY"
+            ],
+            "caption": "Get the $27 ebook: https://www.hsw365media.com/l/ugepgo"
+          },
+          "seo": {
+            "search": "how to sell music directly to fans"
           }
         }
       ]
