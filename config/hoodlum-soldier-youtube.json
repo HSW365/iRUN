@@ -1,0 +1,149 @@
+{
+  "series": "hoodlum-soldier",
+  "title": "Hoodlum Soldier",
+  "quality": "cinema",
+  "platform": "youtube",
+  "channels": [
+    {
+      "account": "hsw365media01",
+      "handle": "@hsw365media01"
+    },
+    {
+      "account": "hoodstar365",
+      "handle": "@hoodstar365"
+    }
+  ],
+  "cadence": "daily after a finished episode passes audiovisual review",
+  "organic_only": true,
+  "paid_render_authorized": false,
+  "publish_only_reviewed": true,
+  "source": "content/movie/hoodlum-soldier/episodes.json",
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Choice",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 2,
+      "title": "Y'all Mine Now",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 3,
+      "title": "The Mud",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 4,
+      "title": "No Make-Up Test",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 5,
+      "title": "Letters",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 6,
+      "title": "Blood. Real.",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 7,
+      "title": "Even in the Innocent",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 8,
+      "title": "Fix What I Broke",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 9,
+      "title": "The Cursed Road",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 10,
+      "title": "Smiling One Second",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 11,
+      "title": "You Carry It",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 12,
+      "title": "Home",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 13,
+      "title": "Change Uniforms",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 14,
+      "title": "Still From Here",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 15,
+      "title": "Surrender",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 16,
+      "title": "A Mirror",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 17,
+      "title": "Qualifies the Called",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 18,
+      "title": "Scars Mean We Survived",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 19,
+      "title": "I Was You",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 20,
+      "title": "You Ain't Done",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 21,
+      "title": "Showed Up Anyway",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 22,
+      "title": "Responsibility",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 23,
+      "title": "A Decision",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 24,
+      "title": "Still Here",
+      "status": "awaiting_cinematic_render"
+    },
+    {
+      "number": 25,
+      "title": "Protect Your Peace",
+      "status": "awaiting_cinematic_render"
+    }
+  ],
+  "next_episode": 1
+}
