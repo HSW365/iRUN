@@ -181,14 +181,23 @@ def post(row):
     import instagram
     cid = row["id"]
     post_ = dict(row.get("post") or {})
+    # One explicitly approved organic ebook promotion; preserve the artist-account pause for all other jobs.
+    approved_ebook = (cid == "fb1213d1-f904-4cff-8e0c-8bfefdf21177"
+                      and row.get("project_id") == "c0485697-3b73-483f-9557-0875d70435b4"
+                      and row.get("kind") == "static")
+    account = "hoodstar365" if approved_ebook else accounts.MAIN
+    previous_owner_ok = instagram.OWNER_OK["on"]
     try:
+        instagram.OWNER_OK["on"] = approved_ebook
+        if approved_ebook:
+            post_["account"] = account
         cap = caption_for(row)
         if row["kind"] == "video":
             res = instagram.publish(row["media_url"], cap, account=accounts.MAIN)
         elif row["kind"] == "carousel":
             res = carousel(row.get("media") or [row["media_url"]], cap)
         else:
-            res = instagram.publish_image(row["media_url"], cap, account=accounts.MAIN, story=bool(post_.get("story")))
+            res = instagram.publish_image(row["media_url"], cap, account=account, story=bool(post_.get("story")))
         post_.update(res if isinstance(res, dict) else {"post_id": str(res)})
         post_["posted_at"] = iso()
         set_(cid, post_status="posted", post=post_)
@@ -197,6 +206,8 @@ def post(row):
         traceback.print_exc()
         post_["error"] = str(e)[:400]
         set_(cid, post_status="failed", post=post_)
+    finally:
+        instagram.OWNER_OK["on"] = previous_owner_ok
 
 
 def refresh_stats(rows):
