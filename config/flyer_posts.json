@@ -542,13 +542,16 @@
   "account": "hoodstar365",
   "caption": "The one-of-one, printed so everyone can wear it.\n\nThe hand-bleached Survivor #002 artwork, reproduced on a premium black cotton tee.\n\nSurvivor #002 Tee, $60. Scan the QR in the post or shop hsw365.net/products/survivor-print-edition-002-gold-rush (link in bio).\n\n#streetwear #graphictee #survivorcollection #veteranowned #turnnegativeintopositive #hoodstarworld #hsw365 #hsw365net",
   "at": "2026-12-21T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-21T00:02:22.357178+00:00",
+  "post_id": "17956655973349998",
+  "permalink": "https://www.instagram.com/p/DhMJQHWoKk7/"
  },
  {
   "id": "push-04-reel-survivor-collection-foun",
@@ -957,13 +960,15 @@
   "at": "2026-12-20T21:00:00Z",
   "account": "hoodstar365",
   "caption": "Still writing estimates at 1 AM? \ud83d\udcd0\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-21T00:02:22.357178+00:00",
+  "post_id": "17983224954155335"
  },
  {
   "id": "svc-03-story-estimates365",
@@ -972,13 +977,16 @@
   "at": "2026-12-20T23:00:00Z",
   "account": "hoodstar365",
   "caption": "Still writing estimates at 1 AM? \ud83d\udcd0\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-21T00:02:22.357178+00:00",
+  "post_id": "18442445761151037",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4056658475254568998"
  },
  {
   "id": "svc-04-reel-secured365",
@@ -2846,5 +2854,56 @@
   "round": 2,
   "done": false,
   "at": "2027-01-06T15:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/survivor-print-edition-002-gold-rush/clean-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "The one-of-one, printed so everyone can wear it.\n\nThe hand-bleached Survivor #002 artwork, reproduced on a premium black cotton tee.\n\nSurvivor #002 Tee, $60. Scan the QR in the post or shop hsw365.net/products/survivor-print-edition-002-gold-rush (link in bio).\n\n#streetwear #graphictee #survivorcollection #veteranowned #turnnegativeintopositive #hoodstarworld #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-03-feed-survivor-print-edition-0-clean-r2",
+  "base_id": "push-03-feed-survivor-print-edition-0-clean",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-04T00:00:00Z"
+ },
+ {
+  "video": "assets/ads/services/estimates365/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Still writing estimates at 1 AM? \ud83d\udcd0\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-03-reel-estimates365-r2",
+  "base_id": "svc-03-reel-estimates365",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-11T21:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/estimates365/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "Still writing estimates at 1 AM? \ud83d\udcd0\n\nEstimates365 is AI estimate software for contractors.\nLine items, takeoffs and a proposal PDF you can send the same day.\n\nSoftware from $49 a month.\nScan the QR or tap the link in bio to start.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-03-story-estimates365-r2",
+  "base_id": "svc-03-story-estimates365",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-11T23:00:00Z"
  }
 ]
