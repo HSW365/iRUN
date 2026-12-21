@@ -31,7 +31,7 @@ redirect = f"http://127.0.0.1:{a.port}"
 state = secrets.token_urlsafe(12)
 url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
     "client_id": cid, "redirect_uri": redirect, "response_type": "code", "access_type": "offline",
-    "prompt": "consent", "scope": "https://www.googleapis.com/auth/youtube.upload", "state": state})
+    "prompt": "consent", "scope": "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly", "state": state})
 got = {}
 
 
@@ -59,6 +59,12 @@ r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
     "redirect_uri": redirect}).json()
 if "refresh_token" not in r:
     raise SystemExit(f"Failed: {r}")
+if a.account in {"hoodstar365", "hsw365media01"}:
+    check = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+                         headers={"Authorization": "Bearer " + r["access_token"]}, timeout=30)
+    handles = [x.get("snippet", {}).get("customUrl", "").lower() for x in check.json().get("items", [])] if check.ok else []
+    if handles != ["@" + a.account.lower()]:
+        raise SystemExit("Channel identity could not be verified. No login saved. Choose the exact requested YouTube channel.")
 if db.enabled():
     db.set_token(accounts.token_name("youtube", a.account), r["access_token"], r["refresh_token"])
     print(f"\nSaved. iRun can now post YouTube Shorts for @{a.account}.")
