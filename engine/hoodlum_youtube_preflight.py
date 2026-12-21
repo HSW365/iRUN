@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 plan = json.loads((ROOT / "config/hoodlum-soldier-youtube.json").read_text())
 rows = []
 for target in plan["channels"]:
-    expected = target["handle"].lower()
+    expected = target["handle"].lower().lstrip("@")
     status = "authentication required"
     try:
         token = youtube.access_token(target["account"])
@@ -18,7 +18,7 @@ for target in plan["channels"]:
                            params={"part": "snippet", "mine": "true"},
                            headers={"Authorization": f"Bearer {token}"}, timeout=30)
         if res.ok:
-            found = [i.get("snippet", {}).get("customUrl", "").lower() for i in res.json().get("items", [])]
+            found = [i.get("snippet", {}).get("customUrl", "").lower().lstrip("@") for i in res.json().get("items", [])]
             status = "verified" if expected in found and len(found) == 1 else "channel identity not verified"
         else:
             status = "channel verification denied; reconnect with YouTube read-only and upload scopes"
