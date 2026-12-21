@@ -112,7 +112,7 @@ footer img{width:40px;height:34px;border-radius:7px;object-fit:cover}
 <div class="wrap">
   <header class="top">
     <a class="mark" href="index.html"><img src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media logo" width="46" height="39"><span><b>iRUN</b> · AD MAKER</span></a>
-    <nav class="nav" aria-label="iRun"><a href="index.html">iRun</a><a href="productads.html">Product Ads</a><a href="talkads.html">Talking Ads</a><a href="shopteam.html">Shopify stores</a><a href="#faq">FAQ</a></nav>
+    <nav class="nav" aria-label="iRun"><a href="index.html">iRun</a><a href="funnel.html">AI Intent Funnel</a> <a href="productads.html">Product Ads</a><a href="talkads.html">Talking Ads</a><a href="shopteam.html">Shopify stores</a><a href="#faq">FAQ</a></nav>
   </header>
 
   <section class="hero">
@@ -535,6 +535,18 @@ footer img{width:40px;height:34px;border-radius:7px;object-fit:cover}
   window.addEventListener("hsw-owner", function (e) { if (e.detail && e.detail.owner) showStudio(); else showLock(); });
   if (token()) showStudio(); else showLock();
 })();
+</script>
+<script>
+if(location.hash==='#from-funnel'){
+ try{
+ const brief=JSON.parse(sessionStorage.getItem('irunFunnel'));
+ if(brief && /^https?:\/\//i.test(brief.url) && typeof brief.notes==='string'){
+ document.getElementById('url').value=brief.url;
+ document.getElementById('notes').value=brief.notes;
+ sessionStorage.removeItem('irunFunnel');
+ }
+ }catch{}
+}
 </script>
 </body>
 </html>
