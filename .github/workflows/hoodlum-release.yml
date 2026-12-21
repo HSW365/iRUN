@@ -1,0 +1,55 @@
+name: Hoodlum Soldier reviewed YouTube release
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode number
+        type: number
+        required: true
+      reviewed_sha256:
+        description: SHA-256 of the finished MP4 after audiovisual review
+        type: string
+        required: true
+      reviewed:
+        description: I have reviewed the actual finished footage, dialogue, lip-sync and soundtrack
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: hoodlum-youtube-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: inputs.reviewed == true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Verify reviewed export and release to both verified channels
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          EPISODE: ${{ inputs.episode }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha256 }}
+        run: python engine/hoodlum_youtube_publish.py "$EPISODE" "$REVIEWED_SHA"
+      - name: Save release receipts, including uncertainty markers
+        if: always()
+        run: |
+          git config user.name "iRUN"
+          git config user.email "irun@users.noreply.github.com"
+          if [ -d content/review/hoodlum-soldier/receipts ]; then
+            git add content/review/hoodlum-soldier/receipts
+            if ! git diff --cached --quiet; then
+              git commit -m "Record Hoodlum Soldier YouTube release receipts"
+              git pull --rebase && git push
+            fi
+          fi
