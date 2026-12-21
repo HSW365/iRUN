@@ -184,7 +184,7 @@ def post(row):
     # One explicitly approved organic ebook promotion; preserve the artist-account pause for all other jobs.
     approved_ebook = (cid == "fb1213d1-f904-4cff-8e0c-8bfefdf21177"
                       and row.get("project_id") == "c0485697-3b73-483f-9557-0875d70435b4"
-                      and row.get("kind") == "static")
+                      and row.get("kind") == "image")
     account = "hoodstar365" if approved_ebook else accounts.MAIN
     previous_owner_ok = instagram.OWNER_OK["on"]
     try:
