@@ -1,11 +1,11 @@
 {
   "recent": [
-    "browser",
     "phone",
     "split",
     "phone",
     "browser",
-    "phone"
+    "phone",
+    "split"
   ],
   "by_app": {
     "calltwin": "browser",
@@ -24,6 +24,6 @@
     "stream": "browser",
     "speekzone": "stat",
     "captureitlive": "split",
-    "shop_week": "phone"
+    "shop_week": "split"
   }
 }
