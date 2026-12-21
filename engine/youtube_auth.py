@@ -62,9 +62,11 @@ if "refresh_token" not in r:
 if a.account in {"hoodstar365", "hsw365media01"}:
     check = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
                          headers={"Authorization": "Bearer " + r["access_token"]}, timeout=30)
-    handles = [x.get("snippet", {}).get("customUrl", "").lower() for x in check.json().get("items", [])] if check.ok else []
-    if handles != ["@" + a.account.lower()]:
+    handles = [x.get("snippet", {}).get("customUrl", "").lower().lstrip("@") for x in check.json().get("items", [])] if check.ok else []
+    if handles != [a.account.lower()]:
         raise SystemExit("Channel identity could not be verified. No login saved. Choose the exact requested YouTube channel.")
+if a.account == "hsw365media01" and not db.enabled():
+    raise SystemExit("Set iRUN Supabase server credentials before connecting this separate channel.")
 if db.enabled():
     db.set_token(accounts.token_name("youtube", a.account), r["access_token"], r["refresh_token"])
     print(f"\nSaved. iRun can now post YouTube Shorts for @{a.account}.")
