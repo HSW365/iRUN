@@ -1,0 +1,47 @@
+{
+  "name": "iRUN • Hoodlum Soldier Queue Monitor",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3d643641-241d-4426-8452-784aaec1ad24",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/HSW365/iRUN/main/config/hoodlum-soldier-youtube.json",
+        "options": {}
+      },
+      "id": "0c372cc9-c22d-40c7-80b2-03db207ec853",
+      "name": "Read iRUN episode queue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read iRUN episode queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
