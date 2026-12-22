@@ -276,9 +276,10 @@ Deno.serve(async (req) => {
 
   const { data: lead } = await db.from("irun_voice_leads").select("*").eq("id", leadId).maybeSingle();
   if (!lead) return xml(`<Hangup/>`);
-  const act = `${u.origin}${u.pathname}?k=${SECRET}&lead=${leadId}`;
-  // Speak first, THEN listen. With the <Say> nested inside <Gather>, the silence timer ran out while Maya was still talking,
-  // so she hung up on people before they could answer. An empty result comes back here so she can ask again.
+  // Use the public address. Inside Supabase, req.url loses "/functions/v1", so answers were posted to a page that
+  // doesn't exist and the carrier ended every call before Maya could reply.
+  const act = `${Deno.env.get("SUPABASE_URL")}/functions/v1/irun-voice?k=${SECRET}&lead=${leadId}`;
+  // Speak first, then listen for up to 10 seconds. An empty result comes back here so she can ask again.
   const gather = (t: string) =>
     `${say(t)}<Gather input="speech" speechTimeout="auto" timeout="10" actionOnEmptyResult="true" language="en-US" action="${esc(act)}" method="POST"></Gather><Redirect method="POST">${esc(act)}</Redirect>`;
 
