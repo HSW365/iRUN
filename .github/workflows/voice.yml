@@ -9,13 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "leads, dial, summary or all"
+        description: "leads, dial, summary, all, or test (one call to the owner's own phone)"
         type: choice
         options:
           - all
           - leads
           - dial
           - summary
+          - test
         default: all
         required: true
       mode:
@@ -70,7 +71,7 @@ jobs:
             *) echo "::error::VOICE_MODE must be auto, prepare, dry or live"; exit 1 ;;
           esac
           case "$TASK_INPUT" in
-            leads|dial|summary|all) TASK="$TASK_INPUT" ;;
+            leads|dial|summary|all|test) TASK="$TASK_INPUT" ;;
             *) echo "::error::Invalid task"; exit 2 ;;
           esac
           if [ "${{ github.event.schedule }}" = "30 1 * * 2-6" ]; then TASK=summary;
@@ -78,7 +79,7 @@ jobs:
           # "prepare" never touches the billable carrier. "auto" dials only while the owner's switch is ON.
           if [ "$VOICE_MODE" = "prepare" ]; then
             case "$TASK" in
-              all|dial) TASK=leads ;;
+              all|dial|test) TASK=leads ;;
               leads|summary) ;;
             esac
             export VOICE_MODE=dry

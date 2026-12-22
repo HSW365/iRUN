@@ -262,6 +262,21 @@ def dial():
     print(f"processed {checked} eligible numbers ({done} calls earlier today, cap {cap}; live={LIVE})")
 
 
+def test_call():
+    """One call to the owner's own phone (irun_settings.voice_test_phone) so he can talk to Maya. Never touches the lead queue."""
+    phone = e164(setting("voice_test_phone"))
+    if not phone or not SECRET or not (relay() or (PROJECT and TOKEN)):
+        sys.exit("test call not set up: phone, function secret or SignalWire login missing")
+    db.insert("irun_voice_leads", {"name": "your business", "phone": phone, "source": "test", "status": "calling", "outcome": None},
+              upsert_on="phone")
+    lead = db.select("irun_voice_leads", f"phone=eq.{urllib.parse.quote(phone)}&source=eq.test&select=*")[0]
+    db.update("irun_voice_leads", {"id": lead["id"]}, {"status": "calling", "outcome": None})
+    sid = place_call(lead)
+    db.update("irun_voice_leads", {"id": lead["id"]}, {
+        "attempts": int(lead.get("attempts") or 0) + 1, "call_sid": sid, "last_called_at": dt.datetime.now(dt.timezone.utc).isoformat()})
+    print("test call placed to the owner's phone")
+
+
 def summary():
     rows = db.select("irun_voice_leads", "select=name,phone,status,outcome,notes,last_called_at&attempts=gt.0&order=last_called_at.desc&limit=200")
     counts = {}
@@ -286,11 +301,13 @@ def summary():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--task", default="dial", choices=["leads", "dial", "summary", "all"])
+    ap.add_argument("--task", default="dial", choices=["leads", "dial", "summary", "all", "test"])
     a = ap.parse_args()
     if not db.enabled():
         print("idle: SUPABASE_SERVICE_KEY missing")
         sys.exit(0)
+    if a.task == "test":
+        test_call()
     if a.task in ("leads", "all"):
         refresh_leads()
     if a.task in ("dial", "all"):
