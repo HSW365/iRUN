@@ -12,7 +12,14 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, SERVICE, { auth: { persis
 // Shared webhook secret derived from the service key (engine/voicecall.py derives the same one).
 const SECRET = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("irun-voice:" + SERVICE))))
   .map((b) => b.toString(16).padStart(2, "0")).join("");
-const VOICE = Deno.env.get("VOICE_NAME") ?? "Polly.Joanna-Neural";
+// Natural conversational voice (Cartesia "Sarah" on SignalWire). Swap it any time with irun_settings.maya_voice, no deploy needed.
+const DEFAULT_VOICE = "cartesia.694f9389-aac1-45b6-b726-9d9369183238:sonic-3";
+let VOICE = DEFAULT_VOICE;
+async function loadVoice() {
+  const { data } = await db.from("irun_settings").select("value").eq("key", "maya_voice").maybeSingle();
+  const v = String(data?.value ?? "");
+  VOICE = /^[\w.:-]{3,120}$/.test(v) ? v : DEFAULT_VOICE;
+}
 const GROQ = Deno.env.get("GROQ_API_KEY") ?? "";
 const ANTHROPIC = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const MAX_TURNS = 10;
@@ -26,7 +33,8 @@ const cors = {
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`, { headers: { "Content-Type": "text/xml" } });
-const say = (t: string) => `<Say voice="${VOICE}">${esc(t)}</Say>`;
+const spoken = (t: string) => t.replace(/HSW\s?365/gi, "H S W three sixty-five").replace(/QUEENEE/gi, "Queenie");
+const say = (t: string) => `<Say voice="${VOICE}">${esc(spoken(t))}</Say>`;
 // CallTwin's server lends its AI provider through its relay (same token iRun already uses for mail).
 let relayCache: { url: string; token: string; at: number } | null = null;
 async function relay() {
@@ -72,7 +80,7 @@ function system(lead: Record<string, any>) {
 
 HOW TO TALK
 - One or two short sentences per reply, under 35 words. Plain spoken English. No lists, symbols, emojis or web addresses, except "H S W three six five dot net".
-- Warm, confident, respectful of their time. Contractors are busy: get to the point.
+- Sound like a friendly person on the phone, not a script: use contractions, react to what they just said ("Oh nice", "Gotcha", "Yeah, totally"), and vary your wording. Contractors are busy: get to the point.
 - You are an AI. If asked, say so plainly. Never claim to be a person.
 ${lead.notes ? `- Note: ${lead.notes}` : ""}
 
@@ -274,7 +282,7 @@ Deno.serve(async (req) => {
     return new Response("ok");
   }
 
-  const { data: lead } = await db.from("irun_voice_leads").select("*").eq("id", leadId).maybeSingle();
+  const [{ data: lead }] = await Promise.all([db.from("irun_voice_leads").select("*").eq("id", leadId).maybeSingle(), loadVoice()]);
   if (!lead) return xml(`<Hangup/>`);
   // Use the public address. Inside Supabase, req.url loses "/functions/v1", so answers were posted to a page that
   // doesn't exist and the carrier ended every call before Maya could reply.
@@ -301,8 +309,8 @@ Deno.serve(async (req) => {
   // First turn: AI disclosure up front, then one plain question.
   if (!speech && turns.length === 0) {
     const open = lead.source === "inbound"
-      ? `Hi${lead.contact ? " " + lead.contact : ""}, this is Maya, an A I assistant for H S W three sixty five Media. You just asked us for help on our website, so I'm calling to set you up with Elvin. Do you have a quick minute?`
-      : `Hello, I'm Maya, an A I assistant with H S W three sixty five Media. We're checking business websites to see who needs an upgrade to capture more clients. Do you have a website now?`;
+      ? `Hi${lead.contact ? " " + lead.contact : ""}, this is Maya, I'm an AI assistant with HSW365 Media. You just asked us for help on our website, so I'm calling to set you up with Elvin. Do you have a quick minute?`
+      : `Hi! This is Maya, I'm an AI assistant with HSW365 Media. We're checking out business websites to see who could use an upgrade and bring in more clients. Do you have a website right now?`;
     turns = [{ role: "assistant", content: open }];
     await save({ ai: await brain(), outcome: null });
     return xml(gather(open));
