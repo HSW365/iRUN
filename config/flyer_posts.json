@@ -1037,13 +1037,15 @@
   "at": "2026-12-22T21:00:00Z",
   "account": "hoodstar365",
   "caption": "If they can't find you online, they can't hire you. \ud83c\udf10\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-22T21:59:58.021553+00:00",
+  "post_id": "18156286786557980"
  },
  {
   "id": "svc-05-story-queenee",
@@ -3040,5 +3042,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-08T15:00:00Z"
+ },
+ {
+  "video": "assets/ads/services/queenee/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "If they can't find you online, they can't hire you. \ud83c\udf10\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-05-reel-queenee-r2",
+  "base_id": "svc-05-reel-queenee",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-13T21:00:00Z"
  }
 ]
