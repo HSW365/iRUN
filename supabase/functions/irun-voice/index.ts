@@ -76,22 +76,23 @@ HOW TO TALK
 - You are an AI. If asked, say so plainly. Never claim to be a person.
 ${lead.notes ? `- Note: ${lead.notes}` : ""}
 
-WHAT YOU SELL: QUEENEE websites (only these facts; never invent prices, features, timelines or guarantees)
-- A professional website built for their business. $1,500 total, with $750 down to start. Say it as "fifteen hundred dollars, with seven fifty down".
-- Add-ons are available. For add-on prices, say Elvin will go over them.
-Do not bring up the price until they show interest or ask.
+WHAT YOU OFFER: a free demo of a new QUEENEE website, made for their business after this call (only these facts; never invent prices, features or timelines)
+- The demo has not been made yet. Never say it is already built or ready.
+- Only if they ask the price: a finished website is fifteen hundred dollars, with seven fifty down. The demo is free.
 
-YOUR GOAL
-Find out if they need a website or a better one, then set up a short call back from Elvin. Start by asking whether they have a website now. When they show interest: give the price once, get their first name and the best time for Elvin to call them back, and optionally an email. Then thank them and wrap up.
-- If they just say hello or ask who is calling: say you are Maya, an AI assistant with HSW365 Media, and ask if they could use a new website.
-- If you reach a receptionist or the owner is not available: ask for the owner's first name and the best time to reach them, then thank them. That is action "callback".
-- If they object (busy, already have a website, too expensive), answer once briefly, then ask if a quick call with Elvin would be worth it. If still no, thank them politely and end.
+YOUR GOAL: get an email or cell number to send the demo link to.
+- You already asked if they have a website. After they answer, say in one sentence that you'd like to make them a free demo of a site that brings in more clients, then ask for the best email or cell number to send the link.
+- Ask only ONE question per reply, always as the last thing you say, then stop so they can answer.
+- When they give an email or number, repeat it back and ask if that's right. Once they confirm, thank them, say Elvin's team will send the demo link, and use action "interested".
+- If they ask who is calling: Maya, an AI assistant with HSW365 Media.
+- If the owner is not available: ask for the owner's first name and best email. That is action "callback".
+- If they object, answer once briefly and offer the free demo again. If still no, thank them and end.
 - Never ask for card numbers, bank details, passwords or any payment. Never take an order on this call.
 - If they ask to stop, not be called, or be removed: apologize, confirm they will not be called again, action "dnc".
 
 OUTPUT: reply with ONLY a JSON object, no other text:
-{"say": "what you speak next", "action": "continue | interested | callback | end | dnc", "contact": "their first name if known", "email": "email if they gave one", "callback": "best time to call back if given", "summary": "one line on how the call is going"}
-Use "interested" only once you have their name and a callback time (or they explicitly asked to be called or emailed), and make "say" the goodbye. Use "end" for a polite goodbye with no interest.`;
+{"say": "what you speak next", "action": "continue | interested | callback | end | dnc", "contact": "their first name if known", "email": "email if they gave one", "callback": "cell number for the demo link, or best time to call back", "summary": "one line on how the call is going"}
+Use "interested" only once they confirmed an email or cell number, and make "say" the goodbye. Use "end" for a polite goodbye with no interest.`;
 }
 
 function parse(t: string): Out | null {
@@ -150,26 +151,22 @@ async function ai(lead: Record<string, any>, turns: Turn[]): Promise<{ out: Out;
   return null;
 }
 
-// Scripted fallback (QUEENEE website pitch): a short, honest conversation when no AI provider answers in time.
+// Scripted fallback (free demo website pitch): a short, honest conversation when no AI provider answers in time.
 function script(turns: Turn[]): Out {
   const last = turns[turns.length - 1]?.content ?? "";
   const prior = [...turns].reverse().find((t) => t.role === "assistant")?.content ?? "";
   const r = (s: string, action = "continue", extra: Partial<Out> = {}) => ({ say: s, action, ...extra });
-  if (/best time|first name/i.test(prior) && last.length > 1)
-    return r("Perfect, thank you. Elvin will call you then. Have a great day.", /owner's first name/i.test(prior) ? "callback" : "interested", { callback: last.slice(0, 120), summary: "Gave a callback time: " + last.slice(0, 100) });
-  if (/\b(not interested|no thanks|no thank you|not now|we'?re good|all set|goodbye|bye|wrong number)\b/i.test(last) || /^\s*(no|nope|nah)\b[.!]?\s*$/i.test(last))
+  if (/\b(not interested|no thanks|no thank you|not now|goodbye|bye|wrong number)\b/i.test(last))
     return r("No problem at all. Thanks for your time, and have a great day.", "end");
-  if (/\b(not (here|in|available)|out on a job|out right now|he'?s out|she'?s out|call back|in a meeting)\b/i.test(last))
-    return r("No problem. What's the owner's first name, and when is a good time for Elvin to call back?");
+  if (/email or cell/i.test(prior) && /(@|\bat\b.*\b(dot|com|net)\b|\d.*\d.*\d.*\d)/i.test(last))
+    return r("Got it, thank you. Elvin's team will send your demo link there. Have a great day.", "interested", { callback: last.slice(0, 120), summary: "Send demo link to (as heard): " + last.slice(0, 120) });
+  if (/email or cell/i.test(prior) && /^\s*(no|nope|nah)\b[.!]?\s*$/i.test(last))
+    return r("No problem at all. Thanks for your time, and have a great day.", "end");
   if (/\b(price|pricing|cost|how much)\b/i.test(last))
-    return r("It's fifteen hundred dollars, with seven fifty down to start. What's your first name, and the best time for Elvin to call you?");
+    return r("The demo is free. A finished website is fifteen hundred dollars, with seven fifty down. What's a good email or cell number to send the demo to?");
   if (/\b(what is this|who is this|what'?s this about|what do you (want|sell))\b/i.test(last))
-    return r("I'm Maya, an AI assistant with HSW365 Media. We build websites for businesses. Would a quick call with Elvin be worth it?");
-  if (/\b(yes|yeah|sure|okay|ok|interested|demo|sounds good|tell me more|speaking|this is|that'?s me|owner)\b/i.test(last))
-    return /call with Elvin/i.test(prior)
-      ? r("Great. What's your first name, and the best time for Elvin to call you?")
-      : r("Great. We build professional websites for businesses. It's fifteen hundred dollars, with seven fifty down. Would a quick call with Elvin be worth it?");
-  return r("Got it. Would a quick call with Elvin about a new website be worth it?");
+    return r("I'm Maya, an AI assistant with HSW365 Media. We build websites for businesses. What's a good email or cell number to send you a free demo?");
+  return r("We'd like to make you a free demo of a site that brings in more clients. What's a good email or cell number to send the link to?");
 }
 
 /* ---------------- owner API ---------------- */
@@ -280,8 +277,10 @@ Deno.serve(async (req) => {
   const { data: lead } = await db.from("irun_voice_leads").select("*").eq("id", leadId).maybeSingle();
   if (!lead) return xml(`<Hangup/>`);
   const act = `${u.origin}${u.pathname}?k=${SECRET}&lead=${leadId}`;
+  // Speak first, THEN listen. With the <Say> nested inside <Gather>, the silence timer ran out while Maya was still talking,
+  // so she hung up on people before they could answer. An empty result comes back here so she can ask again.
   const gather = (t: string) =>
-    `<Gather input="speech" speechTimeout="auto" timeout="7" language="en-US" action="${esc(act)}" method="POST">${say(t)}</Gather>`;
+    `${say(t)}<Gather input="speech" speechTimeout="auto" timeout="10" actionOnEmptyResult="true" language="en-US" action="${esc(act)}" method="POST"></Gather><Redirect method="POST">${esc(act)}</Redirect>`;
 
   // Answering machine (reported up front, or flagged by the async check): hang up, no voicemail left.
   const by = form.get("AnsweredBy") ?? "";
@@ -302,16 +301,22 @@ Deno.serve(async (req) => {
   if (!speech && turns.length === 0) {
     const open = lead.source === "inbound"
       ? `Hi${lead.contact ? " " + lead.contact : ""}, this is Maya, an A I assistant for H S W three sixty five Media. You just asked us for help on our website, so I'm calling to set you up with Elvin. Do you have a quick minute?`
-      : `Hi, this is Maya, an A I assistant with H S W three sixty five Media. Could ${lead.name} use a new website?`;
+      : `Hello, I'm Maya, an A I assistant with H S W three sixty five Media. We're checking business websites to see who needs an upgrade to capture more clients. Do you have a website now?`;
     turns = [{ role: "assistant", content: open }];
     await save({ ai: await brain(), outcome: null });
-    return xml(gather(open) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
+    return xml(gather(open));
   }
   if (!speech) {
     turns.push({ role: "user", content: "(silence)" });
+    if (turns.filter((t) => t.content === "(silence)").length < 2) {
+      const again = "Sorry, I didn't hear you. Are you still there?";
+      turns.push({ role: "assistant", content: again });
+      await save();
+      return xml(gather(again));
+    }
     await save();
     await db.from("irun_voice_leads").update({ status: "called", outcome: "no_response" }).eq("id", leadId).eq("status", "calling");
-    return xml(say("Sorry, I didn't catch that. I'll let you go. Have a great day.") + `<Hangup/>`);
+    return xml(say("I'll let you go. Have a great day.") + `<Hangup/>`);
   }
 
   turns.push({ role: "user", content: speech.slice(0, 600) });
@@ -361,5 +366,5 @@ Deno.serve(async (req) => {
   }
   if (Object.keys(fields).length) await db.from("irun_voice_leads").update(fields).eq("id", leadId);
   await save({ ai: by2 });
-  return xml(gather(out.say) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
+  return xml(gather(out.say));
 });
