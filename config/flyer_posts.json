@@ -595,13 +595,15 @@
   "account": "hoodstar365",
   "caption": "The spa, at home.\n\nStrap it on, press start, relax. GLOW shuts itself off when the session ends.\n\nHSW365 GLOW, $299. Scan the QR in the post or shop hsw365.net/products/hsw365-glow-led-red-light-therapy-mask (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #giftsforher #athomespa #hsw365 #hsw365net",
   "at": "2026-12-22T17:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-22T17:15:26.841868+00:00",
+  "post_id": "18129115621931388"
  },
  {
   "id": "push-05-feed-survivor-collection-foun-grid",
@@ -1461,13 +1463,15 @@
   "at": "2026-12-22T15:00:00Z",
   "account": "hoodstar365",
   "caption": "For hands that work all day\n\nTyping, gardening, long drives. Your hands do a lot. This is PALM. Warm air compression for your fingers, palm and wrist. Two heat settings, cordless and quiet. Sit back and let it work.\n\nHSW365 PALM, $64.99  (was $79.99). Scan the QR in the post or tap the link in bio.\n\nPresented by Grace, an AI-generated HSW365 brand ambassador. Wellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-22T17:15:26.841868+00:00",
+  "post_id": "18142264426661070"
  },
  {
   "id": "amb-05-reel-irun-content",
@@ -1476,13 +1480,15 @@
   "at": "2026-12-22T15:00:00Z",
   "account": "hoodstar365",
   "caption": "POV: your posts make themselves\n\nPosting every day is a full-time job. You already have one. The iRun Content Engine makes your videos, captions and hashtags, and posts them for you. Plans start at ninety-nine a month for thirty posts.\n\niRun Content Engine, From $99/mo \u2022 30 posts a month. Scan the QR in the post or tap the link in bio.\n\nPresented by Kai, an AI-generated HSW365 brand ambassador.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365 #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-22T17:15:26.841868+00:00",
+  "post_id": "17890821651505532"
  },
  {
   "id": "amb-06-reel-founders-print",
@@ -2983,5 +2989,56 @@
   "round": 2,
   "done": false,
   "at": "2027-01-12T23:00:00Z"
+ },
+ {
+  "video": "assets/ads/built/branded/shop-hsw365-glow-led-red-light-therapy-mask-trailer.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "The spa, at home.\n\nStrap it on, press start, relax. GLOW shuts itself off when the session ends.\n\nHSW365 GLOW, $299. Scan the QR in the post or shop hsw365.net/products/hsw365-glow-led-red-light-therapy-mask (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #giftsforher #athomespa #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-05-reel-hsw365-glow-led-red-ligh-r2",
+  "base_id": "push-05-reel-hsw365-glow-led-red-ligh",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-05T17:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/palm/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "For hands that work all day\n\nTyping, gardening, long drives. Your hands do a lot. This is PALM. Warm air compression for your fingers, palm and wrist. Two heat settings, cordless and quiet. Sit back and let it work.\n\nHSW365 PALM, $64.99  (was $79.99). Scan the QR in the post or tap the link in bio.\n\nPresented by Grace, an AI-generated HSW365 brand ambassador. Wellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-04-reel-palm-r2",
+  "base_id": "amb-04-reel-palm",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-08T15:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/irun-content/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "POV: your posts make themselves\n\nPosting every day is a full-time job. You already have one. The iRun Content Engine makes your videos, captions and hashtags, and posts them for you. Plans start at ninety-nine a month for thirty posts.\n\niRun Content Engine, From $99/mo \u2022 30 posts a month. Scan the QR in the post or tap the link in bio.\n\nPresented by Kai, an AI-generated HSW365 brand ambassador.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365 #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-05-reel-irun-content-r2",
+  "base_id": "amb-05-reel-irun-content",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-08T15:00:00Z"
  }
 ]
