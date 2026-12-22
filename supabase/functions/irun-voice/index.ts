@@ -25,6 +25,9 @@ const ANTHROPIC = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const MAX_TURNS = 10;
 const DNC = /(stop calling|do not call|don'?t call|take me off|remove (me|my number|us)|no more calls|(do not|don'?t) call list|unsubscribe|quit calling|never call)/i;
 
+// Voicemail greetings and phone menus the carrier's machine check misses. Hang up on these; never pitch a recording.
+const MACHINE = /(please leave (a|your|us|me)\b|record your message|after the (tone|beep)|at the (tone|beep)|(no ?one|no 1|nobody) (is )?available|not available to take your call|(can'?t|cannot|unable to) (come to the phone|take your call)|you('ve| have) reached the voice ?mail|voice ?mail ?box|mailbox is full|press (\d|one|two|three|four|five|zero|star|pound|any)\b|for [a-z ]{2,30} press|office hours are|your call is (very )?important)/i;
+
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-hsw-owner",
@@ -342,6 +345,12 @@ Deno.serve(async (req) => {
     return xml(say(bye) + `<Hangup/>`);
   }
 
+  if (MACHINE.test(speech)) {
+    await db.from("irun_voice_leads").update({ status: "called", outcome: "voicemail" }).eq("id", leadId);
+    await save({ outcome: "voicemail" });
+    return xml(`<Hangup/>`);
+  }
+
   const got = await ai(lead, turns);
   const out = got?.out ?? (lead.source === "inbound"
     ? { say: "Thanks. What's the best day and time for Elvin to call you for a free 20 minute walkthrough?", action: turns.filter((t) => t.role === "user").length >= 2 ? "callback" : "continue", callback: speech.slice(0, 120) } as Out
@@ -361,6 +370,9 @@ Deno.serve(async (req) => {
       out.summary = "Wants the free demo, but the email or number was not clear. Call back. " + (out.summary ?? "");
     }
   }
+  // She must not hang up right after asking for something: a callback only counts once they gave a name, email or time.
+  if (lead.source !== "inbound" && (out.action === "callback" || out.action === "interested") &&
+      (/\?\s*$/.test(out.say) || !(out.contact || out.email || out.callback || /not clear/.test(out.summary ?? "")))) out.action = "continue";
   turns.push({ role: "assistant", content: out.say });
   const userTurns = turns.filter((t) => t.role === "user").length;
   const by2 = got?.by ?? "script";
