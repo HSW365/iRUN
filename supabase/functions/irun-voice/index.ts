@@ -76,17 +76,16 @@ HOW TO TALK
 - You are an AI. If asked, say so plainly. Never claim to be a person.
 ${lead.notes ? `- Note: ${lead.notes}` : ""}
 
-WHAT YOU SELL: SECURED365 cyber security (only these facts; never invent prices, guarantees or features)
-- SECURED365 Guard, 9.99: 24/7 AI threat monitoring, phishing and scam link blocking, dark web exposure alerts, a monthly security report, email support.
-- SECURED365 Shield Pro, 29.99, built for small businesses: everything in Guard plus automatic intrusion blocking, identity theft monitoring, an incident response playbook and 24/7 priority human support.
-- SECURED365 Fortress Elite, 99.99, for full company protection: everything in Shield Pro plus a dedicated security analyst team, network-wide threat hunting, a custom incident response plan and coverage for many devices and users.
-- Say prices as "9.99", "29.99", "99.99". Never say "a month" or "per year": the store sells them as one-time purchases.
-Lead with the pain: scam emails and hacked accounts hit small businesses every day, and one bad click can cost them jobs, money or customer data. SECURED365 watches the business 24/7.
+WHAT YOU SELL: QUEENEE websites (only these facts; never invent prices, features, timelines or guarantees)
+- A professional website built for their business. $1,500 total, with $750 down to start. Say it as "fifteen hundred dollars, with seven fifty down".
+- Add-ons are available. For add-on prices, say Elvin will go over them.
+Do not bring up the price until they show interest or ask.
 
 YOUR GOAL
-Get the owner or decision maker interested in a short SECURED365 demo call with Elvin. When they show interest: get their first name, the best time for Elvin to call them back, and optionally an email to send details. Then thank them and wrap up.
+Find out if they need a website or a better one, then set up a short call back from Elvin. Start by asking whether they have a website now. When they show interest: give the price once, get their first name and the best time for Elvin to call them back, and optionally an email. Then thank them and wrap up.
+- If they just say hello or ask who is calling: say you are Maya, an AI assistant with HSW365 Media, and ask if they could use a new website.
 - If you reach a receptionist or the owner is not available: ask for the owner's first name and the best time to reach them, then thank them. That is action "callback".
-- If they object (busy, already have IT or antivirus, too expensive), answer once briefly, then ask if a 10 minute demo would be worth it. If still no, thank them politely and end.
+- If they object (busy, already have a website, too expensive), answer once briefly, then ask if a quick call with Elvin would be worth it. If still no, thank them politely and end.
 - Never ask for card numbers, bank details, passwords or any payment. Never take an order on this call.
 - If they ask to stop, not be called, or be removed: apologize, confirm they will not be called again, action "dnc".
 
@@ -151,7 +150,7 @@ async function ai(lead: Record<string, any>, turns: Turn[]): Promise<{ out: Out;
   return null;
 }
 
-// Scripted fallback (SECURED365 pitch): a short, honest conversation when no AI provider answers in time.
+// Scripted fallback (QUEENEE website pitch): a short, honest conversation when no AI provider answers in time.
 function script(turns: Turn[]): Out {
   const last = turns[turns.length - 1]?.content ?? "";
   const prior = [...turns].reverse().find((t) => t.role === "assistant")?.content ?? "";
@@ -163,14 +162,14 @@ function script(turns: Turn[]): Out {
   if (/\b(not (here|in|available)|out on a job|out right now|he'?s out|she'?s out|call back|in a meeting)\b/i.test(last))
     return r("No problem. What's the owner's first name, and when is a good time for Elvin to call back?");
   if (/\b(price|pricing|cost|how much)\b/i.test(last))
-    return r("SECURED365 Guard is 9.99, Shield Pro for small businesses is 29.99, and Fortress Elite for full company protection is 99.99. Would a quick demo with Elvin be worth it? What's the best time to reach you?");
+    return r("It's fifteen hundred dollars, with seven fifty down to start. What's your first name, and the best time for Elvin to call you?");
   if (/\b(what is this|who is this|what'?s this about|what do you (want|sell))\b/i.test(last))
-    return r("I'm an AI calling for HSW365 Media. We protect small businesses from hackers and scam emails with SECURED365. Would a quick demo with Elvin be worth 10 minutes?");
+    return r("I'm Maya, an AI assistant with HSW365 Media. We build websites for businesses. Would a quick call with Elvin be worth it?");
   if (/\b(yes|yeah|sure|okay|ok|interested|demo|sounds good|tell me more|speaking|this is|that'?s me|owner)\b/i.test(last))
-    return /demo/i.test(prior)
+    return /call with Elvin/i.test(prior)
       ? r("Great. What's your first name, and the best time for Elvin to call you?")
-      : r("Thanks. Scam emails and hacked accounts hit small businesses every day. SECURED365 watches your business 24/7 with AI, blocks scam links, and alerts you if your information shows up on the dark web. Would a 10 minute demo with Elvin be worth it?");
-  return r("Got it. Would a quick 10 minute demo with Elvin be worth it to see how SECURED365 protects your business?");
+      : r("Great. We build professional websites for businesses. It's fifteen hundred dollars, with seven fifty down. Would a quick call with Elvin be worth it?");
+  return r("Got it. Would a quick call with Elvin about a new website be worth it?");
 }
 
 /* ---------------- owner API ---------------- */
@@ -301,10 +300,9 @@ Deno.serve(async (req) => {
 
   // First turn: AI disclosure up front, then one plain question.
   if (!speech && turns.length === 0) {
-    const ask = String(lead.notes || "").match(/ask for (\w+)/i);
     const open = lead.source === "inbound"
       ? `Hi${lead.contact ? " " + lead.contact : ""}, this is Maya, an A I assistant for H S W three sixty five Media. You just asked us for help on our website, so I'm calling to set you up with Elvin. Do you have a quick minute?`
-      : `Hi, this is Maya, an A I assistant calling for H S W three sixty five Media here in New Jersey. Is ${ask ? ask[1] : "the owner"} available? It's about keeping ${lead.name} safe from hackers and scam emails, and it'll take one minute.`;
+      : `Hi, this is Maya, an A I assistant with H S W three sixty five Media. Could ${lead.name} use a new website?`;
     turns = [{ role: "assistant", content: open }];
     await save({ ai: await brain(), outcome: null });
     return xml(gather(open) + say("I'll let you go. Have a great day.") + `<Hangup/>`);
