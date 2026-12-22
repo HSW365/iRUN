@@ -577,13 +577,16 @@
   "account": "hoodstar365",
   "caption": "Rip. wipe. wash. repeat.\n\n30 microfiber cloths on one tear-off roll. Wipe, wash, use again.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR in the post or shop hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets (link in bio).\n\n#cleaninghacks #microfiber #cleantok #kitchenhacks #cardetailing #homeessentials #hsw365 #hsw365net",
   "at": "2026-12-22T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-22T02:40:56.363948+00:00",
+  "post_id": "18139239536500758",
+  "permalink": "https://www.instagram.com/p/DhPAMTojt5y/"
  },
  {
   "id": "push-05-reel-hsw365-glow-led-red-ligh",
@@ -1014,13 +1017,16 @@
   "at": "2026-12-21T23:00:00Z",
   "account": "hoodstar365",
   "caption": "Hackers don't take days off. Neither do we. \ud83d\udee1\ufe0f\n\nSECURED365 Shield Pro is AI cyber defense for small businesses: monitoring, alerts and data protection around the clock.\n\n$29.99 a month.\nScan the QR or tap the link in bio to get protected.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-22T02:40:56.363948+00:00",
+  "post_id": "18199255603404450",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4057462754394423152"
  },
  {
   "id": "svc-05-reel-queenee",
@@ -2943,5 +2949,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-12T21:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/hsw365-tear-off-microfiber-cleaning-roll-30-sheets/launch-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "Rip. wipe. wash. repeat.\n\n30 microfiber cloths on one tear-off roll. Wipe, wash, use again.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR in the post or shop hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets (link in bio).\n\n#cleaninghacks #microfiber #cleantok #kitchenhacks #cardetailing #homeessentials #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-04-feed-hsw365-tear-off-microfib-launch-r2",
+  "base_id": "push-04-feed-hsw365-tear-off-microfib-launch",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-05T00:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/secured365/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "Hackers don't take days off. Neither do we. \ud83d\udee1\ufe0f\n\nSECURED365 Shield Pro is AI cyber defense for small businesses: monitoring, alerts and data protection around the clock.\n\n$29.99 a month.\nScan the QR or tap the link in bio to get protected.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-04-story-secured365-r2",
+  "base_id": "svc-04-story-secured365",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-12T23:00:00Z"
  }
 ]
