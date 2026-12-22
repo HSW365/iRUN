@@ -91,7 +91,9 @@ WHAT YOU OFFER: a free demo of a new QUEENEE website, made for their business af
 YOUR GOAL: get an email or cell number to send the demo link to.
 - You already asked if they have a website. After they answer, say in one sentence that you'd like to make them a free demo of a site that brings in more clients, then ask for the best email or cell number to send the link.
 - Ask only ONE question per reply, always as the last thing you say, then stop so they can answer.
-- When they give an email or number, repeat it back and ask if that's right. Once they confirm, thank them, say Elvin's team will send the demo link, and use action "interested".
+- Speech to text garbles emails. Rebuild what they said ("at" is @, "dot" is ".", spelled letters join up) and put the full address in "email". An email with no @ and ending like .com is NOT complete: ask for the missing part (for example "Is that at gmail dot com?"). If it fails twice, ask for a cell number instead, digit by digit.
+- Say emails the spoken way: "joe at gmail dot com". A cell number needs all 10 digits; put it in "callback".
+- When they give a complete email or number, repeat it back and ask if that's right. Once they confirm, thank them, say Elvin's team will send the demo link, and use action "interested".
 - If they ask who is calling: Maya, an AI assistant with HSW365 Media.
 - If the owner is not available: ask for the owner's first name and best email. That is action "callback".
 - If they object, answer once briefly and offer the free demo again. If still no, thank them and end.
@@ -288,8 +290,9 @@ Deno.serve(async (req) => {
   // doesn't exist and the carrier ended every call before Maya could reply.
   const act = `${Deno.env.get("SUPABASE_URL")}/functions/v1/irun-voice?k=${SECRET}&lead=${leadId}`;
   // Speak first, then listen for up to 10 seconds. An empty result comes back here so she can ask again.
+  // People pause while spelling an email or reading a number, so give them 3 seconds of quiet before cutting in.
   const gather = (t: string) =>
-    `${say(t)}<Gather input="speech" speechTimeout="auto" timeout="10" actionOnEmptyResult="true" language="en-US" action="${esc(act)}" method="POST"></Gather><Redirect method="POST">${esc(act)}</Redirect>`;
+    `${say(t)}<Gather input="speech" speechTimeout="${/email|cell|number|spell|gmail|address/i.test(t) ? "3" : "auto"}" timeout="10" actionOnEmptyResult="true" language="en-US" action="${esc(act)}" method="POST"></Gather><Redirect method="POST">${esc(act)}</Redirect>`;
 
   // Answering machine (reported up front, or flagged by the async check): hang up, no voicemail left.
   const by = form.get("AnsweredBy") ?? "";
@@ -343,13 +346,28 @@ Deno.serve(async (req) => {
   const out = got?.out ?? (lead.source === "inbound"
     ? { say: "Thanks. What's the best day and time for Elvin to call you for a free 20 minute walkthrough?", action: turns.filter((t) => t.role === "user").length >= 2 ? "callback" : "continue", callback: speech.slice(0, 120) } as Out
     : script(turns));
+  // Never close a cold call as "interested" without a contact we can really use.
+  const okEmail = (v: unknown) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v ?? "").trim());
+  const okPhone = (v: unknown) => !!e164(v);
+  if (lead.source !== "inbound" && out.action === "interested" && ![out.email, lead.email].some(okEmail) && ![out.callback, lead.callback].some(okPhone)) {
+    const tries = turns.filter((t) => t.role === "assistant" && /didn't get all of that|cell number, one digit/.test(t.content)).length;
+    if (tries < 2) {
+      out.action = "continue";
+      out.say = tries === 0
+        ? "Sorry, I didn't get all of that. Could you say the whole email one more time, including the at and the dot com?"
+        : "I'm having trouble with that email. What's a good cell number, one digit at a time?";
+    } else {
+      out.action = "callback";
+      out.summary = "Wants the free demo, but the email or number was not clear. Call back. " + (out.summary ?? "");
+    }
+  }
   turns.push({ role: "assistant", content: out.say });
   const userTurns = turns.filter((t) => t.role === "user").length;
   const by2 = got?.by ?? "script";
 
   const fields: Record<string, unknown> = {};
   if (out.contact) fields.contact = out.contact;
-  if (out.email && /@/.test(out.email)) fields.email = out.email;
+  if (okEmail(out.email)) fields.email = String(out.email).trim();
   if (out.callback) fields.callback = out.callback;
   if (out.summary) fields.summary = out.summary;
 
