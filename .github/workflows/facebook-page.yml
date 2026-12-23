@@ -1,0 +1,43 @@
+name: iRun Facebook Page
+
+# Organic AI Facebook page autopilot for the HSW365 Media Page (config/facebook_page.json).
+# Every run plans 7 days ahead (value cards, carousels, Reels) into content/facebook/queue.json, then posts what's due.
+# Posting only happens after the owner taps "Start daily posting" on facebook.html. Organic only: no ads, no boosts.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  push:
+    branches: [main]
+    paths: ["config/facebook_page.json", "engine/facebook_page.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-facebook-page
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: pip install -q requests pillow numpy segno
+      - name: Plan the week
+        run: python -u engine/facebook_page.py plan
+      - name: Post what's due
+        run: python -u engine/facebook_page.py post
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add content/facebook assets/facebook && (git diff --cached --quiet || git commit -qm "iRun Facebook Page: plan + posts [skip ci]")
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Facebook Page Autopilot | iRun by HSW365 Media</title>
+<meta name="description" content="Connect your Facebook Page to iRun and post organic AI content every day: value cards, carousels and Reels, each with a QR to sign up. No ads.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/facebook.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iRun by HSW365 Media">
+<meta property="og:title" content="Facebook Page Autopilot | iRun by HSW365 Media">
+<meta property="og:description" content="Organic AI posts on your Facebook Page every day. No ads, no budgets.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/facebook.html">
+<meta property="og:image" content="https://hsw365.github.io/iRUN/assets/facebook/cards/001-calltwin.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+:root{--acc:#1877f2}
+body{min-height:100vh;padding:28px 16px 60px}
+.w{max-width:680px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.brand img{height:44px;width:auto;border-radius:4px}
+h1{font-size:clamp(40px,8vw,62px);margin:0 0 8px;line-height:.95}
+.lede{color:var(--text2);margin:0 0 26px}
+.step{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:20px 20px 18px;margin:0 0 14px}
+.step h2{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font:800 14px/1 system-ui;flex:none}
+.done .n{background:#16a34a}
+.step p,.step li{color:var(--text2);font-size:14.5px}
+.step ol,.step ul{padding-left:20px;margin:8px 0 0}
+.step li{margin:0 0 6px}
+.v{display:flex;gap:8px;align-items:center;background:#0a0a10;border:1px solid var(--line2);border-radius:6px;padding:8px 10px;margin:6px 0;font:13px var(--mono);color:#fbbf24;word-break:break-all}
+.v button{margin-left:auto;flex:none;background:none;border:1px solid var(--line2);color:var(--text2);border-radius:5px;padding:4px 9px;font:12px system-ui;cursor:pointer}
+label{display:block;font-size:13px;color:var(--text2);margin:12px 0 4px}
+input,select{width:100%;height:46px;border-radius:8px;border:1px solid var(--line2);background:#0a0a10;color:#fff;padding:0 12px;font:15px var(--mono)}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.msg{min-height:20px;margin-top:10px;font-size:14px}
+.msg.err{color:#ff6b78}.msg.ok{color:#4ade80}
+.lock{opacity:.45;pointer-events:none}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font:700 12px system-ui;background:#16a34a22;color:#4ade80;border:1px solid #16a34a55;margin:2px 4px 2px 0}
+.pill.off{background:#ffffff10;color:var(--text2);border-color:var(--line2)}
+.note{font-size:13px;color:var(--text2);border-left:3px solid var(--acc);padding:4px 0 4px 10px;margin:12px 0 0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.slot{background:#0a0a10;border:1px solid var(--line2);border-radius:8px;padding:10px}
+.slot b{display:block;font:800 20px/1 system-ui;color:#fff}.slot span{font-size:12.5px;color:var(--text2)}
+.post{display:grid;grid-template-columns:150px 1fr;gap:14px;background:#0a0a10;border:1px solid var(--line2);border-radius:10px;padding:12px;margin:10px 0}
+.post img,.post video{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#111;display:block}
+.post .when{font:700 12px var(--mono);color:#fbbf24;margin-bottom:6px}
+.post pre{white-space:pre-wrap;margin:0;font:13px/1.45 system-ui;color:#e5e7eb;max-height:220px;overflow:auto}
+.big{height:54px;font-size:17px}
+@media(max-width:520px){.post{grid-template-columns:1fr}.post img,.post video{width:100%}}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="brand"><img src="assets/flyers/src/hsw365media-logo.png" alt="HSW365 Media logo" width="88" height="44" onerror="this.remove()"><strong>iRun</strong></div>
+  <h1>Facebook Page Autopilot</h1>
+  <p class="lede">iRun posts to your Facebook Page every day, organic only: a value card at 9 AM, a swipe carousel at 1 PM and a Reel at 7 PM (New York time). Every post has your logo and a QR to the matching sign-up. No ads and no budgets.</p>
+
+  <div id="gate" class="step">
+    <h2><span class="n">🔒</span>Owner sign-in</h2>
+    <p>Enter your owner PIN to set this up.</p>
+    <div class="row"><button class="btn btn-acc" id="pin">Enter owner PIN</button></div>
+  </div>
+
+  <section id="steps" class="lock">
+    <div class="step" id="s1">
+      <h2><span class="n">1</span>Turn on Facebook Login in your Meta app</h2>
+      <p>Use the same Meta app you made for Instagram. Done once.</p>
+      <ol>
+        <li>Open <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a> and open your app.</li>
+        <li>Tap <b>Add product</b> and add <b>Facebook Login for Business</b> (or <b>Facebook Login</b>).</li>
+        <li>In its <b>Settings</b>, paste this under <b>Valid OAuth Redirect URIs</b> and save:
+          <div class="v"><span>https://hsw365.github.io/iRUN/callback.html</span><button data-c>Copy</button></div></li>
+        <li>In <b>App settings &gt; Basic</b>, make sure <b>App domains</b> has:
+          <div class="v"><span>hsw365.github.io</span><button data-c>Copy</button></div></li>
+      </ol>
+      <p class="note">Your app can stay in Development mode. As the app's admin, you can connect your own Page without Meta's App Review.</p>
+    </div>
+
+    <div class="step" id="s2">
+      <h2><span class="n">2</span>Paste your app keys</h2>
+      <p>In <b>App settings &gt; Basic</b>, copy the <b>App ID</b> and the <b>App secret</b> (tap Show). They're saved on iRun's server and never shown again.</p>
+      <label for="aid">App ID</label><input id="aid" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label for="sec">App secret</label><input id="sec" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="row"><button class="btn btn-acc" id="save">Save keys</button></div>
+      <div class="msg" id="m2" role="status"></div>
+    </div>
+
+    <div class="step" id="s3">
+      <h2><span class="n">3</span>Connect your Page</h2>
+      <p>Log in to Facebook, tap <b>Continue</b>, and tick your <b>Hsw365media</b> Page when Facebook asks which Pages iRun can use.</p>
+      <div class="row"><a class="btn btn-acc" id="go" href="#">Connect Facebook Page</a></div>
+      <div id="pick" hidden>
+        <label for="page">Post to this Page</label>
+        <select id="page"></select>
+        <div class="row"><button class="btn" id="usep">Use this Page</button></div>
+      </div>
+      <div class="msg" id="m3" role="status"></div>
+    </div>
+
+    <div class="step" id="s4">
+      <h2><span class="n">4</span>Your daily plan</h2>
+      <p>The organic AI page method: one niche the Page owns (AI growth tools for contractors and local businesses), the same three times every day, and a mix of formats so Facebook shows the Page to new people.</p>
+      <div class="slots">
+        <div class="slot"><b>9 AM</b><span>Value card people save and share</span></div>
+        <div class="slot"><b>1 PM</b><span>Swipe carousel</span></div>
+        <div class="slot"><b>7 PM</b><span>Reel, the most reach</span></div>
+      </div>
+      <ul>
+        <li>Hook in the first line, short lines, a question at the end so people comment.</li>
+        <li>QR code to the sign-up on every post, plus the link in the caption.</li>
+        <li>3 to 4 hashtags. Never boosts or paid ads.</li>
+        <li>New value cards are written by iRun Brain when the bank runs out, so it never stops.</li>
+      </ul>
+      <h2 style="margin-top:18px">Next posts</h2>
+      <div id="queue"><p>Loading…</p></div>
+    </div>
+
+    <div class="step" id="s5">
+      <h2><span class="n">5</span>Start daily posting</h2>
+      <p>Nothing posts until you tap this. Posts timed before you tap are skipped, so the first one out is the next post listed above.</p>
+      <p id="livestate"><span class="pill off">Autopilot off</span></p>
+      <div class="row"><button class="btn btn-acc big" id="live">Start daily posting</button><button class="btn" id="stop" hidden>Pause posting</button></div>
+      <div class="msg" id="m5" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<script>window.HSW_OWNER_STAY = true;</script>
+<script src="owner-login.js?v=4" defer></script>
+<script>
+(() => {
+  const API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-fb-auth";
+  const ACCOUNT = "hsw365media";
+  const $ = (id) => document.getElementById(id);
+  const tok = () => { try { return localStorage.getItem("hsw_owner") || ""; } catch { return ""; } };
+  const q = new URLSearchParams(location.search);
+  const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const say = (el, t, ok) => { el.textContent = t; el.className = "msg " + (ok ? "ok" : "err"); };
+  const post = (body) => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: tok(), account: ACCOUNT, ...body }) })
+    .then((r) => r.json().catch(() => ({ error: "Try again." }))).catch(() => ({ error: "Couldn't reach iRun. Check your connection." }));
+
+  document.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => {
+    navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); });
+  });
+  $("pin").onclick = () => { const t = document.querySelector(".hswo-tab"); if (t) t.click(); };
+
+  const fmt = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
+  const label = { photo: "Value card", carousel: "Carousel", reel: "Reel" };
+  async function loadQueue() {
+    try {
+      const r = await fetch("content/facebook/queue.json?ts=" + Date.now());
+      const d = await r.json();
+      const now = Date.now();
+      const next = (d.items || []).filter((i) => !i.done && new Date(i.at).getTime() > now).slice(0, 6);
+      const recent = (d.items || []).filter((i) => i.done && i.url).slice(-3).reverse();
+      $("queue").innerHTML = (next.length ? next : []).map((i) => {
+        const media = i.kind === "reel" ? '<video src="' + esc(i.video) + '" muted playsinline preload="metadata" controls></video>'
+          : '<img src="' + esc(i.image || (i.images || [])[0]) + '" alt="' + esc(label[i.kind]) + ' for the HSW365 Media Facebook Page" loading="lazy" width="150" height="188">';
+        return '<div class="post">' + media + '<div><div class="when">' + esc(fmt(i.at)) + " · " + esc(label[i.kind] || i.kind) +
+          (i.kind === "carousel" ? " · " + (i.images || []).length + " slides" : "") + "</div><pre>" + esc(i.caption) + "</pre></div></div>";
+      }).join("") + (recent.length ? '<h2 style="margin-top:18px">Posted</h2>' + recent.map((i) => '<p><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(label[i.kind] || i.kind) + " · " + esc(fmt(i.at)) + "</a></p>").join("") : "") || "<p>No posts planned yet.</p>";
+    } catch { $("queue").innerHTML = "<p>Couldn't load the plan. Refresh the page.</p>"; }
+  }
+
+  function liveUI(on) {
+    $("livestate").innerHTML = on ? '<span class="pill">Autopilot on</span> Posting 3 times a day.' : '<span class="pill off">Autopilot off</span>';
+    $("live").hidden = on; $("stop").hidden = !on;
+    $("s5").classList.toggle("done", on);
+  }
+
+  async function refresh() {
+    if (!tok()) return;
+    const s = await post({ a: "status" });
+    if (s.error) { $("gate").hidden = false; $("steps").classList.add("lock"); return; }
+    $("gate").hidden = true; $("steps").classList.remove("lock");
+    if (s.ready) { $("s1").classList.add("done"); $("s2").classList.add("done"); say($("m2"), "Keys saved.", true); $("go").classList.remove("lock"); }
+    else { $("go").classList.add("lock"); }
+    const pages = s.pages || [];
+    if (pages.length > 1 || (pages.length && !s.page)) {
+      $("pick").hidden = false;
+      $("page").innerHTML = pages.map((p) => '<option value="' + esc(p.id) + '"' + (s.page && s.page.id === p.id ? " selected" : "") + ">" + esc(p.name) + (p.can_post === false ? " (no posting rights)" : "") + "</option>").join("");
+    }
+    if (s.page) { $("s3").classList.add("done"); say($("m3"), "Connected: posts go to " + s.page.name + ".", true); $("s5").classList.remove("lock"); }
+    else $("s5").classList.add("lock");
+    liveUI(!!s.live);
+  }
+
+  $("save").onclick = async () => {
+    const r = await post({ a: "save_keys", app_id: $("aid").value, app_secret: $("sec").value });
+    if (r.error) return say($("m2"), r.error);
+    $("aid").value = ""; $("sec").value = ""; refresh();
+  };
+  $("go").onclick = async (e) => {
+    e.preventDefault();
+    const r = await post({ a: "login" });
+    if (r.error || !r.url) return say($("m3"), r.error || "Try again.");
+    location.href = r.url;
+  };
+  $("usep").onclick = async () => {
+    const r = await post({ a: "set_page", page_id: $("page").value });
+    if (r.error) return say($("m3"), r.error);
+    refresh();
+  };
+  $("live").onclick = async () => {
+    const r = await post({ a: "set_live", live: true });
+    if (r.error) return say($("m5"), r.error);
+    say($("m5"), "Daily posting is on. The next post in the list goes out at its time.", true); liveUI(true);
+  };
+  $("stop").onclick = async () => {
+    const r = await post({ a: "set_live", live: false });
+    if (r.error) return say($("m5"), r.error);
+    say($("m5"), "Paused. Nothing posts until you start it again.", true); liveUI(false);
+  };
+
+  if (q.get("connected")) say($("m3"), q.get("page") ? "Facebook connected. Posts go to " + q.get("page") + "." : "Facebook connected. Pick your Page below.", true);
+  loadQueue();
+  window.addEventListener("hsw-owner", (e) => { if (e.detail && e.detail.owner) refresh(); });
+  window.addEventListener("load", refresh);
+})();
+</script>
+</body>
+</html>

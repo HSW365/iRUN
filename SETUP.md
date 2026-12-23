@@ -191,3 +191,11 @@ Then run **Deploy iRun voice function**, then **iRun Voice Caller** (task `all`)
 add a number, every call's transcript, hot leads and call backs. Scheduled runs (`VOICE_MODE=auto`) dial only while the switch is ON.
 Call-sheet numbers that didn't pick up are retried on later days, up to 3 tries. The agent's brain is the AI provider set in the
 Supabase function secrets (`GROQ_API_KEY`, free, or `ANTHROPIC_API_KEY`); with neither, it runs the built-in sales script.
+
+## Facebook Page autopilot (organic)
+Page: Hsw365media. Set up on `facebook.html` (owner PIN): turn on Facebook Login in the Meta app, add
+`https://hsw365.github.io/iRUN/callback.html` as a Valid OAuth Redirect URI, paste the App ID + App secret, connect the Page,
+then tap **Start daily posting**. The `irun-fb-auth` function keeps the Page token in `irun_tokens` as `facebook:hsw365media`.
+`engine/facebook_page.py` (workflow `facebook-page.yml`, every 30 min) plans 3 posts a day 7 days ahead from
+`config/facebook_page.json` (9 AM value card, 1 PM carousel, 7 PM Reel, New York time) and posts only while the autopilot is on.
+Organic only: no ads permissions, no boosts.
