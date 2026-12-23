@@ -630,13 +630,15 @@
   "account": "hoodstar365",
   "caption": "Your neck ages first.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
   "at": "2026-12-23T17:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-23T20:55:50.774670+00:00",
+  "post_id": "18215725408316852"
  },
  {
   "id": "push-06-feed-hsw365-glow-led-red-ligh-spec",
@@ -3118,5 +3120,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-09T15:00:00Z"
+ },
+ {
+  "video": "assets/ads/built/branded/shop-neck-massager-trailer.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Your neck ages first.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-06-reel-neck-massager-r2",
+  "base_id": "push-06-reel-neck-massager",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-06T17:00:00Z"
  }
 ]
