@@ -1505,13 +1505,15 @@
   "at": "2026-12-23T15:00:00Z",
   "account": "hoodstar365",
   "caption": "Only 25 of these will ever exist\n\nSome art is decoration. This one is a reminder. The Founder's Print. A giclee of an original one-of-one, signed by Army veteran Elvin Torres Sr. Twenty-five per design. When they're gone, the design retires for good.\n\nFounder's Print, $65  (was $120). Scan the QR in the post or tap the link in bio.\n\nPresented by Jalen, an AI-generated HSW365 brand ambassador.\n\n#artprint #limitededition #survivorcollection #turnnegativeintopositive #veteranowned #wallart #hsw365 #hsw365net #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-23T15:35:57.952558+00:00",
+  "post_id": "17962211664275271"
  },
  {
   "id": "amb-07-reel-estimates365",
@@ -3099,5 +3101,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-13T23:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/founders-print/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Only 25 of these will ever exist\n\nSome art is decoration. This one is a reminder. The Founder's Print. A giclee of an original one-of-one, signed by Army veteran Elvin Torres Sr. Twenty-five per design. When they're gone, the design retires for good.\n\nFounder's Print, $65  (was $120). Scan the QR in the post or tap the link in bio.\n\nPresented by Jalen, an AI-generated HSW365 brand ambassador.\n\n#artprint #limitededition #survivorcollection #turnnegativeintopositive #veteranowned #wallart #hsw365 #hsw365net #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-06-reel-founders-print-r2",
+  "base_id": "amb-06-reel-founders-print",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-09T15:00:00Z"
  }
 ]
