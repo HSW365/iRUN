@@ -612,13 +612,16 @@
   "account": "hoodstar365",
   "caption": "Choose your design.\n\nEach design retires when its 25 prints are gone. Hang it where you need the reminder.\n\nFounder's Print, $65. Scan the QR in the post or shop hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25 (link in bio).\n\n#artprint #limitededition #survivorcollection #turnnegativeintopositive #veteranowned #wallart #hsw365 #hsw365net",
   "at": "2026-12-23T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-23T01:56:47.935072+00:00",
+  "post_id": "18014857511779046",
+  "permalink": "https://www.instagram.com/p/DhRf75cF1ut/"
  },
  {
   "id": "push-06-reel-neck-massager",
@@ -1054,13 +1057,16 @@
   "at": "2026-12-22T23:00:00Z",
   "account": "hoodstar365",
   "caption": "If they can't find you online, they can't hire you. \ud83c\udf10\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-23T01:56:47.935072+00:00",
+  "post_id": "18129536635937110",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4058165315372550917"
  },
  {
   "id": "svc-06-reel-elite-build",
@@ -3059,5 +3065,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-13T21:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/survivor-collection-founders-print-series-limited-edition-of-25/grid-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "Choose your design.\n\nEach design retires when its 25 prints are gone. Hang it where you need the reminder.\n\nFounder's Print, $65. Scan the QR in the post or shop hsw365.net/products/survivor-collection-founders-print-series-limited-edition-of-25 (link in bio).\n\n#artprint #limitededition #survivorcollection #turnnegativeintopositive #veteranowned #wallart #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-05-feed-survivor-collection-foun-grid-r2",
+  "base_id": "push-05-feed-survivor-collection-foun-grid",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-06T00:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/queenee/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "If they can't find you online, they can't hire you. \ud83c\udf10\n\nQUEENEE builds your custom business website on your own domain, with service pages, chat and request forms that land in your inbox, and SEO set up.\n\nWebsite build: $1,500.\nScan the QR or tap the link in bio to start.\n\n#websitedesign #smallbusinesswebsite #webdesigner #localseo #businessgrowth #queenee #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-05-story-queenee-r2",
+  "base_id": "svc-05-story-queenee",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-13T23:00:00Z"
  }
 ]
