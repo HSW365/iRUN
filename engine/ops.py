@@ -120,6 +120,13 @@ def ceo_all(mode, only=None):
             rep = ceo.review(c, mode)
             if rep.get("site_rebuild"):
                 website.build(companies.get(c["id"]), rep["site_rebuild"])
+            # Draft-only growth board for the HSW365 owner account; isolate failures.
+            try:
+                import empire
+                empire.coordinate(c)
+            except Exception:
+                traceback.print_exc()
+                companies.log(c["id"], "empire", "growth board generation failed")
         except Exception as e:
             traceback.print_exc()
             companies.log(c["id"], "ceo", f"review failed: {e}")
