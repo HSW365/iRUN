@@ -647,13 +647,16 @@
   "account": "hoodstar365",
   "caption": "What's in the box\n\nStrap it on, press start, relax. GLOW shuts itself off when the session ends.\n\nHSW365 GLOW, $299. Scan the QR in the post or shop hsw365.net/products/hsw365-glow-led-red-light-therapy-mask (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #giftsforher #athomespa #hsw365 #hsw365net",
   "at": "2026-12-24T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-24T01:01:44.151033+00:00",
+  "post_id": "18136311874877595",
+  "permalink": "https://www.instagram.com/p/DhT-bsbINJn/"
  },
  {
   "id": "push-07-reel-hsw365-palm-heated-air-c",
@@ -1077,13 +1080,15 @@
   "at": "2026-12-23T21:00:00Z",
   "account": "hoodstar365",
   "caption": "People judge your business in 3 seconds. Your website decides what they think. \ud83d\udc8e\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-24T01:01:44.151033+00:00",
+  "post_id": "18115728152253071"
  },
  {
   "id": "svc-06-story-elite-build",
@@ -1092,13 +1097,16 @@
   "at": "2026-12-23T23:00:00Z",
   "account": "hoodstar365",
   "caption": "People judge your business in 3 seconds. Your website decides what they think. \ud83d\udc8e\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-24T01:01:44.151033+00:00",
+  "post_id": "18136051915832069",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4058862720166965697"
  },
  {
   "id": "svc-07-reel-infrastructure",
@@ -3137,5 +3145,56 @@
   "round": 2,
   "done": false,
   "at": "2027-01-06T17:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/hsw365-glow-led-red-light-therapy-mask/spec-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "What's in the box\n\nStrap it on, press start, relax. GLOW shuts itself off when the session ends.\n\nHSW365 GLOW, $299. Scan the QR in the post or shop hsw365.net/products/hsw365-glow-led-red-light-therapy-mask (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #giftsforher #athomespa #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-06-feed-hsw365-glow-led-red-ligh-spec-r2",
+  "base_id": "push-06-feed-hsw365-glow-led-red-ligh-spec",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-07T00:00:00Z"
+ },
+ {
+  "video": "assets/ads/services/elite-build/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "People judge your business in 3 seconds. Your website decides what they think. \ud83d\udc8e\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-06-reel-elite-build-r2",
+  "base_id": "svc-06-reel-elite-build",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-14T21:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/elite-build/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "People judge your business in 3 seconds. Your website decides what they think. \ud83d\udc8e\n\nThe HSW365 Elite Build is a fully custom, AI-ready website with launch support.\n\n$4,999. Start with a 50% deposit.\nScan the QR or tap the link in bio to reserve your build.\n\n#customwebsite #webdesign #branding #entrepreneur #businessowner #aiwebsite #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-06-story-elite-build-r2",
+  "base_id": "svc-06-story-elite-build",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-14T23:00:00Z"
  }
 ]
