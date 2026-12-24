@@ -1,0 +1,47 @@
+{
+ "hf_token": false,
+ "pollinations_token": false,
+ "shots": {
+  "sink": {
+   "still": "flux (free)",
+   "size": [
+    577,
+    1021
+   ],
+   "clip": true
+  },
+  "caller": {
+   "still": "flux (free)",
+   "size": [
+    577,
+    1021
+   ],
+   "clip": true
+  },
+  "van": {
+   "still": "flux (free)",
+   "size": [
+    577,
+    1021
+   ],
+   "clip": false
+  },
+  "door": {
+   "still": "flux (free)",
+   "size": [
+    577,
+    1021
+   ],
+   "clip": false
+  },
+  "street": {
+   "still": "flux (free)",
+   "size": [
+    577,
+    1021
+   ],
+   "clip": false
+  }
+ },
+ "allowance": "You have exceeded your ZeroGPU quota (156s requested vs. 46s left). Try again in 23:54:28. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+}
