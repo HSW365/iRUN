@@ -253,76 +253,19 @@
     "hsw365media01": {
       "handle": "@HSW365MEDIA01",
       "channel_id": "UCINQ0DRCUbI72e-2N_TlraQ",
-      "name": "HSW365MEDIA (GTA 6 clips)",
-      "lane": "GTA 6 streamer moments: the funniest, wildest and most shocking GTA 6 moments from the biggest streamers, credited to them. Only GTA 6 clips on this channel.",
-      "why": "GTA 6 launched Nov 19, 2026 and is the most-watched game on YouTube and Twitch right now. The clips that blow up are mishaps and reactions (a misclick, lost progress, a six-star chase), not skill.",
+      "name": "HSW365MEDIA",
+      "lane": "AI only, no music: AI tools and the HSW365 apps (CallTwin, Estimates365, SECURED365, iRun, KLIPIT) shown solving real business problems, made by iRun with real footage and an AI narrator. Every video points to an app's sign-up. Channel membership starts once the channel grows.",
+      "why": "How-to videos about AI tools for business are searched every day, and each one can send viewers straight to one of your app sign-ups. A clear lane (AI tools for small business) helps YouTube know who to show the channel to.",
       "accent": [
         "#ff2fb3",
         "#7c3aed"
-      ],
-      "voice": "",
-      "link": "https://hsw365.github.io/KLIPIT/",
-      "link_label": "Get your own clips with KLIPIT",
-      "slots_et": [
-        "09:00",
-        "12:30",
-        "17:30"
-      ],
-      "min_short_seconds": 60,
-      "streamers": [
-        "kaicenat",
-        "jasontheween",
-        "ohnepixel",
-        "zoil",
-        "djmariio",
-        "stableronaldo",
-        "lacy",
-        "plaqueboymax",
-        "caseoh_",
-        "extraemily",
-        "agent00",
-        "sketch",
-        "jynxzi",
-        "fanum"
-      ],
-      "game": "Grand Theft Auto VI",
-      "search": [
-        "GTA 6 streamer moments",
-        "GTA 6 funny moments",
-        "GTA 6 Kai Cenat",
-        "GTA 6 IShowSpeed",
-        "GTA 6 fails",
-        "GTA 6 six star wanted level"
-      ],
-      "description_footer": "Clips credited to the streamers shown. Want clips like these from your own streams? KLIPIT: https://hsw365.github.io/KLIPIT/\nhsw365.net\nInvestors: hsw365media@gmail.com\nSupport the channel: CashApp $hsw365",
-      "hashtags": [
-        "#GTA6",
-        "#GTA6Clips",
-        "#Shorts"
-      ],
-      "seed_ideas": [
-        "Streamers who lost hours of GTA 6 progress (and how they reacted)",
-        "Every streamer's first six-star chase in GTA 6",
-        "GTA 6 misclicks that went horribly wrong",
-        "Kai Cenat vs IShowSpeed: who had the wildest GTA 6 launch",
-        "Top 10 funniest GTA 6 streamer moments this week"
-      ]
-    },
-    "hoodstar365": {
-      "handle": "@HOODSTAR365",
-      "channel_id": "UCTz6a3sFfvLiAVRJzAqZRKw",
-      "name": "HSW365MEDIA (Hoodstar365)",
-      "lane": "AI only, no music: AI tools and the HSW365 apps (CallTwin, Estimates365, SECURED365, iRun, KLIPIT) shown solving real business problems, made by iRun with real footage and an AI narrator, every video pointing to an app's sign-up. Channel membership starts once the channel grows.",
-      "why": "Your best video is a practical how-to (\"How to start your own hat business\", 4.8K views). How-to content about AI tools for business is searched every day, and every video can send viewers to one of your app sign-ups.",
-      "accent": [
-        "#ef4444",
-        "#f59e0b"
       ],
       "voice": "am_michael:0.6,am_fenrir:0.4",
       "link": "https://hsw365.github.io/iRUN/all-access.html",
       "link_label": "Get the AI tools: iRun All Access",
       "slots_et": [
-        "11:00",
+        "09:00",
+        "13:00",
         "18:00"
       ],
       "min_short_seconds": 30,
@@ -347,7 +290,48 @@
         "AI Writes a Contractor Estimate in 60 Seconds",
         "How Hackers Hit Small Businesses (and the AI That Stops Them)"
       ],
-      "membership_later": "Start YouTube channel memberships once the channel meets YouTube's membership requirements; plan perks then."
+      "membership_later": "Start YouTube channel memberships once the channel meets YouTube's membership requirements; plan perks then.",
+      "music": "none"
+    },
+    "hoodstar365": {
+      "handle": "@HOODSTAR365",
+      "channel_id": "UCTz6a3sFfvLiAVRJzAqZRKw",
+      "name": "HSW365MEDIA (Hoodstar365)",
+      "lane": "Real life, real music, real business: your story (streets, Army, cancer, comeback), your music and your books, told with real footage, plus the series you already run there (GTA 6 Hub, Quran shorts, Hoodlum Soldier).",
+      "why": "Your banner already says Real Life, Real Music, Real Business, and your 1.9K subscribers came for you. Story Shorts bring new people to you; your music and books turn them into fans.",
+      "accent": [
+        "#ef4444",
+        "#f59e0b"
+      ],
+      "voice": "am_michael:0.6,am_fenrir:0.4",
+      "link": "https://hsw365.net",
+      "link_label": "Books, music and merch at hsw365.net",
+      "slots_et": [
+        "11:00",
+        "18:00"
+      ],
+      "min_short_seconds": 30,
+      "search": [
+        "veteran life story",
+        "from the streets to success story",
+        "cancer survivor motivation",
+        "motivational story shorts",
+        "independent artist story"
+      ],
+      "description_footer": "Turn Negative Into Positive.\nBooks, music and merch: https://hsw365.net\nHSW365 Media: hsw365media.com",
+      "hashtags": [
+        "#TurnNegativeIntoPositive",
+        "#Motivation",
+        "#Shorts"
+      ],
+      "seed_ideas": [
+        "From the streets to the Army to CEO: my real story",
+        "I beat cancer. Here's what it taught me about business",
+        "Why I wrote Hoodlum Soldier",
+        "Single dad, veteran, founder: a day in my life",
+        "The song I wrote when I had nothing"
+      ],
+      "music": "bed"
     },
     "easeyourmind": {
       "handle": "@easeyourmind",

@@ -2,49 +2,7 @@
  "_note": "First batch per channel (engine/yt_agents.py make). kind: clip_short (real streamer clips, >= min_short_seconds), compilation (real streamer clips, long, rendered at upload), story_short (real Mixkit footage + the channel's own narrator), ambient_long (real nature footage + rain/noise bed, rendered at upload), script (you film it; agents cut it).",
  "hsw365media01": [
   {
-   "id": "m-s1",
-   "kind": "clip_short",
-   "pick": 0
-  },
-  {
-   "id": "m-s2",
-   "kind": "clip_short",
-   "pick": 1
-  },
-  {
-   "id": "m-s3",
-   "kind": "clip_short",
-   "pick": 2
-  },
-  {
-   "id": "m-s4",
-   "kind": "clip_short",
-   "pick": 3
-  },
-  {
-   "id": "m-s5",
-   "kind": "clip_short",
-   "pick": 4
-  },
-  {
-   "id": "m-s6",
-   "kind": "clip_short",
-   "pick": 5
-  },
-  {
    "id": "m-L1",
-   "kind": "compilation",
-   "count": 10,
-   "title": "Top 10 Funniest GTA 6 Streamer Moments This Week",
-   "thumb": [
-    "TOP 10",
-    "GTA 6 FAILS"
-   ]
-  }
- ],
- "hoodstar365": [
-  {
-   "id": "h-L1",
    "kind": "explainer_long",
    "title": "5 AI Tools That Run My Whole Business (Solo Founder)",
    "voice": "am_michael:0.6,am_fenrir:0.4",
@@ -198,10 +156,12 @@
       }
      ]
     }
-   ]
+   ],
+   "music": "none",
+   "face": false
   },
   {
-   "id": "h-L2",
+   "id": "m-L2",
    "kind": "explainer_long",
    "title": "I Built 41 AI Agents to Run My YouTube Channel",
    "voice": "am_puck:0.5,am_michael:0.5",
@@ -326,10 +286,12 @@
       }
      ]
     }
-   ]
+   ],
+   "music": "none",
+   "face": false
   },
   {
-   "id": "h-s1",
+   "id": "m-s1",
    "kind": "story_short",
    "title": "Missed calls are missed money. Fix it with AI.",
    "voice": "af_bella:0.6,af_heart:0.4",
@@ -368,10 +330,11 @@
      "cap": "Never miss a *call*.",
      "vo": "Fourteen days free. Scan the code."
     }
-   ]
+   ],
+   "music": "none"
   },
   {
-   "id": "h-s2",
+   "id": "m-s2",
    "kind": "story_short",
    "title": "AI writes a contractor estimate in 60 seconds",
    "voice": "am_eric:0.6,am_liam:0.4",
@@ -410,10 +373,11 @@
      "cap": "Send it *today*.",
      "vo": "Send it the same day and win the job. Scan the code."
     }
-   ]
+   ],
+   "music": "none"
   },
   {
-   "id": "h-s3",
+   "id": "m-s3",
    "kind": "story_short",
    "title": "One email can shut down your business",
    "voice": "bm_george:0.6,bm_daniel:0.4",
@@ -452,10 +416,11 @@
      "cap": "Stay *open*.",
      "vo": "Twenty nine ninety nine a month. Scan the code."
     }
-   ]
+   ],
+   "music": "none"
   },
   {
-   "id": "h-s4",
+   "id": "m-s4",
    "kind": "story_short",
    "title": "Your business should post every day. AI can do it.",
    "voice": "af_nicole:0.5,af_sarah:0.5",
@@ -494,10 +459,11 @@
      "cap": "Stay *seen*.",
      "vo": "Thirty posts a month from ninety nine. Scan the code."
     }
-   ]
+   ],
+   "music": "none"
   },
   {
-   "id": "h-s5",
+   "id": "m-s5",
    "kind": "story_short",
    "title": "Streamers: stop clipping by hand",
    "voice": "am_adam:0.6,am_echo:0.4",
@@ -535,6 +501,251 @@
      ],
      "cap": "Post *today*.",
      "vo": "From ten dollars a month. Scan the code."
+    }
+   ],
+   "music": "none"
+  }
+ ],
+ "hoodstar365": [
+  {
+   "id": "h-L1",
+   "kind": "explainer_long",
+   "title": "From the Streets to the Army to CEO: My Real Story",
+   "face": true,
+   "voice": "am_onyx:0.6,am_michael:0.4",
+   "thumb": [
+    "STREETS",
+    "TO CEO"
+   ],
+   "thumb_bg": [
+    "city",
+    "street"
+   ],
+   "sections": [
+    {
+     "chapter": "Where I came from",
+     "scenes": [
+      {
+       "search": [
+        "city",
+        "street"
+       ],
+       "cap": "I came from the *streets*.",
+       "vo": "I came up on the streets, where nobody hands you a plan. You either find one, or the streets find one for you."
+      },
+      {
+       "search": [
+        "basketball",
+        "sports"
+       ],
+       "cap": "Basketball gave me *discipline*.",
+       "vo": "Basketball was my first way out. I played in college, and it taught me that practice beats talent when talent doesn't practice."
+      }
+     ]
+    },
+    {
+     "chapter": "The Army",
+     "scenes": [
+      {
+       "search": [
+        "soldier",
+        "military"
+       ],
+       "cap": "Then the *Army*.",
+       "vo": "Then I joined the Army and served honorably. The Army didn't make me. It woke me up."
+      },
+      {
+       "search": [
+        "training",
+        "running"
+       ],
+       "cap": "Show up. *Every* day.",
+       "vo": "It taught me one rule I still live by. Show up every day, especially on the days you don't feel like it."
+      }
+     ]
+    },
+    {
+     "chapter": "Cancer",
+     "scenes": [
+      {
+       "search": [
+        "hospital",
+        "doctor"
+       ],
+       "cap": "They said *cancer*.",
+       "vo": "Years later, they said cancer. I heard something else. I heard, you still have time."
+      },
+      {
+       "search": [
+        "window",
+        "thinking"
+       ],
+       "cap": "Time is the *business*.",
+       "vo": "Time is the one thing you can't buy back. So I stopped wasting it."
+      }
+     ]
+    },
+    {
+     "chapter": "Building from nothing",
+     "scenes": [
+      {
+       "search": [
+        "writing",
+        "notebook"
+       ],
+       "cap": "I wrote it *down*.",
+       "vo": "I wrote my story down. That became my books, Hoodlum Soldier, Soldier 2 Convict and Ride Out."
+      },
+      {
+       "search": [
+        "microphone",
+        "studio"
+       ],
+       "cap": "Then I *recorded*.",
+       "vo": "Then I recorded my music and built a label. Then a media company. One step a day."
+      },
+      {
+       "search": [
+        "laptop",
+        "office"
+       ],
+       "cap": "Now I *build*.",
+       "vo": "Today I build apps and AI tools for small businesses, as a single dad and a veteran, from the ground up."
+      }
+     ]
+    },
+    {
+     "chapter": "Your turn",
+     "scenes": [
+      {
+       "search": [
+        "sunrise",
+        "city"
+       ],
+       "cap": "Turn negative into *positive*.",
+       "vo": "Whatever knocked you down is your setup. Turn negative into positive. Subscribe, and I'll show you how I keep building."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h-s1",
+   "kind": "story_short",
+   "title": "The Army didn't make me. It woke me up.",
+   "voice": "am_michael:0.6,am_fenrir:0.4",
+   "scenes": [
+    {
+     "search": [
+      "soldier",
+      "military"
+     ],
+     "cap": "The *Army* didn't make me.",
+     "vo": "The Army didn't make me. It woke me up."
+    },
+    {
+     "search": [
+      "street",
+      "city"
+     ],
+     "cap": "I came home with *nothing*.",
+     "vo": "I came home with nothing but discipline and a phone."
+    },
+    {
+     "search": [
+      "laptop",
+      "office"
+     ],
+     "cap": "So I *built*.",
+     "vo": "So I built. Books, music, apps. One step a day."
+    },
+    {
+     "search": [
+      "sunrise",
+      "city"
+     ],
+     "cap": "Turn *negative* into positive.",
+     "vo": "Whatever knocked you down is your setup. Turn negative into positive."
+    }
+   ]
+  },
+  {
+   "id": "h-s2",
+   "kind": "story_short",
+   "title": "I beat cancer. Then I started building.",
+   "voice": "am_onyx:0.6,am_michael:0.4",
+   "scenes": [
+    {
+     "search": [
+      "hospital",
+      "doctor"
+     ],
+     "cap": "They said *cancer*.",
+     "vo": "They said cancer. I heard, you still have time."
+    },
+    {
+     "search": [
+      "window",
+      "thinking"
+     ],
+     "cap": "Time is the *business*.",
+     "vo": "Time is the only thing you can't buy back. So I stopped wasting it."
+    },
+    {
+     "search": [
+      "writing",
+      "notebook"
+     ],
+     "cap": "Write the *plan*.",
+     "vo": "I wrote the plan, then did one thing on it every single day."
+    },
+    {
+     "search": [
+      "happy",
+      "man"
+     ],
+     "cap": "Still *here*. Still building.",
+     "vo": "Still here. Still building. Your turn."
+    }
+   ]
+  },
+  {
+   "id": "h-s3",
+   "kind": "story_short",
+   "title": "Practice beats talent. Every time.",
+   "voice": "am_eric:0.5,am_michael:0.5",
+   "scenes": [
+    {
+     "search": [
+      "basketball",
+      "sports"
+     ],
+     "cap": "Practice beats *talent*.",
+     "vo": "I played college ball. Here's what it taught me."
+    },
+    {
+     "search": [
+      "running",
+      "training"
+     ],
+     "cap": "When talent *sleeps*.",
+     "vo": "Practice beats talent when talent doesn't practice."
+    },
+    {
+     "search": [
+      "phone",
+      "man"
+     ],
+     "cap": "I posted every *day*.",
+     "vo": "I've posted every day for six years. Most days nobody clapped."
+    },
+    {
+     "search": [
+      "sunrise",
+      "city"
+     ],
+     "cap": "Keep *showing up*.",
+     "vo": "I showed up anyway. Keep showing up."
     }
    ]
   }
