@@ -39,6 +39,10 @@ jobs:
           pip install -q -r requirements.txt kokoro-onnx soundfile faster-whisper
       - name: Static ads (12 per product)
         run: python engine/product_batch.py 2>&1 | tee out-batch.log
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save statics
         run: |
           git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
@@ -47,6 +51,10 @@ jobs:
       - name: Narrator model
         uses: actions/cache@v4
         with: {path: assets/voice/models, key: kokoro-v1.0}
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Trailers
         run: |
           mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)

@@ -1017,6 +1017,7 @@ def build(series, n, out, work, sdir=None):
 
 
 if __name__ == "__main__":
+    __import__("budget").preflight("movie")  # iRun credit check: no surprise limits before a big job
     ap = argparse.ArgumentParser()
     ap.add_argument("series")
     ap.add_argument("episode", nargs="?", type=int)

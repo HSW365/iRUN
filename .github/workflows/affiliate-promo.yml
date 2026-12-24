@@ -44,6 +44,10 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: |
           python engine/run.py --platform instagram --account hoodstar365 --product affiliate --mode live
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save iRun queue status
         if: always()
         run: |

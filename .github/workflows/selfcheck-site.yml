@@ -1,0 +1,31 @@
+name: iRun Self-Check (pages)
+
+# After every page change: opens each changed page, checks title, description, logo, that every file it uses exists,
+# that no "undefined" / "lorem ipsum" copy shipped, that its links answer, and how human the copy reads.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "assets/**.js", "assets/**.css"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Check the pages this push changed
+        run: |
+          files=$(git diff --name-only HEAD~1 HEAD -- '*.html' 2>/dev/null || true)
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && files=$(ls *.html)
+          [ -z "$files" ] && { echo "No page changed"; exit 0; }
+          python engine/selfcheck.py $files --online --strict

@@ -38,6 +38,10 @@ jobs:
             python engine/run.py --account hoodstar365 --platform instagram --video out/clay-$SLUG.mp4 --mode live \
               --caption "$(jq -r '.caption + "\n\n" + ([.hashtags[]|"#"+.]|join(" "))' $SPEC)"
           fi
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep video and shots
         run: |
           git config user.name "iRun"; git config user.email "hsw365media@gmail.com"

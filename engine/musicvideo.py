@@ -902,6 +902,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
 
 
 if __name__ == "__main__":
+    __import__("budget").preflight("musicvideo")  # iRun credit check: no surprise limits before a big job
     ap = argparse.ArgumentParser()
     ap.add_argument("photo")
     ap.add_argument("song", help="song file, or - for none (UGC)")

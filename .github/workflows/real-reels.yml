@@ -37,6 +37,10 @@ jobs:
         run: |
           mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
           python -u engine/real_reel.py ${{ inputs.ids }} 2>&1 | tee out-real.log
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save
         if: always()
         run: |

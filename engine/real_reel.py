@@ -181,4 +181,5 @@ def main():
 
 
 if __name__ == "__main__":
+    __import__("budget").preflight("real_reel")  # iRun credit check: no surprise limits before a big job
     main()

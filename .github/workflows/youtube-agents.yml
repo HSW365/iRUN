@@ -71,6 +71,10 @@ jobs:
           else
             python -u engine/yt_agents.py $CMD $CH 2>&1 | tee out-yt.log
           fi
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save
         if: always()
         run: |

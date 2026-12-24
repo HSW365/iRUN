@@ -12,8 +12,10 @@
 // POST body (owner PIN session, owner key, or the Supabase service key as Bearer for iRun's server engines):
 //   { system, messages, max_tokens, job?, team?, show_work? }       -> { text, model, job, mode, team[], judge }
 //   { a: "image", prompt, n?, width?, height?, raw? }              -> { images[{url, model}], best, prompt }
+//   { a: "ig_report" }                                             -> { report } (iRun Instagram Agents weekly report)
 //   { a: "status" }  (no sign-in)                                   -> live roster of models and routes
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { humanizeAnswer } from "./humanize.ts";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -315,12 +317,14 @@ async function think(body: Record<string, any>) {
   const { lanes } = await discover();
   const errors: string[] = [];
   const needJson = wantsJson(system, messages.at(-1)?.content ?? "");
+  // iRun Human Writer: strip AI tells from every answer (send humanize:false to get the raw model text).
+  const human = (t: string) => (body.humanize === false ? t : humanizeAnswer(t, job));
 
   if (mode === "solo") {
     const out = await firstGood(rank(lanes, job), system, messages, max, until, errors);
     logRun({ job, mode, winner: out?.lane ?? null, lanes: [out?.lane].filter(Boolean), ms: Date.now() - t0, ok: !!out, errors: errors.slice(0, 6) });
     if (!out) return json({ error: "iRun Brain is busy right now. Try again in a minute.", detail: errors.join(" | ").slice(0, 400), retryable: true }, 503);
-    return json({ text: out.text, model: out.model, job, mode, team: [{ lane: out.lane, model: out.model, ok: true, ms: out.ms }], ms: Date.now() - t0 });
+    return json({ text: human(out.text), model: out.model, job, mode, team: [{ lane: out.lane, model: out.model, ok: true, ms: out.ms }], ms: Date.now() - t0 });
   }
 
   // Team: the best models for this job answer at the same time.
@@ -354,7 +358,7 @@ async function think(body: Record<string, any>) {
   }
   logRun({ job, mode, winner: judged ? `judge:${judged.lane}` : final.lane, lanes: report.map((r) => r.lane), ms: Date.now() - t0, ok: true, errors: errors.slice(0, 6) });
   return json({
-    text: final.text, model: judged ? `iRun Brain (${answers.length} models + judge)` : final.model, job, mode, team: report, judge: judged,
+    text: human(final.text), model: judged ? `iRun Brain (${answers.length} models + judge)` : final.model, job, mode, team: report, judge: judged,
     ...(body.show_work ? { answers: answers.map((a) => ({ lane: a.lane, model: a.model, text: a.text })) } : {}),
     ms: Date.now() - t0,
   });
@@ -461,6 +465,12 @@ Deno.serve(async (req) => {
     if (body.a === "status") return await status();
     if (!(await signedIn(req, body))) return json({ error: "Sign in to iRun before using its AI agents. Tap Owner login and enter your PIN." }, 401);
     if (body.a === "image") return await images(body);
+    if (body.a === "ig_report") { // iRun Instagram Agents: the Monday report (best times, audit, profile, plan, reply drafts)
+      const { data } = await db.from("irun_settings").select("value").eq("key", "ig_agents_report").maybeSingle();
+      let report = null;
+      try { report = data?.value ? JSON.parse(data.value) : null; } catch { report = null; }
+      return json({ report });
+    }
     return await think(body);
   } catch (error) {
     console.error("iRun Brain error", error);

@@ -45,6 +45,10 @@ jobs:
           ARGS="${{ inputs.ids }}"
           [ "${{ inputs.statics_only }}" = "true" ] && ARGS="$ARGS --statics-only"
           python engine/ambassadors.py $ARGS 2>&1 | tee out-ambassadors.log
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save
         if: always()
         run: |

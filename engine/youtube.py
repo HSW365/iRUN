@@ -31,6 +31,8 @@ def access_token(account=accounts.YT_MAIN):
 
 
 def publish(video_path, title, description, tags=(), account=accounts.YT_MAIN):
+    import humanize
+    title, description = humanize.text(title, kind="title"), humanize.text(description, kind="caption")
     tok = access_token(account)
     want = os.environ.get("YOUTUBE_PRIVACY", "public")
     title = title.strip()[:90]

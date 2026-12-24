@@ -49,6 +49,10 @@ jobs:
           fi
           ARGS=""; [ "$POST" = "true" ] && ARGS="--post"; [ -n "$ACCOUNT" ] && ARGS="$ARGS --account $ACCOUNT"
           python engine/series_job.py "$SPEC" $ARGS 2>&1 | grep -v "\[series\] frame" | tee out-build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep the episode
         if: always()
         run: |

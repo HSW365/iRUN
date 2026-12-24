@@ -1,0 +1,49 @@
+name: iRun Instagram Agents
+
+# Monday 9 AM ET: best posting times, post audit, profile score, the week's plan and reply drafts for comments,
+# saved privately for igagents.html. Reads the Instagram account only: it never posts, replies or DMs.
+# Run any single agent by hand from the Actions tab (agent + topic). Results print here, so keep private
+# material (comments, DMs) for the weekly run, which saves it to iRun's private settings, not this public log.
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: "weekly, reel, hooks, caption, hashtags, carousel, story, plan, repurpose, times, audit, profile"
+        default: weekly
+      topic:
+        description: "What the post or product is (single agents)"
+        default: ""
+      keywords:
+        description: "Search terms, comma separated (caption)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: irun-ig-agents
+  cancel-in-progress: false
+
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Run
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          AGENT: ${{ inputs.agent || 'weekly' }}
+          TOPIC: ${{ inputs.topic }}
+          KEYWORDS: ${{ inputs.keywords }}
+        run: |
+          case "$AGENT" in reply|comment|dm|viral) echo "::error::$AGENT drafts from private material; use igagents.html"; exit 1;; esac
+          cd engine && python ig_agents.py "$AGENT" --topic "$TOPIC" --keywords "$KEYWORDS"

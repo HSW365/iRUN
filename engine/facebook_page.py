@@ -424,6 +424,8 @@ def _check(r, what):
 
 
 def _photo(tok, pid, path, published, message=None):
+    import humanize
+    message = humanize.caption(message) if message else message
     data = {"access_token": tok, "published": "true" if published else "false"}
     if message:
         data["message"] = message
@@ -439,7 +441,8 @@ def post_photo(tok, pid, it):
 
 def post_carousel(tok, pid, it):
     ids = [_photo(tok, pid, p, False)["id"] for p in it["images"][:10]]
-    data = {"message": it["caption"], "access_token": tok}
+    import humanize
+    data = {"message": humanize.caption(it["caption"]), "access_token": tok}
     for i, mid in enumerate(ids):
         data[f"attached_media[{i}]"] = json.dumps({"media_fbid": mid})
     r = _check(requests.post(f"{GRAPH}/{pid}/feed", data=data, timeout=120), "carousel post")
@@ -454,7 +457,7 @@ def post_reel(tok, pid, it):
         _check(requests.post(start["upload_url"], data=f, timeout=900, headers={
             "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(os.path.getsize(path))}), "reel upload")
     _check(requests.post(f"{GRAPH}/{pid}/video_reels", timeout=60, data={
-        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": it["caption"][:2200], "access_token": tok}), "reel publish")
+        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": __import__("humanize").caption(it["caption"])[:2200], "access_token": tok}), "reel publish")
     for _ in range(40):
         time.sleep(6)
         st = requests.get(f"{GRAPH}/{vid}", params={"fields": "status", "access_token": tok}, timeout=30).json().get("status", {})

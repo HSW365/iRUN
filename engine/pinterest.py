@@ -96,6 +96,8 @@ def _result(pin, sandbox):
 
 
 def publish_image(image_url, title, description, link="", account="hoodstar365", board=None, alt=""):
+    import humanize
+    title, description = humanize.text(title, kind="title"), humanize.text(description, kind="caption")
     board = board or default_board(account)
     if not board:
         raise RuntimeError(f"Pick a Pinterest board for @{account} on pinterest.html.")

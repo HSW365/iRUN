@@ -116,6 +116,8 @@ def footer(c, secret, addr):
 
 
 def send(c, p, subject, body, secret):
+    import humanize  # iRun Human Writer: no AI tells in any email that leaves iRun
+    subject, body = humanize.text(subject, kind="subject"), humanize.text(body, kind="email")
     prof = c.get("profile") or {}
     user = os.environ["SMTP_USER"]
     msg = EmailMessage()

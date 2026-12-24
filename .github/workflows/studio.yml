@@ -54,6 +54,10 @@ jobs:
           case "$KIND" in service|product|gate) ;; *) echo "kind must be service, product or gate"; exit 1;; esac
           read -r -a ARGS <<< "$IDS"
           python engine/studio.py "$KIND" "${ARGS[@]}" 2>&1 | tee out-studio.log
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save
         if: always() && inputs.kind != 'gate'
         run: |

@@ -63,6 +63,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: {name: trailer-ad, path: out/*-ad.mp4, if-no-files-found: ignore, retention-days: 14}
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep the ad, shots and voice
         if: always()
         run: |

@@ -318,6 +318,8 @@ def followup_email(l):
 
 
 def send(to, subject, body_html, in_reply_to=None):
+    import humanize  # iRun Human Writer: no AI tells in any email that leaves iRun
+    subject, body_html = humanize.text(subject, kind="subject"), humanize.clean_html(body_html)
     if relay():
         url, tok = relay()
         r = requests.post(f"{url}/send", headers={"x-relay-token": tok}, timeout=90,

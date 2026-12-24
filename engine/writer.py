@@ -4,6 +4,7 @@ import os
 import re
 import requests
 
+import humanize
 import llm
 import seo
 
@@ -42,8 +43,23 @@ def write_script(product, angle, platform, cta, avoid_hooks=(), voice=None):
     beats = [re.sub(r"[^\x00-\x7F]+", "", b).strip() for b in data["beats"] if b.strip()]
     emph = data.get("emphasis") or []
     emph = (emph + [""] * len(beats))[: len(beats)]
-    tags = [t.lstrip("#").replace(" ", "") for t in data.get("hashtags", [])][:6]
-    return {"beats": beats, "emphasis": emph, "caption": data["caption"].strip(), "hashtags": tags}
+    tags = [t.lstrip("#").replace(" ", "") for t in data.get("hashtags", [])][:5]
+    # iRun Human Writer: strip AI tells from every beat (keeping each emphasis word findable) and the caption.
+    clean = [humanize.text(b, kind="script") or b for b in beats[:-1]] + beats[-1:]  # last beat = CTA, kept word for word
+    emph = [e if (not e or e.lower() in c.lower()) else (max(c.split(), key=len) if c.split() else e)
+            for e, c in zip(emph, clean)]
+    # Instagram hooks agent: a WEAK first line (scored on 5 properties, 26 formulas) is swapped for a stronger one.
+    if len(clean) > 1:
+        try:
+            import ig_agents
+            new, _score = ig_agents.strengthen_hook(clean[0], f"{product['name']}: {product['pitch']}")
+            if new != clean[0]:
+                clean[0] = new
+                emph[0] = max(new.split(), key=len).strip(".,!?") if new.split() else emph[0]
+        except Exception as e:  # noqa: BLE001
+            print(f"[writer] hook check skipped: {e}")
+    cap = humanize.text(data["caption"].strip(), kind="caption", rewrite=True)
+    return {"beats": clean, "emphasis": emph, "caption": cap, "hashtags": tags}
 
 
 FACELESS_SYSTEM = """You write faceless short-form vertical videos (TikTok / Reels / YouTube Shorts): a voiceover over a
@@ -76,4 +92,12 @@ def write_faceless(series, idea, cta, avoid_hooks=(), voice=None, episode=None):
         + (f"Do not reuse these recent hooks: {list(avoid_hooks)}\n" if avoid_hooks else "")
         + (f"This is episode {episode} of the series. Next episode is {episode + 1}.\n" if episode else "")
     )
-    return llm.ask_json(FACELESS_SYSTEM.replace("{voice}", voice or DEFAULT_VOICE), user, max_tokens=2000, job="script")
+    data = llm.ask_json(FACELESS_SYSTEM.replace("{voice}", voice or DEFAULT_VOICE), user, max_tokens=2000, job="script")
+    for sc in (data.get("scenes") or [])[:-1]:  # the last scene is the CTA, kept word for word
+        if isinstance(sc, dict) and sc.get("say"):
+            sc["say"] = humanize.text(sc["say"], kind="script") or sc["say"]
+    if data.get("caption"):
+        data["caption"] = humanize.text(data["caption"], kind="caption", rewrite=True)
+    if data.get("title"):
+        data["title"] = humanize.text(data["title"], kind="title")
+    return data

@@ -35,6 +35,10 @@ jobs:
         run: python -u engine/facebook_page.py plan
       - name: Post what's due
         run: python -u engine/facebook_page.py post
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save
         if: always()
         run: |

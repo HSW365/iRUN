@@ -55,6 +55,10 @@ jobs:
             python engine/run.py --account "$ACCOUNT" --platform instagram --video "$OUT" --caption "$CAPTION" 2>&1 | tee -a out/showcase.log || echo "post failed: $APP"
             sleep 20
           done
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep the ads
         if: always()
         run: |

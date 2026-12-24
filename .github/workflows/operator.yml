@@ -74,6 +74,10 @@ jobs:
           else
             python engine/ops.py $ARGS
           fi
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save published websites
         if: always()
         run: |

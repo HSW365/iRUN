@@ -5,6 +5,8 @@ import time
 import requests
 import accounts
 import db
+import humanize
+import selfcheck
 
 GRAPH = "https://graph.instagram.com/v23.0"
 
@@ -49,6 +51,9 @@ def user_id(tok, account=accounts.MAIN):
 def publish(video_url, caption, account=accounts.MAIN, collaborators=(), first_comment=None):
     """Post a Reel. collaborators: up to 3 usernames who get a Collab invite (the post shows on both profiles once
     they accept). first_comment: posted right after publishing, to start the comment thread."""
+    caption = humanize.caption(caption or "")
+    first_comment = humanize.text(first_comment, kind="reply") if first_comment else first_comment
+    selfcheck.preflight_url(video_url, "video")  # iRun Self-Check: never post a broken file
     tok = access_token(account)
     uid = user_id(tok, account)
     data = {"media_type": "REELS", "video_url": video_url, "caption": caption[:2200],
@@ -86,6 +91,8 @@ def publish(video_url, caption, account=accounts.MAIN, collaborators=(), first_c
 
 def publish_image(image_url, caption="", account=accounts.MAIN, story=False):
     """Post a JPEG flyer: a feed photo post, or (story=True) an Instagram Story. Stories take no caption."""
+    caption = humanize.caption(caption or "")
+    selfcheck.preflight_url(image_url, "story" if story else "image")  # iRun Self-Check: never post a broken file
     tok = access_token(account)
     uid = user_id(tok, account)
     data = {"image_url": image_url, "access_token": tok}
@@ -116,6 +123,9 @@ def publish_carousel(image_urls, caption="", account=accounts.MAIN):
     """Post an Instagram carousel (2-10 JPEG slides, public URLs, in order) with one caption."""
     if not 2 <= len(image_urls) <= 10:
         raise RuntimeError(f"IG carousel needs 2-10 images, got {len(image_urls)}")
+    caption = humanize.caption(caption or "")
+    for u in image_urls:
+        selfcheck.preflight_url(u, "image")  # iRun Self-Check: never post a broken slide
     tok = access_token(account)
     uid = user_id(tok, account)
     children = []

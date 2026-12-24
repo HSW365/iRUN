@@ -58,6 +58,10 @@ jobs:
           python engine/movie.py "${{ needs.plan.outputs.series }}" --refs-only --work /tmp/work
           curl -s -H "Authorization: Bearer $POLLINATIONS_TOKEN" https://gen.pollinations.ai/account/balance > /tmp/bal.json || true
           mkdir -p "content/review/${{ needs.plan.outputs.series }}" && cp /tmp/bal.json "content/review/${{ needs.plan.outputs.series }}/balance.json"
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Commit refs
         run: |
           git config user.name "iRun" && git config user.email "irun@users.noreply.github.com"
@@ -138,6 +142,10 @@ jobs:
           name: ep${{ matrix.ep }}
           path: out/
           retention-days: 30
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Commit review entry
         if: always()
         run: |

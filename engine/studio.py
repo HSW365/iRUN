@@ -791,4 +791,5 @@ def main():
 
 
 if __name__ == "__main__":
+    __import__("budget").preflight("studio")  # iRun credit check: no surprise limits before a big job
     sys.exit(main())

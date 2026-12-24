@@ -79,6 +79,10 @@ jobs:
           if [ "$IRUN_MODE" = live ]; then
             grep -q '"status": "posted"' campaign.log || { echo "No successful Instagram posting confirmed."; exit 1; }
           fi
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Save queue progress
         if: always() && steps.preflight.outputs.ready == 'true'
         run: |

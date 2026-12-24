@@ -81,6 +81,10 @@ jobs:
           fi
           ARGS=""; [ "$POST" = "true" ] && ARGS="--post"; [ -n "$ACCOUNT" ] && ARGS="$ARGS --account $ACCOUNT"
           python engine/talkingface.py "$SPEC" $ARGS 2>&1 | tee out-face.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep the ad
         if: always()
         run: |

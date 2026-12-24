@@ -70,6 +70,10 @@ jobs:
           ACCOUNT=$(jq -r '.account // "hoodstar365"' config/postnow.json)
           PLATFORM=$(jq -r '.platform // "instagram"' config/postnow.json)
           python engine/run.py --account "$ACCOUNT" --platform "$PLATFORM" --video "$VIDEO" --caption "$CAPTION" 2>&1 | tee -a out/build.log
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep the built ad
         if: always()
         run: |

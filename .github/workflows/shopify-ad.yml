@@ -59,6 +59,10 @@ jobs:
           fi
           ARGS="--store $STORE --account $ACCOUNT --seed $((3650 + 10#$(date +%j) * 7))"; [ "$POST" = "true" ] && ARGS="$ARGS --post"
           python engine/shopify_ad.py "$PRODUCT" $ARGS 2>&1 | tee out-build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Self-check what was built (opens it, checks it, fixes it)
+        if: always()
+        continue-on-error: true
+        run: python engine/selfcheck.py --changed --fix
       - name: Keep the ad, spec and shots
         if: always()
         run: |
