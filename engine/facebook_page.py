@@ -303,13 +303,11 @@ def carousels(only=None):
 
 
 def reels():
-    root = os.path.join(ROOT, "assets", "ads", "services")
-    out = []
-    for sid in sorted(os.listdir(root)) if os.path.isdir(root) else []:
-        v, info = os.path.join(root, sid, "reel.mp4"), load(os.path.join(root, sid, "info.json"), {}) or {}
-        if os.path.exists(v) and info.get("link"):
-            out.append({"key": sid, "video": os.path.relpath(v, ROOT), "caption": info.get("caption", ""), "link": info["link"]})
-    return out
+    """Only Reels with real-looking people that passed the owner's look (assets/facebook/reels/ready.json).
+    The older 3D cartoon service Reels are never used on the Page."""
+    rows = load(os.path.join(ROOT, "assets", "facebook", "reels", "ready.json"), []) or []
+    return [{"key": r["key"], "video": r["video"], "caption": r.get("caption", ""), "link": r["link"]}
+            for r in rows if r.get("approved") and os.path.exists(os.path.join(ROOT, r.get("video", "")))]
 
 
 def new_cards(cfg, svcs, used):
@@ -343,7 +341,7 @@ def plan():
     tz = cfg.get("timezone", "America/New_York")
     now = dt.datetime.now(dt.timezone.utc)
     have = {i["id"] for i in q["items"]}
-    lib = {"carousel": carousels(set(svcs)), "reel": [r for r in reels() if r["key"] in svcs]}
+    lib = {"carousel": carousels(set(svcs)), "reel": reels()}
     bank = cfg["cards"] + (q.get("extra_cards") or [])
     today = now.astimezone(ZoneInfo(tz)).date()
     added = 0
@@ -384,6 +382,11 @@ def plan():
             q["items"].append(item)
             have.add(iid)
             added += 1
+    allowed = {sl["kind"] for sl in cfg["slots"]}
+    live_reels = {r["video"] for r in lib["reel"]}
+    q["items"] = [i for i in q["items"] if i.get("done") or (
+        (i["kind"] == "photo" and "card" in allowed) or (i["kind"] == "carousel" and "carousel" in allowed)
+        or (i["kind"] == "reel" and i.get("video") in live_reels))]
     q["items"].sort(key=lambda i: i["at"])
     done = [i for i in q["items"] if i.get("done")]
     q["items"] = done[-60:] + [i for i in q["items"] if not i.get("done")]

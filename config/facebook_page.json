@@ -16,32 +16,338 @@
     ]
   },
   "slots": [
-    {"time": "09:00", "kind": "card"},
-    {"time": "13:00", "kind": "carousel"},
-    {"time": "19:00", "kind": "reel"}
+    {
+      "time": "09:00",
+      "kind": "card"
+    },
+    {
+      "time": "13:00",
+      "kind": "card"
+    },
+    {
+      "time": "19:00",
+      "kind": "reel"
+    }
   ],
-  "hashtags_base": ["#hsw365media"],
+  "hashtags_base": [
+    "#hsw365media"
+  ],
   "cards": [
-    {"service": "calltwin", "hook": "Every missed call is a *job* you paid to lose.", "points": ["Most callers hang up on voicemail", "They call the next business on Google", "An AI receptionist picks up 24/7"], "q": "How many calls did you miss last week while you were on a job?", "tags": ["#smallbusiness", "#contractors", "#aireceptionist"]},
-    {"service": "queenee", "hook": "No website? Customers think you're *closed*.", "points": ["Most people check a site before they call", "A Facebook page alone looks temporary", "A real site with your reviews wins the call"], "q": "Where do your customers find you right now: Google, Facebook or word of mouth?", "tags": ["#smallbusiness", "#websitedesign", "#localbusiness"]},
-    {"service": "aeo-audit", "hook": "Ask ChatGPT for your trade in your town. Are *you* there?", "points": ["People now ask AI who to hire", "AI picks businesses it can read and trust", "Our free audit shows if you show up"], "q": "Have you ever asked ChatGPT to recommend a business? Did it get it right?", "tags": ["#aisearch", "#localseo", "#smallbusiness"]},
-    {"service": "estimates365", "hook": "The first estimate in the inbox *wins* the job.", "points": ["Homeowners ask several contractors", "Most hire whoever answers first", "Send a clean estimate the same day"], "q": "How long does it take you to send an estimate after a site visit?", "tags": ["#contractors", "#estimates", "#homeimprovement"]},
-    {"service": "irun-content", "hook": "Posting once a month is the same as *not posting*.", "points": ["Feeds reward the Pages that show up daily", "Short videos reach people who don't follow you", "Let AI write, edit and post for you"], "q": "Be honest: when was the last time your business posted?", "tags": ["#socialmediamarketing", "#contentcreation", "#smallbusiness"]},
-    {"service": "secured365", "hook": "Small businesses are the *easiest* target for hackers.", "points": ["One bad email link can lock your files", "Most owners have no backup plan", "24/7 AI defense watches for you"], "q": "Would your business keep running if your email got hacked tomorrow?", "tags": ["#cybersecurity", "#smallbusiness", "#databreach"]},
-    {"service": "lead-network", "hook": "Stop *sharing* leads with 4 other contractors.", "points": ["Lead sites sell the same lead over and over", "You race 4 companies to the phone", "Get leads that come to you alone"], "q": "What's the worst lead service you've ever paid for?", "tags": ["#contractors", "#leadgeneration", "#southjersey"]},
-    {"service": "front-office", "hook": "You're the owner, not the *receptionist*.", "points": ["Calls, texts and bookings eat your day", "AI answers, books and follows up", "You show up and do the work you love"], "q": "What part of running the business takes the most time away from the actual work?", "tags": ["#smallbusinessowner", "#automation", "#aiagents"]},
-    {"service": "social-promo", "hook": "Your business on social media for *$1 a day*.", "points": ["Daily posts made for your business", "Organic reach, no ad budget needed", "Your first 30 days for $30"], "q": "Which platform brings you the most customers right now?", "tags": ["#socialmedia", "#smallbusiness", "#marketing"]},
-    {"service": "calltwin", "hook": "After 5 PM, your phone still *rings*.", "points": ["Emergencies don't wait for business hours", "Night callers hire whoever picks up", "AI answers and texts you the lead"], "q": "Do you answer calls after hours, or let them go to voicemail?", "tags": ["#plumber", "#hvac", "#aireceptionist"]},
-    {"service": "elite-build", "hook": "A cheap website can cost you *the job*.", "points": ["Slow pages send visitors away", "No reviews, no trust, no call", "A real build pays for itself fast"], "q": "What does your website do for you right now: bring calls or just sit there?", "tags": ["#webdesign", "#smallbusiness", "#branding"]},
-    {"service": "aeo-audit", "hook": "Google isn't the only place people *search* anymore.", "points": ["AI answers now show before the links", "If AI can't read your site, you're skipped", "Check your AI visibility for free"], "q": "Do you know where your business shows up when people search for you?", "tags": ["#aisearch", "#seo", "#localbusiness"]},
-    {"service": "infrastructure", "hook": "Most businesses run on *duct tape* and sticky notes.", "points": ["Site, phones, leads and content in one system", "Every part talks to the next", "Built once, runs every day"], "q": "What's the one tool or system your business couldn't run without?", "tags": ["#businessgrowth", "#automation", "#entrepreneur"]},
-    {"service": "estimates365", "hook": "Your estimates are *selling* for you, or against you.", "points": ["Handwritten quotes look like guesses", "Clear line items build trust", "Professional estimates close more jobs"], "q": "Do you send estimates on paper, by text or as a PDF?", "tags": ["#contractors", "#smallbusiness", "#construction"]},
-    {"service": "irun-content", "hook": "You don't need to dance. You need to *show up*.", "points": ["Show the job: before and after", "Answer one customer question a day", "Let AI turn it into daily posts"], "q": "What's one question customers ask you over and over?", "tags": ["#contentmarketing", "#smallbusiness", "#reels"]},
-    {"service": "queenee", "hook": "Your website should *work* while you sleep.", "points": ["Takes bookings at 2 AM", "Answers questions without you", "Turns visitors into calls"], "q": "If a customer found you at midnight, could they book you?", "tags": ["#websitedesign", "#smallbusiness", "#leadgeneration"]},
-    {"service": "secured365", "hook": "That email from your \"bank\" might be the *hacker*.", "points": ["Most hacks start with one email", "Fake invoices look real", "Get alerted before you click"], "q": "Have you or your team ever gotten a fake invoice or phishing email?", "tags": ["#cybersecurity", "#phishing", "#smallbusiness"]},
-    {"service": "lead-network", "hook": "Leads you don't have to *fight* for.", "points": ["One trade, one area, one owner", "Calls come straight to your phone", "$125 a lead, no contracts"], "q": "What's a good lead worth to your business?", "tags": ["#leads", "#contractors", "#southjersey"]},
-    {"service": "front-office", "hook": "The business that answers *first* gets paid first.", "points": ["Speed to lead beats price", "Most owners reply hours later", "AI replies in seconds, day or night"], "q": "How fast do you reply to a new customer message?", "tags": ["#speedtolead", "#smallbusiness", "#ai"]},
-    {"service": "social-promo", "hook": "People hire who they *see* every day.", "points": ["Daily posts keep you top of mind", "Familiar names get the call", "Start for $1 a day"], "q": "Which local business do you see on your feed every single day?", "tags": ["#localbusiness", "#socialmedia", "#marketing"]},
-    {"service": "calltwin", "hook": "Voicemail is where *customers* go to hire someone else.", "points": ["Callers want an answer now", "A real-sounding AI answers for you", "You get the details by text"], "q": "When you call a business and get voicemail, do you leave a message or call the next one?", "tags": ["#customerservice", "#aireceptionist", "#smallbusiness"]}
-  ]
+    {
+      "service": "calltwin",
+      "hook": "Every missed call is a *job* you paid to lose.",
+      "points": [
+        "Most callers hang up on voicemail",
+        "They call the next business on Google",
+        "An AI receptionist picks up 24/7"
+      ],
+      "q": "How many calls did you miss last week while you were on a job?",
+      "tags": [
+        "#smallbusiness",
+        "#contractors",
+        "#aireceptionist"
+      ]
+    },
+    {
+      "service": "queenee",
+      "hook": "No website? Customers think you're *closed*.",
+      "points": [
+        "Most people check a site before they call",
+        "A Facebook page alone looks temporary",
+        "A real site with your reviews wins the call"
+      ],
+      "q": "Where do your customers find you right now: Google, Facebook or word of mouth?",
+      "tags": [
+        "#smallbusiness",
+        "#websitedesign",
+        "#localbusiness"
+      ]
+    },
+    {
+      "service": "aeo-audit",
+      "hook": "Ask ChatGPT for your trade in your town. Are *you* there?",
+      "points": [
+        "People now ask AI who to hire",
+        "AI picks businesses it can read and trust",
+        "Our free audit shows if you show up"
+      ],
+      "q": "Have you ever asked ChatGPT to recommend a business? Did it get it right?",
+      "tags": [
+        "#aisearch",
+        "#localseo",
+        "#smallbusiness"
+      ]
+    },
+    {
+      "service": "estimates365",
+      "hook": "The first estimate in the inbox *wins* the job.",
+      "points": [
+        "Homeowners ask several contractors",
+        "Most hire whoever answers first",
+        "Send a clean estimate the same day"
+      ],
+      "q": "How long does it take you to send an estimate after a site visit?",
+      "tags": [
+        "#contractors",
+        "#estimates",
+        "#homeimprovement"
+      ]
+    },
+    {
+      "service": "irun-content",
+      "hook": "Posting once a month is the same as *not posting*.",
+      "points": [
+        "Feeds reward the Pages that show up daily",
+        "Short videos reach people who don't follow you",
+        "Let AI write, edit and post for you"
+      ],
+      "q": "Be honest: when was the last time your business posted?",
+      "tags": [
+        "#socialmediamarketing",
+        "#contentcreation",
+        "#smallbusiness"
+      ]
+    },
+    {
+      "service": "secured365",
+      "hook": "Small businesses are the *easiest* target for hackers.",
+      "points": [
+        "One bad email link can lock your files",
+        "Most owners have no backup plan",
+        "24/7 AI defense watches for you"
+      ],
+      "q": "Would your business keep running if your email got hacked tomorrow?",
+      "tags": [
+        "#cybersecurity",
+        "#smallbusiness",
+        "#databreach"
+      ]
+    },
+    {
+      "service": "lead-network",
+      "hook": "Stop *sharing* leads with 4 other contractors.",
+      "points": [
+        "Lead sites sell the same lead over and over",
+        "You race 4 companies to the phone",
+        "Get leads that come to you alone"
+      ],
+      "q": "What's the worst lead service you've ever paid for?",
+      "tags": [
+        "#contractors",
+        "#leadgeneration",
+        "#southjersey"
+      ]
+    },
+    {
+      "service": "front-office",
+      "hook": "You're the owner, not the *receptionist*.",
+      "points": [
+        "Calls, texts and bookings eat your day",
+        "AI answers, books and follows up",
+        "You show up and do the work you love"
+      ],
+      "q": "What part of running the business takes the most time away from the actual work?",
+      "tags": [
+        "#smallbusinessowner",
+        "#automation",
+        "#aiagents"
+      ]
+    },
+    {
+      "service": "social-promo",
+      "hook": "Your business on social media for *$1 a day*.",
+      "points": [
+        "Daily posts made for your business",
+        "Organic reach, no ad budget needed",
+        "Your first 30 days for $30"
+      ],
+      "q": "Which platform brings you the most customers right now?",
+      "tags": [
+        "#socialmedia",
+        "#smallbusiness",
+        "#marketing"
+      ]
+    },
+    {
+      "service": "calltwin",
+      "hook": "After 5 PM, your phone still *rings*.",
+      "points": [
+        "Emergencies don't wait for business hours",
+        "Night callers hire whoever picks up",
+        "AI answers and texts you the lead"
+      ],
+      "q": "Do you answer calls after hours, or let them go to voicemail?",
+      "tags": [
+        "#plumber",
+        "#hvac",
+        "#aireceptionist"
+      ]
+    },
+    {
+      "service": "elite-build",
+      "hook": "A cheap website can cost you *the job*.",
+      "points": [
+        "Slow pages send visitors away",
+        "No reviews, no trust, no call",
+        "A real build pays for itself fast"
+      ],
+      "q": "What does your website do for you right now: bring calls or just sit there?",
+      "tags": [
+        "#webdesign",
+        "#smallbusiness",
+        "#branding"
+      ]
+    },
+    {
+      "service": "aeo-audit",
+      "hook": "Google isn't the only place people *search* anymore.",
+      "points": [
+        "AI answers now show before the links",
+        "If AI can't read your site, you're skipped",
+        "Check your AI visibility for free"
+      ],
+      "q": "Do you know where your business shows up when people search for you?",
+      "tags": [
+        "#aisearch",
+        "#seo",
+        "#localbusiness"
+      ]
+    },
+    {
+      "service": "infrastructure",
+      "hook": "Most businesses run on *duct tape* and sticky notes.",
+      "points": [
+        "Site, phones, leads and content in one system",
+        "Every part talks to the next",
+        "Built once, runs every day"
+      ],
+      "q": "What's the one tool or system your business couldn't run without?",
+      "tags": [
+        "#businessgrowth",
+        "#automation",
+        "#entrepreneur"
+      ]
+    },
+    {
+      "service": "estimates365",
+      "hook": "Your estimates are *selling* for you, or against you.",
+      "points": [
+        "Handwritten quotes look like guesses",
+        "Clear line items build trust",
+        "Professional estimates close more jobs"
+      ],
+      "q": "Do you send estimates on paper, by text or as a PDF?",
+      "tags": [
+        "#contractors",
+        "#smallbusiness",
+        "#construction"
+      ]
+    },
+    {
+      "service": "irun-content",
+      "hook": "You don't need to dance. You need to *show up*.",
+      "points": [
+        "Show the job: before and after",
+        "Answer one customer question a day",
+        "Let AI turn it into daily posts"
+      ],
+      "q": "What's one question customers ask you over and over?",
+      "tags": [
+        "#contentmarketing",
+        "#smallbusiness",
+        "#reels"
+      ]
+    },
+    {
+      "service": "queenee",
+      "hook": "Your website should *work* while you sleep.",
+      "points": [
+        "Takes bookings at 2 AM",
+        "Answers questions without you",
+        "Turns visitors into calls"
+      ],
+      "q": "If a customer found you at midnight, could they book you?",
+      "tags": [
+        "#websitedesign",
+        "#smallbusiness",
+        "#leadgeneration"
+      ]
+    },
+    {
+      "service": "secured365",
+      "hook": "That email from your \"bank\" might be the *hacker*.",
+      "points": [
+        "Most hacks start with one email",
+        "Fake invoices look real",
+        "Get alerted before you click"
+      ],
+      "q": "Have you or your team ever gotten a fake invoice or phishing email?",
+      "tags": [
+        "#cybersecurity",
+        "#phishing",
+        "#smallbusiness"
+      ]
+    },
+    {
+      "service": "lead-network",
+      "hook": "Leads you don't have to *fight* for.",
+      "points": [
+        "One trade, one area, one owner",
+        "Calls come straight to your phone",
+        "$125 a lead, no contracts"
+      ],
+      "q": "What's a good lead worth to your business?",
+      "tags": [
+        "#leads",
+        "#contractors",
+        "#southjersey"
+      ]
+    },
+    {
+      "service": "front-office",
+      "hook": "The business that answers *first* gets paid first.",
+      "points": [
+        "Speed to lead beats price",
+        "Most owners reply hours later",
+        "AI replies in seconds, day or night"
+      ],
+      "q": "How fast do you reply to a new customer message?",
+      "tags": [
+        "#speedtolead",
+        "#smallbusiness",
+        "#ai"
+      ]
+    },
+    {
+      "service": "social-promo",
+      "hook": "People hire who they *see* every day.",
+      "points": [
+        "Daily posts keep you top of mind",
+        "Familiar names get the call",
+        "Start for $1 a day"
+      ],
+      "q": "Which local business do you see on your feed every single day?",
+      "tags": [
+        "#localbusiness",
+        "#socialmedia",
+        "#marketing"
+      ]
+    },
+    {
+      "service": "calltwin",
+      "hook": "Voicemail is where *customers* go to hire someone else.",
+      "points": [
+        "Callers want an answer now",
+        "A real-sounding AI answers for you",
+        "You get the details by text"
+      ],
+      "q": "When you call a business and get voicemail, do you leave a message or call the next one?",
+      "tags": [
+        "#customerservice",
+        "#aireceptionist",
+        "#smallbusiness"
+      ]
+    }
+  ],
+  "_reels": "7 PM Reels come only from assets/facebook/reels/ready.json: real-looking people that passed the owner's look. Cartoon or obviously AI Reels never post here. With none ready, the 7 PM slot is skipped."
 }
