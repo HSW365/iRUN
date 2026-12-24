@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "key": "calltwin",
+  "video": "assets/facebook/reels/calltwin/reel.mp4",
+  "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+  "caption": "Your phone rang while you were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin answers your business line 24/7, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month. Scan the QR at the end.",
+  "footage": [
+   "https://assets.mixkit.co/videos/49024/49024-720.mp4",
+   "https://assets.mixkit.co/videos/4915/4915-1080.mp4",
+   "https://assets.mixkit.co/videos/39815/39815-1080.mp4",
+   "https://assets.mixkit.co/videos/33031/33031-720.mp4"
+  ],
+  "seconds": 18.6,
+  "approved": false
+ }
+]
