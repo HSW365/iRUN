@@ -43,7 +43,7 @@ WORK = os.path.join(ROOT, "out", "youtube")
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://www.googleapis.com/youtube/v3"
 MAX_STORE_MB = 48
-CATEGORY = {"hsw365media01": "20", "hoodstar365": "28", "easeyourmind": "22"}
+CATEGORY = {"hsw365media01": "28", "hoodstar365": "22", "easeyourmind": "22"}
 CUTOUT = os.path.join(ROOT, "assets", "ads", "people", "elvin-cutout.png")
 
 
@@ -500,9 +500,11 @@ def build_story_short(ch, cfg, it, wd):
     silent = os.path.join(wd, "silent.mp4")
     concat(segs, silent, wd)
     voice, total = place(vos, durs)
-    music = soft_pad(total + 1) if it.get("music") == "soft" else sb.bed(total + 1, seed=len(it["id"]))
+    kind = it.get("music") or cfg.get("music", "bed")
+    music = (np.zeros(int((total + 1) * sb.SR), np.float32) if kind == "none" else
+             soft_pad(total + 1) if kind == "soft" else sb.bed(total + 1, seed=len(it["id"])))
     out = os.path.join(wd, f"{it['id']}.mp4")
-    mux(silent, voice, music, total, out, music_gain=0.16 if it.get("music") == "soft" else 0.18)
+    mux(silent, voice, music, total, out, music_gain=0.16 if kind == "soft" else 0.18, duck=kind != "none")
     thumb = os.path.join(ROOT, "assets", "youtube", ch, f"{it['id']}.jpg")
     frame_at(clips[0], 1.0, os.path.join(wd, "f.jpg"))
     Image.open(os.path.join(wd, "f.jpg")).save(thumb, quality=88)
@@ -554,12 +556,15 @@ def build_explainer(ch, cfg, it, wd):
     concat(segs, silent, wd)
     voice, total = place(vos, durs)
     out = os.path.join(wd, f"{it['id']}.mp4")
-    mux(silent, voice, sb.bed(total + 1, seed=7, bpm=84), total, out, music_gain=0.1)
+    kind = it.get("music") or cfg.get("music", "bed")
+    music = np.zeros(int((total + 1) * sb.SR), np.float32) if kind == "none" else sb.bed(total + 1, seed=7, bpm=84)
+    mux(silent, voice, music, total, out, music_gain=0.1, duck=kind != "none")
     bgs = real_clips(it.get("thumb_bg", ["office"]), 1, wd, "tbg")
     frame_at(bgs[0], 2.0, os.path.join(wd, "tbg.jpg"))
     tdir = os.path.join(ROOT, "assets", "youtube", ch)
-    ta = thumbnail(cfg, os.path.join(wd, "tbg.jpg"), it["thumb"], os.path.join(tdir, f"{it['id']}.jpg"), face=CUTOUT)
-    tb = thumbnail(cfg, os.path.join(wd, "tbg.jpg"), it["thumb"], os.path.join(tdir, f"{it['id']}-b.jpg"), face=CUTOUT, variant="b")
+    face = CUTOUT if it.get("face") else None
+    ta = thumbnail(cfg, os.path.join(wd, "tbg.jpg"), it["thumb"], os.path.join(tdir, f"{it['id']}.jpg"), face=face)
+    tb = thumbnail(cfg, os.path.join(wd, "tbg.jpg"), it["thumb"], os.path.join(tdir, f"{it['id']}-b.jpg"), face=face, variant="b")
     chap = "\n".join(f"{int(s // 60)}:{int(s % 60):02d} {name}" for s, name in marks)
     body = f"{it['title']}.\n\n{label}: {link}\n\nChapters\n{chap}"
     return {"video": out, "seconds": round(total, 1), "thumb": ta, "thumb_b": tb, "title": it["title"],
