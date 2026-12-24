@@ -17,17 +17,17 @@
  },
  "segments": [
   {
-   "clip": "plumber.mp4",
-   "start": 1.2,
-   "cx": 0.64,
+   "clip": "sink.mp4",
+   "start": 0,
+   "cx": 0.5,
    "move": "in",
    "vo": "You're on a job. Hands full."
   },
   {
    "clip": "caller.mp4",
-   "start": 1.9,
+   "start": 0,
    "cx": 0.5,
-   "move": "right",
+   "move": "in",
    "vo": "Somebody's calling with the next one."
   },
   {
@@ -62,9 +62,9 @@
     ],
     "button": "Call back"
    },
-   "clip": "plumber.mp4",
-   "start": 6.0,
-   "cx": 0.35,
+   "clip": "sink.mp4",
+   "start": 0,
+   "cx": 0.7,
    "vo": "CallTwin catches the call, and sends you the job."
   },
   {

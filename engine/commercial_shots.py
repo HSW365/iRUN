@@ -23,8 +23,25 @@ class Spent(RuntimeError):
     pass
 
 
+def still_hf(prompt, seed, out):
+    """Z-Image-Turbo (Apache-2.0) on its makers' public space: sharp, full-size stills. Uses the same free allowance."""
+    from gradio_client import Client
+    try:
+        c = Client("Tongyi-MAI/Z-Image-Turbo", token=os.environ["HF_TOKEN"], verbose=False)
+    except TypeError:
+        c = Client("Tongyi-MAI/Z-Image-Turbo", hf_token=os.environ["HF_TOKEN"], verbose=False)
+    g = c.predict(prompt, "864x1536 ( 9:16 )", seed, 8, 3.0, False, [], api_name="/generate")[0][0]["image"]
+    shutil.copy(g["path"] if isinstance(g, dict) else g, out)
+
+
 def still(prompt, seed, out):
     import movie as M
+    if os.environ.get("HF_TOKEN"):
+        try:
+            still_hf(prompt, seed, out)
+            return "z-image-turbo"
+        except Exception as e:  # noqa: BLE001
+            print("[shots] z-image", str(e)[:200], flush=True)
     if not M.FREE:
         for m in STILLS:
             try:
