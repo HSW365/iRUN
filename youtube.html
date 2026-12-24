@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YouTube Agents: 41 AI Agents Run Your Channel | iRun by HSW365 Media</title>
+<meta name="description" content="41 iRun AI agents find ideas, write titles, make thumbnails, cut Shorts, schedule uploads and draft comment replies for your YouTube channels. Nothing goes live without your yes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="canonical" href="https://hsw365.github.io/iRUN/youtube.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iRun by HSW365 Media">
+<meta property="og:title" content="YouTube Agents | iRun by HSW365 Media">
+<meta property="og:description" content="41 AI agents run your YouTube channel. You approve, they publish.">
+<meta property="og:url" content="https://hsw365.github.io/iRUN/youtube.html">
+<link rel="stylesheet" href="assets/hsw/hsw.css">
+<style>
+:root{--acc:#ff0033}
+body{min-height:100vh;padding:24px 14px 80px}
+.w{max-width:960px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand img{height:44px;width:auto;border-radius:4px}
+h1{font-size:clamp(38px,7vw,64px);margin:0 0 8px;line-height:.95}
+h2{font-size:22px;margin:0 0 10px}
+.lede{color:var(--text2);margin:0 0 20px;max-width:720px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 16px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;padding:11px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:#fff;font:700 14px system-ui;cursor:pointer;min-height:44px}
+.tab.on{background:var(--acc);border-color:var(--acc)}
+.tab small{display:block;font:500 11.5px system-ui;color:#ffffffb0}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:18px;margin:0 0 14px}
+.card p,.card li{color:var(--text2);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.team{background:#0a0a10;border:1px solid var(--line2);border-radius:10px;padding:12px}
+.team h3{margin:0 0 8px;font:800 14px system-ui;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ag{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid #ffffff0d;font-size:13.5px}
+.ag b{display:block;color:#fff;font-weight:700}.ag span{color:var(--text2);font-size:12.5px}
+.ag i{margin-left:auto;font-style:normal;font:700 11px system-ui;padding:2px 7px;border-radius:99px;white-space:nowrap;background:#ffffff10;color:var(--text2)}
+.ag i.done{background:#16a34a22;color:#4ade80}.ag i.wait{background:#eab30822;color:#fde047}.ag i.fail{background:#ef444422;color:#fca5a5}
+.item{display:grid;grid-template-columns:180px 1fr;gap:14px;background:#0a0a10;border:1px solid var(--line2);border-radius:10px;padding:12px;margin:10px 0}
+.item.short{grid-template-columns:120px 1fr}
+.item img,.item video{width:100%;border-radius:8px;background:#111;display:block}
+.item video{aspect-ratio:9/16;object-fit:cover}
+.item.long video{aspect-ratio:16/9}
+.item h4{margin:0 0 4px;font:800 16px/1.25 system-ui;color:#fff}
+.meta{font:700 12px var(--mono);color:#fbbf24;margin-bottom:6px}
+.item details{font-size:13px;color:var(--text2)}.item pre{white-space:pre-wrap;font:12.5px/1.45 system-ui;color:#d1d5db;max-height:220px;overflow:auto;margin:6px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:46px}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font:700 12px system-ui;background:#16a34a22;color:#4ade80;border:1px solid #16a34a55;margin:2px 4px 2px 0}
+.pill.off{background:#ffffff10;color:var(--text2);border-color:var(--line2)}.pill.warn{background:#eab30822;color:#fde047;border-color:#eab30855}
+.msg{min-height:20px;margin-top:8px;font-size:14px}.msg.err{color:#ff6b78}.msg.ok{color:#4ade80}
+.log{max-height:340px;overflow:auto;font:12.5px/1.5 var(--mono)}
+.log div{padding:5px 0;border-top:1px solid #ffffff0d;display:grid;grid-template-columns:120px 150px 1fr;gap:8px;color:#d1d5db}
+.log em{font-style:normal;color:var(--text2)}.log .wait{color:#fde047}.log .fail{color:#fca5a5}
+.idea{padding:8px 0;border-top:1px solid #ffffff0d;font-size:14px;color:#e5e7eb}.idea small{color:var(--text2)}
+label{display:block;font-size:13px;color:var(--text2);margin:12px 0 4px}
+input{width:100%;height:48px;border-radius:8px;border:1px solid var(--line2);background:#0a0a10;color:#fff;padding:0 12px;font:16px var(--mono)}
+input:focus{outline:none;border-color:var(--acc)}
+.v{display:flex;gap:8px;align-items:center;background:#0a0a10;border:1px solid var(--line2);border-radius:6px;padding:8px 10px;margin:6px 0;font:13px var(--mono);color:#fbbf24;word-break:break-all}
+.v button{margin-left:auto;flex:none;background:none;border:1px solid var(--line2);color:var(--text2);border-radius:5px;padding:6px 10px;font:12px system-ui;cursor:pointer;min-height:34px}
+ol li{margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:#0a0a10;border:1px solid var(--line2);border-radius:10px;padding:12px}.stat b{display:block;font:800 26px/1 system-ui;color:#fff}.stat span{font-size:12px;color:var(--text2)}
+.cm{border-top:1px solid #ffffff0d;padding:8px 0;font-size:13.5px}.cm b{color:#fff}.cm p{margin:4px 0;color:#d1d5db}.cm .r{color:#93c5fd}
+@media(max-width:620px){.item,.item.short{grid-template-columns:1fr}.item.short video{max-width:260px}.stats{grid-template-columns:repeat(2,1fr)}.log div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="brand"><img src="assets/flyers/src/hsw365media-logo.png" alt="HSW365 Media logo" width="88" height="44" onerror="this.remove()"><strong>iRun</strong></div>
+  <h1>YouTube Agents</h1>
+  <p class="lede">41 agents in 7 teams run your channels: they find ideas, write titles, make thumbnails from real footage, cut Shorts, schedule uploads and draft comment replies. <b>Nothing goes live without your yes.</b> Organic only, no ads.</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <section class="card" id="lane"></section>
+
+  <section class="card">
+    <h2>Waits for you</h2>
+    <p>Watch each one. Tap <b>Approve</b> and the Upload scheduler posts it at the channel's next time slot (New York time). Tap <b>Take back</b> any time before it posts.</p>
+    <div class="row"><button class="btn btn-acc" id="all">Approve all on this channel</button></div>
+    <div class="msg" id="m-ap" role="status"></div>
+    <div id="items"><p>Loading…</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Yesterday and today</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2>The team</h2>
+    <p>Each agent shows what it did last on this channel.</p>
+    <div class="grid" id="teams"></div>
+  </section>
+
+  <section class="card">
+    <h2>Ideas</h2>
+    <div id="ideas"></div>
+  </section>
+
+  <section class="card">
+    <h2>Agent log</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="card">
+    <h2>Comments</h2>
+    <p>The Comment replier drafts a reply to every new comment. They stay drafts until you turn auto-reply on.</p>
+    <p id="arstate"><span class="pill off">Auto-reply off</span></p>
+    <div class="row"><button class="btn" id="ar-on">Turn auto-reply on</button><button class="btn" id="ar-off" hidden>Turn auto-reply off</button></div>
+    <div class="msg" id="m-ar" role="status"></div>
+    <div id="comments"></div>
+  </section>
+
+  <section class="card" id="connect">
+    <h2>Connect your channels</h2>
+    <p id="connstate">Checking…</p>
+    <div class="msg" id="m-pin" role="status"></div>
+    <div class="row"><button class="btn" id="pin">Owner login</button></div>
+
+    <h2 style="margin-top:20px">Step 1 · Google Cloud (once, free)</h2>
+    <ol>
+      <li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com</a>, signed in with the Google account that owns your channels, and create a project named <b>iRun</b>.</li>
+      <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and tap <b>Enable</b>.</li>
+      <li>Open <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a>, tap <b>Get started</b>, name the app <b>iRun</b>, pick your email, choose <b>External</b>, and finish.</li>
+      <li>Under <b>Audience</b>, tap <b>Publish app</b>. If you skip this, Google signs iRun out every 7 days.</li>
+      <li>Under <b>Clients</b>, tap <b>Create client</b>, pick <b>Web application</b>, and add:
+        <div>Authorized JavaScript origin:</div><div class="v"><span>https://hsw365.github.io</span><button data-c>Copy</button></div>
+        <div>Authorized redirect URI:</div><div class="v"><span>https://hsw365.github.io/iRUN/callback.html</span><button data-c>Copy</button></div>
+        Tap <b>Create</b> and keep the window open.</li>
+    </ol>
+
+    <h2 style="margin-top:20px">Step 2 · Paste the two keys</h2>
+    <label for="cid">Client ID</label><input id="cid" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…apps.googleusercontent.com">
+    <label for="csec">Client secret</label><input id="csec" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="GOCSPX-…">
+    <div class="row"><button class="btn" id="save">Save keys</button></div>
+    <div class="msg" id="m-keys" role="status"></div>
+
+    <h2 style="margin-top:20px">Step 3 · Connect each channel</h2>
+    <p>Google asks which channel to use: pick the one named on the button. If Google says the app isn't verified, tap <b>Advanced</b>, then <b>Go to iRun</b>, then tick every box and tap <b>Continue</b>.</p>
+    <div id="chbtns"></div>
+    <div class="msg" id="m-conn" role="status"></div>
+  </section>
+</main>
+
+<script>window.HSW_OWNER_STAY = true;</script>
+<script src="owner-login.js?v=4" defer></script>
+<script>
+(() => {
+  const API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-yt-auth";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const tok = () => { try { return localStorage.getItem("hsw_owner") || ""; } catch { return ""; } };
+  const say = (el, t, ok) => { el.textContent = t; el.className = "msg " + (ok ? "ok" : "err"); };
+  const post = (body) => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: tok(), ...body }) })
+    .then((r) => r.json().catch(() => ({ error: "Try again." }))).catch(() => ({ error: "Couldn't reach iRun. Check your connection and try again." }));
+  const openPin = () => { if (window.hswOwner && window.hswOwner.open) window.hswOwner.open(); else { const t = document.querySelector(".hswo-tab"); if (t) t.click(); } };
+  const q = new URLSearchParams(location.search);
+  let CFG = null, STATUS = null, ST = {}, CH = q.get("ch") || localStorage.getItem("yt_ch") || "hsw365media01";
+
+  document.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => {
+    navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); });
+  });
+  $("pin").onclick = openPin;
+
+  const fmt = (iso) => iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  const mins = (s) => s >= 120 ? Math.round(s / 60) + " min" : Math.round(s) + " sec";
+  const kindName = { clip_short: "Short · streamer clips", story_short: "Short", explainer_long: "Long video", ambient_long: "Long video · 1 hour", compilation: "Long video · countdown" };
+
+  function tabs() {
+    $("tabs").innerHTML = Object.entries(CFG.channels).map(([k, c]) => {
+      const st = STATUS && STATUS.channels[k];
+      const sub = st ? (st.connected ? (st.channel && st.channel.ok === false ? "wrong channel" : "connected") : "not connected") : c.handle;
+      return '<button class="tab' + (k === CH ? " on" : "") + '" data-ch="' + k + '">' + esc(c.handle) + "<small>" + esc(sub) + "</small></button>";
+    }).join("");
+    document.querySelectorAll(".tab").forEach((b) => b.onclick = () => { CH = b.dataset.ch; localStorage.setItem("yt_ch", CH); render(); });
+  }
+
+  function lane() {
+    const c = CFG.channels[CH];
+    $("lane").innerHTML = "<h2>" + esc(c.name) + " · " + esc(c.handle) + "</h2><p><b>Lane:</b> " + esc(c.lane) + "</p><p><b>Why:</b> " + esc(c.why) +
+      "</p><p><b>Posting times:</b> " + c.slots_et.map((s) => esc(s)).join(", ") + " ET · <b>Every video links to:</b> " + esc(c.link_label) + "</p>" +
+      (c.membership_later ? "<p><b>Later:</b> " + esc(c.membership_later) + "</p>" : "");
+  }
+
+  function approvedList() { return (STATUS && STATUS.channels[CH] && STATUS.channels[CH].approved) || []; }
+
+  function items() {
+    const st = ST[CH] || { items: {} };
+    const list = Object.values(st.items || {});
+    const ap = approvedList();
+    if (!list.length) { $("items").innerHTML = "<p>The first batch for this channel is being made. Check back soon.</p>"; return; }
+    list.sort((a, b) => (a.uploaded ? 1 : 0) - (b.uploaded ? 1 : 0));
+    $("items").innerHTML = list.map((i) => {
+      const isShort = !!i.short;
+      const media = i.video_url ? '<video src="' + esc(i.video_url) + '" poster="' + esc(i.thumb || "") + '" controls playsinline preload="none"></video>'
+        : (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="Thumbnail for ' + esc(i.title) + '" loading="lazy">' : "");
+      const b = i.thumb_b ? '<img src="' + esc(i.thumb_b) + '" alt="Second thumbnail to test" loading="lazy" style="margin-top:6px">' : "";
+      let state;
+      if (i.uploaded) state = '<span class="pill">Live</span> <a href="' + esc(i.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>';
+      else if (ap.includes(i.id)) state = '<span class="pill warn">Approved · posts at the next slot</span>';
+      else state = '<span class="pill off">Waiting for your yes</span>';
+      const note = i.preview ? "<p>This is a 45-second preview. The full hour is made right before it uploads.</p>"
+        : (i.render_at_upload && !i.video_url ? "<p>Thumbnail and clip list shown. The video is put together right before it uploads.</p>" : "");
+      const src = (i.source || []).slice(0, 12).map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">clip</a>').join(" · ");
+      const btn = i.uploaded ? "" : (ap.includes(i.id) ? '<button class="btn" data-off="' + esc(i.id) + '">Take back</button>' : '<button class="btn btn-acc" data-on="' + esc(i.id) + '">Approve</button>');
+      return '<div class="item ' + (isShort ? "short" : "long") + '"><div>' + media + b + "</div><div><div class=\"meta\">" + esc(kindName[i.kind] || i.kind) + (i.seconds ? " · " + mins(i.seconds) : "") + "</div><h4>" + esc(i.title) + "</h4>" + state + note +
+        (src ? "<p>Sources: " + src + "</p>" : "") + "<details><summary>Description</summary><pre>" + esc(i.description) + "</pre></details>" +
+        '<div class="row">' + btn + "</div></div></div>";
+    }).join("");
+    document.querySelectorAll("[data-on]").forEach((b) => b.onclick = () => approve([b.dataset.on], true));
+    document.querySelectorAll("[data-off]").forEach((b) => b.onclick = () => approve([b.dataset.off], false));
+  }
+
+  async function approve(ids, on) {
+    if (!tok()) { say($("m-ap"), "Sign in with your owner PIN first, then tap Approve again."); openPin(); return; }
+    const r = await post({ a: "approve", account: CH, ids, on });
+    if (r.error) { say($("m-ap"), r.error); if (r.error.includes("PIN")) openPin(); return; }
+    STATUS.channels[CH].approved = r.approved;
+    const c = STATUS.channels[CH];
+    say($("m-ap"), on ? (c.connected ? "Approved. It posts at the channel's next time slot." : "Approved. It posts once this channel is connected below.") : "Taken back. It won't post.", true);
+    items();
+  }
+  $("all").onclick = () => {
+    const ids = Object.values((ST[CH] || {}).items || {}).filter((i) => !i.uploaded).map((i) => i.id);
+    if (!ids.length) return say($("m-ap"), "Nothing is waiting on this channel.");
+    approve(ids, true);
+  };
+
+  function teams() {
+    const st = ST[CH] || { log: [] };
+    const last = {};
+    (st.log || []).forEach((l) => { last[l.agent] = l; });
+    $("teams").innerHTML = Object.values(CFG.agents).map((g) => '<div class="team"><h3><span class="dot" style="background:' + g.color + '"></span>' + esc(g.label) + " · " + g.list.length + "</h3>" +
+      g.list.map(([id, name, what]) => {
+        const l = last[id];
+        const cls = !l ? "" : l.status === "failed" ? "fail" : l.status === "done" ? "done" : "wait";
+        const tag = !l ? "ready" : l.status === "failed" ? "needs a fix" : l.status === "done" ? "done" : "waiting for you";
+        return '<div class="ag"><div><b>' + esc(name) + "</b><span>" + esc(l ? l.text : what) + '</span></div><i class="' + cls + '">' + tag + "</i></div>";
+      }).join("") + "</div>").join("");
+  }
+
+  function stats() {
+    const st = ST[CH] || { log: [], items: {} };
+    const since = Date.now() - 48 * 3600e3;
+    const recent = (st.log || []).filter((l) => new Date(l.at).getTime() > since);
+    const n = (a) => recent.filter((l) => l.agent === a).length;
+    const it = Object.values(st.items || {});
+    $("stats").innerHTML = [
+      [(st.ideas || []).length, "ideas in the bank"], [it.filter((i) => i.short).length, "Shorts made"],
+      [it.filter((i) => !i.short).length, "long videos made"], [it.filter((i) => i.uploaded).length, "live on YouTube"],
+    ].map(([v, t]) => '<div class="stat"><b>' + v + "</b><span>" + t + "</span></div>").join("");
+  }
+
+  function ideas() {
+    const st = ST[CH] || {};
+    const list = st.ideas && st.ideas.length ? st.ideas : CFG.channels[CH].seed_ideas.map((t) => ({ title: t, source: "research" }));
+    $("ideas").innerHTML = list.slice(0, 15).map((i) => '<div class="idea">' + (i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a>" : esc(i.title)) +
+      (i.score ? " <small>· " + i.score + "x its channel size · " + Number(i.views).toLocaleString() + " views · " + esc(i.channel) + "</small>" : " <small>· from this week's research</small>") + "</div>").join("");
+  }
+
+  function logv() {
+    const st = ST[CH] || { log: [] };
+    const l = (st.log || []).slice(-60).reverse();
+    $("log").innerHTML = l.length ? l.map((x) => '<div><em>' + esc(fmt(x.at)) + "</em><span>" + esc(x.agent) + '</span><span class="' + (x.status === "failed" ? "fail" : x.status === "done" ? "" : "wait") + '">' + esc(x.text) + "</span></div>").join("") : "<p>No activity yet.</p>";
+  }
+
+  function comments() {
+    const st = ST[CH] || {};
+    const c = STATUS && STATUS.channels[CH];
+    const on = !!(c && c.autoreply);
+    $("arstate").innerHTML = on ? '<span class="pill">Auto-reply on</span> Up to 10 replies post each half hour.' : '<span class="pill off">Auto-reply off</span> Replies stay drafts.';
+    $("ar-on").hidden = on; $("ar-off").hidden = !on;
+    const list = (st.comments || []).slice(-15).reverse();
+    $("comments").innerHTML = list.length ? list.map((x) => '<div class="cm"><b>' + esc(x.author) + "</b><p>" + esc(x.text) + '</p><p class="r">Reply' + (x.posted ? " (posted)" : " (draft)") + ": " + esc(x.reply) + "</p></div>").join("")
+      : "<p>Comment drafts show here once the channel is connected.</p>";
+  }
+  async function setAR(on) {
+    if (!tok()) { say($("m-ar"), "Sign in with your owner PIN first."); openPin(); return; }
+    const r = await post({ a: "set_autoreply", account: CH, on });
+    if (r.error) return say($("m-ar"), r.error);
+    STATUS.channels[CH].autoreply = r.autoreply; say($("m-ar"), on ? "Auto-reply is on for this channel." : "Auto-reply is off. Replies stay drafts.", true); comments();
+  }
+  $("ar-on").onclick = () => setAR(true);
+  $("ar-off").onclick = () => setAR(false);
+
+  function connect() {
+    const signed = STATUS && STATUS.owner;
+    $("pin").hidden = !!signed;
+    if (!signed) $("connstate").innerHTML = '<span class="pill off">Not signed in</span> Tap Owner login and type your PIN. Everything below works as soon as you do.';
+    else $("connstate").innerHTML = (STATUS.ready ? '<span class="pill">Google keys saved</span>' : '<span class="pill off">Google keys not saved yet</span>') + " Signed in as owner.";
+    $("chbtns").innerHTML = Object.entries(CFG.channels).map(([k, c]) => {
+      const s = STATUS && STATUS.channels && STATUS.channels[k];
+      let st = '<span class="pill off">Not connected</span>';
+      if (s && s.connected) st = s.channel && s.channel.ok === false ? '<span class="pill warn">Connected to "' + esc(s.channel.title) + '", not ' + esc(c.handle) + ": connect again and pick " + esc(c.handle) + "</span>"
+        : '<span class="pill">Connected' + (s.channel && s.channel.title ? ": " + esc(s.channel.title) : "") + "</span>";
+      return '<div class="row" style="align-items:center"><button class="btn btn-acc" data-go="' + k + '">Connect ' + esc(c.handle) + "</button>" + st + "</div>";
+    }).join("");
+    document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go, b));
+  }
+
+  async function go(k, b) {
+    const label = b.textContent;
+    if (!tok()) { say($("m-conn"), "Sign in with your owner PIN first. The login box is opening now."); openPin(); return; }
+    b.textContent = "Opening Google…";
+    if ($("cid").value.trim() || $("csec").value.trim()) {
+      const s = await post({ a: "save_keys", client_id: $("cid").value, client_secret: $("csec").value });
+      if (s.error) { b.textContent = label; say($("m-keys"), s.error); $("cid").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      $("cid").value = ""; $("csec").value = "";
+    }
+    const r = await post({ a: "login", account: k });
+    if (r.error || !r.url) {
+      b.textContent = label;
+      if (r.need === "keys") { say($("m-keys"), "Paste your Client ID and Client secret here, then tap Connect again."); $("cid").scrollIntoView({ behavior: "smooth", block: "center" }); $("cid").focus(); }
+      else say($("m-conn"), r.error || "Try again.");
+      if ((r.error || "").includes("PIN")) openPin();
+      return;
+    }
+    location.href = r.url;
+  }
+
+  $("save").onclick = async () => {
+    if (!tok()) { say($("m-keys"), "Sign in with your owner PIN first. The login box is opening now."); openPin(); return; }
+    const r = await post({ a: "save_keys", client_id: $("cid").value, client_secret: $("csec").value });
+    if (r.error) return say($("m-keys"), r.error);
+    $("cid").value = ""; $("csec").value = ""; say($("m-keys"), "Keys saved. Now tap Connect for each channel.", true); refresh();
+  };
+
+  function render() { tabs(); lane(); items(); stats(); teams(); ideas(); logv(); comments(); connect(); }
+
+  async function loadState() {
+    await Promise.all(Object.keys(CFG.channels).map((k) => fetch("content/youtube/" + k + ".json?ts=" + Date.now()).then((r) => r.ok ? r.json() : {}).then((j) => { ST[k] = j; }).catch(() => { ST[k] = {}; })));
+  }
+  async function refresh() {
+    if (tok()) {
+      const s = await post({ a: "status" });
+      STATUS = s.error ? { owner: false, channels: {} } : s;
+    } else STATUS = { owner: false, channels: {} };
+    for (const k of Object.keys(CFG.channels)) STATUS.channels[k] = STATUS.channels[k] || { approved: [], connected: false };
+    render();
+  }
+
+  (async () => {
+    CFG = await fetch("config/youtube_channels.json?ts=" + Date.now()).then((r) => r.json());
+    if (!CFG.channels[CH]) CH = Object.keys(CFG.channels)[0];
+    await loadState();
+    await refresh();
+    if (q.get("connected")) {
+      const right = q.get("right") === "1";
+      say($("m-conn"), right ? "Connected " + (q.get("name") || "your channel") + "." : "Google connected \"" + (q.get("name") || "a channel") + "\", which isn't " + (CFG.channels[q.get("connected")] || {}).handle + ". Tap Connect again and pick the right channel.", right);
+      $("connect").scrollIntoView({ behavior: "smooth" });
+    }
+  })();
+  window.addEventListener("hsw-owner", (e) => { if (e.detail && e.detail.owner) refresh(); });
+})();
+</script>
+</body>
+</html>

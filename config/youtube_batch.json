@@ -1,0 +1,727 @@
+{
+ "_note": "First batch per channel (engine/yt_agents.py make). kind: clip_short (real streamer clips, >= min_short_seconds), compilation (real streamer clips, long, rendered at upload), story_short (real Mixkit footage + the channel's own narrator), ambient_long (real nature footage + rain/noise bed, rendered at upload), script (you film it; agents cut it).",
+ "hsw365media01": [
+  {
+   "id": "m-s1",
+   "kind": "clip_short",
+   "pick": 0
+  },
+  {
+   "id": "m-s2",
+   "kind": "clip_short",
+   "pick": 1
+  },
+  {
+   "id": "m-s3",
+   "kind": "clip_short",
+   "pick": 2
+  },
+  {
+   "id": "m-s4",
+   "kind": "clip_short",
+   "pick": 3
+  },
+  {
+   "id": "m-s5",
+   "kind": "clip_short",
+   "pick": 4
+  },
+  {
+   "id": "m-s6",
+   "kind": "clip_short",
+   "pick": 5
+  },
+  {
+   "id": "m-L1",
+   "kind": "compilation",
+   "count": 10,
+   "title": "Top 10 Funniest GTA 6 Streamer Moments This Week",
+   "thumb": [
+    "TOP 10",
+    "GTA 6 FAILS"
+   ]
+  }
+ ],
+ "hoodstar365": [
+  {
+   "id": "h-L1",
+   "kind": "explainer_long",
+   "title": "5 AI Tools That Run My Whole Business (Solo Founder)",
+   "voice": "am_michael:0.6,am_fenrir:0.4",
+   "link": "https://hsw365.github.io/iRUN/all-access.html",
+   "link_label": "Get all 5: iRun All Access",
+   "thumb": [
+    "5 AI TOOLS",
+    "RUN MY BIZ"
+   ],
+   "thumb_bg": [
+    "office",
+    "laptop"
+   ],
+   "sections": [
+    {
+     "chapter": "Intro",
+     "scenes": [
+      {
+       "search": [
+        "office",
+        "laptop"
+       ],
+       "cap": "One founder. *Five* AI tools.",
+       "vo": "I run a media company, a store, and a stack of apps. There's one of me. So five AI tools do the work a team would do. Here's each one, what it does, and what it costs."
+      },
+      {
+       "search": [
+        "city",
+        "business"
+       ],
+       "cap": "No team. No *problem*.",
+       "vo": "None of these replace you. They take the jobs that eat your day, so you can do the work only you can do."
+      }
+     ]
+    },
+    {
+     "chapter": "1. CallTwin answers every call",
+     "scenes": [
+      {
+       "search": [
+        "plumber",
+        "worker"
+       ],
+       "cap": "You're on a *job*.",
+       "vo": "Tool one is CallTwin. If you run a service business, you miss calls when your hands are full."
+      },
+      {
+       "search": [
+        "phone",
+        "smartphone"
+       ],
+       "cap": "It *answers* for you.",
+       "vo": "CallTwin answers every call, day or night, books the job and texts you the details. Setup is five hundred dollars, then ninety nine a month, with a fourteen day free trial."
+      }
+     ]
+    },
+    {
+     "chapter": "2. Estimates365 writes your estimates",
+     "scenes": [
+      {
+       "search": [
+        "construction",
+        "contractor"
+       ],
+       "cap": "Estimates take *hours*.",
+       "vo": "Tool two is Estimates365. Contractors lose nights writing estimates by hand."
+      },
+      {
+       "search": [
+        "tablet",
+        "paperwork"
+       ],
+       "cap": "Now it takes *a minute*.",
+       "vo": "Describe the job and it builds a clean, itemized estimate you can send the same day. Software starts at forty nine a month."
+      }
+     ]
+    },
+    {
+     "chapter": "3. SECURED365 guards your accounts",
+     "scenes": [
+      {
+       "search": [
+        "hacker",
+        "security"
+       ],
+       "cap": "One bad *email*.",
+       "vo": "Tool three is SECURED365. Small businesses get hit because one person clicks one bad email."
+      },
+      {
+       "search": [
+        "server",
+        "computer"
+       ],
+       "cap": "AI *watches* for you.",
+       "vo": "It watches your accounts around the clock and flags threats before they cost you. Shield Pro is twenty nine ninety nine a month."
+      }
+     ]
+    },
+    {
+     "chapter": "4. iRun makes and posts your content",
+     "scenes": [
+      {
+       "search": [
+        "video",
+        "camera"
+       ],
+       "cap": "Posting every *day*?",
+       "vo": "Tool four is iRun. It writes, designs and posts your content every day, so your business shows up even when you're busy."
+      },
+      {
+       "search": [
+        "phone",
+        "social"
+       ],
+       "cap": "It never *stops*.",
+       "vo": "The done for you content engine starts at ninety nine a month for thirty posts."
+      }
+     ]
+    },
+    {
+     "chapter": "5. KLIPIT cuts your clips",
+     "scenes": [
+      {
+       "search": [
+        "gaming",
+        "streamer"
+       ],
+       "cap": "Hours of *stream*.",
+       "vo": "Tool five is KLIPIT. Paste a stream link and it finds the best moments."
+      },
+      {
+       "search": [
+        "editing",
+        "computer"
+       ],
+       "cap": "Clips in *minutes*.",
+       "vo": "It cuts them into clips you can post anywhere. Plans start at ten dollars a month."
+      }
+     ]
+    },
+    {
+     "chapter": "Get started",
+     "scenes": [
+      {
+       "search": [
+        "sunrise",
+        "city"
+       ],
+       "cap": "Start with *one*.",
+       "vo": "Pick the one that fixes your biggest headache this week. Then add the next. Scan the code on screen to see all of them, and subscribe for a new AI tool breakdown every week."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h-L2",
+   "kind": "explainer_long",
+   "title": "I Built 41 AI Agents to Run My YouTube Channel",
+   "voice": "am_puck:0.5,am_michael:0.5",
+   "link": "https://hsw365.github.io/iRUN/all-access.html",
+   "link_label": "Get iRun All Access",
+   "thumb": [
+    "41 AI",
+    "AGENTS"
+   ],
+   "thumb_bg": [
+    "computer",
+    "technology"
+   ],
+   "sections": [
+    {
+     "chapter": "Intro",
+     "scenes": [
+      {
+       "search": [
+        "computer",
+        "technology"
+       ],
+       "cap": "*41* AI agents.",
+       "vo": "This channel is now run by forty one AI agents. They find the ideas, write the titles, make the thumbnails, cut the Shorts and schedule the uploads."
+      },
+      {
+       "search": [
+        "office",
+        "laptop"
+       ],
+       "cap": "One *yes* button.",
+       "vo": "There's one rule. Nothing goes live until the owner says yes."
+      }
+     ]
+    },
+    {
+     "chapter": "The Ideas team",
+     "scenes": [
+      {
+       "search": [
+        "data",
+        "charts"
+       ],
+       "cap": "Find the *outliers*.",
+       "vo": "Six agents hunt for ideas. The outlier finder looks for videos getting far more views than their channel's size. The comment miner turns your viewers' questions into the next video."
+      }
+     ]
+    },
+    {
+     "chapter": "Scripts and thumbnails",
+     "scenes": [
+      {
+       "search": [
+        "typing",
+        "writing"
+       ],
+       "cap": "Hooks that *hold*.",
+       "vo": "Six agents write. Titles built for search, hooks for the first five seconds, and a fact checker that flags any claim without a source."
+      },
+      {
+       "search": [
+        "design",
+        "designer"
+       ],
+       "cap": "Real frames. *Real* faces.",
+       "vo": "Five agents build thumbnails from real footage, keep the text to four words, and put the brand logo on every one."
+      }
+     ]
+    },
+    {
+     "chapter": "Editing and Shorts",
+     "scenes": [
+      {
+       "search": [
+        "editing",
+        "video"
+       ],
+       "cap": "Cut the *dead air*.",
+       "vo": "Eight agents edit. They cut pauses, find real B roll, burn in captions and level the sound."
+      },
+      {
+       "search": [
+        "phone",
+        "vertical"
+       ],
+       "cap": "Shorts every *day*.",
+       "vo": "Five agents turn the best moments into Shorts and reframe them for your phone."
+      }
+     ]
+    },
+    {
+     "chapter": "Publishing and sponsors",
+     "scenes": [
+      {
+       "search": [
+        "calendar",
+        "schedule"
+       ],
+       "cap": "Upload on *time*.",
+       "vo": "Six agents publish: descriptions, tags, playlists, end screens, and the upload schedule."
+      },
+      {
+       "search": [
+        "handshake",
+        "business"
+       ],
+       "cap": "Brands *come later*.",
+       "vo": "Five agents get the channel ready for sponsors, and every pitch waits for a yes before it goes out."
+      }
+     ]
+    },
+    {
+     "chapter": "Follow along",
+     "scenes": [
+      {
+       "search": [
+        "sunrise",
+        "city"
+       ],
+       "cap": "Watch it *grow*.",
+       "vo": "This is day one. Subscribe to watch what forty one agents can do, and scan the code to run the same agents on your own business."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h-s1",
+   "kind": "story_short",
+   "title": "Missed calls are missed money. Fix it with AI.",
+   "voice": "af_bella:0.6,af_heart:0.4",
+   "link": "https://hsw365.net/products/calltwin-24-7-virtual-assistant",
+   "link_label": "CallTwin: 14-day free trial",
+   "scenes": [
+    {
+     "search": [
+      "plumber",
+      "worker"
+     ],
+     "cap": "You're on a *job*.",
+     "vo": "You're on a job and the phone rings."
+    },
+    {
+     "search": [
+      "phone",
+      "smartphone"
+     ],
+     "cap": "You *miss* it.",
+     "vo": "You miss it. They call the next company."
+    },
+    {
+     "search": [
+      "woman",
+      "office"
+     ],
+     "cap": "AI *answers*.",
+     "vo": "CallTwin answers every call for you and books the job."
+    },
+    {
+     "search": [
+      "happy",
+      "man"
+     ],
+     "cap": "Never miss a *call*.",
+     "vo": "Fourteen days free. Scan the code."
+    }
+   ]
+  },
+  {
+   "id": "h-s2",
+   "kind": "story_short",
+   "title": "AI writes a contractor estimate in 60 seconds",
+   "voice": "am_eric:0.6,am_liam:0.4",
+   "link": "https://hsw365.net/products/ai-estimate-software-contractors",
+   "link_label": "Estimates365",
+   "scenes": [
+    {
+     "search": [
+      "construction",
+      "contractor"
+     ],
+     "cap": "Estimates eat your *nights*.",
+     "vo": "Still writing estimates at the kitchen table at night?"
+    },
+    {
+     "search": [
+      "tablet",
+      "laptop"
+     ],
+     "cap": "Describe the *job*.",
+     "vo": "Describe the job in plain words."
+    },
+    {
+     "search": [
+      "paperwork",
+      "office"
+     ],
+     "cap": "Done in *a minute*.",
+     "vo": "Estimates365 builds the itemized estimate in about a minute."
+    },
+    {
+     "search": [
+      "handshake",
+      "business"
+     ],
+     "cap": "Send it *today*.",
+     "vo": "Send it the same day and win the job. Scan the code."
+    }
+   ]
+  },
+  {
+   "id": "h-s3",
+   "kind": "story_short",
+   "title": "One email can shut down your business",
+   "voice": "bm_george:0.6,bm_daniel:0.4",
+   "link": "https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense",
+   "link_label": "SECURED365 Shield Pro",
+   "scenes": [
+    {
+     "search": [
+      "office",
+      "computer"
+     ],
+     "cap": "One *click*.",
+     "vo": "One employee. One bad email. One click."
+    },
+    {
+     "search": [
+      "hacker",
+      "security"
+     ],
+     "cap": "Locked *out*.",
+     "vo": "Now you're locked out of your own accounts."
+    },
+    {
+     "search": [
+      "server",
+      "technology"
+     ],
+     "cap": "AI *watches*.",
+     "vo": "SECURED365 watches your accounts around the clock and stops threats early."
+    },
+    {
+     "search": [
+      "shop",
+      "store"
+     ],
+     "cap": "Stay *open*.",
+     "vo": "Twenty nine ninety nine a month. Scan the code."
+    }
+   ]
+  },
+  {
+   "id": "h-s4",
+   "kind": "story_short",
+   "title": "Your business should post every day. AI can do it.",
+   "voice": "af_nicole:0.5,af_sarah:0.5",
+   "link": "https://hsw365.net/products/irun-content-engine",
+   "link_label": "iRun Content Engine",
+   "scenes": [
+    {
+     "search": [
+      "business",
+      "shop"
+     ],
+     "cap": "No time to *post*?",
+     "vo": "Running the business leaves no time to post."
+    },
+    {
+     "search": [
+      "phone",
+      "social"
+     ],
+     "cap": "Customers *forget* you.",
+     "vo": "And if you don't post, customers forget you."
+    },
+    {
+     "search": [
+      "video",
+      "camera"
+     ],
+     "cap": "AI *posts* for you.",
+     "vo": "iRun makes and posts your content every day."
+    },
+    {
+     "search": [
+      "happy",
+      "woman"
+     ],
+     "cap": "Stay *seen*.",
+     "vo": "Thirty posts a month from ninety nine. Scan the code."
+    }
+   ]
+  },
+  {
+   "id": "h-s5",
+   "kind": "story_short",
+   "title": "Streamers: stop clipping by hand",
+   "voice": "am_adam:0.6,am_echo:0.4",
+   "link": "https://hsw365.github.io/KLIPIT/",
+   "link_label": "KLIPIT",
+   "scenes": [
+    {
+     "search": [
+      "gaming",
+      "streamer"
+     ],
+     "cap": "Six hour *stream*.",
+     "vo": "You streamed six hours."
+    },
+    {
+     "search": [
+      "computer",
+      "editing"
+     ],
+     "cap": "Clipping takes *days*.",
+     "vo": "Finding the best moments takes days."
+    },
+    {
+     "search": [
+      "phone",
+      "vertical"
+     ],
+     "cap": "Paste the *link*.",
+     "vo": "Paste the link into KLIPIT and it cuts the best moments for you."
+    },
+    {
+     "search": [
+      "happy",
+      "friends"
+     ],
+     "cap": "Post *today*.",
+     "vo": "From ten dollars a month. Scan the code."
+    }
+   ]
+  }
+ ],
+ "easeyourmind": [
+  {
+   "id": "e-L1",
+   "kind": "ambient_long",
+   "minutes": 60,
+   "title": "Heavy Rain at Night for Deep Sleep | 1 Hour, No Music",
+   "footage": [
+    "rain",
+    "storm",
+    "window"
+   ],
+   "sound": "rain",
+   "thumb": [
+    "DEEP",
+    "SLEEP"
+   ]
+  },
+  {
+   "id": "e-L2",
+   "kind": "ambient_long",
+   "minutes": 60,
+   "title": "Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief",
+   "footage": [
+    "ocean",
+    "waves",
+    "beach",
+    "sunset"
+   ],
+   "sound": "ocean",
+   "thumb": [
+    "OCEAN",
+    "CALM"
+   ]
+  },
+  {
+   "id": "e-s1",
+   "kind": "story_short",
+   "title": "1-Minute Breathing Reset for Anxiety",
+   "voice": "af_heart:0.6,af_nicole:0.4",
+   "slow": true,
+   "music": "soft",
+   "scenes": [
+    {
+     "search": [
+      "lake",
+      "nature",
+      "calm lake morning",
+      "lake fog"
+     ],
+     "cap": "Breathe in for *four*.",
+     "vo": "Let's reset together. Breathe in slowly, for four."
+    },
+    {
+     "search": [
+      "forest",
+      "trees",
+      "forest sunlight",
+      "sunlight through trees"
+     ],
+     "cap": "Hold for *four*.",
+     "vo": "Hold it gently, for four."
+    },
+    {
+     "search": [
+      "ocean",
+      "sea",
+      "ocean waves slow",
+      "calm sea"
+     ],
+     "cap": "Breathe out for *four*.",
+     "vo": "Now breathe out, slow, for four."
+    },
+    {
+     "search": [
+      "clouds",
+      "sky",
+      "clouds sky",
+      "clouds moving"
+     ],
+     "cap": "Again. You're *safe*.",
+     "vo": "One more time. In, hold, and out. You're safe. You're here."
+    }
+   ]
+  },
+  {
+   "id": "e-s2",
+   "kind": "story_short",
+   "title": "Can't sleep? Try this.",
+   "voice": "af_sky:0.5,af_heart:0.5",
+   "slow": true,
+   "music": "soft",
+   "scenes": [
+    {
+     "search": [
+      "stars",
+      "night",
+      "night sky stars",
+      "starry sky"
+     ],
+     "cap": "Can't *sleep*?",
+     "vo": "Can't sleep? Try this with me."
+    },
+    {
+     "search": [
+      "candle",
+      "fire",
+      "candle flame",
+      "candle light"
+     ],
+     "cap": "Relax your *jaw*.",
+     "vo": "Unclench your jaw. Drop your shoulders."
+    },
+    {
+     "search": [
+      "rain",
+      "leaves",
+      "rain on leaves",
+      "rain forest"
+     ],
+     "cap": "Breathe out *longer*.",
+     "vo": "Breathe out longer than you breathe in. Let the day go."
+    },
+    {
+     "search": [
+      "moon",
+      "night",
+      "moon night",
+      "full moon"
+     ],
+     "cap": "Let it *go*.",
+     "vo": "Nothing else needs you tonight. Let it go."
+    }
+   ]
+  },
+  {
+   "id": "e-s3",
+   "kind": "story_short",
+   "title": "Your 60-second mind reset",
+   "voice": "af_nicole:0.5,af_sarah:0.5",
+   "slow": true,
+   "music": "soft",
+   "scenes": [
+    {
+     "search": [
+      "waterfall",
+      "river",
+      "waterfall",
+      "river stream"
+     ],
+     "cap": "Stop for *60 seconds*.",
+     "vo": "Stop for sixty seconds. This is yours."
+    },
+    {
+     "search": [
+      "field",
+      "grass",
+      "green field wind",
+      "grass wind"
+     ],
+     "cap": "Name *3 things* you see.",
+     "vo": "Name three things you can see right now."
+    },
+    {
+     "search": [
+      "birds",
+      "sky",
+      "birds flying sky",
+      "bird flying"
+     ],
+     "cap": "Feel your *feet*.",
+     "vo": "Feel your feet on the ground. Feel your breath."
+    },
+    {
+     "search": [
+      "sunset",
+      "beach",
+      "sunset beach",
+      "sunset ocean"
+     ],
+     "cap": "You're *okay*.",
+     "vo": "You're okay. Come back to this whenever you need it."
+    }
+   ]
+  }
+ ]
+}
