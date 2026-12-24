@@ -86,7 +86,7 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
       <p>In <b>App settings &gt; Basic</b>, copy the <b>App ID</b> and the <b>App secret</b> (tap Show). They're saved on iRun's server and never shown again.</p>
       <label for="aid">App ID</label><input id="aid" inputmode="numeric" autocomplete="off" autocapitalize="none" spellcheck="false">
       <label for="sec">App secret</label><input id="sec" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <div class="row"><button class="btn btn-acc" id="save">Save keys</button></div>
+      <div class="row"><button class="btn" id="save">Save keys</button></div>
       <div class="msg" id="m2" role="status"></div>
     </div>
 
@@ -178,8 +178,8 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
     const s = await post({ a: "status" });
     if (s.error) { $("gate").hidden = false; $("steps").classList.add("lock"); return; }
     $("gate").hidden = true; $("steps").classList.remove("lock");
-    if (s.ready) { $("s1").classList.add("done"); $("s2").classList.add("done"); say($("m2"), "Keys saved.", true); $("go").classList.remove("lock"); }
-    else { $("go").classList.add("lock"); }
+    keysReady = !!s.ready;
+    if (s.ready) { $("s1").classList.add("done"); $("s2").classList.add("done"); say($("m2"), "Keys saved.", true); }
     const pages = s.pages || [];
     if (pages.length > 1 || (pages.length && !s.page)) {
       $("pick").hidden = false;
@@ -196,10 +196,25 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
     $("aid").value = ""; $("sec").value = ""; await refresh();
     say($("m2"), "Keys saved" + (r.app ? " for your app " + r.app : "") + ". Now tap Connect Facebook Page.", true);
   };
+  // One tap does it all: saves the keys if they're typed in, then opens Facebook's login.
+  let keysReady = false;
   $("go").onclick = async (e) => {
     e.preventDefault();
+    const b = $("go"); b.textContent = "Opening Facebook…";
+    const reset = () => { b.textContent = "Connect Facebook Page"; };
+    if ($("aid").value.trim() || $("sec").value.trim()) {
+      const k = await post({ a: "save_keys", app_id: $("aid").value, app_secret: $("sec").value });
+      if (k.error) { reset(); say($("m2"), k.error); $("s2").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      keysReady = true; $("aid").value = ""; $("sec").value = "";
+    }
+    if (!keysReady) {
+      reset();
+      say($("m2"), "Paste your App ID and App secret here first, then tap Connect Facebook Page again.");
+      $("s2").scrollIntoView({ behavior: "smooth", block: "center" }); $("aid").focus();
+      return;
+    }
     const r = await post({ a: "login" });
-    if (r.error || !r.url) return say($("m3"), r.error || "Try again.");
+    if (r.error || !r.url) { reset(); return say($("m3"), r.error || "Try again."); }
     location.href = r.url;
   };
   $("usep").onclick = async () => {
