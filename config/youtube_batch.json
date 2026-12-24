@@ -787,7 +787,7 @@
   {
    "id": "e-s1",
    "kind": "story_short",
-   "title": "1-Minute Breathing Reset for Anxiety",
+   "title": "30-Second Breathing Reset for Anxiety",
    "voice": "af_heart:0.6,af_nicole:0.4",
    "slow": true,
    "music": "soft",
@@ -887,7 +887,7 @@
   {
    "id": "e-s3",
    "kind": "story_short",
-   "title": "Your 60-second mind reset",
+   "title": "Your 30-second mind reset",
    "voice": "af_nicole:0.5,af_sarah:0.5",
    "slow": true,
    "music": "soft",
