@@ -1,6 +1,32 @@
 {
  "channel": "hoodstar365",
- "ideas": [],
+ "ideas": [
+  {
+   "title": "From the streets to the Army to CEO: my real story",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "I beat cancer. Here's what it taught me about business",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "Why I wrote Hoodlum Soldier",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "Single dad, veteran, founder: a day in my life",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "The song I wrote when I had nothing",
+   "score": null,
+   "source": "research"
+  }
+ ],
  "items": {
   "h-L1": {
    "seconds": 75.7,
@@ -186,9 +212,27 @@
    "agent": "upload-scheduler",
    "text": "h-s3 is waiting for your yes",
    "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T17:23:02+00:00",
+   "agent": "outlier-finder",
+   "text": "channel not connected yet: using this week's research",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T17:23:02+00:00",
+   "agent": "idea-scorer",
+   "text": "ranked 5 ideas",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T17:23:02+00:00",
+   "agent": "idea-logger",
+   "text": "idea bank saved",
+   "status": "done"
   }
  ],
  "comments": [],
  "clips": [],
- "updated": "2026-12-24T03:15:02+00:00"
+ "updated": "2026-12-24T17:23:02+00:00"
 }

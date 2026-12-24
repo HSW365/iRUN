@@ -1,6 +1,32 @@
 {
  "channel": "easeyourmind",
- "ideas": [],
+ "ideas": [
+  {
+   "title": "Heavy rain at night for deep sleep (1 hour)",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "Ocean waves at sunset for stress relief (1 hour)",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "Brown noise with a quiet forest for focus and sleep",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "1-minute breathing reset for anxiety",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "Fall asleep in 10 minutes: guided body relax",
+   "score": null,
+   "source": "research"
+  }
+ ],
  "items": {
   "e-L1": {
    "thumb": "assets/youtube/easeyourmind/e-L1.jpg",
@@ -227,9 +253,27 @@
    "agent": "upload-scheduler",
    "text": "e-s3 is waiting for your yes",
    "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T17:23:02+00:00",
+   "agent": "outlier-finder",
+   "text": "channel not connected yet: using this week's research",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T17:23:02+00:00",
+   "agent": "idea-scorer",
+   "text": "ranked 5 ideas",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T17:23:02+00:00",
+   "agent": "idea-logger",
+   "text": "idea bank saved",
+   "status": "done"
   }
  ],
  "comments": [],
  "clips": [],
- "updated": "2026-12-24T03:21:44+00:00"
+ "updated": "2026-12-24T17:23:02+00:00"
 }

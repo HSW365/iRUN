@@ -1,6 +1,32 @@
 {
  "channel": "hsw365media01",
- "ideas": [],
+ "ideas": [
+  {
+   "title": "I Built 41 AI Agents to Run My YouTube Channel",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "This AI Answers Every Call for My Business (CallTwin)",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "5 AI Tools That Run My Whole Business",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "AI Writes a Contractor Estimate in 60 Seconds",
+   "score": null,
+   "source": "research"
+  },
+  {
+   "title": "How Hackers Hit Small Businesses (and the AI That Stops Them)",
+   "score": null,
+   "source": "research"
+  }
+ ],
  "items": {
   "m-s1": {
    "seconds": 30.0,
@@ -399,6 +425,24 @@
    "agent": "upload-scheduler",
    "text": "m-s5 is waiting for your yes",
    "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T17:23:01+00:00",
+   "agent": "outlier-finder",
+   "text": "channel not connected yet: using this week's research",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T17:23:01+00:00",
+   "agent": "idea-scorer",
+   "text": "ranked 5 ideas",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T17:23:01+00:00",
+   "agent": "idea-logger",
+   "text": "idea bank saved",
+   "status": "done"
   }
  ],
  "comments": [],
@@ -1029,5 +1073,5 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-24T03:10:49+00:00"
+ "updated": "2026-12-24T17:23:01+00:00"
 }
