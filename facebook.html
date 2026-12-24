@@ -193,7 +193,8 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
   $("save").onclick = async () => {
     const r = await post({ a: "save_keys", app_id: $("aid").value, app_secret: $("sec").value });
     if (r.error) return say($("m2"), r.error);
-    $("aid").value = ""; $("sec").value = ""; refresh();
+    $("aid").value = ""; $("sec").value = ""; await refresh();
+    say($("m2"), "Keys saved" + (r.app ? " for your app " + r.app : "") + ". Now tap Connect Facebook Page.", true);
   };
   $("go").onclick = async (e) => {
     e.preventDefault();

@@ -137,11 +137,22 @@ async function exchange(b: any) {
 
 async function saveKeys(b: any) {
   if (!(await isOwner(b.t))) return json({ error: "Sign in with your owner PIN first." }, 401);
-  const id = String(b.app_id ?? "").trim(), secret = String(b.app_secret ?? "").trim();
-  if (!/^[0-9]{8,24}$/.test(id) || !/^[a-f0-9]{24,64}$/i.test(secret)) return json({ error: "Those don't look like Meta app keys. Copy App ID and App secret from App settings > Basic." }, 400);
+  // Forgiving paste: digits only for the ID, no spaces in the secret. Facebook itself then checks the pair.
+  const id = String(b.app_id ?? "").replace(/\D/g, "");
+  const secret = String(b.app_secret ?? "").replace(/\s/g, "");
+  if (id.length < 8 || secret.length < 16) return json({ error: "Paste the App ID (a long number) and the App secret from App settings > Basic. Tap Show next to App secret to copy it." }, 400);
+  const r = await fetch(`${GRAPH}/${id}?fields=name&access_token=${encodeURIComponent(id + "|" + secret)}`);
+  const app = await r.json().catch(() => ({}));
+  if (!r.ok || app.error) {
+    const msg = String(app.error?.message || `Facebook said ${r.status}`);
+    const hint = /secret/i.test(msg) ? " The App secret doesn't match this App ID."
+      : /does not exist|Unsupported get request|cannot be loaded/i.test(msg) ? " That App ID wasn't found. Use the App ID at the top of App settings > Basic, not the Instagram app ID."
+      : "";
+    return json({ error: "Facebook didn't accept those keys." + hint + " (" + msg.slice(0, 160) + ")" }, 400);
+  }
   await putSetting("facebook_app_id", id);
   await putSetting("facebook_app_secret", secret);
-  return json({ ok: true });
+  return json({ ok: true, app: app.name ?? "" });
 }
 
 async function status(b: any) {
