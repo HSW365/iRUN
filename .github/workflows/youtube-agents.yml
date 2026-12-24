@@ -1,0 +1,81 @@
+name: iRun YouTube Agents
+
+# 41 agents run three YouTube channels (youtube.html, engine/yt_agents.py, config/youtube_channels.json).
+# make: builds a channel's batch. plan: Ideas team (daily). upload: posts ONLY items the owner approved on youtube.html,
+# at each channel's time slots, and only to the expected channel. comments: drafts replies; posts them only when the owner
+# turned auto-reply on.
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # upload + comments (does nothing until something is approved / connected)
+    - cron: "20 10 * * *"    # daily Ideas team
+  push:
+    branches: [main]
+    paths: ["config/youtube_batch.json"]
+  workflow_dispatch:
+    inputs:
+      cmd: {description: "make | plan | upload | comments", default: "make"}
+      channel: {description: "hsw365media01 | hoodstar365 | easeyourmind (blank = all)", default: ""}
+      items: {description: "item ids for make (blank = whole batch)", default: ""}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-youtube-${{ github.event.inputs.cmd || github.event.schedule || 'push' }}-${{ github.event.inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.HSW365MEDIA }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      IRUN_NARRATOR: kokoro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Pick the job
+        id: job
+        run: |
+          CMD="${{ github.event.inputs.cmd }}"
+          if [ -z "$CMD" ]; then
+            if [ "${{ github.event_name }}" = "push" ]; then CMD=make-all;
+            elif [ "${{ github.event.schedule }}" = "20 10 * * *" ]; then CMD=plan;
+            else CMD=upload; fi
+          fi
+          echo "cmd=$CMD" >> $GITHUB_OUTPUT
+      - name: Install
+        run: |
+          pip install -q requests numpy pillow segno
+          if [ "${{ steps.job.outputs.cmd }}" != "plan" ] && [ "${{ steps.job.outputs.cmd }}" != "comments" ]; then
+            if [ "${{ steps.job.outputs.cmd }}" != "upload" ] || python -c "import json,os,sys,requests;u=os.environ['SUPABASE_URL'];k=os.environ['SUPABASE_SERVICE_KEY'];r=requests.get(u+'/rest/v1/irun_settings?key=like.yt_approved*&select=value',headers={'apikey':k,'Authorization':'Bearer '+k}).json();sys.exit(0 if any(json.loads(x['value'] or '[]') for x in r) else 1)"; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+              pip install -q yt-dlp kokoro-onnx soundfile
+              mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
+            fi
+          fi
+      - name: Run
+        run: |
+          CMD="${{ steps.job.outputs.cmd }}"; CH="${{ github.event.inputs.channel }}"
+          if [ "$CMD" = "make-all" ] || { [ "$CMD" = "make" ] && [ -z "$CH" ]; }; then
+            for c in hsw365media01 hoodstar365 easeyourmind; do python -u engine/yt_agents.py make $c 2>&1 | tee -a out-yt.log; done
+          elif [ "$CMD" = "make" ]; then
+            python -u engine/yt_agents.py make $CH ${{ github.event.inputs.items }} 2>&1 | tee out-yt.log
+          elif [ "$CMD" = "upload" ]; then
+            python -u engine/yt_agents.py upload $CH 2>&1 | tee out-yt.log
+            python -u engine/yt_agents.py comments $CH 2>&1 | tee -a out-yt.log
+          else
+            python -u engine/yt_agents.py $CMD $CH 2>&1 | tee out-yt.log
+          fi
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add content/youtube assets/youtube 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "iRun YouTube agents [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q -X ours origin main && git push -q origin HEAD:main && break; sleep 7; done

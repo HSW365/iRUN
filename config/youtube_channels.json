@@ -1,0 +1,391 @@
+{
+  "_note": "iRun YouTube agents (youtube.html, engine/yt_agents.py). Three channels, each with its own lane, look and narrator voice. Nothing goes public until the owner approves the item on youtube.html (irun_settings yt_approved:<channel>). Organic only, no paid ads, no TikTok.",
+  "agents": {
+    "ideas": {
+      "label": "Ideas",
+      "color": "#60a5fa",
+      "list": [
+        [
+          "outlier-finder",
+          "Outlier finder",
+          "Finds videos in the niche getting far more views than the channel's size"
+        ],
+        [
+          "trend-finder",
+          "Trend finder",
+          "Spots the topics and words rising this week"
+        ],
+        [
+          "comment-miner",
+          "Comment miner",
+          "Turns viewer questions in your comments into video ideas"
+        ],
+        [
+          "competitor-watcher",
+          "Competitor watcher",
+          "Watches the top channels in the niche for what's working"
+        ],
+        [
+          "idea-scorer",
+          "Idea scorer",
+          "Ranks every idea by demand, fit and how fast it can be made"
+        ],
+        [
+          "idea-logger",
+          "Idea logger",
+          "Keeps the idea bank so nothing gets made twice"
+        ]
+      ]
+    },
+    "scripts": {
+      "label": "Scripts",
+      "color": "#f97316",
+      "list": [
+        [
+          "title-writer",
+          "Title writer",
+          "Writes searchable, clickable titles (SEO first)"
+        ],
+        [
+          "hook-writer",
+          "Hook writer",
+          "Writes the first 5 seconds so people stay"
+        ],
+        [
+          "outline-builder",
+          "Outline builder",
+          "Builds the beat sheet for each long video"
+        ],
+        [
+          "script-writer",
+          "Script writer",
+          "Writes the full script in your voice"
+        ],
+        [
+          "fact-checker",
+          "Fact checker",
+          "Flags any claim that needs a source before it goes out"
+        ],
+        [
+          "retention-editor",
+          "Retention editor",
+          "Cuts slow parts and adds a reason to keep watching"
+        ]
+      ]
+    },
+    "thumbnails": {
+      "label": "Thumbnails",
+      "color": "#a78bfa",
+      "list": [
+        [
+          "thumbnail-maker",
+          "Thumbnail maker",
+          "Builds thumbnails from real frames and real photos"
+        ],
+        [
+          "ab-tester",
+          "A/B tester",
+          "Makes a second thumbnail to test against the first"
+        ],
+        [
+          "text-checker",
+          "Text checker",
+          "Keeps thumbnail text to 4 words, big and readable on a phone"
+        ],
+        [
+          "frame-picker",
+          "Frame picker",
+          "Picks the strongest real frame from the footage"
+        ],
+        [
+          "brand-look",
+          "Brand look keeper",
+          "Puts the HSW365 Media logo on every thumbnail and video"
+        ]
+      ]
+    },
+    "editing": {
+      "label": "Editing",
+      "color": "#2dd4bf",
+      "list": [
+        [
+          "pause-cutter",
+          "Pause cutter",
+          "Removes dead air"
+        ],
+        [
+          "broll-finder",
+          "B-roll finder",
+          "Finds real stock footage of real people and places (free license)"
+        ],
+        [
+          "caption-maker",
+          "Caption maker",
+          "Burns in bold captions"
+        ],
+        [
+          "music-picker",
+          "Music picker",
+          "Picks a bed that fits the channel"
+        ],
+        [
+          "sound-leveler",
+          "Sound leveler",
+          "Levels voice and music to YouTube loudness"
+        ],
+        [
+          "rough-cutter",
+          "Rough cutter",
+          "Assembles the first cut"
+        ],
+        [
+          "chapter-marker",
+          "Chapter marker",
+          "Writes chapters for long videos"
+        ],
+        [
+          "qr-endcard",
+          "QR end card",
+          "Adds the sign-up QR and link to the end of every video"
+        ]
+      ]
+    },
+    "shorts": {
+      "label": "Shorts",
+      "color": "#ef4444",
+      "list": [
+        [
+          "clip-finder",
+          "Clip finder",
+          "Finds the moments worth a Short"
+        ],
+        [
+          "clip-cutter",
+          "Clip cutter",
+          "Cuts them to at least one minute"
+        ],
+        [
+          "vertical-reframer",
+          "Vertical reframer",
+          "Reframes wide video to 9:16"
+        ],
+        [
+          "shorts-captioner",
+          "Shorts captioner",
+          "Adds the top hook bar and captions"
+        ],
+        [
+          "cross-poster",
+          "Cross-poster",
+          "Readies the same Short for your Instagram (posts only with your yes)"
+        ]
+      ]
+    },
+    "publishing": {
+      "label": "Publishing",
+      "color": "#eab308",
+      "list": [
+        [
+          "description-writer",
+          "Description writer",
+          "Writes SEO descriptions with your links and QR target"
+        ],
+        [
+          "tag-writer",
+          "Tag writer",
+          "Adds tags and 3 hashtags"
+        ],
+        [
+          "upload-scheduler",
+          "Upload scheduler",
+          "Uploads approved videos at the channel's best times"
+        ],
+        [
+          "playlist-sorter",
+          "Playlist sorter",
+          "Keeps playlists in order"
+        ],
+        [
+          "endscreen-setter",
+          "End screen setter",
+          "Points every video to the next one"
+        ],
+        [
+          "comment-replier",
+          "Comment replier",
+          "Drafts replies to comments (posts only when you turn it on)"
+        ]
+      ]
+    },
+    "sponsors": {
+      "label": "Sponsors",
+      "color": "#fb7185",
+      "list": [
+        [
+          "brand-finder",
+          "Brand finder",
+          "Lists brands that sponsor channels in the niche"
+        ],
+        [
+          "pitch-writer",
+          "Pitch writer",
+          "Drafts sponsor pitches for your OK (never sent by itself)"
+        ],
+        [
+          "media-kit",
+          "Media kit maker",
+          "Keeps the channel stats sheet ready for brands"
+        ],
+        [
+          "deal-tracker",
+          "Deal tracker",
+          "Tracks every sponsor talk"
+        ],
+        [
+          "invoice-chaser",
+          "Invoice chaser",
+          "Reminds you when a sponsor payment is due"
+        ]
+      ]
+    }
+  },
+  "channels": {
+    "hsw365media01": {
+      "handle": "@HSW365MEDIA01",
+      "channel_id": "UCINQ0DRCUbI72e-2N_TlraQ",
+      "name": "HSW365MEDIA (GTA 6 clips)",
+      "lane": "GTA 6 streamer moments: the funniest, wildest and most shocking GTA 6 moments from the biggest streamers, credited to them. Only GTA 6 clips on this channel.",
+      "why": "GTA 6 launched Nov 19, 2026 and is the most-watched game on YouTube and Twitch right now. The clips that blow up are mishaps and reactions (a misclick, lost progress, a six-star chase), not skill.",
+      "accent": [
+        "#ff2fb3",
+        "#7c3aed"
+      ],
+      "voice": "",
+      "link": "https://hsw365.github.io/KLIPIT/",
+      "link_label": "Get your own clips with KLIPIT",
+      "slots_et": [
+        "09:00",
+        "12:30",
+        "17:30"
+      ],
+      "min_short_seconds": 60,
+      "streamers": [
+        "kaicenat",
+        "jasontheween",
+        "ohnepixel",
+        "zoil",
+        "djmariio",
+        "stableronaldo",
+        "lacy",
+        "plaqueboymax",
+        "caseoh_",
+        "extraemily",
+        "agent00",
+        "sketch",
+        "jynxzi",
+        "fanum"
+      ],
+      "game": "Grand Theft Auto VI",
+      "search": [
+        "GTA 6 streamer moments",
+        "GTA 6 funny moments",
+        "GTA 6 Kai Cenat",
+        "GTA 6 IShowSpeed",
+        "GTA 6 fails",
+        "GTA 6 six star wanted level"
+      ],
+      "description_footer": "Clips credited to the streamers shown. Want clips like these from your own streams? KLIPIT: https://hsw365.github.io/KLIPIT/\nhsw365.net\nInvestors: hsw365media@gmail.com\nSupport the channel: CashApp $hsw365",
+      "hashtags": [
+        "#GTA6",
+        "#GTA6Clips",
+        "#Shorts"
+      ],
+      "seed_ideas": [
+        "Streamers who lost hours of GTA 6 progress (and how they reacted)",
+        "Every streamer's first six-star chase in GTA 6",
+        "GTA 6 misclicks that went horribly wrong",
+        "Kai Cenat vs IShowSpeed: who had the wildest GTA 6 launch",
+        "Top 10 funniest GTA 6 streamer moments this week"
+      ]
+    },
+    "hoodstar365": {
+      "handle": "@HOODSTAR365",
+      "channel_id": "UCTz6a3sFfvLiAVRJzAqZRKw",
+      "name": "HSW365MEDIA (Hoodstar365)",
+      "lane": "AI only, no music: AI tools and the HSW365 apps (CallTwin, Estimates365, SECURED365, iRun, KLIPIT) shown solving real business problems, made by iRun with real footage and an AI narrator, every video pointing to an app's sign-up. Channel membership starts once the channel grows.",
+      "why": "Your best video is a practical how-to (\"How to start your own hat business\", 4.8K views). How-to content about AI tools for business is searched every day, and every video can send viewers to one of your app sign-ups.",
+      "accent": [
+        "#ef4444",
+        "#f59e0b"
+      ],
+      "voice": "am_michael:0.6,am_fenrir:0.4",
+      "link": "https://hsw365.github.io/iRUN/all-access.html",
+      "link_label": "Get the AI tools: iRun All Access",
+      "slots_et": [
+        "11:00",
+        "18:00"
+      ],
+      "min_short_seconds": 30,
+      "search": [
+        "AI tools for small business",
+        "AI receptionist for small business",
+        "AI agents run my business",
+        "best AI tools 2027",
+        "AI estimating software contractors",
+        "AI cyber security small business"
+      ],
+      "description_footer": "Every tool in this video is built by HSW365 Media.\niRun All Access: https://hsw365.github.io/iRUN/all-access.html\nShop all apps: https://hsw365.net\nHSW365 Media: hsw365media.com",
+      "hashtags": [
+        "#AItools",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "seed_ideas": [
+        "I Built 41 AI Agents to Run My YouTube Channel",
+        "This AI Answers Every Call for My Business (CallTwin)",
+        "5 AI Tools That Run My Whole Business",
+        "AI Writes a Contractor Estimate in 60 Seconds",
+        "How Hackers Hit Small Businesses (and the AI That Stops Them)"
+      ],
+      "membership_later": "Start YouTube channel memberships once the channel meets YouTube's membership requirements; plan perks then."
+    },
+    "easeyourmind": {
+      "handle": "@easeyourmind",
+      "channel_id": "UCQTSSA4zuZmPGbQmlK5yPQA",
+      "name": "easeyourmind",
+      "lane": "Calm and sleep: real nature footage with rain, ocean and brown noise for sleep and stress relief, plus one-minute breathing resets.",
+      "why": "Sleep and relaxation videos are some of the most replayed on YouTube: people play them every night, so one good video keeps earning watch time for years. Real nature footage fits your no-AI-look rule.",
+      "accent": [
+        "#38bdf8",
+        "#a7f3d0"
+      ],
+      "voice": "af_heart:0.6,af_nicole:0.4",
+      "link": "https://www.youtube.com/@easeyourmind?sub_confirmation=1",
+      "link_label": "Subscribe for calm every day",
+      "slots_et": [
+        "20:30"
+      ],
+      "min_short_seconds": 30,
+      "search": [
+        "rain sounds for sleeping",
+        "brown noise sleep",
+        "ocean waves sleep",
+        "1 minute breathing exercise anxiety",
+        "calm music stress relief"
+      ],
+      "description_footer": "Close your eyes. Breathe out. You're safe here.\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\nFootage: Mixkit free license.",
+      "hashtags": [
+        "#sleep",
+        "#relaxing",
+        "#Shorts"
+      ],
+      "seed_ideas": [
+        "Heavy rain at night for deep sleep (1 hour)",
+        "Ocean waves at sunset for stress relief (1 hour)",
+        "Brown noise with a quiet forest for focus and sleep",
+        "1-minute breathing reset for anxiety",
+        "Fall asleep in 10 minutes: guided body relax"
+      ]
+    }
+  }
+}

@@ -15,6 +15,8 @@ p{color:var(--text2)}.spin{display:inline-block;width:18px;height:18px;border:2p
   <div id="tt" hidden><h1>Connecting TikTok</h1><p id="tt-m"><span class="spin"></span>Finishing your TikTok login. This takes a few seconds.</p><p id="tt-a" hidden><a class="btn btn-acc btn-sm" href="tiktok.html">Back to iRun TikTok</a></p></div>
   <!-- Pinterest login started on pinterest.html: the code is exchanged server side. -->
   <div id="pn" hidden><h1>Connecting Pinterest</h1><p id="pn-m"><span class="spin"></span>Finishing your Pinterest login. This takes a few seconds.</p><p id="pn-a" hidden><a class="btn btn-acc btn-sm" href="pinterest.html">Back to iRun Pinterest</a></p></div>
+  <!-- YouTube channel login started on youtube.html: the code is exchanged server side. -->
+  <div id="yt" hidden><h1>Connecting YouTube</h1><p id="yt-m"><span class="spin"></span>Finishing your Google login. This takes a few seconds.</p><p id="yt-a" hidden><a class="btn btn-acc btn-sm" href="youtube.html#connect">Back to iRun YouTube</a></p></div>
   <!-- Facebook Page login started on facebook.html: the code is exchanged server side. -->
   <div id="fb" hidden><h1>Connecting Facebook</h1><p id="fb-m"><span class="spin"></span>Finishing your Facebook login. This takes a few seconds.</p><p id="fb-a" hidden><a class="btn btn-acc btn-sm" href="facebook.html">Back to iRun Facebook</a></p></div>
   <!-- Older PC-script logins: copy the code into the iRun setup window. -->
@@ -53,6 +55,20 @@ p{color:var(--text2)}.spin{display:inline-block;width:18px;height:18px;border:2p
       const j = await r.json();
       if (!r.ok || j.error) return fail(j.error || "Pinterest login failed.");
       location.replace("pinterest.html?connected=" + encodeURIComponent(j.account || "") + (j.username ? "&name=" + encodeURIComponent(j.username) : ""));
+    } catch { fail("Could not reach iRun. Check your connection and try again."); }
+    return;
+  }
+
+  if (state.startsWith("yt.")) {
+    document.getElementById("yt").hidden = false;
+    const m = document.getElementById("yt-m"), back = document.getElementById("yt-a");
+    const fail = (t) => { m.textContent = t; back.hidden = false; };
+    if (!code) return fail(err ? "Google sign-in was cancelled: " + err : "Google did not send a sign-in code.");
+    try {
+      const r = await fetch("https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/irun-yt-auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "exchange", code, state }) });
+      const j = await r.json();
+      if (!r.ok || j.error) return fail(j.error || "Google sign-in failed.");
+      location.replace("youtube.html?ch=" + encodeURIComponent(j.account || "") + "&connected=" + encodeURIComponent(j.account || "") + "&right=" + (j.right ? "1" : "0") + "&name=" + encodeURIComponent(j.channel || ""));
     } catch { fail("Could not reach iRun. Check your connection and try again."); }
     return;
   }
