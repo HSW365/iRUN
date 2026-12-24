@@ -39,6 +39,13 @@
       "status": "failed",
       "error": "Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.",
       "external_id": null
+    },
+    {
+      "at": "2026-12-24T21:01:48.615306Z",
+      "platform": "instagram",
+      "status": "failed",
+      "error": "Automated Instagram publishing is paused for @hoodstar365; use the HSW365 Media account for business promotions.",
+      "external_id": null
     }
   ]
 }
