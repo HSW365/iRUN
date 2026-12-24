@@ -1,0 +1,36 @@
+name: iRun Cinematic Commercials (draft, never posts)
+
+# Actor shots for content/commercials/<id>.json with free generators only. Bump config/commercial.txt to run.
+on:
+  push:
+    branches: [cinematic-promos]
+    paths: ["config/commercial.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-commercial
+  cancel-in-progress: false
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests pillow numpy segno gradio_client
+      - name: Make the shots
+        env:
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python engine/commercial_shots.py "$(head -1 config/commercial.txt | tr -cd 'a-z0-9-')"
+      - name: Save to the side branch
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
+          git add content/commercials
+          git diff --cached --quiet || git commit -qm "iRun commercial shots [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin cinematic-promos && git push -q origin HEAD:cinematic-promos && break; sleep 5; done

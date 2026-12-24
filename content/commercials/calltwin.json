@@ -1,0 +1,116 @@
+{
+ "id": "calltwin",
+ "approved": false,
+ "name": "CALLTWIN",
+ "title_lines": [
+  "MISSED THE CALL? KEEP THE LEAD.",
+  "NAME. NUMBER. ADDRESS. JOB.",
+  "SENT STRAIGHT TO YOU."
+ ],
+ "voice": "am_michael:0.6,am_fenrir:0.4",
+ "speed": 1.06,
+ "link": "https://hsw365.github.io/calltwin/signup.html",
+ "end": {
+  "head": "CALLTWIN",
+  "sub": "$500 SETUP, THEN $99 A MONTH",
+  "cta": "SCAN TO GET STARTED"
+ },
+ "segments": [
+  {
+   "clip": "plumber.mp4",
+   "start": 1.2,
+   "cx": 0.64,
+   "move": "in",
+   "vo": "You're on a job. Hands full."
+  },
+  {
+   "clip": "caller.mp4",
+   "start": 1.9,
+   "cx": 0.5,
+   "move": "right",
+   "vo": "Somebody's calling with the next one."
+  },
+  {
+   "clip": "hands.mp4",
+   "start": 3.0,
+   "cx": 0.5,
+   "move": "in",
+   "vo": "Miss it, and they call the next guy."
+  },
+  {
+   "phone": {
+    "app": "CallTwin",
+    "tag": "NEW JOB",
+    "title": "Burst pipe, kitchen",
+    "rows": [
+     [
+      "Name",
+      "Maria G."
+     ],
+     [
+      "Number",
+      "(856) 555-0142"
+     ],
+     [
+      "Address",
+      "14 Maple Ave"
+     ],
+     [
+      "Service",
+      "Emergency repair"
+     ]
+    ],
+    "button": "Call back"
+   },
+   "clip": "plumber.mp4",
+   "start": 6.0,
+   "cx": 0.35,
+   "vo": "CallTwin catches the call, and sends you the job."
+  },
+  {
+   "title": true,
+   "vo": "CallTwin. Stop losing work to voicemail."
+  },
+  {
+   "end": true,
+   "vo": "Scan the code. Get started today."
+  }
+ ],
+ "look": "Shot on ARRI Alexa with a 40mm lens, shallow depth of field, natural skin texture with visible pores, cinematic commercial color grade, warm practical lights against cool blue dusk, fine film grain, photorealistic live-action film still, vertical 9:16 composition, no text, no lettering, no logos.",
+ "cast": {
+  "ray": "a Black man in his mid forties, short salt-and-pepper beard, close-cropped hair, plain navy work shirt with rolled sleeves",
+  "ana": "a Latina woman in her thirties, dark wavy shoulder-length hair, mustard knit sweater"
+ },
+ "shots": [
+  {
+   "id": "sink",
+   "seed": 11,
+   "still": "{ray}, a plumber, on his back under an open kitchen sink at night, tightening a pipe with a wrench, both hands full, warm work light on his focused face, a smartphone glowing on the floor beside him",
+   "motion": "He strains on the wrench, then turns his head toward the glowing vibrating phone and exhales, frustrated. Handheld camera slowly pushes in. Natural blinking and breathing."
+  },
+  {
+   "id": "caller",
+   "seed": 22,
+   "still": "{ana} standing in a kitchen at night holding a smartphone to her ear, worried expression, water spraying from a burst pipe under the sink behind her, wet floor reflecting warm light",
+   "motion": "Water sprays behind her. She presses the phone to her ear, looks back at the leak and speaks urgently. Handheld camera drifts right."
+  },
+  {
+   "id": "van",
+   "seed": 11,
+   "still": "{ray} sitting in the driver seat of his work van at blue hour with the door open, looking down at a smartphone he holds, back of the phone to camera, soft glow on his face, relieved smile, blurred city lights bokeh behind",
+   "motion": "His face changes from tired to a wide relieved smile as he reads the phone, he nods once. Slow push in, city lights shimmer behind."
+  },
+  {
+   "id": "door",
+   "seed": 11,
+   "still": "{ray} holding a red toolbox and shaking hands with {ana} at the open front door of a brick row house at dusk, warm porch light, both smiling",
+   "motion": "They shake hands firmly and laugh, he lifts the toolbox and steps inside. Camera glides forward smoothly."
+  },
+  {
+   "id": "street",
+   "seed": 33,
+   "still": "a plain white work van driving toward camera on a wet city street lined with brick row houses at sunset, pink and orange clouds, skyline far behind, headlights on, reflections on asphalt",
+   "motion": "The van drives forward past the camera, headlights flare, reflections ripple on the wet road, low tracking shot."
+  }
+ ]
+}
