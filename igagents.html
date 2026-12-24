@@ -205,8 +205,14 @@ footer img{width:30px;height:30px;border-radius:7px}
     navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); });
   });
 
-  function hooksBlock(hooks) {
-    var rows = (hooks || []).map(function (h) { var s = IG_HOOK(String(h)); s.hook = String(h); return s; }).sort(function (a, b) { return b.score - a.score; });
+  function hooksBlock(hooks, facts) {
+    var known = (String(facts || "").match(/\d[\d,.]*%?/g) || []);
+    var rows = (hooks || []).map(function (h) {
+      var s = IG_HOOK(String(h)); s.hook = String(h);
+      var nums = s.hook.match(/\d[\d,.]*%?/g) || [];
+      if (nums.some(function (n) { return known.indexOf(n) < 0; })) { s.flags.push("Uses a number that is not in your facts"); s.score = Math.max(0, s.score - 40); s.verdict = "WEAK"; }
+      return s;
+    }).sort(function (a, b) { return b.score - a.score; });
     return '<div class="blk"><h3>Hooks, strongest first</h3>' + rows.map(function (r) {
       return '<div class="hook"><div class="n">' + r.score + '</div><div><div>' + esc(r.hook) + '</div><div class="meter"><i style="width:' + r.score + '%"></i></div>' +
         (r.flags.length ? '<div class="checks">' + r.flags.map(function (f) { return '<span class="pill bad">' + esc(f) + "</span>"; }).join("") + "</div>" : "") +
@@ -224,9 +230,9 @@ footer img{width:30px;height:30px;border-radius:7px}
       : typeof value === "object" ? JSON.stringify(value, null, 2) : String(value);
     return '<div class="blk"><h3>' + esc(title) + " " + copyBtn(body) + "</h3><pre>" + esc(body) + "</pre></div>";
   }
-  function render(res, kw) {
+  function render(res, kw, facts) {
     var html = "";
-    if (res.hooks) html += hooksBlock(res.hooks);
+    if (res.hooks) html += hooksBlock(res.hooks, facts);
     if (res.caption) html += captionBlock(res.caption, kw);
     if (res.hashtags) { var tags = res.hashtags.slice(0, 5).map(function (t) { return "#" + String(t).replace(/^#/, "").replace(/\W/g, ""); }).join(" "); html += textBlock("Hashtags (max 5)", tags); }
     Object.keys(res).forEach(function (k) {
@@ -251,7 +257,7 @@ footer img{width:30px;height:30px;border-radius:7px}
       var a = p.agents[agent];
       var user = "Topic / product: " + topic + (kw.length ? "\nSearch terms: " + kw.join(", ") : "") + (mat ? "\n\nMaterial:\n" + mat.slice(0, 9000) : "");
       return IRUN_AI({ system: a.system, messages: [{ role: "user", content: user }], job: a.job, max: 3000 }).then(grab);
-    }).then(function (res) { render(res, kw); })
+    }).then(function (res) { render(res, kw, topic + " " + mat); })
       .catch(function (e) { $("out").innerHTML = '<div class="err">' + esc(e.message || e) + "</div>"; })
       .finally(function () { busy = false; $("run").disabled = false; });
   });

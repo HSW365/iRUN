@@ -113,13 +113,23 @@ def score_hook(text):
     return {"hook": text, "score": round(overall), "verdict": verdict, "flags": flags}
 
 
-def rank_hooks(hooks):
+NUM = re.compile(r"\d[\d,.]*%?")
+
+
+def rank_hooks(hooks, facts=None):
+    """Score and sort hooks. With facts (the topic and material), a hook quoting a number or percent that is not in
+    them is flagged and sinks to the bottom: iRun never ships an invented statistic."""
+    known = set(NUM.findall(facts or "")) if facts is not None else None
     seen, out = set(), []
     for h in hooks:
         h = humanize.text(str(h).strip().strip('"'), kind="hook")
         if h and h.lower() not in seen:
             seen.add(h.lower())
-            out.append(score_hook(h))
+            r = score_hook(h)
+            if known is not None and not set(NUM.findall(h)) <= known:
+                r["flags"].append("Uses a number that is not in your facts")
+                r["score"], r["verdict"] = max(0, r["score"] - 40), "WEAK"
+            out.append(r)
     return sorted(out, key=lambda r: r["score"], reverse=True)
 
 
@@ -179,7 +189,7 @@ def run(agent, topic="", keywords=None, context="", data=None):
                                     "slides", "onscreen", "comments", "messages", "angle", "hook", "bio",
                                     "name_field", "summary", "working", "stop", "next", "first_comment"))
     if agent in ("reel", "hooks"):
-        out["hooks"] = rank_hooks(out.get("hooks") or [])
+        out["hooks"] = rank_hooks(out.get("hooks") or [], facts=f"{topic} {context}")
     if agent == "reel" and out.get("script"):
         out["timing"] = time_script(out["script"])
     if out.get("caption"):
