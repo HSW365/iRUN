@@ -73,6 +73,8 @@ def build(svc, spec, workdir):
                         break
             except Exception as e:  # noqa: BLE001
                 print(f"[real] {term}: {e}")
+            if not got:
+                print(f"[real] {term}: nothing usable")
             if got:
                 break
         if not got:

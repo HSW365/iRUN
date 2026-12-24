@@ -4,13 +4,45 @@
     "calltwin": {
       "voice": "af_heart:0.7,af_bella:0.3",
       "scenes": [
-        {"search": ["plumber working", "plumber", "repairman"], "cap": "YOU'RE ON A *JOB*.", "vo": "You're on a job. Hands full."},
-        {"search": ["phone ringing", "missed call", "smartphone ringing"], "cap": "THE PHONE *RINGS*.", "vo": "The phone rings. You can't pick up."},
-        {"search": ["man talking on phone", "customer service phone call", "talking on the phone"], "cap": "THEY CALL THE *NEXT* GUY.", "vo": "So they call the next guy on Google."},
-        {"search": ["man smiling at phone", "happy man phone", "businessman smiling phone"], "cap": "CALLTWIN *ANSWERS* FOR YOU.", "vo": "CallTwin answers every call, day or night, and texts you the lead."}
+        {
+          "search": [
+            "plumber",
+            "worker",
+            "construction"
+          ],
+          "cap": "YOU'RE ON A *JOB*.",
+          "vo": "You're on a job. Hands full."
+        },
+        {
+          "search": [
+            "smartphone",
+            "phone",
+            "mobile"
+          ],
+          "cap": "THE PHONE *RINGS*.",
+          "vo": "The phone rings. You can't pick up."
+        },
+        {
+          "search": [
+            "phone-call",
+            "call",
+            "talking"
+          ],
+          "cap": "THEY CALL THE *NEXT* GUY.",
+          "vo": "So they call the next guy on Google."
+        },
+        {
+          "search": [
+            "happy",
+            "smile",
+            "man"
+          ],
+          "cap": "CALLTWIN *ANSWERS* FOR YOU.",
+          "vo": "CallTwin answers every call, day or night, and texts you the lead."
+        }
       ],
       "outro": "Scan the code to get CallTwin.",
-      "caption": "Your phone rang while you were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin answers your business line 24/7, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month. Scan the QR at the end."
+      "caption": "Your phone rang while you were on a job. That caller just hired somebody else. 📞\n\nCallTwin answers your business line 24/7, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month. Scan the QR at the end."
     }
   }
 }
