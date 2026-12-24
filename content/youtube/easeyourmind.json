@@ -1,1 +1,235 @@
-{"channel":"easeyourmind","ideas":[],"items":{},"log":[],"comments":[],"clips":[]}
+{
+ "channel": "easeyourmind",
+ "ideas": [],
+ "items": {
+  "e-L1": {
+   "thumb": "assets/youtube/easeyourmind/e-L1.jpg",
+   "title": "Heavy Rain at Night for Deep Sleep | 1 Hour, No Music",
+   "description": "Heavy Rain at Night for Deep Sleep | 1 Hour, No Music. Real footage, real sound, no talking and no ads in the video. Put it on, dim the screen and let your mind slow down.\n\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\n\nClose your eyes. Breathe out. You're safe here.\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\nFootage: Mixkit free license.\n\n#sleep #relaxing #Shorts",
+   "footage": "Mixkit free license",
+   "short": false,
+   "seconds": 3600,
+   "render_at_upload": true,
+   "preview": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/easeyourmind/e-L1-preview.mp4",
+   "mb": 7.5,
+   "id": "e-L1",
+   "kind": "ambient_long",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:17:07+00:00"
+  },
+  "e-L2": {
+   "thumb": "assets/youtube/easeyourmind/e-L2.jpg",
+   "title": "Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief",
+   "description": "Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief. Real footage, real sound, no talking and no ads in the video. Put it on, dim the screen and let your mind slow down.\n\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\n\nClose your eyes. Breathe out. You're safe here.\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\nFootage: Mixkit free license.\n\n#sleep #relaxing #Shorts",
+   "footage": "Mixkit free license",
+   "short": false,
+   "seconds": 3600,
+   "render_at_upload": true,
+   "preview": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/easeyourmind/e-L2-preview.mp4",
+   "mb": 10.6,
+   "id": "e-L2",
+   "kind": "ambient_long",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:18:46+00:00"
+  },
+  "e-s1": {
+   "seconds": 30.0,
+   "thumb": "assets/youtube/easeyourmind/e-s1.jpg",
+   "title": "1-Minute Breathing Reset for Anxiety",
+   "description": "Let's reset together. Breathe in slowly, for four. Hold it gently, for four. Now breathe out, slow, for four. One more time. In, hold, and out. You're safe. You're here.\n\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\n\nClose your eyes. Breathe out. You're safe here.\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\nFootage: Mixkit free license.\n\n#sleep #relaxing #Shorts",
+   "footage": "Mixkit free license",
+   "short": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/easeyourmind/e-s1.mp4",
+   "mb": 30.8,
+   "id": "e-s1",
+   "kind": "story_short",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:19:47+00:00"
+  },
+  "e-s2": {
+   "seconds": 30.0,
+   "thumb": "assets/youtube/easeyourmind/e-s2.jpg",
+   "title": "Can't sleep? Try this.",
+   "description": "Can't sleep? Try this with me. Unclench your jaw. Drop your shoulders. Breathe out longer than you breathe in. Let the day go. Nothing else needs you tonight. Let it go.\n\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\n\nClose your eyes. Breathe out. You're safe here.\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\nFootage: Mixkit free license.\n\n#sleep #relaxing #Shorts",
+   "footage": "Mixkit free license",
+   "short": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/easeyourmind/e-s2.mp4",
+   "mb": 15.4,
+   "id": "e-s2",
+   "kind": "story_short",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:20:40+00:00"
+  },
+  "e-s3": {
+   "seconds": 30.0,
+   "thumb": "assets/youtube/easeyourmind/e-s3.jpg",
+   "title": "Your 60-second mind reset",
+   "description": "Stop for sixty seconds. This is yours. Name three things you can see right now. Feel your feet on the ground. Feel your breath. You're okay. Come back to this whenever you need it.\n\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\n\nClose your eyes. Breathe out. You're safe here.\nSubscribe for calm every day: https://www.youtube.com/@easeyourmind?sub_confirmation=1\nFootage: Mixkit free license.\n\n#sleep #relaxing #Shorts",
+   "footage": "Mixkit free license",
+   "short": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/easeyourmind/e-s3.mp4",
+   "mb": 25.0,
+   "id": "e-s3",
+   "kind": "story_short",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:21:44+00:00"
+  }
+ },
+ "log": [
+  {
+   "at": "2026-12-24T03:17:07+00:00",
+   "agent": "broll-finder",
+   "text": "e-L1: Heavy Rain at Night for Deep Sleep | 1 Hour, No Music",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:17:07+00:00",
+   "agent": "sound-leveler",
+   "text": "e-L1: Heavy Rain at Night for Deep Sleep | 1 Hour, No Music",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:17:07+00:00",
+   "agent": "thumbnail-maker",
+   "text": "e-L1: Heavy Rain at Night for Deep Sleep | 1 Hour, No Music",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:17:07+00:00",
+   "agent": "qr-endcard",
+   "text": "e-L1: Heavy Rain at Night for Deep Sleep | 1 Hour, No Music",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:17:07+00:00",
+   "agent": "upload-scheduler",
+   "text": "e-L1 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:18:46+00:00",
+   "agent": "broll-finder",
+   "text": "e-L2: Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:18:46+00:00",
+   "agent": "sound-leveler",
+   "text": "e-L2: Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:18:46+00:00",
+   "agent": "thumbnail-maker",
+   "text": "e-L2: Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:18:46+00:00",
+   "agent": "qr-endcard",
+   "text": "e-L2: Ocean Waves at Sunset | 1 Hour of Calm for Stress Relief",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:18:46+00:00",
+   "agent": "upload-scheduler",
+   "text": "e-L2 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:19:47+00:00",
+   "agent": "broll-finder",
+   "text": "e-s1: 1-Minute Breathing Reset for Anxiety",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:19:47+00:00",
+   "agent": "script-writer",
+   "text": "e-s1: 1-Minute Breathing Reset for Anxiety",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:19:47+00:00",
+   "agent": "caption-maker",
+   "text": "e-s1: 1-Minute Breathing Reset for Anxiety",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:19:47+00:00",
+   "agent": "qr-endcard",
+   "text": "e-s1: 1-Minute Breathing Reset for Anxiety",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:19:47+00:00",
+   "agent": "upload-scheduler",
+   "text": "e-s1 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:20:40+00:00",
+   "agent": "broll-finder",
+   "text": "e-s2: Can't sleep? Try this.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:20:40+00:00",
+   "agent": "script-writer",
+   "text": "e-s2: Can't sleep? Try this.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:20:40+00:00",
+   "agent": "caption-maker",
+   "text": "e-s2: Can't sleep? Try this.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:20:40+00:00",
+   "agent": "qr-endcard",
+   "text": "e-s2: Can't sleep? Try this.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:20:40+00:00",
+   "agent": "upload-scheduler",
+   "text": "e-s2 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:21:44+00:00",
+   "agent": "broll-finder",
+   "text": "e-s3: Your 60-second mind reset",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:21:44+00:00",
+   "agent": "script-writer",
+   "text": "e-s3: Your 60-second mind reset",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:21:44+00:00",
+   "agent": "caption-maker",
+   "text": "e-s3: Your 60-second mind reset",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:21:44+00:00",
+   "agent": "qr-endcard",
+   "text": "e-s3: Your 60-second mind reset",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:21:44+00:00",
+   "agent": "upload-scheduler",
+   "text": "e-s3 is waiting for your yes",
+   "status": "waiting for you"
+  }
+ ],
+ "comments": [],
+ "clips": [],
+ "updated": "2026-12-24T03:21:44+00:00"
+}

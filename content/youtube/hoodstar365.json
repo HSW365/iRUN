@@ -1,1 +1,194 @@
-{"channel":"hoodstar365","ideas":[],"items":{},"log":[],"comments":[],"clips":[]}
+{
+ "channel": "hoodstar365",
+ "ideas": [],
+ "items": {
+  "h-L1": {
+   "seconds": 75.7,
+   "thumb": "assets/youtube/hoodstar365/h-L1.jpg",
+   "thumb_b": "assets/youtube/hoodstar365/h-L1-b.jpg",
+   "title": "From the Streets to the Army to CEO: My Real Story",
+   "description": "From the Streets to the Army to CEO: My Real Story.\n\nBooks, music and merch at hsw365.net: https://hsw365.net\n\nChapters\n0:00 Where I came from\n0:15 The Army\n0:27 Cancer\n0:38 Building from nothing\n0:58 Your turn\n\nTurn Negative Into Positive.\nBooks, music and merch: https://hsw365.net\nHSW365 Media: hsw365media.com\n\n#TurnNegativeIntoPositive #Motivation #Shorts",
+   "footage": "Mixkit free license",
+   "short": false,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/hoodstar365/h-L1.mp4",
+   "mb": 13.5,
+   "id": "h-L1",
+   "kind": "explainer_long",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:12:18+00:00"
+  },
+  "h-s1": {
+   "seconds": 30.0,
+   "thumb": "assets/youtube/hoodstar365/h-s1.jpg",
+   "title": "The Army didn't make me. It woke me up.",
+   "description": "The Army didn't make me. It woke me up. I came home with nothing but discipline and a phone. So I built. Books, music, apps. One step a day. Whatever knocked you down is your setup. Turn negative into positive.\n\nBooks, music and merch at hsw365.net: https://hsw365.net\n\nTurn Negative Into Positive.\nBooks, music and merch: https://hsw365.net\nHSW365 Media: hsw365media.com\n\n#TurnNegativeIntoPositive #Motivation #Shorts",
+   "footage": "Mixkit free license",
+   "short": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/hoodstar365/h-s1.mp4",
+   "mb": 14.1,
+   "id": "h-s1",
+   "kind": "story_short",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:13:12+00:00"
+  },
+  "h-s2": {
+   "seconds": 30.0,
+   "thumb": "assets/youtube/hoodstar365/h-s2.jpg",
+   "title": "I beat cancer. Then I started building.",
+   "description": "They said cancer. I heard, you still have time. Time is the only thing you can't buy back. So I stopped wasting it. I wrote the plan, then did one thing on it every single day. Still here. Still building. Your turn.\n\nBooks, music and merch at hsw365.net: https://hsw365.net\n\nTurn Negative Into Positive.\nBooks, music and merch: https://hsw365.net\nHSW365 Media: hsw365media.com\n\n#TurnNegativeIntoPositive #Motivation #Shorts",
+   "footage": "Mixkit free license",
+   "short": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/hoodstar365/h-s2.mp4",
+   "mb": 13.9,
+   "id": "h-s2",
+   "kind": "story_short",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:14:07+00:00"
+  },
+  "h-s3": {
+   "seconds": 30.0,
+   "thumb": "assets/youtube/hoodstar365/h-s3.jpg",
+   "title": "Practice beats talent. Every time.",
+   "description": "I played college ball. Here's what it taught me. Practice beats talent when talent doesn't practice. I've posted every day for six years. Most days nobody clapped. I showed up anyway. Keep showing up.\n\nBooks, music and merch at hsw365.net: https://hsw365.net\n\nTurn Negative Into Positive.\nBooks, music and merch: https://hsw365.net\nHSW365 Media: hsw365media.com\n\n#TurnNegativeIntoPositive #Motivation #Shorts",
+   "footage": "Mixkit free license",
+   "short": true,
+   "video_url": "https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/public/irun-media/youtube/hoodstar365/h-s3.mp4",
+   "mb": 13.3,
+   "id": "h-s3",
+   "kind": "story_short",
+   "status": "waiting_for_you",
+   "made": "2026-12-24T03:15:02+00:00"
+  }
+ },
+ "log": [
+  {
+   "at": "2026-12-24T03:12:18+00:00",
+   "agent": "script-writer",
+   "text": "h-L1: From the Streets to the Army to CEO: My Real Story",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:12:18+00:00",
+   "agent": "broll-finder",
+   "text": "h-L1: From the Streets to the Army to CEO: My Real Story",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:12:18+00:00",
+   "agent": "chapter-marker",
+   "text": "h-L1: From the Streets to the Army to CEO: My Real Story",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:12:18+00:00",
+   "agent": "thumbnail-maker",
+   "text": "h-L1: From the Streets to the Army to CEO: My Real Story",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:12:18+00:00",
+   "agent": "ab-tester",
+   "text": "h-L1: From the Streets to the Army to CEO: My Real Story",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:12:18+00:00",
+   "agent": "upload-scheduler",
+   "text": "h-L1 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:13:12+00:00",
+   "agent": "broll-finder",
+   "text": "h-s1: The Army didn't make me. It woke me up.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:13:12+00:00",
+   "agent": "script-writer",
+   "text": "h-s1: The Army didn't make me. It woke me up.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:13:12+00:00",
+   "agent": "caption-maker",
+   "text": "h-s1: The Army didn't make me. It woke me up.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:13:12+00:00",
+   "agent": "qr-endcard",
+   "text": "h-s1: The Army didn't make me. It woke me up.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:13:12+00:00",
+   "agent": "upload-scheduler",
+   "text": "h-s1 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:14:07+00:00",
+   "agent": "broll-finder",
+   "text": "h-s2: I beat cancer. Then I started building.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:14:07+00:00",
+   "agent": "script-writer",
+   "text": "h-s2: I beat cancer. Then I started building.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:14:07+00:00",
+   "agent": "caption-maker",
+   "text": "h-s2: I beat cancer. Then I started building.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:14:07+00:00",
+   "agent": "qr-endcard",
+   "text": "h-s2: I beat cancer. Then I started building.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:14:07+00:00",
+   "agent": "upload-scheduler",
+   "text": "h-s2 is waiting for your yes",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-24T03:15:02+00:00",
+   "agent": "broll-finder",
+   "text": "h-s3: Practice beats talent. Every time.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:15:02+00:00",
+   "agent": "script-writer",
+   "text": "h-s3: Practice beats talent. Every time.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:15:02+00:00",
+   "agent": "caption-maker",
+   "text": "h-s3: Practice beats talent. Every time.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:15:02+00:00",
+   "agent": "qr-endcard",
+   "text": "h-s3: Practice beats talent. Every time.",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-24T03:15:02+00:00",
+   "agent": "upload-scheduler",
+   "text": "h-s3 is waiting for your yes",
+   "status": "waiting for you"
+  }
+ ],
+ "comments": [],
+ "clips": [],
+ "updated": "2026-12-24T03:15:02+00:00"
+}
