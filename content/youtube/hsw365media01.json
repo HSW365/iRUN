@@ -202,9 +202,13 @@
    "mb": 10.9,
    "id": "m-s1",
    "kind": "story_short",
-   "status": "waiting_for_you",
+   "status": "live",
    "made": "2026-12-24T03:07:36+00:00",
-   "footage": "Mixkit free license"
+   "footage": "Mixkit free license",
+   "uploaded": "2026-12-25T20:47:49+00:00",
+   "url": "https://www.youtube.com/shorts/qwcg0cukmZs",
+   "video_id": "qwcg0cukmZs",
+   "privacy": "public"
   },
   "m-s2": {
    "seconds": 30.0,
@@ -632,6 +636,18 @@
    "at": "2026-12-25T17:19:00+00:00",
    "agent": "idea-logger",
    "text": "idea bank saved",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-25T20:47:49+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-s1: Missed calls are missed money. Fix it with AI. -> https://www.youtube.com/shorts/qwcg0cukmZs",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-25T20:47:49+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-s1",
    "status": "done"
   }
  ],
@@ -1263,7 +1279,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-25T17:24:39+00:00",
+ "updated": "2026-12-25T20:47:50+00:00",
  "trends": [
   "business",
   "agents",
@@ -1278,5 +1294,6 @@
   "management",
   "shorts"
  ],
- "questions": []
+ "questions": [],
+ "last_upload": "2026-12-25T20:47:49+00:00"
 }
