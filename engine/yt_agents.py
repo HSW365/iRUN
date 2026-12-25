@@ -956,7 +956,8 @@ def slot_due(cfg, last_iso):
         for s in cfg["slots_et"]:
             hh, mm = map(int, s.split(":"))
             at = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=ET)
-            if last < at <= t and t - at < dt.timedelta(hours=3):
+            # Any slot that passed since the last upload counts, so a late scheduled run still posts.
+            if last < at <= t:
                 return True
     return False
 
