@@ -2,7 +2,7 @@
  "account": "hsw365media",
  "page_name": "Hsw365media",
  "next": {
-  "card": 16,
+  "card": 18,
   "carousel": 0,
   "reel": 0
  },
@@ -166,7 +166,27 @@
    "id": "2026-12-31-1300-card",
    "at": "2026-12-31T18:00:00Z",
    "done": false
+  },
+  {
+   "kind": "photo",
+   "image": "assets/facebook/cards/017-secured365.jpg",
+   "caption": "That email from your \"bank\" might be the hacker.\n\n1. Most hacks start with one email\n2. Fake invoices look real\n3. Get alerted before you click\n\nHave you or your team ever gotten a fake invoice or phishing email?\n\nSECURED365: Shield Pro $29.99/mo. Scan the QR on the card or tap the link to start.\n\n👉 https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense\n\n#cybersecurity #phishing #smallbusiness #hsw365media",
+   "link": "https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense",
+   "source": "card:17",
+   "id": "2027-01-01-0900-card",
+   "at": "2027-01-01T14:00:00Z",
+   "done": false
+  },
+  {
+   "kind": "photo",
+   "image": "assets/facebook/cards/018-lead-network.jpg",
+   "caption": "Leads you don't have to fight for.\n\n1. One trade, one area, one owner\n2. Calls come straight to your phone\n3. $125 a lead, no contracts\n\nWhat's a good lead worth to your business?\n\nHSW365 Lead Network: $125 a lead • South Jersey. Scan the QR on the card or tap the link to start.\n\n👉 https://hsw365.github.io/HSW365MEDIA/network/\n\n#leads #contractors #southjersey #hsw365media",
+   "link": "https://hsw365.github.io/HSW365MEDIA/network/",
+   "source": "card:18",
+   "id": "2027-01-01-1300-card",
+   "at": "2027-01-01T18:00:00Z",
+   "done": false
   }
  ],
- "updated_at": "2026-12-25T00:03:35.667049+00:00"
+ "updated_at": "2026-12-25T05:42:37.646084+00:00"
 }
