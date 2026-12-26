@@ -314,7 +314,7 @@ def video(prompt, out, start=None, seconds=8, model=None, aspect="9:16", resolut
     m = model or VIDEO_MODEL
     body = {"model_id": m, "prompt": prompt, "aspect_ratio": aspect, "resolution": resolution}
     if m.startswith("veo"):
-        body["duration_secs"] = min((4, 6, 8), key=lambda d: abs(d - seconds))
+        body["duration_secs"] = next((d for d in (4, 6, 8) if d >= seconds), 8)
         body["generate_audio"] = bool(audio)
     else:
         body["duration_secs"] = int(max(4, min(15, round(seconds))))
