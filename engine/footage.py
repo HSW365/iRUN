@@ -10,8 +10,9 @@ import json
 import os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-# These folders are filled by renderers that loop still pictures (trailer.py, ambassadors.py, service_batch.py).
-STILL_REELS = ("assets/ads/ambassadors/", "assets/ads/services/", "assets/ads/built/branded/")
+# These folders are filled by renderers that loop still pictures (trailer.py, ambassadors.py, service_batch.py, client_ad.py).
+STILL_REELS = ("assets/ads/ambassadors/", "assets/ads/services/", "assets/ads/built/branded/",
+               "assets/ads/built/newark/")
 
 
 def settings():
