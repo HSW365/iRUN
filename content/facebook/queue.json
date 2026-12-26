@@ -2,7 +2,7 @@
  "account": "hsw365media",
  "page_name": "Hsw365media",
  "next": {
-  "card": 18,
+  "card": 20,
   "carousel": 0,
   "reel": 0
  },
@@ -216,9 +216,29 @@
    "id": "2027-01-01-1300-card",
    "at": "2027-01-01T18:00:00Z",
    "done": false
+  },
+  {
+   "kind": "photo",
+   "image": "assets/facebook/cards/019-front-office.jpg",
+   "caption": "The business that answers first gets paid first.\n\n1. Speed to lead beats price\n2. Most owners reply hours later\n3. AI replies in seconds, day or night\n\nHow fast do you reply to a new customer message?\n\nAI Front Office: $997/mo. Scan the QR on the card or tap the link to start.\n\n👉 https://hsw365.github.io/HSW365MEDIA/agency/contractors.html\n\n#speedtolead #smallbusiness #ai #hsw365media",
+   "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
+   "source": "card:19",
+   "id": "2027-01-02-0900-card",
+   "at": "2027-01-02T14:00:00Z",
+   "done": false
+  },
+  {
+   "kind": "photo",
+   "image": "assets/facebook/cards/020-social-promo.jpg",
+   "caption": "People hire who they see every day.\n\n1. Daily posts keep you top of mind\n2. Familiar names get the call\n3. Start for $1 a day\n\nWhich local business do you see on your feed every single day?\n\n$1 a Day Social Promo: $30 for your first 30 days. Scan the QR on the card or tap the link to start.\n\n👉 https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html\n\n#localbusiness #socialmedia #marketing #hsw365media",
+   "link": "https://hsw365.github.io/HSW365MEDIA/agency/social-promo.html",
+   "source": "card:20",
+   "id": "2027-01-02-1300-card",
+   "at": "2027-01-02T18:00:00Z",
+   "done": false
   }
  ],
- "updated_at": "2026-12-26T03:19:18.541192+00:00",
+ "updated_at": "2026-12-26T10:34:55.448290+00:00",
  "partners": [
   "partner-tree",
   "partner-handyman",
