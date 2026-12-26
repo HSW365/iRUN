@@ -39,6 +39,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cinema_quality as CQ  # noqa: E402
+import free_motion as FM  # noqa: E402
 FONTS = os.path.join(ROOT, "assets", "fonts")
 API = "https://gen.pollinations.ai"
 MEDIA = "https://media.pollinations.ai"
@@ -327,8 +328,11 @@ def motion_provider():
     selected = os.environ.get("IRUN_MOVIE_ENGINE", "auto").strip().lower() or "auto"
     poll = bool(os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY")) and os.environ.get("IRUN_MOVIE_FREE") != "1"
     eleven = bool(os.environ.get("ELEVENLABS_API_KEY"))
-    if selected not in ("auto", "pollinations", "elevenlabs"):
+    if selected not in ("auto", "free", "pollinations", "elevenlabs"):
         raise CQ.CinemaQualityError("Cinema quality: unknown motion provider setting.")
+    paid = os.environ.get("IRUN_MOVIE_ALLOW_PAID") == "1"
+    if FM.available() and (selected == "free" or (selected == "auto" and not paid)):
+        return "free"
     if selected in ("auto", "pollinations") and poll:
         return "pollinations"
     if selected in ("auto", "elevenlabs") and eleven:
@@ -341,7 +345,9 @@ def require_motion(shots):
         return "supplied"
     provider = motion_provider()
     if not provider:
-        raise CQ.CinemaQualityError("Cinema quality: no configured motion provider. Add POLLINATIONS_TOKEN or ELEVENLABS_API_KEY; no still-image fallback allowed.")
+        raise CQ.CinemaQualityError("Cinema quality: no configured motion provider. Add HF_TOKEN (free), POLLINATIONS_TOKEN or ELEVENLABS_API_KEY; no still-image fallback allowed.")
+    if provider == "free":  # real motion on the free daily allowance: nothing to approve
+        return provider
     if os.environ.get("IRUN_MOVIE_ALLOW_PAID") != "1":
         raise CQ.CinemaQualityError("Cinema quality: motion budget not approved. Set IRUN_MOVIE_ALLOW_PAID=1 only after approving provider credits.")
     if provider == "elevenlabs":
@@ -427,6 +433,15 @@ def char_seed(cid):
 
 def make_frame(shot, cast, refs, work, seed, cinema=False, provider=None):
     prompt = frame_prompt(shot, cast)
+    if provider == "free":
+        # The free picture model takes no reference photo: a face is held by the same words and the same seed.
+        prompt = prompt.replace(" Keep each character's face exactly like their reference photo.", "")
+        cs = shot.get("c") or []
+        s2 = char_seed(cs[0]) if cs else seed
+        out = os.path.join(work, f"frame_{_h(prompt, 'z-image', s2, ASPECT)}.png")
+        if not os.path.exists(out):
+            FM.still(prompt, s2, out, wide=wide())
+        return out, out
     if provider == "elevenlabs":
         import elevenlabs as EL
         cast_refs_list = [refs[c] for c in shot.get("c", []) if c in refs]
@@ -465,6 +480,19 @@ def make_frame(shot, cast, refs, work, seed, cinema=False, provider=None):
 
 
 def make_clip(shot, cast, frame_url, work, seed, dur, cinema=False, provider=None):
+    if provider == "free":
+        talk = shot["t"] == "talk"
+        prompt = motion_prompt(shot, cast, talk)
+        out = os.path.join(work, f"free_{_h(prompt, dur, ASPECT)}.mp4")
+        if not os.path.exists(out):
+            tmp = out + ".new.mp4"
+            FM.clip(frame_url, prompt, dur, seed, tmp, wide=wide())  # Spent goes up to build(): try again tomorrow
+            try:
+                CQ.inspect_clip(tmp, dur, audio=talk)
+            except CQ.CinemaQualityError as e:
+                return None, None, [str(e)]
+            os.replace(tmp, out)
+        return out, FM.MODEL, []
     if provider == "elevenlabs":
         import elevenlabs as EL
         talk = shot["t"] == "talk"
@@ -1034,7 +1062,7 @@ def render_shot(src, out, dur, grade, ovs, still=False, move="push", audio=None,
 
 
 def card_clip(png, out, dur):
-    sh(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", f"{dur}", "-i", png, "-f", "lavfi", "-i",
+    sh(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{dur}", "-i", png, "-f", "lavfi", "-i",
         "anullsrc=r=48000:cl=stereo", "-filter_complex",
         f"[0:v]scale={W}:{H},zoompan=z='1.0+0.0006*on':d=1:s={W}x{H}:fps={FPS},noise=alls=6:allf=t,"
         f"fade=t=in:d=0.4,fade=t=out:st={dur-0.4}:d=0.4,format=yuv420p[v]", "-map", "[v]", "-map", "1:a",
@@ -1057,7 +1085,15 @@ def build(series, n, out, work, sdir=None):
 
     ids = sorted({c for s in ep["shots"] for c in s.get("c", [])})
     ids = [c for c in ids if any(c in x.get("c", []) and not x.get("clip") for x in ep["shots"])]
-    refs = cast_refs(sdir, cast, ids, work, provider) if ids else {}
+    if provider == "free":  # finished shots are kept with the script, so tomorrow's allowance continues from here
+        photo = json.load(open(os.path.join(sdir, "refs.json"))) if os.path.exists(os.path.join(sdir, "refs.json")) else {}
+        locked = [c for c in ids if c in photo]
+        if locked:  # never film a stranger as a real person
+            raise CQ.CinemaQualityError("Cinema quality: the free models cannot keep a real face from a photo ("
+                                        + ", ".join(locked) + "). Use an invented character or an approved paid provider.")
+        work_shots = os.path.join(sdir, "shots", f"ep{n:02d}")
+        os.makedirs(work_shots, exist_ok=True)
+    refs = cast_refs(sdir, cast, ids, work, provider) if ids and provider != "free" else {}
     vo = narrate([s["s"] for s in ep["shots"] if s["t"] == "vo" and not s.get("vo_url")], work)
     for k, s in enumerate(ep["shots"]):
         if s["t"] == "vo" and s.get("vo_url"):
@@ -1083,11 +1119,19 @@ def build(series, n, out, work, sdir=None):
                 rec["error"] = str(e)[:300]
                 return i, None, None, rec
         try:
+            if provider == "free":
+                fpath, furl = make_frame(s, cast, refs, work_shots, seed, provider=provider)
+                clip, model, errs = make_clip(s, cast, furl, work_shots, seed, s["d"], provider=provider)
+                rec.update(model=model or "still", errors=errs)
+                return i, fpath, clip, rec
             fpath, furl = make_frame(s, cast, refs, work, seed, cinema=cinema, provider=provider)
             rec["frame"] = furl
             clip, model, errs = make_clip(s, cast, furl, work, seed, s["d"], cinema=cinema, provider=provider)
             rec.update(model=model or "still", errors=errs)
             return i, fpath, clip, rec
+        except FM.Spent as e:
+            rec.update(waiting=True, error=str(e)[:300])
+            return i, None, None, rec
         except Exception as e:  # noqa: BLE001
             rec["error"] = str(e)[:300]
             return i, None, None, rec
@@ -1097,6 +1141,9 @@ def build(series, n, out, work, sdir=None):
 
     if cinema:
         failed = [str(i + 1) for i, f, clip, rec in results if not f or not clip]
+        if any(rec.get("waiting") for *_, rec in results):
+            raise FM.Spent(f"{len(results) - len(failed)} of {len(results)} shots filmed; today's free allowance is used. "
+                           "Run it again tomorrow and it carries on from here.")
         if failed:
             raise CQ.CinemaQualityError("Cinema quality: rejected shots " + ", ".join(failed) + "; check provider and shot duration; no fallback exported.")
     parts, vo_at, t = [], [], 0.0

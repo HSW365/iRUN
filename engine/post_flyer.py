@@ -21,6 +21,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 import db  # noqa: E402
+import footage  # noqa: E402
 import instagram  # noqa: E402
 import pinterest  # noqa: E402
 
@@ -89,6 +90,8 @@ def main():
         if not (ig or pin):
             continue
         if it.get("hold"):  # queued and ready, waiting for the owner's go
+            continue
+        if footage.held_reel(it):  # config/quality.json; stays queued until real footage replaces it
             continue
         at = dt.datetime.fromisoformat(it["at"].replace("Z", "+00:00"))
         if it.get("keep_cadence") and now - at > dt.timedelta(hours=6):

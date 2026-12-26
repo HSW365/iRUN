@@ -16,6 +16,9 @@ Score is synthesized (booms, braams, risers, ticking pulse). Optional voiceover 
   and each line is burned in as a caption). Any segment accepts "dur" to retime it; "title_dur"/"end_dur" at top level.
 
 Shots are full-res 1080x1920 stills made with Canva (see engine/canva_shots.py) in spec["shots_dir"].
+Real footage: when <shot>.mp4 sits next to the picture, the ad plays that clip instead (engine/free_motion.py makes
+them). iRun only posts a trailer once every shot is a real clip (engine/footage.py).
+Optional "motion": {"<shot>": "what moves in it"} directs each clip.
 
 Spec (queue item with "kind": "trailer"):
 {
@@ -134,6 +137,9 @@ class Trailer:
                 if a.shape[:2] != (H, W):
                     a = self._cover(a)
                 self.img[n] = a.astype(np.float32)
+        self.clips = {n: self._load_clip(os.path.join(d, n + ".mp4")) for n in self.img
+                      if os.path.exists(os.path.join(d, n + ".mp4"))}
+        self._now = 0.0; self._decoded = (None, None)
         self._timeline()
         for v in spec.get("vo", []):
             raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, v["file"]), "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
@@ -148,6 +154,32 @@ class Trailer:
         a = cv2.resize(a, (int(w * s + 1), int(h * s + 1)), interpolation=cv2.INTER_LANCZOS4)
         y0 = (a.shape[0] - H) // 2; x0 = (a.shape[1] - W) // 2
         return a[y0:y0 + H, x0:x0 + W]
+
+    def _load_clip(self, path):
+        """Frames at FPS as JPEG bytes: a dozen raw 1080x1920 clips would not fit in memory."""
+        raw = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-an", "-t", "4", "-vf",
+                                f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}",
+                                "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"], stdout=subprocess.PIPE)
+        out, size = [], W * H * 3
+        while True:
+            b = raw.stdout.read(size)
+            if len(b) < size:
+                break
+            out.append(cv2.imencode(".jpg", np.frombuffer(b, np.uint8).reshape(H, W, 3), [cv2.IMWRITE_JPEG_QUALITY, 95])[1])
+        if raw.wait() or not out:
+            raise RuntimeError(f"unreadable clip {path}")
+        return out
+
+    def plate(self, name):
+        """The picture for this shot right now: the clip's current frame, or the still when there is no clip."""
+        fr = self.clips.get(name)
+        if not fr:
+            return self.img[name]
+        key = (name, min(len(fr) - 1, int(self._now * FPS)))
+        if self._decoded[0] != key:
+            a = cv2.cvtColor(cv2.imdecode(fr[key[1]], cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB).astype(np.float32)
+            self._decoded = (key, a)
+        return self._decoded[1]
 
     # ---------- timeline ----------
     def _timeline(self):
@@ -473,9 +505,11 @@ class Trailer:
         return a + hi * np.array([14, 6, -10], np.float32) * (0.5 + warm)
 
     def shot(self, name, p, z0, z1, cx=0.5, cy=0.42, shake=(0, 0), warm=False, sat=1.0, contrast=1.12):
+        if name in self.clips:  # the footage moves by itself: keep the framing, drop the fake zoom
+            z0 = z1 = min(z0, z1)
         z = z0 + (z1 - z0) * ease_io(p); ox, oy = cx * W, cy * H
         M = np.float32([[z, 0, W / 2 - z * ox + shake[0]], [0, z, H / 2 - z * oy + shake[1]]])
-        a = cv2.warpAffine(self.img[name], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        a = cv2.warpAffine(self.plate(name), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         mp = os.path.join(ROOT, self.s["shots_dir"], f"{name}.mask.png")
         self._mask = None
         if os.path.exists(mp):  # a composited person: effects like traffic pass behind them
@@ -560,7 +594,7 @@ class Trailer:
         t = i / FPS
         g = next((x for x in self.segs if x["t0"] <= t < x["t1"]), self.segs[-1])
         p = (t - g["t0"]) / (g["t1"] - g["t0"]); k = g["kind"]
-        zoom = g.get("zoom")
+        zoom = g.get("zoom"); self._now = t - g["t0"]
         if k in ("open", "callback"):
             hit = g.get("hit", g["t0"] + 0.35); sh = self.shake(t, hit)
             z = zoom or ([1.32, 1.16] if k == "open" else [1.2, 1.1])

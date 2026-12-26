@@ -45,9 +45,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q requests pillow segno
+      - run: pip install -q requests pillow segno gradio_client
       - name: Cast reference portraits (once per series, kept in the repo)
         env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
           IRUN_MOVIE_ENGINE: ${{ vars.IRUN_MOVIE_ENGINE || 'auto' }}
@@ -69,7 +70,7 @@ jobs:
           if not shots:
               raise SystemExit("No matching episode shots")
           provider = movie.require_motion(shots)
-          if provider != "supplied":
+          if provider not in ("supplied", "free"):
               ids = sorted({c for s in shots if not s.get("clip") for c in s.get("c", [])})
               movie.cast_refs(folder, cast, ids, "/tmp/work", provider)
           print("Motion route:", provider)
@@ -103,7 +104,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli
-          pip install -q requests pillow segno numpy kokoro-onnx soundfile
+          pip install -q requests pillow segno numpy kokoro-onnx soundfile gradio_client
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts faster-whisper
       - name: Narrator model
         uses: actions/cache@v4
@@ -116,6 +117,7 @@ jobs:
       - name: Render episode ${{ matrix.ep }}
         id: r
         env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
           IRUN_MOVIE_ENGINE: ${{ vars.IRUN_MOVIE_ENGINE || 'auto' }}
@@ -155,7 +157,8 @@ jobs:
                   except Exception:
                       print("Media upload unavailable; download the workflow artifact.")
           else:
-              rep["status"] = "failed"
+              tail = open("out/log.txt").read()
+              rep["status"] = "waiting" if "free allowance is used" in tail else "failed"
               rep["log_tail"] = open("out/log.txt").read()[-4000:]
           json.dump(rep, open(f"content/review/{s}/ep{n}.json", "w"), indent=2)
           print(rep.get("status"), rep.get("video"))
@@ -176,6 +179,8 @@ jobs:
         if: always()
         run: |
           git config user.name "iRun" && git config user.email "irun@users.noreply.github.com"
-          git add content/review content/movie/*/refs.json 2>/dev/null || true
+          git add content/review 2>/dev/null || true
+          git add content/movie/*/refs.json 2>/dev/null || true
+          git add content/movie/*/shots 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Movie review: ${{ needs.plan.outputs.series }} ep ${{ matrix.ep }}"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 3)); done

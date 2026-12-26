@@ -1,0 +1,5 @@
+{
+  "_note": "hold_still_videos: still-picture videos render as drafts and never post on the owner's accounts. hold_scheduled_still_reels: also pause the ready-made still-picture Reels in flyer_posts.json.",
+  "hold_still_videos": true,
+  "hold_scheduled_still_reels": false
+}

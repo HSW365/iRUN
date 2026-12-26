@@ -10,30 +10,34 @@ label{display:block;margin:20px 0 6px;color:#a9abbd;font-size:13px;text-transfor
 input,textarea,select{width:100%;background:#13131c;border:1px solid #2b2b3d;border-radius:14px;color:inherit;padding:14px;font:inherit}
 textarea{min-height:170px}button{width:100%;border:0;border-radius:99px;padding:16px;font:700 17px system-ui;margin-top:14px;cursor:pointer}
 #go{background:linear-gradient(90deg,#9db4ff,#ff7ad9);color:#07070b;margin-top:28px}#inspire{background:#1b1b28;color:#f4f5fa}
-p.s{color:#8b8d9f;font-size:13px}a{color:#9db4ff}
+.cast{display:flex;gap:8px;flex-wrap:wrap}.cast button{width:auto;margin:0;padding:11px 16px;font:600 15px system-ui;background:#1b1b28;color:#f4f5fa}.cast button:focus-visible,#go:focus-visible,#inspire:focus-visible{outline:3px solid #9db4ff;outline-offset:2px}p.s{color:#8b8d9f;font-size:13px}a{color:#9db4ff}
 </style></head><body>
 <h1>Hello,<br><span>Director.</span></h1>
 <p>Give iRun the story in your mind. Use your keyboard mic to talk it in.</p>
 <form id="f">
+<label for="format">Kind of series</label>
+<select id="format"><option value="drama">Short drama</option><option value="romance">Romantic mini-series</option><option value="thriller">Cliffhanger thriller</option><option value="revenge">Underdog comeback</option><option value="family">Family drama</option><option value="promo">Promo drama for my product</option></select>
 <label for="title">Movie title (1-3 words)</label><input id="title" required maxlength="30">
 <label for="story">Story</label><textarea id="story" required maxlength="5000"></textarea>
 <button type="button" id="inspire">Inspire me</button>
+<div id="saved" hidden><label>Bring back a saved character</label><div class="cast" id="cast"></div></div>
 <label for="n1">Lead role</label><input id="n1" placeholder="Character name"><input id="p1" type="url" placeholder="Photo link (https, optional)">
 <label for="n2">Second role</label><input id="n2" placeholder="Character name"><input id="p2" type="url" placeholder="Photo link (https, optional)">
 <label for="eps">Episodes (about 1 minute each)</label>
 <select id="eps"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select>
 <button id="go">Make my movie</button>
 </form>
-<p class="s">Owner studio: GitHub opens, tap <b>Commit changes</b> and the script and render start. Movies require an active motion-generation provider and approved credits. No still-image movie fallback. Stories saved here are public. Only use photos you have permission to use. Finished drafts are never posted automatically. <a href="https://github.com/HSW365/iRUN/actions">Watch progress</a> · Have a whole book? Use the <a href="books.html">Book to Movie Studio</a>.</p>
+<p class="s">Owner studio: GitHub opens, tap <b>Commit changes</b> and the script and render start. Every shot is real moving footage, never a slideshow. On the free video models a series films a few shots a day until it is done. Stories saved here are public. Only use photos you have permission to use. Finished drafts are never posted automatically. <a href="https://github.com/HSW365/iRUN/actions">Watch progress</a> · Have a whole book? Use the <a href="books.html">Book to Movie Studio</a>.</p>
 <script>
 const $=i=>document.getElementById(i);
 const seeds=["A veteran comes home to Newark and finds his little brother running the block he left to escape.",
 "A single dad gets one night to win back the recording deal that could save his home.",
 "A man just released from prison has 48 hours to stop his daughter from repeating his mistake."];
 let k=0;$("inspire").onclick=()=>$("story").value=seeds[k++%seeds.length];
+fetch("content/cast.json").then(r=>r.ok?r.json():{}).then(c=>{for(const id of Object.keys(c)){const b=document.createElement("button");b.type="button";b.textContent="@"+id;b.title=c[id].look;b.onclick=()=>{const s=$("story");s.value+=(s.value&&!/\s$/.test(s.value)?" ":"")+"@"+id+" ";s.focus();};$("cast").append(b);}$("saved").hidden=!Object.keys(c).length;}).catch(()=>{});
 $("f").onsubmit=e=>{e.preventDefault();
 const slug=($("title").value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"movie")+"-"+Date.now().toString(36);
 const roles=[1,2].map(i=>({name:$("n"+i).value.trim(),photo:$("p"+i).value.trim()})).filter(r=>r.name);
-const body=JSON.stringify({title:$("title").value.trim(),story:$("story").value.trim(),episodes:+$("eps").value,quality:"cinema",roles},null,2);
+const body=JSON.stringify({title:$("title").value.trim(),story:$("story").value.trim(),episodes:+$("eps").value,format:$("format").value,quality:"cinema",roles},null,2);
 location.href="https://github.com/HSW365/iRUN/new/main?filename="+encodeURIComponent("content/movie/"+slug+"/story.json")+"&value="+encodeURIComponent(body);};
 </script></body></html>

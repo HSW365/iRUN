@@ -31,6 +31,7 @@ import accounts  # noqa: E402
 import companies  # noqa: E402
 import content_queue  # noqa: E402
 import flyer  # noqa: E402
+import footage  # noqa: E402
 import client_ad  # noqa: E402
 import db  # noqa: E402
 import faceless  # noqa: E402
@@ -152,6 +153,11 @@ def publish(acct, platform, mode, video, video_url, caption, row, title=None, ta
     ok, why = accounts.connected(login, platform)
     if mode != "live":
         return False
+    why_held = footage.held(acct, row.get("footage"))
+    if why_held:
+        row.update(status="held", error=why_held)
+        print(f"[{acct['id']}/{platform}] {why_held}")
+        return False
     if not ok:
         row["error"] = f"not posted: {why}"
         print(f"[{acct['id']}/{platform}] draft only: {why}")
@@ -249,13 +255,13 @@ def make_faceless(acct, ser, platforms, mode, outdir, queued=None, idea=None, st
     for platform in platforms:
         row = {"account": acct["id"], "platform": platform, "product_id": f"series:{ser['id']}", "hook": says[0],
                "caption": caption, "script": says, "voice": res["voice"], "status": "draft", "mode": mode,
-               "format": "faceless", "angle": script["title"], "media": {"style": style, "scenes": res["media"]}}
+               "footage": "stills", "format": "faceless", "angle": script["title"], "media": {"style": style, "scenes": res["media"]}}
         if video_url:
             row["video_url"] = video_url
         attempted |= publish(acct, platform, mode, video, video_url, caption, row, script["title"], script["hashtags"],
                              collab=ser.get("collaborators", ()), first_comment=first_comment)
         if db.enabled():
-            db.insert("irun_posts", row)
+            db.insert("irun_posts", {k: v for k, v in row.items() if k != "footage"})
         rows.append(row)
     if queued and attempted:
         content_queue.finish_faceless(qpath, qitem, rows)
@@ -307,7 +313,8 @@ def make_one(acct, product, platform, mode, outdir, queued=None):
         f.write(caption + "\n\n---\n" + "\n".join(script["beats"]))
 
     row = {"account": acct["id"], "platform": platform, "product_id": product["id"], "hook": script["beats"][0],
-           "caption": caption, "script": script["beats"], "voice": vsrc, "status": "draft", "mode": mode}
+           "caption": caption, "script": script["beats"], "voice": vsrc, "status": "draft", "mode": mode,
+           "footage": footage.of_trailer(qitem) if is_trailer else "stills"}
     video_url = None
     if db.enabled():
         video_url = db.upload_public(video, f"{slug}.mp4")
@@ -317,7 +324,7 @@ def make_one(acct, product, platform, mode, outdir, queued=None):
     if queued and attempted:
         content_queue.finish(qpath, qitem, row)
     if db.enabled():
-        db.insert("irun_posts", row)
+        db.insert("irun_posts", {k: v for k, v in row.items() if k != "footage"})
     print(json.dumps({"account": acct["id"], "platform": platform, "product": product["id"], "status": row["status"],
                       "source": source, "hook": row["hook"], "voice": vsrc, "video": video_url or video}, indent=2))
     return row
