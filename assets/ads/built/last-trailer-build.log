@@ -4,16 +4,9 @@ iRun credit check for trailer_job:
   iRun Brain   2 AI lanes up                          ok
   Disk         75.1 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-[narrator:kokoro] vo1.wav  Grandma found his best clip before he did.
-[narrator:kokoro] vo2.wav  It was buried in a five hour stream.
+[narrator:kokoro] vo1.wav  Hour five. The best play of his life.
+[narrator:kokoro] vo2.wav  And nobody clipped it.
 [narrator:kokoro] vo3.wav  Paste the link. Klip it finds the moment.
 [narrator:kokoro] vo4.wav  Cut vertical. Ready to post.
 [narrator:kokoro] vo5.wav  Plans start at ten dollars. Scan to sign up.
-[shots] grandma: pollinations
-[shots] kid: pollinations
-[shots] show: pollinations
-[shots] desk: pollinations
-[shots] paste: pollinations
-[shots] phone: pollinations
-[shots] win: pollinations
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/klipit-grandma-ad.mp4", "seconds": 19.25}
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/klipit-hour5-ad.mp4", "seconds": 19.25}
