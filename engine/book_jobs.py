@@ -92,11 +92,14 @@ def adapt_job(job, work):
         info = book.adapt(path, sdir, job["title"], job["author"], job["chapters"], job["eps"])
         cast = json.load(open(os.path.join(sdir, "cast.json")))
         eps = json.load(open(os.path.join(sdir, "episodes.json")))["episodes"]
+    cast["quality"] = "cinema"
     plan = {"book": info, "cast": cast, "episodes": eps}
     set_job(jid, plan=plan, progress="Casting: one portrait per character")
     write_series(plan, sdir)
     try:
-        movie.cast_refs(sdir, cast, None, os.path.join(work, "refs"))
+        # Casting previews must never initiate paid movie generation.
+        if movie.FREE:
+            movie.cast_refs(sdir, cast, None, os.path.join(work, "refs"))
     except Exception as e:  # noqa: BLE001  portraits are a preview; filming makes its own if this fails
         print("[book-jobs] cast portraits stopped:", str(e)[:200])
     rp = os.path.join(sdir, "refs.json")
@@ -164,7 +167,7 @@ def main():
         (adapt_job if step == "adapting" else render_job)(job, work)
     except BaseException as e:  # noqa: BLE001
         traceback.print_exc()
-        msg = str(e)[:300] if isinstance(e, ValueError) else (
+        msg = str(e)[:300] if isinstance(e, ValueError) or str(e).startswith("Cinema quality:") else (
             "Reading or writing the script failed. Tap Retry." if step == "adapting" else
             "Filming stopped early. Tap Retry to pick up where it left off.")
         set_job(job["id"], status="failed", error=msg)
