@@ -24,7 +24,7 @@ p.s{color:#8b8d9f;font-size:13px}a{color:#9db4ff}
 <select id="eps"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select>
 <button id="go">Make my movie</button>
 </form>
-<p class="s">Owner studio: GitHub opens, tap <b>Commit changes</b> and the script and render start. Stories saved here are public. Only use photos you have permission to use. Finished drafts are never posted automatically. <a href="https://github.com/HSW365/iRUN/actions">Watch progress</a> · Have a whole book? Use the <a href="books.html">Book to Movie Studio</a>.</p>
+<p class="s">Owner studio: GitHub opens, tap <b>Commit changes</b> and the script and render start. Movies require an active motion-generation provider and approved credits. No still-image movie fallback. Stories saved here are public. Only use photos you have permission to use. Finished drafts are never posted automatically. <a href="https://github.com/HSW365/iRUN/actions">Watch progress</a> · Have a whole book? Use the <a href="books.html">Book to Movie Studio</a>.</p>
 <script>
 const $=i=>document.getElementById(i);
 const seeds=["A veteran comes home to Newark and finds his little brother running the block he left to escape.",
@@ -34,6 +34,6 @@ let k=0;$("inspire").onclick=()=>$("story").value=seeds[k++%seeds.length];
 $("f").onsubmit=e=>{e.preventDefault();
 const slug=($("title").value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"movie")+"-"+Date.now().toString(36);
 const roles=[1,2].map(i=>({name:$("n"+i).value.trim(),photo:$("p"+i).value.trim()})).filter(r=>r.name);
-const body=JSON.stringify({title:$("title").value.trim(),story:$("story").value.trim(),episodes:+$("eps").value,roles},null,2);
+const body=JSON.stringify({title:$("title").value.trim(),story:$("story").value.trim(),episodes:+$("eps").value,quality:"cinema",roles},null,2);
 location.href="https://github.com/HSW365/iRUN/new/main?filename="+encodeURIComponent("content/movie/"+slug+"/story.json")+"&value="+encodeURIComponent(body);};
 </script></body></html>
