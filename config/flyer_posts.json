@@ -1194,13 +1194,16 @@
   "at": "2026-12-26T23:00:00Z",
   "account": "hoodstar365",
   "caption": "Your customers ask ChatGPT who to hire now. Does it say your name? \ud83e\udd16\n\nRun the free HSW365 AI visibility audit: one AI answer check and twelve site checks, scored in about a minute.\n\nFree. No card, no call needed.\nScan the QR or tap the link in bio.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-26T23:53:27.665348+00:00",
+  "post_id": "18178926319460197",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4061002226450040252"
  },
  {
   "id": "svc-10-reel-lead-network",
@@ -3272,5 +3275,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-09T17:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/aeo-audit/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "Your customers ask ChatGPT who to hire now. Does it say your name? \ud83e\udd16\n\nRun the free HSW365 AI visibility audit: one AI answer check and twelve site checks, scored in about a minute.\n\nFree. No card, no call needed.\nScan the QR or tap the link in bio.\n\n#chatgpt #aisearch #seo #localseo #answerengineoptimization #smallbusinesstips #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-09-story-aeo-audit-r2",
+  "base_id": "svc-09-story-aeo-audit",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-17T23:00:00Z"
  }
 ]
