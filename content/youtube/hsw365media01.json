@@ -224,9 +224,13 @@
    "mb": 11.3,
    "id": "m-s2",
    "kind": "story_short",
-   "status": "waiting_for_you",
+   "status": "live",
    "made": "2026-12-24T03:08:24+00:00",
-   "footage": "Mixkit free license"
+   "footage": "Mixkit free license",
+   "uploaded": "2026-12-26T02:39:14+00:00",
+   "url": "https://www.youtube.com/shorts/uf0YRKyMCdo",
+   "video_id": "uf0YRKyMCdo",
+   "privacy": "public"
   },
   "m-L1": {
    "seconds": 117.5,
@@ -648,6 +652,18 @@
    "at": "2026-12-25T20:47:49+00:00",
    "agent": "description-writer",
    "text": "SEO description and links set on m-s1",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T02:39:14+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-s2: AI writes a contractor estimate in 60 seconds -> https://www.youtube.com/shorts/uf0YRKyMCdo",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T02:39:14+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-s2",
    "status": "done"
   }
  ],
@@ -1279,7 +1295,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-25T22:12:04+00:00",
+ "updated": "2026-12-26T02:39:15+00:00",
  "trends": [
   "business",
   "agents",
@@ -1295,5 +1311,5 @@
   "shorts"
  ],
  "questions": [],
- "last_upload": "2026-12-25T20:47:49+00:00"
+ "last_upload": "2026-12-26T02:39:14+00:00"
 }
