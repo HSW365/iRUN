@@ -59,6 +59,16 @@
   },
   {
    "kind": "photo",
+   "image": "assets/facebook/cards/partner-tree.jpg",
+   "link": "https://hsw365.net/products/queenee-website-build",
+   "source": "partner:partner-tree",
+   "caption": "I'm looking to partner with a tree removal pro in South Jersey. I build websites for local contractors and set up the tools that bring in more calls. If that's you, or you know someone, comment below or send us a message.\n\n#treeservice #southjersey #hsw365media",
+   "id": "2026-12-26-1200-partner-tree",
+   "at": "2026-12-26T17:00:00Z",
+   "done": false
+  },
+  {
+   "kind": "photo",
    "image": "assets/facebook/cards/006-secured365.jpg",
    "caption": "Small businesses are the easiest target for hackers.\n\n1. One bad email link can lock your files\n2. Most owners have no backup plan\n3. 24/7 AI defense watches for you\n\nWould your business keep running if your email got hacked tomorrow?\n\nSECURED365: Shield Pro $29.99/mo. Scan the QR on the card or tap the link to start.\n\n👉 https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense\n\n#cybersecurity #smallbusiness #databreach #hsw365media",
    "link": "https://hsw365.net/products/secured365-shield-pro-full-spectrum-ai-cyber-defense",
@@ -79,6 +89,16 @@
   },
   {
    "kind": "photo",
+   "image": "assets/facebook/cards/partner-handyman.jpg",
+   "link": "https://hsw365.net/products/queenee-website-build",
+   "source": "partner:partner-handyman",
+   "caption": "I'm looking to partner with a handyman in South Jersey. I build websites for local contractors and set up the tools that bring in more calls. If that's you, or you know someone, comment below or send us a message.\n\n#handyman #southjersey #hsw365media",
+   "id": "2026-12-27-1200-partner-handyman",
+   "at": "2026-12-27T17:00:00Z",
+   "done": false
+  },
+  {
+   "kind": "photo",
    "image": "assets/facebook/cards/008-front-office.jpg",
    "caption": "You're the owner, not the receptionist.\n\n1. Calls, texts and bookings eat your day\n2. AI answers, books and follows up\n3. You show up and do the work you love\n\nWhat part of running the business takes the most time away from the actual work?\n\nAI Front Office: $997/mo. Scan the QR on the card or tap the link to start.\n\n👉 https://hsw365.github.io/HSW365MEDIA/agency/contractors.html\n\n#smallbusinessowner #automation #aiagents #hsw365media",
    "link": "https://hsw365.github.io/HSW365MEDIA/agency/contractors.html",
@@ -95,6 +115,16 @@
    "source": "card:9",
    "id": "2026-12-28-0900-card",
    "at": "2026-12-28T14:00:00Z",
+   "done": false
+  },
+  {
+   "kind": "photo",
+   "image": "assets/facebook/cards/partner-powerwash.jpg",
+   "link": "https://hsw365.net/products/queenee-website-build",
+   "source": "partner:partner-powerwash",
+   "caption": "I'm looking to partner with a power washing pro in South Jersey. I build websites for local contractors and set up the tools that bring in more calls. If that's you, or you know someone, comment below or send us a message.\n\n#powerwashing #southjersey #hsw365media",
+   "id": "2026-12-28-1200-partner-powerwash",
+   "at": "2026-12-28T17:00:00Z",
    "done": false
   },
   {
@@ -188,5 +218,10 @@
    "done": false
   }
  ],
- "updated_at": "2026-12-25T23:34:16.992896+00:00"
+ "updated_at": "2026-12-26T00:23:01.009007+00:00",
+ "partners": [
+  "partner-tree",
+  "partner-handyman",
+  "partner-powerwash"
+ ]
 }

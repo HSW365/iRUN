@@ -166,7 +166,7 @@ def qr_tile(link, size):
     return t
 
 
-def render_card(card, svc, n):
+def render_card(card, svc, n, eyebrow=None, out_name=None):
     """One 4:5 value card: eyebrow, giant hook with the key word in the service accent, 3 numbered points, QR band."""
     a1, a2 = svc.get("accent", ["#38BDF8", "#8BF7FF"])[:2]
     base = svc.get("base", "#07080d")
@@ -188,7 +188,7 @@ def render_card(card, svc, n):
     # top bar: logo left, eyebrow chip right
     lg = logo_tile(84)
     cv.alpha_composite(lg, (M, 60))
-    eb = f"SAVE THIS  \u2022  TIP {n:02d}"
+    eb = eyebrow or f"SAVE THIS  \u2022  TIP {n:02d}"
     fe = font("mono", 26)
     ew = d.textlength(eb, font=fe)
     ex, ey = W - M - ew - 40, 60 + (lg.height - 58) // 2
@@ -252,7 +252,7 @@ def render_card(card, svc, n):
     d.text((tx, ny + 46), svc.get("price", ""), font=font("semi", 28), fill=(200, 204, 214, 255))
 
     os.makedirs(CARDS, exist_ok=True)
-    out = os.path.join(CARDS, f"{n:03d}-{card['service']}.jpg")
+    out = os.path.join(CARDS, out_name or f"{n:03d}-{card['service']}.jpg")
     cv.convert("RGB").save(out, quality=92, optimize=True)
     return os.path.relpath(out, ROOT)
 
@@ -269,7 +269,8 @@ def fb_caption(text, link, tags_base, extra_tags=None, limit_tags=4):
         if t.lower() not in [k.lower() for k in keep]:
             keep.append(t)
     keep = keep[:limit_tags - 1] + [t for t in tags_base if t.lower() not in [k.lower() for k in keep[:limit_tags - 1]]][:1]
-    return f"{body}\n\n\U0001F449 {link}\n\n{' '.join(keep[:limit_tags])}".strip()
+    mid = f"\n\n\U0001F449 {link}" if link else ""
+    return f"{body}{mid}\n\n{' '.join(keep[:limit_tags])}".strip()
 
 
 def card_caption(card, svc, base_tags):
@@ -382,6 +383,26 @@ def plan():
             q["items"].append(item)
             have.add(iid)
             added += 1
+    # "Looking to partner with a [trade] pro" posts: one a day at partner_time, each posted once. People who comment or
+    # message the Page get answered from the Replies panel on facebook.html (the owner presses Send).
+    posted = set(q.setdefault("partners", []))
+    pending = [pp for pp in cfg.get("partner_posts", []) if pp["id"] not in posted]
+    day = today
+    while pending and day <= today + dt.timedelta(days=DAYS_AHEAD + len(pending)):
+        at = slot_time(day, cfg.get("partner_time", "12:00"), tz)
+        taken = any(i["at"][:10] == at.isoformat()[:10] and i.get("source", "").startswith("partner:") for i in q["items"])
+        if at >= now and not taken:
+            pp = pending.pop(0)
+            svc = svcs.get("queenee") or next(iter(svcs.values()))
+            card = {"service": "queenee", "hook": pp["hook"], "points": pp["points"]}
+            img = render_card(card, {**svc, "cta": "COMMENT OR MESSAGE US"}, 0, eyebrow="NOW PARTNERING", out_name=f"{pp['id']}.jpg")
+            q["items"].append({"kind": "photo", "image": img, "link": svc["link"], "source": f"partner:{pp['id']}",
+                               "caption": fb_caption(pp["caption"], "", cfg["hashtags_base"], pp.get("tags")),
+                               "id": f"{at.date().isoformat()}-{cfg.get('partner_time', '12:00').replace(':', '')}-{pp['id']}",
+                               "at": at.isoformat().replace("+00:00", "Z"), "done": False})
+            q["partners"].append(pp["id"])
+            added += 1
+        day += dt.timedelta(days=1)
     allowed = {sl["kind"] for sl in cfg["slots"]}
     live_reels = {r["video"] for r in lib["reel"]}
     q["items"] = [i for i in q["items"] if i.get("done") or (

@@ -7,6 +7,10 @@
 //   POST {a:"status", t}                            owner only: connected Page, Pages to pick from, autopilot on/off
 //   POST {a:"set_page", t, account, page_id}        owner only: the Page iRun posts to for that account
 //   POST {a:"set_live", t, account, live}           owner only: turns the daily Page autopilot on or off
+//   POST {a:"inbox", t, account}                    owner only: newest Page messages + comments on the Page's posts
+//   POST {a:"reply", t, account, kind, to, text}    owner only, on the owner's press: answers a message or comment
+//   POST {a:"make_demo", t, business, trade, phone, area}  owner only: a private QUEENEE demo site -> {link}
+//                                                   Replies only go to people who wrote to the Page first.
 //
 // Owner token = the HSW365 owner PIN session (owner-pin function, localStorage "hsw_owner").
 // Page token lands in irun_tokens as "facebook:<account>" (value = Page token, refresh_value = Page id). Page tokens made
@@ -17,7 +21,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const SITE = "https://hsw365.github.io/iRUN/";
 const REDIRECT = SITE + "callback.html"; // must be in the Meta app's Valid OAuth Redirect URIs
-const SCOPES = "pages_show_list,pages_read_engagement,pages_manage_posts,business_management";
+const SCOPES = "pages_show_list,pages_read_engagement,pages_manage_posts,business_management,pages_messaging,pages_read_user_content,pages_manage_engagement";
 const V = "v23.0";
 const GRAPH = `https://graph.facebook.com/${V}`;
 
@@ -189,6 +193,68 @@ async function setLive(b: any) {
   return json({ ok: true, live: on });
 }
 
+async function pageToken(account: string) {
+  const { data } = await db.from("irun_tokens").select("value,refresh_value").eq("name", `facebook:${account}`).maybeSingle();
+  if (!data?.value) throw new Error("Connect your Facebook Page first.");
+  return { tok: String(data.value), pid: String(data.refresh_value) };
+}
+async function fb(path: string, tok: string, init?: RequestInit) {
+  const r = await fetch(`${GRAPH}/${path}${path.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(tok)}`, init);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error("Facebook: " + (j.error?.message || r.status));
+  return j;
+}
+
+async function inbox(b: any) {
+  if (!(await isOwner(b.t))) return json({ error: "Sign in with your owner PIN first." }, 401);
+  const { tok, pid } = await pageToken(cleanAccount(b.account));
+  const items: any[] = [];
+  const conv = await fb(`${pid}/conversations?platform=messenger&limit=25&fields=updated_time,participants,messages.limit(1){message,from,created_time}`, tok).catch((e) => ({ error: String(e.message) }));
+  for (const c of conv.data ?? []) {
+    const m = c.messages?.data?.[0];
+    const who = (c.participants?.data ?? []).find((p: any) => p.id !== pid);
+    if (!m || !who || m.from?.id === pid) continue; // already answered
+    const age = Date.now() - Date.parse(m.created_time);
+    items.push({ kind: "message", to: who.id, name: who.name, text: m.message ?? "", at: m.created_time, open: age < 24 * 3600e3 });
+  }
+  const posts = await fb(`${pid}/posts?limit=15&fields=id,message,created_time,comments.limit(50).filter(stream){id,from,message,created_time,comment_count}`, tok).catch((e) => ({ error: String(e.message) }));
+  for (const p of posts.data ?? []) for (const c of p.comments?.data ?? []) {
+    if (!c.from || c.from.id === pid || c.comment_count > 0) continue;
+    items.push({ kind: "comment", to: c.id, name: c.from.name, text: c.message ?? "", at: c.created_time, post: String(p.message ?? "").slice(0, 80), open: true });
+  }
+  items.sort((a, b2) => Date.parse(b2.at) - Date.parse(a.at));
+  return json({ items, errors: [conv.error, posts.error].filter(Boolean) });
+}
+
+async function reply(b: any) {
+  if (!(await isOwner(b.t))) return json({ error: "Sign in with your owner PIN first." }, 401);
+  const { tok, pid } = await pageToken(cleanAccount(b.account));
+  const text = String(b.text ?? "").trim().slice(0, 1900), to = String(b.to ?? "");
+  if (!text || !/^[\d_]+$/.test(to)) return json({ error: "Write a reply first." }, 400);
+  const post = (path: string, body: unknown) => fb(path, tok, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (b.kind === "message") await post(`${pid}/messages`, { recipient: { id: to }, messaging_type: "RESPONSE", message: { text } });
+  else if (b.kind === "private") await post(`${pid}/messages`, { recipient: { comment_id: to }, message: { text } });
+  else if (b.kind === "comment") await post(`${to}/comments`, { message: text });
+  else return json({ error: "Unknown reply type." }, 400);
+  return json({ ok: true });
+}
+
+const LOOKS: Record<string, string> = { tree: "green", lawn: "green", landscap: "green", snow: "green", wash: "sky", window: "sky", roof: "sky", gutter: "sky", concrete: "stone", mason: "stone", paver: "stone", deck: "coast", patio: "coast" };
+async function makeDemo(b: any) {
+  if (!(await isOwner(b.t))) return json({ error: "Sign in with your owner PIN first." }, 401);
+  const clip = (v: unknown, n: number) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+  const business = clip(b.business, 100), trade = clip(b.trade, 40), phone = clip(b.phone, 30), area = clip(b.area, 80) || "South Jersey";
+  if (business.length < 2 || trade.length < 2 || phone.replace(/\D/g, "").length < 10) return json({ error: "Add the business name, their trade and a 10-digit phone." }, 400);
+  const look = Object.entries(LOOKS).find(([k]) => trade.toLowerCase().includes(k))?.[1] ?? "handy";
+  const T = trade.replace(/\b\w/g, (c) => c.toUpperCase());
+  const invite = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const demo = { business, area, phone, look, theme: 0, headline: `${T} done right in ${area.split(",")[0]}.`, sub: `${T} in ${area} and nearby towns`,
+    services: `${T}|Free estimates|Repairs`, email: "", url: "", address: "", source: "facebook-reply" };
+  const { error } = await db.from("qn_contracts").insert({ invite, demo });
+  if (error) throw new Error(error.message);
+  return json({ ok: true, link: `https://hsw365.github.io/queenee/site.html#${invite}` });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const url = new URL(req.url);
@@ -202,6 +268,9 @@ Deno.serve(async (req) => {
     if (b.a === "status") return await status(b);
     if (b.a === "set_page") return await setPage(b);
     if (b.a === "set_live") return await setLive(b);
+    if (b.a === "inbox") return await inbox(b);
+    if (b.a === "reply") return await reply(b);
+    if (b.a === "make_demo") return await makeDemo(b);
     return json({ error: "Unknown action." }, 400);
   } catch (e) {
     return json({ error: String(e instanceof Error ? e.message : e) }, 500);

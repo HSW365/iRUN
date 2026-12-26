@@ -349,5 +349,53 @@
       ]
     }
   ],
-  "_reels": "7 PM Reels come only from assets/facebook/reels/ready.json: real-looking people that passed the owner's look. Cartoon or obviously AI Reels never post here. With none ready, the 7 PM slot is skipped."
+  "_reels": "7 PM Reels come only from assets/facebook/reels/ready.json: real-looking people that passed the owner's look. Cartoon or obviously AI Reels never post here. With none ready, the 7 PM slot is skipped.",
+  "partner_time": "12:00",
+  "partner_posts": [
+    {
+      "id": "partner-tree",
+      "trade": "tree pro",
+      "hook": "Looking to partner with a *tree pro* in South Jersey",
+      "points": [
+        "A website that brings you calls",
+        "Missed calls answered 24/7",
+        "Show up first on Google Maps"
+      ],
+      "caption": "I'm looking to partner with a tree removal pro in South Jersey. I build websites for local contractors and set up the tools that bring in more calls. If that's you, or you know someone, comment below or send us a message.",
+      "tags": [
+        "#treeservice",
+        "#southjersey"
+      ]
+    },
+    {
+      "id": "partner-handyman",
+      "trade": "handyman",
+      "hook": "Looking to partner with a *handyman* in South Jersey",
+      "points": [
+        "A website that brings you calls",
+        "Missed calls answered 24/7",
+        "Show up first on Google Maps"
+      ],
+      "caption": "I'm looking to partner with a handyman in South Jersey. I build websites for local contractors and set up the tools that bring in more calls. If that's you, or you know someone, comment below or send us a message.",
+      "tags": [
+        "#handyman",
+        "#southjersey"
+      ]
+    },
+    {
+      "id": "partner-powerwash",
+      "trade": "power washing pro",
+      "hook": "Looking to partner with a *power washing* pro in South Jersey",
+      "points": [
+        "A website that brings you calls",
+        "Missed calls answered 24/7",
+        "Show up first on Google Maps"
+      ],
+      "caption": "I'm looking to partner with a power washing pro in South Jersey. I build websites for local contractors and set up the tools that bring in more calls. If that's you, or you know someone, comment below or send us a message.",
+      "tags": [
+        "#powerwashing",
+        "#southjersey"
+      ]
+    }
+  ]
 }

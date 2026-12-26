@@ -52,6 +52,13 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
 .post pre{white-space:pre-wrap;margin:0;font:13px/1.45 system-ui;color:#e5e7eb;max-height:220px;overflow:auto}
 .big{height:54px;font-size:17px}
 @media(max-width:520px){.post{grid-template-columns:1fr}.post img,.post video{width:100%}}
+
+.rp{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;margin:12px 0}
+.rp .who{font-weight:700}.rp .said{opacity:.85;margin:6px 0 10px;white-space:pre-wrap}
+.rp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rp textarea{width:100%;min-height:150px;margin-top:8px}
+.rp input,.rp textarea{box-sizing:border-box}
+.rp textarea{background:#0a0a10;color:#fff;border:1px solid var(--line2);border-radius:8px;padding:10px;font:15px var(--mono)}
+@media(max-width:560px){.rp .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -109,6 +116,7 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
         <div class="slot"><b>9 AM</b><span>Value card people save and share</span></div>
         <div class="slot"><b>1 PM</b><span>Second value card</span></div>
         <div class="slot"><b>7 PM</b><span>Reel with real-looking people, after you approve it</span></div>
+        <div class="slot"><b>Noon</b><span>"Looking to partner with a tree pro, handyman, power washer" posts, one a day</span></div>
       </div>
       <ul>
         <li>Hook in the first line, short lines, a question at the end so people comment.</li>
@@ -126,6 +134,13 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
       <p id="livestate"><span class="pill off">Autopilot off</span></p>
       <div class="row"><button class="btn btn-acc big" id="live">Start daily posting</button><button class="btn" id="stop" hidden>Pause posting</button></div>
       <div class="msg" id="m5" role="status"></div>
+    </div>
+    <div class="step" id="s6">
+      <h2><span class="n">6</span>Replies</h2>
+      <p>When a contractor comments on a partner post or messages your Page, they show up here. Make their demo site in one tap, look over the reply, then press Send. Nothing goes out until you press it.</p>
+      <div class="row"><button class="btn" id="inb">Check for replies</button></div>
+      <div id="inbox"></div>
+      <div class="msg" id="m6" role="status"></div>
     </div>
   </section>
 </main>
@@ -233,6 +248,44 @@ input:focus,select:focus{outline:none;border-color:var(--acc)}
     say($("m5"), "Paused. Nothing posts until you start it again.", true); liveUI(false);
   };
 
+
+  const REPLY = (name, link) => "Hi " + (name || "there").split(" ")[0] + ", thanks for reaching out. I built you a free preview of a website for your business: " + link +
+    "\n\nIt has your services, your number and a free estimate form. At the bottom you can sign up in one tap for the website, plus CallTwin to answer the calls you miss on a job, Estimates365 for same-day estimates, SECURED365 to protect your business email, and Google SEO so people nearby find you first on Google Maps ($99 a month, and the first audit is free).\n\nWant me to put your own job photos on it?";
+  let items = [];
+  function drawInbox() {
+    $("inbox").innerHTML = items.length ? items.map((it, n) => '<div class="rp" data-n="' + n + '"><div class="who">' + esc(it.name) + " · " + (it.kind === "message" ? "Message" : "Comment") + " · " + esc(fmt(it.at)) + '</div>' +
+      (it.post ? '<div class="when">On: ' + esc(it.post) + "</div>" : "") + '<div class="said">' + esc(it.text) + "</div>" +
+      (it.kind === "message" && !it.open ? "<p>This message is more than 24 hours old, so Facebook won't let the Page answer it. Reply from your phone's Messenger instead.</p>" :
+      '<div class="two"><input placeholder="Business name" data-f="business" value="' + esc(it.name) + '"><input placeholder="Trade, like tree service" data-f="trade"><input placeholder="Business phone" data-f="phone" inputmode="tel"><input placeholder="Town" data-f="area" value="South Jersey"></div>' +
+      '<div class="row"><button class="btn" data-do="demo">Make their demo site</button></div><textarea data-f="text" placeholder="Your reply"></textarea>' +
+      '<div class="row">' + (it.kind === "comment" ? '<button class="btn btn-acc" data-do="private">Send as private message</button><button class="btn" data-do="comment">Reply on the post</button>' : '<button class="btn btn-acc" data-do="message">Send</button>') + "</div>") +
+      '<div class="msg" role="status"></div></div>').join("") : "<p>No new comments or messages right now.</p>";
+  }
+  $("inb").onclick = async () => {
+    $("inb").textContent = "Checking…";
+    const r = await post({ a: "inbox" });
+    $("inb").textContent = "Check for replies";
+    if (r.error) return say($("m6"), r.error);
+    items = r.items || []; drawInbox();
+    say($("m6"), (r.errors || []).length ? "Some replies couldn't load: " + r.errors.join(" ") + " If Facebook asks, connect your Page again so iRun can read messages." : items.length + " waiting.", !(r.errors || []).length);
+  };
+  $("inbox").onclick = async (e) => {
+    const b = e.target.closest("[data-do]"); if (!b) return;
+    const box = b.closest(".rp"), it = items[+box.dataset.n], m = box.querySelector(".msg"), f = (k) => box.querySelector('[data-f="' + k + '"]');
+    b.disabled = true;
+    try {
+      if (b.dataset.do === "demo") {
+        const r = await post({ a: "make_demo", business: f("business").value, trade: f("trade").value, phone: f("phone").value, area: f("area").value });
+        if (r.error) return say(m, r.error);
+        f("text").value = REPLY(it.name, r.link); say(m, "Demo site made. Look over the reply, then press Send.", true);
+      } else {
+        if (!f("text").value.trim()) return say(m, "Make their demo site or write a reply first.");
+        const r = await post({ a: "reply", kind: b.dataset.do, to: it.to, text: f("text").value });
+        if (r.error) return say(m, r.error);
+        say(m, "Sent to " + it.name + ".", true); box.querySelectorAll("button").forEach((x) => x.disabled = true); return;
+      }
+    } finally { if (!box.querySelector(".msg.ok") || b.dataset.do === "demo") b.disabled = false; }
+  };
   if (q.get("connected")) say($("m3"), q.get("page") ? "Facebook connected. Posts go to " + q.get("page") + "." : "Facebook connected. Pick your Page below.", true);
   loadQueue();
   window.addEventListener("hsw-owner", (e) => { if (e.detail && e.detail.owner) refresh(); });
