@@ -1,0 +1,173 @@
+{
+  "kind": "trailer",
+  "account": "hoodstar365",
+  "product": "klipit",
+  "platform": "instagram",
+  "shots_dir": "content/shots/klipit-grandma",
+  "accent": "#FF2D95",
+  "title": "KLIPIT",
+  "presents": "GRANDMA SAW IT FIRST",
+  "look": "bright",
+  "title_style": "photo",
+  "slam_style": "block",
+  "cut_style": "whip",
+  "end_style": "center",
+  "bug": {
+    "text": "KLIPIT",
+    "pos": "tr"
+  },
+  "score": {
+    "shift": 3,
+    "tempo": 1.15
+  },
+  "narrator": {
+    "blend": {
+      "af_heart": 0.6,
+      "af_bella": 0.4
+    },
+    "tone": "bright",
+    "speed": 1.04,
+    "exag": 0.75
+  },
+  "shot_prompts": {
+    "grandma": "candid vertical iPhone photo of a Puerto Rican grandmother in a floral house dress screaming with laughter at a phone in her sunny kitchen, one hand on her chest, coffee pot on the stove, real lived-in home, handheld, imperfect framing, raw UGC look",
+    "kid": "candid vertical iPhone close-up of a 19-year-old Latino guy with messy hair and a gaming headset around his neck standing in a kitchen doorway, confused, just woke up, morning light, real lived-in home, handheld, imperfect framing, raw UGC look",
+    "show": "candid vertical iPhone photo of a grandmother holding a phone up to her grandson's face in a kitchen, both leaning in, his eyes wide, morning sun, real lived-in home, handheld, imperfect framing, raw UGC look",
+    "desk": "candid vertical iPhone photo of a cluttered bedroom gaming desk in morning light, monitor with a very long blank video timeline, empty chair, snack wrappers, real lived-in home, handheld, imperfect framing, raw UGC look",
+    "paste": "over-the-shoulder candid vertical iPhone photo of a young man's hands on a laptop at a kitchen table with a plate of eggs and toast, morning sun, real lived-in home, handheld, imperfect framing, raw UGC look",
+    "phone": "candid vertical iPhone photo of a hand holding a phone showing a grid of colorful vertical gaming video thumbnails, sunny kitchen blurred behind, real lived-in home, handheld, imperfect framing, raw UGC look",
+    "win": "candid vertical iPhone photo of a grandmother and her grandson laughing together at a kitchen table looking at a phone, she is hugging his neck, warm morning sun, real lived-in home, handheld, imperfect framing, raw UGC look"
+  },
+  "open": {
+    "shot": "grandma",
+    "impact": "MIJO, IS THIS YOU?!",
+    "cy": 0.45,
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "kid",
+      "cy": 0.45,
+      "zoom": [
+        1.05,
+        1.2
+      ],
+      "dur": 1.1
+    },
+    {
+      "shot": "show",
+      "cy": 0.42,
+      "zoom": [
+        1.08,
+        1.22
+      ],
+      "dur": 1.1
+    },
+    {
+      "shot": "desk",
+      "cy": 0.5,
+      "dur": 1.1
+    },
+    {
+      "card": {
+        "title": "KLIPIT · STREAM SCANNED",
+        "tag": "FOUND",
+        "rows": [
+          [
+            "00:48:12",
+            "THE SCREAM"
+          ],
+          [
+            "02:15:33",
+            "CHAT LOSES IT"
+          ],
+          [
+            "04:02:51",
+            "LAST-SECOND WIN"
+          ]
+        ]
+      },
+      "bg": "desk",
+      "dur": 1.7
+    }
+  ],
+  "slams": [
+    {
+      "word": "PASTE",
+      "shot": "paste",
+      "dur": 1.2
+    },
+    {
+      "word": "CLIP",
+      "shot": "phone",
+      "dur": 1.2
+    },
+    {
+      "word": "POST",
+      "shot": "show",
+      "dur": 1.2
+    }
+  ],
+  "callback": {
+    "shot": "grandma",
+    "impact": "KLIPPED",
+    "cy": 0.45,
+    "dur": 1.3
+  },
+  "payoff": [
+    {
+      "shot": "win",
+      "cy": 0.42,
+      "dur": 1.9,
+      "sub": "Paste the stream. Post the klips."
+    }
+  ],
+  "vo_lines": [
+    [
+      0.3,
+      "Grandma found his best clip before he did."
+    ],
+    [
+      3.5,
+      "It was buried in a five hour stream."
+    ],
+    [
+      8.3,
+      "Paste the link. Klip it finds the moment.",
+      "Paste the link. KLIPIT finds the moment."
+    ],
+    [
+      11.8,
+      "Cut vertical. Ready to post."
+    ],
+    [
+      16.3,
+      "Plans start at ten dollars. Scan to sign up."
+    ]
+  ],
+  "vo_captions": true,
+  "duck": 0.62,
+  "end_dur": 4.0,
+  "end": {
+    "wordmark": [
+      "KLIP",
+      "IT"
+    ],
+    "tagline": "Paste the stream. Post the clips.",
+    "cta": "SCAN TO SIGN UP",
+    "lines": [
+      "YOUTUBE · TWITCH",
+      "PLANS FROM $10/MONTH"
+    ],
+    "fine": "Starter $10 · Pro $20 · Elite $40",
+    "link": "https://klipit.onrender.com/?signup=pro&src=ig-grandma"
+  },
+  "caption": "Twitch clipper for streamers: Grandma found his best clip before he did.\n\nYour best moment is sitting in a five hour stream right now. Paste your YouTube or Twitch link into KLIPIT and it cuts the best parts into vertical clips, ready for Reels, TikTok and Shorts.\n\nStarter $10, Pro $20, Elite $40 a month.\n\nScan the QR to sign up, or go to klipit.onrender.com\n\nPeople in this ad are AI-generated.",
+  "hashtags": [
+    "twitchclips",
+    "streamer",
+    "twitchstreamer",
+    "contentcreator",
+    "klipit"
+  ]
+}
