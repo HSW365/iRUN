@@ -91,5 +91,6 @@ def main():
 
 
 if __name__ == "__main__":
-    __import__("budget").preflight("face_jobs")  # iRun credit check: no surprise limits before a big job
+    if "--peek" not in sys.argv:  # peek prints only the count (read by the workflow)
+        __import__("budget").preflight("face_jobs")  # iRun credit check: no surprise limits before a big job
     main()
