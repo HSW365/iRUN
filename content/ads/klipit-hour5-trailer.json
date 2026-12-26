@@ -1,0 +1,176 @@
+{
+  "kind": "trailer",
+  "account": "hoodstar365",
+  "product": "klipit",
+  "platform": "instagram",
+  "shots_dir": "content/shots/klipit-buried",
+  "accent": "#FF2D95",
+  "title": "KLIPIT",
+  "presents": "NOBODY CLIPPED IT",
+  "look": "dark",
+  "title_style": "photo",
+  "slam_style": "block",
+  "cut_style": "flash",
+  "end_style": "center",
+  "bug": {
+    "text": "KLIPIT",
+    "pos": "tr"
+  },
+  "score": {
+    "shift": -2,
+    "tempo": 1.2
+  },
+  "narrator": {
+    "blend": {
+      "am_onyx": 0.6,
+      "am_michael": 0.4
+    },
+    "tone": "deep",
+    "speed": 1.02,
+    "exag": 0.65
+  },
+  "shot_prompts": {},
+  "open": {
+    "shot": "win",
+    "impact": "HOUR FIVE",
+    "cy": 0.36,
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "streamer",
+      "cy": 0.36,
+      "zoom": [
+        1.05,
+        1.18
+      ],
+      "dur": 1.1
+    },
+    {
+      "shot": "editing",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "dur": 1.2
+    },
+    {
+      "shot": "tense",
+      "cy": 0.38,
+      "zoom": [
+        1.12,
+        1.26
+      ],
+      "dur": 1.0
+    },
+    {
+      "card": {
+        "title": "KLIPIT · STREAM SCANNED",
+        "tag": "FOUND",
+        "rows": [
+          [
+            "01:12:40",
+            "THE SCREAM"
+          ],
+          [
+            "03:26:15",
+            "CHAT LOSES IT"
+          ],
+          [
+            "05:02:51",
+            "LAST-SECOND WIN"
+          ]
+        ]
+      },
+      "bg": "editing",
+      "dur": 1.7
+    }
+  ],
+  "slams": [
+    {
+      "word": "PASTE",
+      "shot": "rig",
+      "cy": 0.45,
+      "dur": 1.2
+    },
+    {
+      "word": "CLIP",
+      "shot": "phone",
+      "cy": 0.45,
+      "dur": 1.2
+    },
+    {
+      "word": "POST",
+      "shot": "streamer",
+      "cy": 0.36,
+      "dur": 1.2
+    }
+  ],
+  "callback": {
+    "shot": "win",
+    "impact": "CLIPPED",
+    "cy": 0.36,
+    "dur": 1.3
+  },
+  "payoff": [
+    {
+      "shot": "hero",
+      "cy": 0.32,
+      "zoom": [
+        1.04,
+        1.12
+      ],
+      "warm": true,
+      "dur": 1.9
+    }
+  ],
+  "vo_lines": [
+    [
+      0.3,
+      "Hour five. The best play of his life."
+    ],
+    [
+      3.5,
+      "And nobody clipped it."
+    ],
+    [
+      8.3,
+      "Paste the link. Klip it finds the moment.",
+      "Paste the link. KLIPIT finds the moment."
+    ],
+    [
+      11.8,
+      "Cut vertical. Ready to post."
+    ],
+    [
+      16.3,
+      "Plans start at ten dollars. Scan to sign up."
+    ]
+  ],
+  "vo_captions": true,
+  "duck": 0.62,
+  "end_dur": 4.0,
+  "end": {
+    "wordmark": [
+      "KLIP",
+      "IT"
+    ],
+    "tagline": "Paste the stream. Post the clips.",
+    "cta": "SCAN TO SIGN UP",
+    "lines": [
+      "YOUTUBE · TWITCH",
+      "PLANS FROM $10/MONTH"
+    ],
+    "fine": "Starter $10 · Pro $20 · Elite $40",
+    "link": "https://klipit.onrender.com/?signup=pro&src=ig-hour5"
+  },
+  "caption": "Twitch clipper for streamers: hour five was the best play of his life, and nobody clipped it.\n\nPaste your YouTube or Twitch link into KLIPIT. It finds the best moments and cuts them into vertical clips, ready for Reels, TikTok and Shorts.\n\nStarter $10, Pro $20, Elite $40 a month.\n\nScan the QR to sign up, or go to klipit.onrender.com\n\nThe person in this ad is AI-generated.",
+  "hashtags": [
+    "twitchclips",
+    "streamer",
+    "twitchstreamer",
+    "contentcreator",
+    "klipit"
+  ]
+}
