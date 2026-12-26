@@ -309,7 +309,7 @@ def adapt(book_path, series_dir, title, author="Elvin Torres Sr.", chapters_spec
         log(f"[book] chapter {c['n']} -> episodes {[e['n'] for e in episodes if e['chapter'] == c['n']]}")
     for a, b in zip(episodes, episodes[1:]):
         a["next"] = b["title"]
-    cast = {**bible, "credit": f"FROM THE BOOK BY {author.upper()}"[:60], "follow": "SUBSCRIBE @HOODSTAR365",
+    cast = {**bible, "quality": "cinema", "credit": f"FROM THE BOOK BY {author.upper()}"[:60], "follow": "SUBSCRIBE @HOODSTAR365",
             "link": "https://www.youtube.com/@hoodstar365", "qr_label": "SCAN TO SUBSCRIBE",
             "next_note": "NEXT EPISODE SOON"}
     json.dump(cast, open(os.path.join(series_dir, "cast.json"), "w"), indent=2)

@@ -91,14 +91,16 @@ jobs:
         if: steps.peek.outputs.n != '0'
         env:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
+          IRUN_MOVIE_ENGINE: ${{ vars.IRUN_MOVIE_ENGINE || 'auto' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_NARRATOR_VOICE_ID: ${{ secrets.ELEVENLABS_NARRATOR_VOICE_ID }}
           IRUN_NARRATOR: kokoro
-          # Operator opt-in only; existing free jobs keep their current provider and cost profile.
+          # Films require motion and approved credits. Other standard jobs keep their normal routes.
           IRUN_CINEMA_QUALITY: ${{ vars.IRUN_CINEMA_QUALITY || '0' }}
-          IRUN_VIDEO_FREE: ${{ vars.IRUN_VIDEO_FREE || '1' }}
-          IRUN_VIDEO_ENGINE: ${{ vars.IRUN_VIDEO_ENGINE || 'pollinations' }}
+          IRUN_VIDEO_FREE: ${{ vars.IRUN_VIDEO_FREE || '' }}
+          IRUN_VIDEO_ENGINE: ${{ vars.IRUN_VIDEO_ENGINE || 'auto' }}
           IRUN_SCORE: ${{ vars.IRUN_SCORE }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
           IRUN_VIDEO_LIPSYNC: sadtalker

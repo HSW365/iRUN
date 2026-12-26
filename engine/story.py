@@ -46,7 +46,7 @@ def build(slug):
     import llm  # iRun Brain: several top models write it, a judge merges them
     data = llm.ask_json(SYSTEM, user, max_tokens=8000, job="script")
     check(data)
-    cast = {"film": req["title"].upper(), "look": LOOK, "grades": GRADES, "cast": data["cast"]}
+    cast = {"quality": "cinema", "film": req["title"].upper(), "look": LOOK, "grades": GRADES, "cast": data["cast"]}
     json.dump(cast, open(os.path.join(d, "cast.json"), "w"), indent=2)
     json.dump({"episodes": data["episodes"]}, open(os.path.join(d, "episodes.json"), "w"), indent=2)
     refs = {k: v["photo"] for k, v in ids.items() if k in data["cast"] and str(v.get("photo", "")).startswith("https://")}

@@ -24,7 +24,7 @@ the reference video's producer.
 
 ## Enable
 
-Standard jobs remain unchanged in cost/routing; new prompt direction also applies to
+Non-movie standard jobs retain their cost/routing; new prompt direction also applies to
 existing motion routes. No additional account or subscription is automatically purchased.
 Cinema is a stricter delivery mode, not a new model or a guarantee of quality.
 Actual generated motion consumes the selected provider's existing credits, and failed
@@ -40,7 +40,7 @@ ElevenLabs requires a configured key/available credits and a motion-capable plan
 route requires the existing key and explicit `IRUN_VIDEO_FREE=0`. Without a director brief
 containing chapters, Cinema also requires the existing script-planning provider.
 
-For member video jobs an operator can set repository Actions variables
+For member video jobs see the motion-only production policy below; an operator can set repository Actions variables
 `IRUN_CINEMA_QUALITY=1` and the chosen existing motion provider:
 `IRUN_VIDEO_ENGINE=elevenlabs` or `IRUN_VIDEO_FREE=0` with the corresponding configured key.
 Do not enable a credit-consuming mode until the operator has approved the provider budget.
@@ -65,3 +65,29 @@ The quantitative gate checks media integrity and obvious failures; it cannot ver
 the identity of a character, dialogue word accuracy, phoneme-level lip-sync,
 artistic taste, or whether a generated clip matches the reference's production value.
 Review generated footage and audio before publication.
+
+## Motion-only movie production (Dec 26, 2026)
+
+Movie and Book-to-Movie episodes now always require actual moving footage. The
+same requirement applies to Short Film and Music Video jobs. Stills can be used
+as reference assets and title/end cards, not scene replacements. Existing
+supplied footage is classified as supplied motion, not AI-generated footage.
+
+To enable generation in GitHub Actions, configure either `POLLINATIONS_TOKEN`
+or `ELEVENLABS_API_KEY` in repository secrets. Set repository variable
+`IRUN_MOVIE_ALLOW_PAID=1` **only after** approving a provider credit budget.
+Choose `IRUN_MOVIE_ENGINE=auto|pollinations|elevenlabs` (default auto).
+For member video jobs, use `IRUN_VIDEO_ENGINE` to select the provider.
+Missing keys or an unapproved budget cause a specific error, not a slideshow.
+An active key alone does not establish video-model access or credit sufficiency.
+
+Veo dialogue shots use only the dialogue-capable route and are capped at eight
+seconds; split longer lines into additional shots. B-roll may retry compatible
+models. Reference images are passed to the chosen provider. The technical gate
+rejects missing motion, audio, and insufficient resolution; creative continuity
+and true lip-sync still require human review. The ElevenLabs path is an adapter
+to its existing client, not a local clone of its model weights.
+
+Movie Actions deliver an MP4 as a downloadable workflow artifact even when no
+Pollinations upload key is available. Artifact-only renders are not eligible for
+automatic publication. No changes here purchase a provider plan or credits.
