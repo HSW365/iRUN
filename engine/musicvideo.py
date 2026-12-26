@@ -37,7 +37,7 @@ W, H, FPS = M.W, M.H, M.FPS
 # Free mode: only Pollinations' free models. Identity-locked stills of the artist in every scene (FLUX Kontext
 # takes the photo as reference), brought to life with camera moves and the full effects finish, cut to the song.
 # No paid video models, so no lip-sync. IRUN_VIDEO_FREE=0 switches the paid motion/lip-sync models back on.
-FREE = os.environ.get("IRUN_VIDEO_FREE", "1") == "1"
+FREE = (os.environ.get("IRUN_VIDEO_FREE") or "1") == "1"
 if FREE:
     M.IMAGE_MODEL = os.environ.get("IRUN_VIDEO_FREE_IMAGE_MODEL", "black-forest-labs/flux.1-kontext-pro")
 # ElevenLabs engine (IRUN_VIDEO_ENGINE=elevenlabs or "engine": "elevenlabs" in a brief): identity-locked stills from
@@ -400,7 +400,7 @@ def el_clip_for(shot, look_style, frame_ref, work, dur, song=None, t=0.0, cinema
             CQ.inspect_clip(out, dur, audio=talk)
         return out, EL.VIDEO_MODEL, []
     except Exception as e:  # noqa: BLE001
-        log("elevenlabs clip failed, keeping still:", str(e)[:200])
+        log("elevenlabs clip failed:", str(e)[:200])
         return None, None, [str(e)[:200]]
 
 
@@ -678,15 +678,28 @@ def _credits():
 
 def build(photo, song, out, kind="music_video", desc="", style="cinematic", length=60, title="", artist="",
           work="work", progress=None, brief=None):
-    global ENGINE
-    if brief and brief.get("engine"):
-        ENGINE = brief["engine"]
+    global ENGINE, FREE
+    requested = (brief or {}).get("engine") or os.environ.get("IRUN_VIDEO_ENGINE", "auto") or "auto"
+    cinema = kind in ("short_film", "music_video") or CQ.enabled((brief or {}).get("quality"))
+    if cinema:
+        if os.environ.get("IRUN_MOVIE_ALLOW_PAID") != "1":
+            raise CQ.CinemaQualityError("Cinema quality: motion budget not approved; enable IRUN_MOVIE_ALLOW_PAID after reviewing credits.")
+        if requested == "auto":
+            requested = "pollinations" if not NOKEY and os.environ.get("IRUN_VIDEO_FREE") != "1" else "elevenlabs" if EL.enabled() else "pollinations"
+        if requested not in ("pollinations", "elevenlabs"):
+            raise CQ.CinemaQualityError("Cinema quality: unknown motion provider.")
+        FREE = False
+        M.IMAGE_MODEL = os.environ.get("IRUN_MOVIE_IMAGE_MODEL", "google/gemini-nano-banana-2.1")
+    else:
+        FREE = (os.environ.get("IRUN_VIDEO_FREE") or "1") == "1"
+        if requested == "auto":
+            requested = "pollinations"
+    ENGINE = requested
     el = ENGINE == "elevenlabs"
-    cinema = CQ.enabled((brief or {}).get("quality"))
     if cinema:
         if el and not EL.enabled():
             raise CQ.CinemaQualityError("Cinema quality: ElevenLabs motion provider is not configured.")
-        if not el and (FREE or NOKEY):
+        if not el and (NOKEY or os.environ.get("IRUN_VIDEO_FREE") == "1"):
             raise CQ.CinemaQualityError("Cinema quality: motion provider unavailable in free mode; no still fallback allowed.")
         if el:
             balance = EL.credits()
@@ -819,7 +832,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
         if kind in ("short_film", "ugc") and clip and s["type"] == "talk":
             dur = max(dur, min(M.probe_dur(clip), 8.0))
         p = os.path.join(work, f"shot_{i:02d}.mp4")
-        M.render_shot(clip or fpath, p, dur, grade, ovs, still=clip is None)
+        M.render_shot(clip or fpath, p, dur, grade, ovs, still=clip is None, cinema=cinema)
         if kind == "music_video":
             fx(p, i, s, dur, accent, chapter_open=bool(s.get("loc")) or i == 0)
         parts.append(p)
