@@ -40,7 +40,7 @@ jobs:
         name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils
-          pip install -q pillow segno numpy kokoro-onnx soundfile pypdf
+          pip install -q pillow segno numpy kokoro-onnx soundfile pypdf faster-whisper
       - if: steps.peek.outputs.n != '0'
         name: Voice models
         uses: actions/cache@v4

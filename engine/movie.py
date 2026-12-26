@@ -593,6 +593,84 @@ def brand_png(path, cast, ep):
     im.save(path)
 
 
+def logo_png(path, src):
+    """Full-frame transparent overlay with the owner's logo small in the top-right corner."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lg = Image.open(src).convert("RGBA")
+    w = 150 if not wide() else 170
+    lg = lg.resize((w, max(1, round(lg.height * w / lg.width))))
+    lg.putalpha(Image.eval(lg.getchannel("A"), lambda v: int(v * 0.88)))
+    im.alpha_composite(lg, (W - w - 54, 64 if not wide() else 48))
+    im.save(path)
+
+
+_STT = None
+
+
+def word_times(path):
+    """Word start/end times of what is actually spoken in a clip or narration file (faster-whisper, CPU).
+    Returns [] when no speech is found or faster-whisper is missing; captions then fall back to even timing."""
+    global _STT
+    try:
+        from faster_whisper import WhisperModel
+        import numpy as np
+    except ImportError:
+        return []
+    try:
+        if _STT is None:
+            _STT = WhisperModel(os.environ.get("IRUN_STT_MODEL", "base.en"), device="cpu", compute_type="int8")
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+        segs, _ = _STT.transcribe(a, word_timestamps=True, vad_filter=True)
+        return [(w.start, w.end) for sg in segs for w in (sg.words or [])]
+    except Exception as e:  # never let captions stop a render
+        log("captions: speech timing unavailable", str(e)[:120])
+        return []
+
+
+def caption_groups(lines, times, a, b, offset=0.0):
+    """Split the script's exact words into short on-beat groups (max 3 words, breaking after punctuation) and time
+    each group to the spoken words; the words shown are always the script's, never the transcript's."""
+    words = [w for ln in lines for w in ln.split()]
+    if not words:
+        return []
+    groups, cur = [], []
+    for k, w in enumerate(words):
+        cur.append(k)
+        if len(cur) == 3 or w[-1:] in ".?!,;:" or w.endswith("..."):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    n = len(words)
+    if times:
+        t0 = [x[0] + offset for x in times]
+        t1 = [x[1] + offset for x in times]
+        m = len(times)
+        def at(k):
+            return t0[min(m - 1, round(k * m / n))]
+        def end(k):
+            return t1[min(m - 1, round((k + 1) * m / n) - 1)]
+    else:
+        tot = sum(len(w) + 1 for w in words)
+        cum, acc = [], 0
+        for w in words:
+            cum.append(acc)
+            acc += len(w) + 1
+        def at(k):
+            return a + (b - a) * cum[k] / tot
+        def end(k):
+            return a + (b - a) * (cum[k] + len(words[k]) + 1) / tot
+    out = []
+    for g in groups:
+        s0, s1 = max(a, at(g[0])), min(b, max(end(g[-1]), at(g[0]) + 0.35))
+        out.append((" ".join(words[k] for k in g), s0, s1))
+    for k in range(len(out) - 1):  # no gaps or overlaps between consecutive groups
+        out[k] = (out[k][0], out[k][1], max(out[k][1] + 0.2, out[k + 1][1]))
+    return out
+
+
 def overlay_png(path, sub=None, loc=None):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -601,7 +679,17 @@ def overlay_png(path, sub=None, loc=None):
         ly = int(H * 0.135) if not wide() else 120
         d.text((72, ly), loc, font=f, fill=(245, 246, 250, 235), stroke_width=2, stroke_fill=(0, 0, 0, 160))
         d.rectangle((72, ly + 52, 72 + 90, ly + 56), fill=RED + (255,))
-    if sub:
+    if sub and os.environ.get("IRUN_CAPTION_STYLE", "box") == "box":  # bold white-box caption, one beat at a time
+        f = F("BarlowCondensed-ExtraBold.ttf", 76)
+        lines = wrap(sub.upper(), f, min(W - 220, 1300))
+        y = (H - 520 if not wide() else H - 230) - (len(lines) - 1) * 96
+        for ln in lines:
+            tw = d.textlength(ln, font=f)
+            x0 = (W - tw) / 2
+            d.rounded_rectangle((x0 - 26, y - 10, x0 + tw + 26, y + 88), radius=14, fill=(255, 255, 255, 245))
+            d.text((x0, y), ln, font=f, fill=(10, 10, 12, 255))
+            y += 96
+    elif sub:
         f = F("BarlowCondensed-SemiBold.ttf", 58)
         lines = wrap(sub, f, min(W - 180, 1400))
         y = (H - 430 if not wide() else H - 190) - (len(lines) - 1) * 66
@@ -934,19 +1022,24 @@ def build(series, n, out, work, sdir=None):
             if not os.path.exists(bp):
                 brand_png(bp, cast, ep)
             ovs.append((bp, -0.2, dur + 2))
+        if cast.get("logo"):  # owner's logo bug, top-right, on every shot
+            lp = os.path.join(work, "logo.png")
+            if not os.path.exists(lp):
+                logo_png(lp, os.path.join(ROOT, cast["logo"]))
+            ovs.append((lp, -0.2, dur + 2))
         if s.get("loc"):
             ovs.append((os.path.join(work, f"loc_{i}.png"), 0.0, min(dur, 3.2)))
             overlay_png(ovs[-1][0], loc=s["loc"])
-        if s["t"] == "talk":  # each speaker's line on screen for its share of the shot
+        caps = []
+        if s["t"] == "talk":  # the script's words on screen in short beats, timed to the spoken line
             lines = [ln for _, ln in speakers(s["s"], cast)]
-            total_chars = sum(len(x) for x in lines) or 1
-            a = 0.2
-            span = dur - 0.5
-            for k, ln in enumerate(lines):
-                b = a + span * len(ln) / total_chars
-                ovs.append((os.path.join(work, f"sub_{i}_{k}.png"), a, b))
-                overlay_png(ovs[-1][0], sub=ln)
-                a = b
+            src = clip if (clip and s.get("clip")) else spoken
+            caps = caption_groups(lines, word_times(src) if src else [], 0.2, dur - 0.3)
+        elif s["t"] == "vo" and vo.get(s["s"]):  # narration captions, timed to the narrator file
+            caps = caption_groups([s["s"]], word_times(vo[s["s"]]), 0.35, dur - 0.2, offset=0.35)
+        for k, (txt, a, b) in enumerate(caps):
+            ovs.append((os.path.join(work, f"sub_{i}_{k}.png"), a, b))
+            overlay_png(ovs[-1][0], sub=txt)
         p = os.path.join(work, f"shot_{i:02d}.mp4")
         move = s.get("cam") or ("push_hard" if i == 0 else MOVES[i % len(MOVES)])
         render_shot(clip or fpath, p, dur, s["g"], ovs, still=clip is None, move=move, audio=spoken)
