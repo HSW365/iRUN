@@ -86,9 +86,12 @@ def run(job, work_root):
     song = fetch(job["song_path"], os.path.join(work, "song." + job["song_path"].rsplit(".", 1)[-1])) \
         if job.get("song_path") else None
     out = os.path.join(work, "video.mp4")
+    owner_promo = job.get("app") == "irun" and job.get("kind") == "ugc"
+    # Use a server-side reference-file route and fail closed; no public reference upload or still fallback.
+    brief = {"quality": "cinema", "engine": "elevenlabs", "owner_clone_promo": True} if owner_promo else None
     rep = musicvideo.build(photo, song, out, job["kind"], job["description"], job.get("style") or "cinematic",
                            job.get("length_s") or 60, job.get("title") or "", job.get("artist") or "",
-                           os.path.join(work, "w"), progress)
+                           os.path.join(work, "w"), progress, brief=brief)
     progress(95, "Mastering the sound")
     import editor
     editor.safe_master(out)  # Edit Studio mastering: -14 LUFS streaming loudness + detail polish (keeps original on error)
@@ -100,10 +103,22 @@ def run(job, work_root):
                          "-movflags", "+faststart", small])
         os.replace(small, out)
     base = f"video/{job['user_id']}/{jid}"
-    vurl = db.upload_public(out, base + ".mp4", "video/mp4")
-    purl = db.upload_public(out.rsplit(".", 1)[0] + ".jpg", base + ".jpg", "image/jpeg")
+    poster = out.rsplit(".", 1)[0] + ".jpg"
+    if owner_promo:
+        # Private bucket; only the authenticated owner list endpoint signs these objects.
+        for file, ext, content in [(out, ".mp4", "video/mp4"), (poster, ".jpg", "image/jpeg")]:
+            with open(file, "rb") as f:
+                r = requests.post(f"{db.URL}/storage/v1/object/irun-promo-previews/{job['user_id']}/{jid}{ext}",
+                                  headers=db._h({"Content-Type": content, "x-upsert": "true"}), data=f, timeout=300)
+                r.raise_for_status()
+        vurl = purl = None
+    else:
+        vurl = db.upload_public(out, base + ".mp4", "video/mp4")
+        purl = db.upload_public(poster, base + ".jpg", "image/jpeg")
     slim = {k: rep.get(k) for k in ("duration", "bpm", "song_start", "stills", "failed", "balance_start",
                                     "balance_end", "quality", "export_quality")}
+    if owner_promo:
+        slim["private_preview"] = True
     db.update("irun_video_jobs", {"id": jid}, {"status": "done", "progress": 100, "stage": "Ready",
                                                "video_url": vurl, "poster_url": purl, "finished_at": now(),
                                                "report": slim})
