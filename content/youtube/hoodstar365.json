@@ -248,9 +248,27 @@
    "agent": "idea-logger",
    "text": "idea bank saved",
    "status": "done"
+  },
+  {
+   "at": "2026-12-26T16:31:22+00:00",
+   "agent": "outlier-finder",
+   "text": "channel not connected yet: using this week's research",
+   "status": "waiting for you"
+  },
+  {
+   "at": "2026-12-26T16:31:22+00:00",
+   "agent": "idea-scorer",
+   "text": "ranked 5 ideas",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T16:31:22+00:00",
+   "agent": "idea-logger",
+   "text": "idea bank saved",
+   "status": "done"
   }
  ],
  "comments": [],
  "clips": [],
- "updated": "2026-12-25T17:19:00+00:00"
+ "updated": "2026-12-26T16:31:22+00:00"
 }
