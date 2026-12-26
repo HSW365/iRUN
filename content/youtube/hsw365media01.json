@@ -244,8 +244,12 @@
    "mb": 24.7,
    "id": "m-L1",
    "kind": "explainer_long",
-   "status": "waiting_for_you",
-   "made": "2026-12-24T03:05:20+00:00"
+   "status": "live",
+   "made": "2026-12-24T03:05:20+00:00",
+   "uploaded": "2026-12-26T16:18:57+00:00",
+   "url": "https://www.youtube.com/watch?v=llbifs3UBEk",
+   "video_id": "llbifs3UBEk",
+   "privacy": "public"
   },
   "m-L2": {
    "seconds": 85.3,
@@ -664,6 +668,24 @@
    "at": "2026-12-26T02:39:14+00:00",
    "agent": "description-writer",
    "text": "SEO description and links set on m-s2",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T16:18:57+00:00",
+   "agent": "thumbnail-maker",
+   "text": "custom thumbnail not accepted (403); YouTube needs the channel phone-verified",
+   "status": "failed"
+  },
+  {
+   "at": "2026-12-26T16:18:57+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-L1: 5 AI Tools That Run My Whole Business (Solo Founder) -> https://www.youtube.com/watch?v=llbifs3UBEk",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T16:18:57+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-L1",
    "status": "done"
   }
  ],
@@ -1295,7 +1317,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-26T09:48:32+00:00",
+ "updated": "2026-12-26T16:18:59+00:00",
  "trends": [
   "business",
   "agents",
@@ -1311,5 +1333,5 @@
   "shorts"
  ],
  "questions": [],
- "last_upload": "2026-12-26T02:39:14+00:00"
+ "last_upload": "2026-12-26T16:18:57+00:00"
 }
