@@ -1532,13 +1532,15 @@
   "at": "2026-12-26T13:00:00Z",
   "account": "hoodstar365",
   "caption": "Contractors: stop bidding at midnight\n\nYou finish the job, then you spend the night writing the estimate. Estimates365 writes it for you. Line items, takeoffs and a proposal PDF. Software starts at forty-nine dollars a month.\n\nEstimates365, Software from $49/mo. Scan the QR in the post or tap the link in bio.\n\nPresented by Ethan, an AI-generated HSW365 brand ambassador.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365 #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-26T16:33:55.105718+00:00",
+  "post_id": "17933581401430582"
  },
  {
   "id": "amb-08-reel-survivor-tee",
@@ -1562,13 +1564,15 @@
   "at": "2026-12-26T15:00:00Z",
   "account": "hoodstar365",
   "caption": "Hackers don't take days off\n\nSmall businesses get hit because they look like easy targets. SECURED365 Shield Pro watches your systems with AI and alerts you the moment something looks wrong. Shield Pro is twenty-nine ninety-nine a month.\n\nSECURED365, Shield Pro $29.99/mo. Scan the QR in the post or tap the link in bio.\n\nPresented by Arjun, an AI-generated HSW365 brand ambassador.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365 #AIambassador #hsw365media",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "ambassador-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
-  "repeat_every_days": 17
+  "repeat_every_days": 17,
+  "posted_at": "2026-12-26T16:33:55.105718+00:00",
+  "post_id": "18103930613688215"
  },
  {
   "id": "amb-10-reel-glow",
@@ -3196,5 +3200,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-14T23:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/estimates365/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Contractors: stop bidding at midnight\n\nYou finish the job, then you spend the night writing the estimate. Estimates365 writes it for you. Line items, takeoffs and a proposal PDF. Software starts at forty-nine dollars a month.\n\nEstimates365, Software from $49/mo. Scan the QR in the post or tap the link in bio.\n\nPresented by Ethan, an AI-generated HSW365 brand ambassador.\n\n#contractorlife #estimatingsoftware #constructionestimating #contractors #generalcontractor #bidding #estimates365 #hsw365media #hsw365 #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-07-reel-estimates365-r2",
+  "base_id": "amb-07-reel-estimates365",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-12T13:00:00Z"
+ },
+ {
+  "video": "assets/ads/ambassadors/secured365/reel.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "Hackers don't take days off\n\nSmall businesses get hit because they look like easy targets. SECURED365 Shield Pro watches your systems with AI and alerts you the moment something looks wrong. Shield Pro is twenty-nine ninety-nine a month.\n\nSECURED365, Shield Pro $29.99/mo. Scan the QR in the post or tap the link in bio.\n\nPresented by Arjun, an AI-generated HSW365 brand ambassador.\n\n#cybersecurity #smallbusinesssecurity #dataprotection #cyberdefense #onlinesafety #secured365 #hsw365media #hsw365 #AIambassador #hsw365media",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "ambassador-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T12:48:18Z, posts on @hoodstar365",
+  "repeat_every_days": 17,
+  "id": "amb-09-reel-secured365-r2",
+  "base_id": "amb-09-reel-secured365",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-12T15:00:00Z"
  }
 ]
