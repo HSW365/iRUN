@@ -170,10 +170,21 @@ def cut_points(length, bpm, kind):
 
 
 # ---------------------------------------------------------------- plan
-def plan(kind, desc, style, title, artist, durs, cinema=False):
+def plan(kind, desc, style, title, artist, durs, cinema=False, owner_promo=False):
     look = STYLES[style][0]
     n = len(durs)
-    if kind == "ugc":
+    if owner_promo:
+        sysmsg = ("You direct authentic vertical creator ads featuring the exact consenting reference person. "
+                  "Return JSON only. Follow the explicitly requested shot style and physical action. "
+                  "Do not invent testimonials, product claims or endorsements; use approved facts only.")
+        user = (f"Brand: {artist}. Campaign: {title}. Brief: {desc}. Style: {look}. "
+                f"Write exactly {n} shots with durations {durs}. Every shot: "
+                '{"type":"story" or "talk","v":"setting, framing, full-body action, camera, lighting","line":"approved short dialogue or empty"}. '
+                "Use story shots for non-speaking full-body motion and talk only if approved dialogue is provided. "
+                "Keep face, build, outfit and environment consistent; believable physics, natural hands and foot contact. "
+                "No music, no generated logos or text. End with the requested CTA, no other brand. "
+                'Return {"look":"consistent visual direction","shots":[...]}')
+    elif kind == "ugc":
         sysmsg = ("You are a top UGC ad creative director (TikTok/Reels creator ads that convert). You write shot"
                   " lists for a vertical 9:16 AI-filmed creator video starring one person (the STAR, shown in a"
                   " reference photo) talking to their phone camera. Return JSON only.")
@@ -680,7 +691,8 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
           work="work", progress=None, brief=None):
     global ENGINE, FREE
     requested = (brief or {}).get("engine") or os.environ.get("IRUN_VIDEO_ENGINE", "auto") or "auto"
-    cinema = kind in ("short_film", "music_video") or CQ.enabled((brief or {}).get("quality"))
+    owner_promo = kind == "ugc" and bool((brief or {}).get("owner_clone_promo"))
+    cinema = owner_promo or kind in ("short_film", "music_video") or CQ.enabled((brief or {}).get("quality"))
     if cinema:
         if os.environ.get("IRUN_MOVIE_ALLOW_PAID") != "1":
             raise CQ.CinemaQualityError("Cinema quality: motion budget not approved; enable IRUN_MOVIE_ALLOW_PAID after reviewing credits.")
@@ -715,7 +727,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
               "balance_start": _credits() if el else M.balance()}
 
     step(4, "Listening to your song")
-    if kind == "ugc":
+    if kind == "ugc" and not owner_promo:
         look_style, grade = UGC_LOOK, "home"
     if song:
         t0, length, bpm, total = analyse(song, length)
@@ -726,7 +738,7 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     log(f"section {t0:.1f}s +{length:.1f}s  bpm {bpm:.1f}  shots {len(durs)}")
 
     step(8, "Writing your shot list")
-    pl = brief_plan(brief, durs) if (brief or {}).get("chapters") else plan(kind, desc, style, title, artist, durs, cinema=cinema)
+    pl = brief_plan(brief, durs) if (brief or {}).get("chapters") else plan(kind, desc, style, title, artist, durs, cinema=cinema, owner_promo=owner_promo)
     look = pl.get("look", "")
     starts = np.concatenate([[0.0], np.cumsum(durs)[:-1]])
     if el and song and kind == "music_video":
@@ -817,6 +829,15 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
             fpath, clip = last_frame, None
         last_frame = fpath
         ovs = []
+        if owner_promo:
+            label_path = os.path.join(work, "ai_disclosure.png")
+            if not os.path.exists(label_path):
+                label = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                d = ImageDraw.Draw(label)
+                d.rounded_rectangle((38, 110, 460, 178), radius=12, fill=(0, 0, 0, 200))
+                d.text((58, 125), "AI-GENERATED LIKENESS", font=M.F("SpaceMono-Bold.ttf", 28), fill=(255, 255, 255, 255))
+                label.save(label_path)
+            ovs.append((label_path, 0, 999))
         if s.get("loc"):
             ovs.append((os.path.join(work, f"loc_{i}.png"), 0.15, min(dur, 3.0)))
             loc_png(ovs[-1][0], s["loc"], accent)
@@ -847,11 +868,13 @@ def build(photo, song, out, kind="music_video", desc="", style="cinematic", leng
     body = t
     poster_src = next((r[1] for r in results if r[1]), None)
     epng = os.path.join(work, "end.png")
-    end_png(epng, artist, title if kind == "music_video" else (pl.get("film") or title), accent, kind, poster_src)
-    ep = os.path.join(work, "end.mp4")
-    end_len = 4.0
-    M.card_clip(epng, ep, end_len)
-    parts.append(ep)
+    end_len = 0.0
+    if not owner_promo:
+        end_png(epng, artist, title if kind == "music_video" else (pl.get("film") or title), accent, kind, poster_src)
+        ep = os.path.join(work, "end.mp4")
+        end_len = 4.0
+        M.card_clip(epng, ep, end_len)
+        parts.append(ep)
     total_len = body + end_len
 
     lst = os.path.join(work, "concat.txt")
