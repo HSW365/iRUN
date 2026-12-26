@@ -11,9 +11,9 @@ Episode: graded 1080x1920 cut, cold open -> title card -> scenes -> end card (ne
 (IRUN_MOVIE_SCORE_MODEL) ducked under dialogue and narration, burned subtitles for spoken lines.
 
 With POLLINATIONS_TOKEN set, generation goes through the keyed Pollinations API (real moving footage, lip-synced
-dialogue). Without it the engine runs in FREE mode: free FLUX stills locked to each character's description and seed,
-eased camera moves (push, pull, pan, tilt, handheld drift), every spoken line voiced by a per-character open-source
-Kokoro voice, narrator and score. Nothing paid is called in free mode. Results are cached in the work dir.
+dialogue). Movie jobs require real generated motion or supplied moving footage. A missing provider stops the film.
+ElevenLabs can be selected as the motion provider using IRUN_MOVIE_ENGINE=elevenlabs.
+Free stills are available only as casting previews, never as movie shots.
 
 IRUN_MOVIE_ASPECT=16:9 (or --aspect 16:9) renders widescreen 1920x1080 instead of vertical 1080x1920.
 
@@ -103,10 +103,11 @@ def _h(*parts):
 
 
 def balance():
-    if FREE:
+    if not (os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY")) or os.environ.get("IRUN_MOVIE_FREE") == "1":
         return {"mode": "free"}
     try:
         r = requests.get(f"{API}/account/balance", headers=_auth(), timeout=30)
+        r.raise_for_status()
         return r.json()
     except Exception as e:  # noqa: BLE001
         return {"error": str(e)}
@@ -321,19 +322,78 @@ def motion_prompt(shot, cast, talk):
 
 
 # ---------------------------------------------------------------- generation
-def cast_refs(series_dir, cast, ids=None, work="."):
+def motion_provider():
+    """Resolve actual configured motion provider, without purchasing or exposing credentials."""
+    selected = os.environ.get("IRUN_MOVIE_ENGINE", "auto").strip().lower() or "auto"
+    poll = bool(os.environ.get("POLLINATIONS_TOKEN") or os.environ.get("POLLINATIONS_KEY")) and os.environ.get("IRUN_MOVIE_FREE") != "1"
+    eleven = bool(os.environ.get("ELEVENLABS_API_KEY"))
+    if selected not in ("auto", "pollinations", "elevenlabs"):
+        raise CQ.CinemaQualityError("Cinema quality: unknown motion provider setting.")
+    if selected in ("auto", "pollinations") and poll:
+        return "pollinations"
+    if selected in ("auto", "elevenlabs") and eleven:
+        return "elevenlabs"
+    return None
+
+
+def require_motion(shots):
+    if all(s.get("clip") for s in shots):
+        return "supplied"
+    provider = motion_provider()
+    if not provider:
+        raise CQ.CinemaQualityError("Cinema quality: no configured motion provider. Add POLLINATIONS_TOKEN or ELEVENLABS_API_KEY; no still-image fallback allowed.")
+    if os.environ.get("IRUN_MOVIE_ALLOW_PAID") != "1":
+        raise CQ.CinemaQualityError("Cinema quality: motion budget not approved. Set IRUN_MOVIE_ALLOW_PAID=1 only after approving provider credits.")
+    if provider == "elevenlabs":
+        import elevenlabs as EL
+        try:
+            EL.require(int(os.environ.get("IRUN_ELEVEN_RESERVE", "500")) + 1, "movie")
+        except Exception as exc:
+            raise CQ.CinemaQualityError("Cinema quality: ElevenLabs credit check failed or reserve reached.") from exc
+    else:
+        account = balance()
+        if not account or "error" in account or account.get("mode") == "free":
+            raise CQ.CinemaQualityError("Cinema quality: Pollinations account balance could not be verified.")
+    return provider
+
+
+def el_reference(ref, work):
+    import elevenlabs as EL
+    if ref.startswith("elevenlabs:"):
+        return EL.ref_gen(ref.split(":", 1)[1])
+    if not ref.startswith("https://"):
+        raise CQ.CinemaQualityError("Cinema quality: invalid cast reference.")
+    path = os.path.join(work, "ref_" + _h(ref) + ".jpg")
+    fetch(ref, path)
+    return EL.ref_file(path)
+
+
+def cast_refs(series_dir, cast, ids=None, work=".", provider=None):
     """Reference portrait per cast id (generated once, kept in content/movie/<series>/refs.json)."""
     refs_path = os.path.join(series_dir, "refs.json")
     refs = json.load(open(refs_path)) if os.path.exists(refs_path) else {}
     os.makedirs(work, exist_ok=True)
     for cid in (ids if ids is not None else list(cast["cast"])):
-        if cid in refs:
+        if cid in refs and not (provider == "pollinations" and refs[cid].startswith("elevenlabs:")):
             continue
         desc = cast["cast"][cid]
         prompt = (f"Casting headshot photo of an actor playing {desc}. Front facing, neutral expression, head and"
                   f" shoulders, soft key light, plain dark grey studio background, photorealistic, 85mm, sharp focus,"
                   f" no text")
-        if FREE:  # free mode: portraits are a casting preview; filming locks faces by description + seed
+        if provider == "elevenlabs":
+            import elevenlabs as EL
+            base = cast.get("same_person", {}).get(cid)
+            if base and base not in refs:
+                cast_refs(series_dir, cast, [base], work, provider)
+                refs = json.load(open(refs_path))
+            if base:
+                prompt = "Same person as the reference, naturally aged. " + prompt
+            out = os.path.join(work, f"el_ref_{cid}.png")
+            gid = EL.image(prompt, out, refs=[el_reference(refs[base], work)] if base else None, aspect="1:1")
+            refs[cid] = "elevenlabs:" + gid
+            json.dump(refs, open(refs_path, "w"), indent=2)
+            continue
+        if FREE and provider != "pollinations":  # casting previews only
             out = os.path.join(work, f"ref_{cid}.jpg")
             try:
                 refs[cid] = free_image(prompt, 768, 768, char_seed(cid), out)
@@ -346,8 +406,8 @@ def cast_refs(series_dir, cast, ids=None, work="."):
         params = {"model": IMAGE_MODEL, "width": 1024, "height": 1024, "seed": 365}
         base = cast.get("same_person", {}).get(cid)  # e.g. every older Ali is the teen Ali, aged
         if base:
-            if base not in refs:
-                cast_refs(series_dir, cast, [base], work)
+            if base not in refs or (provider == "pollinations" and refs[base].startswith("elevenlabs:")):
+                cast_refs(series_dir, cast, [base], work, provider)
                 refs = json.load(open(refs_path))
             params["image"] = refs[base]
             prompt = (f"The exact same person as in the reference photo, same face, same bone structure, same scar,"
@@ -365,9 +425,20 @@ def char_seed(cid):
     return int(_h("cast", cid), 16) % 1_000_000
 
 
-def make_frame(shot, cast, refs, work, seed, cinema=False):
+def make_frame(shot, cast, refs, work, seed, cinema=False, provider=None):
     prompt = frame_prompt(shot, cast)
-    if FREE:
+    if provider == "elevenlabs":
+        import elevenlabs as EL
+        cast_refs_list = [refs[c] for c in shot.get("c", []) if c in refs]
+        if len(cast_refs_list) != len(shot.get("c", [])):
+            raise CQ.CinemaQualityError("Cinema quality: missing cast reference.")
+        wardrobe = cast.get("wardrobe", {})
+        ref_list = cast_refs_list + [wardrobe[w]["url"] for w in dict.fromkeys(shot.get("w", {}).values()) if w in wardrobe]
+        out = os.path.join(work, f"el_frame_{_h(prompt, seed, ASPECT, ref_list)}.png")
+        gid = EL.image(prompt + " Preserve exact reference identity.", out,
+                       refs=[el_reference(r, work) for r in ref_list], aspect=ASPECT)
+        return out, "elevenlabs:" + gid
+    if FREE and provider != "pollinations":
         cs = shot.get("c") or []
         s2 = char_seed(cs[0]) if cs else seed
         gw, gh = gen_size()
@@ -378,6 +449,8 @@ def make_frame(shot, cast, refs, work, seed, cinema=False):
     wd = cast.get("wardrobe", {})
     tees = [wd[w]["url"] for w in dict.fromkeys(shot.get("w", {}).values()) if w in wd]
     imgs = (tees + [refs[c] for c in shot.get("c", []) if c in refs])[:int(cast.get("max_refs", 4))]
+    if cinema and any(c not in refs for c in shot.get("c", [])):
+        raise CQ.CinemaQualityError("Cinema quality: missing cast reference.")
     if imgs:
         params["image"] = "|".join(imgs)
     try:
@@ -391,13 +464,34 @@ def make_frame(shot, cast, refs, work, seed, cinema=False):
     return out, (u or public_url(out))
 
 
-def make_clip(shot, cast, frame_url, work, seed, dur, cinema=False):
-    if FREE:  # free mode animates the still with camera moves in render_shot
+def make_clip(shot, cast, frame_url, work, seed, dur, cinema=False, provider=None):
+    if provider == "elevenlabs":
+        import elevenlabs as EL
+        talk = shot["t"] == "talk"
+        prompt = motion_prompt(shot, cast, talk)
+        models = [EL.VIDEO_MODEL] if talk else list(dict.fromkeys([EL.VIDEO_MODEL] + [m for m in os.environ.get("IRUN_ELEVEN_BROLL_MODELS", "").split(",") if m]))
+        errs = []
+        for model in models:
+            try:
+                EL.require(int(os.environ.get("IRUN_ELEVEN_RESERVE", "500")) + 1, "scene")
+                seconds = next((x for x in TALK_DURS if x >= dur), 8) if model.startswith("veo") else math.ceil(dur)
+                if model.startswith("veo") and dur > 8:
+                    raise CQ.CinemaQualityError("Cinema quality: split Veo shots longer than 8 seconds.")
+                out = os.path.join(work, f"el_clip_{_h(prompt, frame_url, seconds, model, ASPECT)}.mp4")
+                EL.video(prompt, out, start=el_reference(frame_url, work), seconds=seconds, model=model, aspect=ASPECT, audio=talk)
+                CQ.inspect_clip(out, dur, audio=talk)
+                return out, model, errs
+            except Exception as exc:
+                errs.append(f"{model}: {str(exc)[:180]}")
+        return None, None, errs
+    if FREE and provider != "pollinations":  # never used by strict film jobs
         return None, None, []
     talk = shot["t"] == "talk"
     prompt = motion_prompt(shot, cast, talk)
-    models = [TALK_MODEL if talk else BROLL_MODEL] + FALLBACK_VIDEO
+    models = list(dict.fromkeys([TALK_MODEL if talk else BROLL_MODEL] + FALLBACK_VIDEO))
     if cinema and talk:
+        if dur > max(TALK_DURS):
+            raise CQ.CinemaQualityError("Cinema quality: split dialogue shots longer than 8 seconds.")
         models = [TALK_MODEL]  # do not substitute a silent b-roll model for dialogue
     errs = []
     for m in models:
@@ -905,14 +999,19 @@ def camera_move(move, dur):
             f"zoompan=z='{z}':d=1:x='{x}{drift_x}':y='{y}{drift_y}':s={W}x{H}:fps={FPS},")
 
 
-def render_shot(src, out, dur, grade, ovs, still=False, move="push", audio=None):
+def render_shot(src, out, dur, grade, ovs, still=False, move="push", audio=None, cinema=False):
     """One graded shot with its audio (or silence); ovs = [(png, start, end)] burned in.
     still: animate the image with a camera move. audio: a wav to lay under the shot (free-mode dialogue)."""
+    if cinema and still:
+        raise CQ.CinemaQualityError("Cinema quality: still shot refused by editor.")
+    if cinema:
+        dur = min(dur, probe_dur(src))
     vin = (["-loop", "1", "-t", f"{dur:.3f}", "-i", src] if still else ["-i", src])
     zoom = camera_move(move, dur) if still else ""
     pre = "" if still else f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+    padding = "" if cinema else "tpad=stop_mode=clone:stop_duration=3,"
     vf = (f"[0:v]{pre}{zoom}fps={FPS},"
-          f"tpad=stop_mode=clone:stop_duration=3,trim=0:{dur:.3f},setpts=PTS-STARTPTS,{GRADE[grade]},"
+          f"{padding}trim=0:{dur:.3f},setpts=PTS-STARTPTS,{GRADE[grade]},"
           f"noise=alls=7:allf=t,vignette=PI/4.5,format=yuv420p[v0]")
     ov_in = []
     for k, (png, a, b) in enumerate(ovs, 1):
@@ -949,17 +1048,16 @@ def build(series, n, out, work, sdir=None):
     ep = next(e for e in json.load(open(os.path.join(sdir, "episodes.json")))["episodes"] if e["n"] == n)
     work = os.path.join(work, f"{series}-ep{n:02d}-{ASPECT.replace(':', 'x')}")
     os.makedirs(work, exist_ok=True)
-    cinema = CQ.enabled(ep.get("quality", cast.get("quality")))
-    if cinema and FREE and any(not shot.get("clip") for shot in ep["shots"]):
-        raise CQ.CinemaQualityError("Cinema quality: motion provider unavailable; no still-image fallback allowed.")
+    cinema = True  # all movies, including legacy jobs, fail closed
+    provider = require_motion(ep["shots"])
     report = {"series": series, "episode": n, "title": ep["title"], "aspect": ASPECT,
               "quality": "cinema" if cinema else "standard",
-              "mode": "free" if FREE else "full", "balance_start": balance(), "shots": []}
+              "mode": "supplied" if provider == "supplied" else "ai-generated", "provider": provider, "balance_start": balance() if provider == "pollinations" else {}, "shots": []}
     log(f"EPISODE {n}: {ep['title']}  balance:", report["balance_start"])
 
     ids = sorted({c for s in ep["shots"] for c in s.get("c", [])})
     ids = [c for c in ids if any(c in x.get("c", []) and not x.get("clip") for x in ep["shots"])]
-    refs = cast_refs(sdir, cast, ids, work) if ids else {}
+    refs = cast_refs(sdir, cast, ids, work, provider) if ids else {}
     vo = narrate([s["s"] for s in ep["shots"] if s["t"] == "vo" and not s.get("vo_url")], work)
     for k, s in enumerate(ep["shots"]):
         if s["t"] == "vo" and s.get("vo_url"):
@@ -985,22 +1083,22 @@ def build(series, n, out, work, sdir=None):
                 rec["error"] = str(e)[:300]
                 return i, None, None, rec
         try:
-            fpath, furl = make_frame(s, cast, refs, work, seed, cinema=cinema)
+            fpath, furl = make_frame(s, cast, refs, work, seed, cinema=cinema, provider=provider)
             rec["frame"] = furl
-            clip, model, errs = make_clip(s, cast, furl, work, seed, s["d"], cinema=cinema)
+            clip, model, errs = make_clip(s, cast, furl, work, seed, s["d"], cinema=cinema, provider=provider)
             rec.update(model=model or "still", errors=errs)
             return i, fpath, clip, rec
         except Exception as e:  # noqa: BLE001
             rec["error"] = str(e)[:300]
             return i, None, None, rec
 
-    with cf.ThreadPoolExecutor(max_workers=int(os.environ.get("IRUN_MOVIE_PARALLEL", "1" if FREE else "4"))) as ex:
+    with cf.ThreadPoolExecutor(max_workers=max(1, int(os.environ.get("IRUN_MOVIE_PARALLEL", "2" if provider != "supplied" else "4")))) as ex:
         results = sorted(ex.map(one, enumerate(ep["shots"])), key=lambda r: r[0])
 
     if cinema:
         failed = [str(i + 1) for i, f, clip, rec in results if not f or not clip]
         if failed:
-            raise CQ.CinemaQualityError("Cinema quality: rejected shots " + ", ".join(failed) + "; no fallback exported.")
+            raise CQ.CinemaQualityError("Cinema quality: rejected shots " + ", ".join(failed) + "; check provider and shot duration; no fallback exported.")
     parts, vo_at, t = [], [], 0.0
     for i, fpath, clip, rec in results:
         s = ep["shots"][i]
@@ -1033,7 +1131,7 @@ def build(series, n, out, work, sdir=None):
         caps = []
         if s["t"] == "talk":  # the script's words on screen in short beats, timed to the spoken line
             lines = [ln for _, ln in speakers(s["s"], cast)]
-            src = clip if (clip and s.get("clip")) else spoken
+            src = clip if clip else spoken
             caps = caption_groups(lines, word_times(src) if src else [], 0.2, dur - 0.3)
         elif s["t"] == "vo" and vo.get(s["s"]):  # narration captions, timed to the narrator file
             caps = caption_groups([s["s"]], word_times(vo[s["s"]]), 0.35, dur - 0.2, offset=0.35)
@@ -1042,7 +1140,9 @@ def build(series, n, out, work, sdir=None):
             overlay_png(ovs[-1][0], sub=txt)
         p = os.path.join(work, f"shot_{i:02d}.mp4")
         move = s.get("cam") or ("push_hard" if i == 0 else MOVES[i % len(MOVES)])
-        render_shot(clip or fpath, p, dur, s["g"], ovs, still=clip is None, move=move, audio=spoken)
+        render_shot(clip or fpath, p, dur, s["g"], ovs, still=clip is None, move=move, audio=spoken, cinema=cinema)
+        if cinema:
+            dur = min(dur, probe_dur(p))
         if s["t"] == "vo":
             vo_at.append((t + 0.35, vo[s["s"]]))
         parts.append(p)
@@ -1103,7 +1203,9 @@ def build(series, n, out, work, sdir=None):
                   stills=[r["i"] for r in report["shots"] if r.get("model") in ("still", None) and not r.get("error")],
                   failed=[r["i"] for r in report["shots"] if r.get("error")])
     if all(x.get("clip") for x in ep["shots"]):
-        report["mode"] = "live-action"
+        report["mode"] = "supplied-motion"
+    elif any(x.get("clip") for x in ep["shots"]):
+        report["mode"] = "mixed-generated-and-supplied"
     json.dump(report, open(out.rsplit(".", 1)[0] + ".json", "w"), indent=2)
     log("done", out, report["duration"], "s  stills:", report["stills"], "failed:", report["failed"])
     return report
