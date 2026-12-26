@@ -159,6 +159,21 @@ footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:
           <p class="note">Nothing is posted. Each video waits here for you to watch and download. Your photo and song stay private.</p>
         </form>
       </section>
+      <section class="panel" style="margin-top:18px">
+        <h2>3. Clone brand promotion</h2>
+        <p class="sub">Star in an original ad for HSW365 or an authorized client. Use your saved face, no song required. Motion-only render; review the private draft before sharing.</p>
+        <form id="pf" autocomplete="off">
+          <label class="f">Brand<input id="pbrand" maxlength="80" placeholder="HSW365" required></label>
+          <label class="f">Campaign<input id="pcampaign" maxlength="80" placeholder="New collection" required></label>
+          <label class="f">Creative direction<textarea id="pbrief" maxlength="1650" required placeholder="Product, accurate claims, outfit, setting, full-body action, camera direction, approved script and call to action"></textarea></label>
+          <label class="f">Target length<select id="plen"><option value="15">15 seconds</option><option value="30">30 seconds</option></select></label>
+          <label class="f">Ad style<select id="pstyle"><option value="cinematic">Cinematic</option><option value="street">Streetwear / dance</option><option value="luxury">Luxury</option><option value="studio">Creator / studio</option></select></label>
+          <label class="chk"><input type="checkbox" id="pack" required> I authorize use of my own saved likeness and this brand's assets/claims. I understand configured generation providers may use credits and an AI-generated disclosure is added.</label>
+          <button class="go" id="pgenerate">Create private promo draft</button>
+          <div class="msg" id="pmsg" role="alert"></div>
+          <p class="note">Requires a configured motion provider and approved budget. Full-body motion and voice likeness still need visual review; no automatic posting.</p>
+        </form>
+      </section>
     </div>
 
     <section style="padding-bottom:60px">
@@ -249,6 +264,24 @@ footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:
       .then(function () { b.disabled = false; b.textContent = "Make my music video"; });
   };
 
+  $("pf").onsubmit = function (e) {
+    e.preventDefault();
+    var m = $("pmsg"); m.textContent = "";
+    if (!hasClone) { m.textContent = "Make your clone first (step 1)."; return; }
+    if (!$("pack").checked) { m.textContent = "Confirm authorization first."; return; }
+    var b = $("pgenerate"); b.disabled = true; b.textContent = "Starting private draft";
+    call({ a: "create", kind: "ugc", use_clone: true, promo_ack: true,
+      title: $("pcampaign").value.trim(), artist: $("pbrand").value.trim(),
+      style: $("pstyle").value, length: +$("plen").value, description: $("pbrief").value.trim()
+    }).then(function (x) {
+      if (x.error) throw new Error(x.error);
+      $("pack").checked = false;
+      m.textContent = "Draft queued. Review the result before sharing.";
+      load();
+    }).catch(function (err) { m.textContent = err.message; })
+      .then(function () { b.disabled = false; b.textContent = "Create private promo draft"; });
+  };
+
   function card(j) {
     var t = esc(j.title || "Untitled"), a = esc(j.artist || "");
     var when = new Date(j.created_at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -268,8 +301,8 @@ footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:
     $("sync").textContent = "Loading";
     call({ a: "list" }).then(function (x) {
       if (x.error) { $("sync").textContent = x.error; return; }
-      jobs = (x.jobs || []).filter(function (j) { return j.kind === "music_video"; });
-      $("vids").innerHTML = jobs.length ? jobs.map(card).join("") : '<p class="sub">Your music videos show up here.</p>';
+      jobs = (x.jobs || []).filter(function (j) { return j.kind === "music_video" || j.kind === "ugc"; });
+      $("vids").innerHTML = jobs.length ? jobs.map(card).join("") : '<p class="sub">Your music videos and brand promo drafts show up here.</p>';
       $("sync").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     });
   }
