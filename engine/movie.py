@@ -917,7 +917,7 @@ def render_shot(src, out, dur, grade, ovs, still=False, move="push", audio=None)
     ov_in = []
     for k, (png, a, b) in enumerate(ovs, 1):
         ov_in += ["-loop", "1", "-t", f"{dur:.3f}", "-i", png]
-        vf += (f";[{k}:v]format=rgba,fade=t=in:st={a + 0.1:.3f}:d=0.25:alpha=1,"
+        vf += (f";[{k}:v]format=rgba,fade=t=in:st={max(0.0, a + 0.1):.3f}:d=0.25:alpha=1,"
                f"fade=t=out:st={max(a + 0.4, b - 0.3):.3f}:d=0.25:alpha=1[o{k}];[v{k-1}][o{k}]overlay=0:0[v{k}]")
     vf += f";[v{len(ovs)}]format=yuv420p[vo]"
     aud = (not still) and has_audio(src)
