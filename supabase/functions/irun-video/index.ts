@@ -172,6 +172,11 @@ Deno.serve(async (req) => {
     if (app === "irun" && !q.owner) return json({ error: "This studio is for the owner." }, 403);
     if (q.left !== null && q.left <= 0) return json({ error: `You've used all ${q.limit} videos on your plan this month.`, need: "upgrade" }, 402);
     const kind = ["short_film", "ugc"].includes(b.kind) ? b.kind : "music_video";
+    const ownerPromo = app === "irun" && kind === "ugc";
+    if (ownerPromo && (!q.owner || b.use_clone !== true || b.promo_ack !== true || !clean(b.artist, 80) || !clean(b.title, 80))) {
+      return json({ error: "Owner clone, brand, campaign and authorization are required." }, 400);
+    }
+    if (ownerPromo && ![15, 30].includes(Number(b.length))) return json({ error: "Choose a 15 or 30 second promo." }, 400);
     const description = clean(b.description, 2000);
     if (description.length < 10) return json({ error: "Describe the video you want (a sentence or two)." }, 400);
     let photo = String(b.photo_path || "");
@@ -199,9 +204,19 @@ Deno.serve(async (req) => {
 
   if (b.a === "list") {
     const { data } = await admin.from("irun_video_jobs")
-      .select("id,kind,title,artist,style,length_s,status,progress,stage,video_url,poster_url,error,created_at,finished_at")
+      .select("id,app,kind,title,artist,style,length_s,status,progress,stage,video_url,poster_url,error,created_at,finished_at,report")
       .eq("user_id", user.id).order("created_at", { ascending: false }).limit(24);
-    return json({ jobs: data || [] });
+    const jobs = await Promise.all((data || []).map(async (job) => {
+      const { report, app: jobApp, ...safe } = job;
+      if (jobApp === "irun" && job.kind === "ugc" && job.status === "done" && report?.private_preview === true) {
+        const base = `${user.id}/${job.id}`;
+        const { data: video } = await admin.storage.from("irun-promo-previews").createSignedUrl(base + ".mp4", 3600);
+        const { data: poster } = await admin.storage.from("irun-promo-previews").createSignedUrl(base + ".jpg", 3600);
+        return { ...safe, video_url: video?.signedUrl || null, poster_url: poster?.signedUrl || null };
+      }
+      return safe;
+    }));
+    return json({ jobs });
   }
 
   return json({ error: "Unknown action" }, 400);
