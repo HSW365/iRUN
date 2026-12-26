@@ -263,8 +263,12 @@
    "mb": 16.1,
    "id": "m-L2",
    "kind": "explainer_long",
-   "status": "waiting_for_you",
-   "made": "2026-12-24T03:06:49+00:00"
+   "status": "live",
+   "made": "2026-12-24T03:06:49+00:00",
+   "uploaded": "2026-12-26T20:29:42+00:00",
+   "url": "https://www.youtube.com/watch?v=fhwmecyUvHY",
+   "video_id": "fhwmecyUvHY",
+   "privacy": "public"
   },
   "m-s3": {
    "seconds": 30.0,
@@ -716,6 +720,24 @@
    "at": "2026-12-26T16:31:22+00:00",
    "agent": "idea-logger",
    "text": "idea bank saved",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T20:29:42+00:00",
+   "agent": "thumbnail-maker",
+   "text": "custom thumbnail not accepted (403); YouTube needs the channel phone-verified",
+   "status": "failed"
+  },
+  {
+   "at": "2026-12-26T20:29:42+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-L2: I Built 41 AI Agents to Run My YouTube Channel -> https://www.youtube.com/watch?v=fhwmecyUvHY",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-26T20:29:42+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-L2",
    "status": "done"
   }
  ],
@@ -1347,7 +1369,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-26T16:31:22+00:00",
+ "updated": "2026-12-26T20:29:44+00:00",
  "trends": [
   "business",
   "agents",
@@ -1363,5 +1385,5 @@
   "money"
  ],
  "questions": [],
- "last_upload": "2026-12-26T16:18:57+00:00"
+ "last_upload": "2026-12-26T20:29:42+00:00"
 }
