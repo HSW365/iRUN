@@ -1,0 +1,103 @@
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "VET365 Launch Commercial",
+      "next": "",
+      "score": "ambient rain patter, distant city hum, warm sunlight",
+      "shots": [
+        {
+          "t": "vo",
+          "g": "home",
+          "c": [
+            "elvin_torres_sr"
+          ],
+          "v": "Cold open: Extreme close-up of Elvin Torres Sr.'s eye, blue cinematic lighting, rain droplets visible on surface, shallow depth of field, slow inward camera dolly synchronized with natural breathing rhythm.",
+          "s": "elvin_torres_sr: You served our country. Your benefits belong to you.",
+          "loc": "CLOSE-UP BLUE LIGHT",
+          "d": 5
+        },
+        {
+          "t": "act",
+          "g": "home",
+          "c": [
+            "elvin_torres_sr"
+          ],
+          "v": "Cut to wide: Camera pulls back revealing full face, ambient lighting shifts, subtle rain effects still present, maintaining continuous motion.",
+          "s": "",
+          "loc": "WIDENING SHOT",
+          "d": 4
+        },
+        {
+          "t": "talk",
+          "g": "street",
+          "c": [
+            "elvin_torres_sr"
+          ],
+          "v": "Elvin walks through a sunlit urban street, camera follows at medium pace, natural hand movement adjusting cap, shallow depth of field transitioning to mid-ground.",
+          "s": "elvin_torres_sr: Your benefits belong to you.",
+          "loc": "SUNLIGHT STREET",
+          "d": 5
+        },
+        {
+          "t": "act",
+          "g": "camp",
+          "c": [],
+          "v": "Group of 4 diverse veterans (ages 25-50, varying builds and skin tones, short hair), walking together into warm daylight, phones in hands, realistic movement.",
+          "s": "",
+          "loc": "VETERANS ENTERING DAYLIGHT",
+          "d": 6
+        },
+        {
+          "t": "act",
+          "g": "home",
+          "c": [],
+          "v": "Veteran sits on a porch, phone screen visible, naturally scrolling through VA resources, realistic hand tapping, warm ambient light.",
+          "s": "",
+          "loc": "PORCH RESOURCES",
+          "d": 5
+        },
+        {
+          "t": "act",
+          "g": "home",
+          "c": [],
+          "v": "Close-up on phone screen: VET365 interface showing official VA form links, claim status trackers, and decision letter icons, UI elements clearly labeled but no personal data displayed.",
+          "s": "",
+          "loc": "PHONE UI CLOSE-UP",
+          "d": 6
+        },
+        {
+          "t": "act",
+          "g": "home",
+          "c": [],
+          "v": "Another veteran reads a notification on phone, natural smile, continuous hand movement, realistic environment.",
+          "s": "",
+          "loc": "PHONE NOTIFICATION",
+          "d": 5
+        },
+        {
+          "t": "vo",
+          "g": "home",
+          "c": [
+            "elvin_torres_sr"
+          ],
+          "v": "Elvin stands center-frame, respectful confident expression, soft cinematic lighting, camera slowly dolly-in as he begins to speak natural voiceover.",
+          "s": "elvin_torres_sr: VET365 connects veterans with free official resources, claim information and accredited help. No cut of your benefits.",
+          "loc": "VET365 REVEAL",
+          "d": 7
+        },
+        {
+          "t": "act",
+          "g": "home",
+          "c": [
+            "elvin_torres_sr"
+          ],
+          "v": "Logo reveal: Cinematic unveiling of VET365 logo with exact on-screen text overlay: VET365 | Veterans First | FREE RESOURCES | HSW365.NET/pages/veterans-first. Light flares and ambient sound swell.",
+          "s": "",
+          "loc": "LOGO REVEAL",
+          "d": 8
+        }
+      ]
+    }
+  ]
+}

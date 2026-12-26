@@ -1,0 +1,15 @@
+{
+  "quality": "cinema",
+  "film": "VET365 VETERANS FIRST",
+  "look": "shot on ARRI Alexa 35 with anamorphic lenses, 35mm film grain, shallow depth of field, motivated practical lighting, deep blacks, realistic prestige-drama cinematography, vertical 9:16 frame",
+  "grades": {
+    "street": "cold teal night, sodium-vapor orange streetlights, wet asphalt, crushed blacks",
+    "camp": "hard sun, washed olive and khaki, dust in the air",
+    "war": "bleached desert amber, heat haze, smoke, gritty and handheld",
+    "home": "muted winter blue-grey, cold fluorescent, lonely",
+    "healing": "warm golden hour, soft amber light, hopeful"
+  },
+  "cast": {
+    "elvin_torres_sr": "Visual: Elvin Torres Sr., 72 years old, thin build, light brown weathered skin, short gray buzz cut, expressive weathered face, wearing a dark green military cap, olive duster jacket, and a simple white t-shirt. Authorized AI likeness based on reference portrait."
+  }
+}
