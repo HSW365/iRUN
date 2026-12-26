@@ -26,6 +26,8 @@ for target in plan["channels"]:
         pass
     rows.append((target["handle"], status))
 provider = "missing motion provider key"
+if os.environ.get("ELEVENLABS_API_KEY"):
+    provider = "ElevenLabs key configured; motion access and credits must be verified"
 if os.environ.get("POLLINATIONS_TOKEN"):
     try:
         r = requests.get("https://gen.pollinations.ai/account/balance",
@@ -47,6 +49,8 @@ for e in plan["episodes"]:
             r = json.loads(p.read_text())
             if r.get("status") == "rendered" and r.get("quality") == "cinema" and r.get("video"):
                 state = "cinema output reported; audiovisual review still required"
+            elif r.get("status") == "rendered_artifact" and r.get("quality") == "cinema":
+                state = "cinema artifact available in Actions; audiovisual review and upload required"
             else:
                 state = "not verified cinema output"
         except Exception:
