@@ -24,6 +24,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HSW365MEDIA }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
           SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GH_TOKEN: ${{ github.token }}
@@ -37,5 +39,6 @@ jobs:
           git add "content/movie/$slug" config/moviego.txt
           git commit -qm "Story script: $slug"
           git pull -q --rebase && git push -q
-          [ -n "$POLLINATIONS_TOKEN" ] || { echo "::error::Script saved. Add the POLLINATIONS_TOKEN secret, then run iRun Movie."; exit 1; }
+          [ "$IRUN_MOVIE_ALLOW_PAID" = 1 ] || { echo "::notice::Script saved. Approve motion budget before rendering."; exit 0; }
+          [ -n "$POLLINATIONS_TOKEN$ELEVENLABS_API_KEY" ] || { echo "::error::Script saved. Configure a motion provider secret, then run iRun Movie."; exit 1; }
           gh workflow run movie.yml
