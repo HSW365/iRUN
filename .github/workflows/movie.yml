@@ -49,15 +49,31 @@ jobs:
       - name: Cast reference portraits (once per series, kept in the repo)
         env:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
+          IRUN_MOVIE_ENGINE: ${{ vars.IRUN_MOVIE_ENGINE || 'auto' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_NARRATOR_VOICE_ID: ${{ secrets.ELEVENLABS_NARRATOR_VOICE_ID }}
           IRUN_NARRATOR: kokoro
           IRUN_SCORE: ${{ vars.IRUN_SCORE }}
         run: |
-          python engine/movie.py "${{ needs.plan.outputs.series }}" --refs-only --work /tmp/work
-          curl -s -H "Authorization: Bearer $POLLINATIONS_TOKEN" https://gen.pollinations.ai/account/balance > /tmp/bal.json || true
-          mkdir -p "content/review/${{ needs.plan.outputs.series }}" && cp /tmp/bal.json "content/review/${{ needs.plan.outputs.series }}/balance.json"
+          python - "${{ needs.plan.outputs.series }}" '${{ needs.plan.outputs.eps }}' <<'PYCODE'
+          import json, os, sys
+          sys.path.insert(0, "engine")
+          import movie
+          series, selected = sys.argv[1], json.loads(sys.argv[2])
+          folder = os.path.join("content", "movie", series)
+          cast = json.load(open(os.path.join(folder, "cast.json")))
+          episodes = json.load(open(os.path.join(folder, "episodes.json")))["episodes"]
+          shots = [s for e in episodes if e["n"] in selected for s in e["shots"]]
+          if not shots:
+              raise SystemExit("No matching episode shots")
+          provider = movie.require_motion(shots)
+          if provider != "supplied":
+              ids = sorted({c for s in shots if not s.get("clip") for c in s.get("c", [])})
+              movie.cast_refs(folder, cast, ids, "/tmp/work", provider)
+          print("Motion route:", provider)
+          PYCODE
       - name: Self-check what was built (opens it, checks it, fixes it)
         if: always()
         continue-on-error: true
@@ -101,6 +117,8 @@ jobs:
         id: r
         env:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
+          IRUN_MOVIE_ENGINE: ${{ vars.IRUN_MOVIE_ENGINE || 'auto' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_NARRATOR_VOICE_ID: ${{ secrets.ELEVENLABS_NARRATOR_VOICE_ID }}
@@ -126,15 +144,23 @@ jobs:
                                     headers={"Authorization": f"Bearer {key}", "Content-Type": ctype,
                                              "X-File-Name": os.path.basename(p)})
               r.raise_for_status(); j = r.json(); return j.get("url") or f"https://media.pollinations.ai/{j['id']}"
-          if code == 0 and os.path.exists(f"out/ep{n}.mp4"):
-              rep["video"] = up(f"out/ep{n}.mp4", "video/mp4")
-              rep["poster"] = up(f"out/ep{n}.jpg", "image/jpeg")
-              rep["status"] = "rendered"
+          if code == 0 and os.path.exists(f"out/ep{n}.mp4") and rep.get("quality") == "cinema" and rep.get("stills") == [] and rep.get("failed") == []:
+              rep["status"] = "rendered_artifact"
+              rep["artifact"] = f"ep{int(n)}"
+              if key:
+                  try:
+                      rep["video"] = up(f"out/ep{n}.mp4", "video/mp4")
+                      rep["poster"] = up(f"out/ep{n}.jpg", "image/jpeg")
+                      rep["status"] = "rendered"
+                  except Exception:
+                      print("Media upload unavailable; download the workflow artifact.")
           else:
               rep["status"] = "failed"
               rep["log_tail"] = open("out/log.txt").read()[-4000:]
           json.dump(rep, open(f"content/review/{s}/ep{n}.json", "w"), indent=2)
           print(rep.get("status"), rep.get("video"))
+          if rep["status"] == "failed":
+              raise SystemExit(1)
           E
       - uses: actions/upload-artifact@v4
         if: always()
