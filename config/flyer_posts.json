@@ -744,13 +744,16 @@
   "account": "hoodstar365",
   "caption": "Wear the story. turn negative into positive.\n\nThe hand-bleached Survivor #002 artwork, reproduced on a premium black cotton tee.\n\nSurvivor #002 Tee, $60. Scan the QR in the post or shop hsw365.net/products/survivor-print-edition-002-gold-rush (link in bio).\n\n#streetwear #graphictee #survivorcollection #veteranowned #turnnegativeintopositive #hoodstarworld #hsw365 #hsw365net",
   "at": "2026-12-27T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-27T03:11:27.594260+00:00",
+  "post_id": "17984886047922013",
+  "permalink": "https://www.instagram.com/p/Dhb7qXXlJoZ/"
  },
  {
   "id": "push-10-reel-hsw365-glow-led-red-ligh",
@@ -3292,5 +3295,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-17T23:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/survivor-print-edition-002-gold-rush/launch-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "Wear the story. turn negative into positive.\n\nThe hand-bleached Survivor #002 artwork, reproduced on a premium black cotton tee.\n\nSurvivor #002 Tee, $60. Scan the QR in the post or shop hsw365.net/products/survivor-print-edition-002-gold-rush (link in bio).\n\n#streetwear #graphictee #survivorcollection #veteranowned #turnnegativeintopositive #hoodstarworld #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-09-feed-survivor-print-edition-0-launch-r2",
+  "base_id": "push-09-feed-survivor-print-edition-0-launch",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-10T00:00:00Z"
  }
 ]
