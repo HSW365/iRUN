@@ -281,8 +281,12 @@
    "mb": 14.5,
    "id": "m-s3",
    "kind": "story_short",
-   "status": "waiting_for_you",
-   "made": "2026-12-24T03:09:15+00:00"
+   "status": "live",
+   "made": "2026-12-24T03:09:15+00:00",
+   "uploaded": "2026-12-27T00:01:00+00:00",
+   "url": "https://www.youtube.com/shorts/dS5yPrzqQbg",
+   "video_id": "dS5yPrzqQbg",
+   "privacy": "public"
   },
   "m-s4": {
    "seconds": 30.0,
@@ -738,6 +742,18 @@
    "at": "2026-12-26T20:29:42+00:00",
    "agent": "description-writer",
    "text": "SEO description and links set on m-L2",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-27T00:01:00+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-s3: One email can shut down your business -> https://www.youtube.com/shorts/dS5yPrzqQbg",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-27T00:01:00+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-s3",
    "status": "done"
   }
  ],
@@ -1369,7 +1385,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-26T20:29:44+00:00",
+ "updated": "2026-12-27T00:01:02+00:00",
  "trends": [
   "business",
   "agents",
@@ -1385,5 +1401,5 @@
   "money"
  ],
  "questions": [],
- "last_upload": "2026-12-26T20:29:42+00:00"
+ "last_upload": "2026-12-27T00:01:00+00:00"
 }
