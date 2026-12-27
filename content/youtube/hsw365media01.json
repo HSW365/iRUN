@@ -299,8 +299,12 @@
    "mb": 9.2,
    "id": "m-s4",
    "kind": "story_short",
-   "status": "waiting_for_you",
-   "made": "2026-12-24T03:10:03+00:00"
+   "status": "live",
+   "made": "2026-12-24T03:10:03+00:00",
+   "uploaded": "2026-12-27T18:01:38+00:00",
+   "url": "https://www.youtube.com/shorts/PmWOfLUb1kY",
+   "video_id": "PmWOfLUb1kY",
+   "privacy": "public"
   },
   "m-s5": {
    "seconds": 30.0,
@@ -784,6 +788,18 @@
    "at": "2026-12-27T17:02:11+00:00",
    "agent": "idea-logger",
    "text": "idea bank saved",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-27T18:01:38+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-s4: Your business should post every day. AI can do it. -> https://www.youtube.com/shorts/PmWOfLUb1kY",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-27T18:01:38+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-s4",
    "status": "done"
   }
  ],
@@ -1415,7 +1431,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-27T17:02:11+00:00",
+ "updated": "2026-12-27T18:01:39+00:00",
  "trends": [
   "business",
   "agents",
@@ -1431,5 +1447,5 @@
   "chatgpt"
  ],
  "questions": [],
- "last_upload": "2026-12-27T00:01:00+00:00"
+ "last_upload": "2026-12-27T18:01:38+00:00"
 }
