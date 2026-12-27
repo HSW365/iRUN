@@ -7,10 +7,13 @@ Title and description go up word for word; the channel is checked before any upl
 import json, os, sys, tempfile
 import requests
 import youtube
+import yt_agents
 
 url, title, desc = os.environ["VIDEO_URL"], os.environ["TITLE"], os.environ["DESCRIPTION"]
 account, handle = os.environ["ACCOUNT"], os.environ["HANDLE"].lower().lstrip("@")
-tok = youtube.access_token(account)
+tok = yt_agents.access_token(account)
+if not tok:
+    tok = youtube.access_token(account)
 r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
                  headers={"Authorization": f"Bearer {tok}"}, timeout=30)
 got = [x.get("snippet", {}).get("customUrl", "").lower().lstrip("@") for x in r.json().get("items", [])] if r.ok else []
