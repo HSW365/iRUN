@@ -1137,13 +1137,16 @@
   "at": "2026-12-27T19:00:00Z",
   "account": "hoodstar365",
   "caption": "Stop paying five companies that don't talk to each other. \u2699\ufe0f\n\nThe HSW365 Business Infrastructure Package is four systems in one build:\nQUEENEE website, CallTwin AI receptionist, Estimates365 proposals and SECURED365 security, set up and connected.\n\n$15,000. $7,500 to start, $7,500 when it's built and you sign off.\nScan the QR or tap the link in bio to reserve your build.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-27T21:14:41.513463+00:00",
+  "post_id": "17941784697422425",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4061647088777162988"
  },
  {
   "id": "svc-08-reel-front-office",
@@ -3312,5 +3315,22 @@
   "round": 2,
   "done": false,
   "at": "2027-01-10T00:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/infrastructure/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "Stop paying five companies that don't talk to each other. \u2699\ufe0f\n\nThe HSW365 Business Infrastructure Package is four systems in one build:\nQUEENEE website, CallTwin AI receptionist, Estimates365 proposals and SECURED365 security, set up and connected.\n\n$15,000. $7,500 to start, $7,500 when it's built and you sign off.\nScan the QR or tap the link in bio to reserve your build.\n\n#businessautomation #aiforbusiness #smallbusinessowner #businesssystems #entrepreneurlife #scaleyourbusiness #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-07-story-infrastructure-r2",
+  "base_id": "svc-07-story-infrastructure",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-18T19:00:00Z"
  }
 ]
