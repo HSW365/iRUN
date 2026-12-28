@@ -1,0 +1,176 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "hsw365media",
+ "platform": "instagram",
+ "shots_dir": "content/shots/angel-sword",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#7DD3FC",
+ "impact_color": "#E0F2FE",
+ "title": "THE GUARDIAN",
+ "presents": "HSW365 MEDIA PRESENTS",
+ "look": "dark",
+ "title_style": "smoke",
+ "slam_style": "block",
+ "cut_style": "whip",
+ "end_style": "poster",
+ "score": {
+  "shift": -5,
+  "tempo": 1.05
+ },
+ "narrator": {
+  "blend": {
+   "am_onyx": 0.6,
+   "bm_lewis": 0.4
+  },
+  "tone": "deep",
+  "speed": 0.9,
+  "exag": 0.55
+ },
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.4,
+ "end_dur": 4.2,
+ "hook": {
+  "text": "Nobody was coming to save him. Then this happened.",
+  "dur": 2.2,
+  "y": 470
+ },
+ "bug": {
+  "text": "HSW365",
+  "pos": "tl"
+ },
+ "open": {
+  "shot": "storm_roof",
+  "impact": "FALLEN",
+  "cy": 0.4,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.2
+ },
+ "scenes": [
+  {
+   "shot": "corner",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "dur": 1.3
+  },
+  {
+   "shot": "chains",
+   "cy": 0.5,
+   "zoom": [
+    1.02,
+    1.12
+   ],
+   "dur": 1.2
+  },
+  {
+   "shot": "sword_ignite",
+   "cy": 0.45,
+   "zoom": [
+    1.06,
+    1.18
+   ],
+   "dur": 1.3
+  }
+ ],
+ "slams": [
+  {
+   "word": "NEGATIVE",
+   "shot": "chains",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "INTO",
+   "shot": "sword_ignite",
+   "cy": 0.45,
+   "dur": 0.9
+  },
+  {
+   "word": "POSITIVE",
+   "shot": "dawn_wings",
+   "cy": 0.4,
+   "dur": 1.1
+  }
+ ],
+ "callback": {
+  "shot": "storm_roof",
+  "impact": "RISEN",
+  "zoom": [
+   1.12,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "cut_chains",
+   "cy": 0.45,
+   "dur": 1.4
+  },
+  {
+   "shot": "dawn_wings",
+   "warm": true,
+   "cy": 0.4,
+   "dur": 2.0
+  }
+ ],
+ "shot_prompts": {
+  "storm_roof": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, a towering warrior angel with vast white feathered wings standing on the edge of a city rooftop at night, seen from behind, face hidden in shadow, holding a long sword pointed down, lightning storm over the skyline, rain",
+  "corner": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, a young Black and Puerto Rican man in a hoodie sitting alone on a wet street corner at night under a flickering streetlight, head down, despair, puddles reflecting neon",
+  "chains": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric light rays, film grain, no text, no logos, no watermark, macro close-up of thick rusted iron chains and an open steel handcuff lying in a puddle on cracked asphalt, rain drops splashing, cold blue streetlight, shallow depth of field, chains fill the frame",
+  "sword_ignite": "cinematic film still, photoreal, 35mm, dramatic lighting, film grain, no text, no watermark, a glowing silver sword planted point-down in wet asphalt, bright white-blue light radiating from the blade, rain, dark city street at night, low angle, no people",
+  "cut_chains": "cinematic film still, photoreal, 35mm, dramatic lighting, film grain, no text, no watermark, broken iron chain links scattered on a wet street glowing with white light, sparks in the air, dawn light breaking through an alley, no people",
+  "dawn_wings": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric light rays, film grain, no text, no logos, no watermark, a young man in a hoodie seen from behind standing on a rooftop ledge at sunrise, arms spread wide, enormous translucent glowing white angel wings of light extending from his back, city skyline below, sun rays, triumphant, epic wide shot"
+ },
+ "vo_lines": [
+  [
+   0.3,
+   "They said he was finished."
+  ],
+  [
+   3.7,
+   "Locked up. Counted out. Forgotten."
+  ],
+  [
+   7.4,
+   "But every soldier gets one more fight."
+  ],
+  [
+   11.2,
+   "Turn negative into positive."
+  ],
+  [
+   16.2,
+   "HSW365 Media. Scan to join the movement."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "HSW365",
+   "MEDIA"
+  ],
+  "tagline": "Turn Negative Into Positive. Apps, books, music and merch built from the struggle.",
+  "cta": "SCAN TO JOIN",
+  "lines": [
+   "APPS · BOOKS · MUSIC · MERCH"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://hsw365.net"
+ },
+ "caption": "They said he was finished. Locked up, counted out, forgotten.\n\nEvery soldier gets one more fight. That's the whole HSW365 story: turn negative into positive.\n\nApps, books, music and merch built from the struggle. Scan the QR or hit hsw365.net.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "turnnegativeintopositive",
+  "hsw365media",
+  "hoodstar365",
+  "motivation",
+  "comeback",
+  "veteran"
+ ]
+}
