@@ -3387,7 +3387,9 @@
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
-  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365"
+  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
+  "tries": 1,
+  "last_error": "400 Client Error: Bad Request for url: https://lsxdlmrjrcivxwgfkpop.supabase.co/storage/v1/object/irun-media/hoodstar365/ads/angel-guardian-reel.mp4"
  },
  {
   "id": "p28-turn-negative-into-posit-launch-feed",
