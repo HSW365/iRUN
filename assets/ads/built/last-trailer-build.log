@@ -4,4 +4,16 @@ iRun credit check for trailer_job:
   iRun Brain   2 AI lanes up                          ok
   Disk         71.2 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/book-god-who-am-i-ad.mp4", "seconds": 21.049999999999997}
+[0;93m2026-12-28 07:38:43.265205392 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  They said he was finished.
+[narrator:kokoro] vo2.wav  Locked up. Counted out. Forgotten.
+[narrator:kokoro] vo3.wav  But every soldier gets one more fight.
+[narrator:kokoro] vo4.wav  Turn negative into positive.
+[narrator:kokoro] vo5.wav  HSW365 Media. Scan to join the movement.
+[shots] storm_roof: pollinations
+[shots] corner: pollinations
+[shots] chains: pollinations
+[shots] sword_ignite: pollinations
+[shots] cut_chains: pollinations
+[shots] dawn_wings: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/angel-sword-ad.mp4", "seconds": 19.45}
