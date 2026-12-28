@@ -52,6 +52,12 @@ const JUNK = /(example\.|domain\.com|sentry|wixpress|godaddy|\.png|\.jpg|\.gif|\
 // ---------------------------------------------------------------- apps
 type App = { id: string; name: string; link: string; signup?: string; who: string; hook: string; pitch: string; offer: string; cta: string; targets: string[] };
 const APPS: App[] = [
+  { id: "leadgen365", name: "HSW365 Lead Generation", link: "https://hsw365.net",
+    who: "commercial HVAC, electrical, plumbing, roofing and general contractors",
+    hook: "find more qualified commercial prospects",
+    pitch: "HSW365 offers managed B2B prospect research, personalized outreach, appropriate follow-up, appointment qualification and reporting. We agree on your ideal customer and service area before starting.",
+    offer: "$2,000 per month, subject to agreed scope and onboarding; no guaranteed appointments or revenue.",
+    cta: "discuss a tailored lead-generation plan for {biz}", targets: ["trades"] },
   { id: "calltwin", name: "CallTwin", link: "https://hsw365.github.io/calltwin/", signup: "https://hsw365.github.io/calltwin/signup.html",
     who: "service businesses", hook: "never miss another job call",
     pitch: "CallTwin is an AI receptionist that answers every call, text and website chat 24/7, takes the customer's name, number, address and the job, and sends it straight to your phone. Jobs go to whoever answers first, and CallTwin always answers.",
@@ -344,7 +350,7 @@ function draft(app: App, l: { business: string; trade?: string | null; city?: st
   return { subject, body, followup_body: followup };
 }
 async function polish(app: App, l: { business: string; trade?: string | null; city?: string | null; website?: string | null }, d: { subject: string; body: string }) {
-  if (!GROQ) return d;
+  if (!GROQ || app.id === "leadgen365") return d;
   try {
     const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST", headers: { Authorization: "Bearer " + GROQ, "Content-Type": "application/json" },
@@ -375,7 +381,7 @@ async function sentToday() {
 async function sendNow(rows: Record<string, string>[]) {
   const [url, tok] = [await setting("calltwin_relay_url"), await setting("calltwin_relay_token")];
   if (!url || !tok) return { sent: 0, queued: rows.length, note: "Mail relay isn't set, so they'll go out on the next hourly run." };
-  const cap = Number(await setting("agent_daily_cap") ?? 150);
+  const cap = Math.max(0, Math.min(20, Number(await setting("agent_daily_cap") ?? 20) || 0));
   const room = Math.max(0, cap - (await sentToday()));
   let sent = 0, bounced = 0;
   for (const l of rows.slice(0, Math.min(room, 30))) {
@@ -413,7 +419,7 @@ Deno.serve(async (req) => {
       case "find": {
         if (!app) return json({ error: "Pick an app." }, 400);
         if (app.id === "investor") return json({ error: "Investors don't publish on the map. Paste their emails in “Add your own list”." }, 400);
-        const limit = Math.min(Math.max(Number(b.limit) || 25, 1), 60);
+        const limit = Math.min(Math.max(Number(b.limit) || 25, 1), app.id === "leadgen365" ? 20 : 60);
         const { leads, label, scanned } = await findLeads(app, String(b.ask ?? ""), String(b.where || "Vineland, NJ"), limit);
         const campaign = `${app.id}:${String(b.ask || app.who).slice(0, 40)}:${label}`.slice(0, 120);
         const rows = [];
@@ -448,7 +454,7 @@ Deno.serve(async (req) => {
         if (!app) return json({ error: "Pick an app." }, 400);
         const campaign = String(b.campaign || `${app.id}:own list`).slice(0, 120);
         const rows = (b.rows ?? []).map((r: Record<string, string>) => ({ ...r, email: String(r.email ?? "").trim().toLowerCase() }))
-          .filter((r: Record<string, string>) => EMAIL.test(r.email)).slice(0, 500)
+          .filter((r: Record<string, string>) => EMAIL.test(r.email)).slice(0, app.id === "leadgen365" ? 20 : 500)
           .map((r: Record<string, string>) => {
             const l = { business: (r.business || r.contact || r.email.split("@")[1].split(".")[0]).slice(0, 120), contact: r.contact || null, city: r.city || null, note: r.note || null, website: r.website || null, why: r.why ? String(r.why).slice(0, 200) : null };
             const geo = { why_now: l.why, lat: Number.isFinite(+r.lat) && r.lat !== "" ? +r.lat : null, lon: Number.isFinite(+r.lon) && r.lon !== "" ? +r.lon : null, distance_mi: Number.isFinite(+r.distance_mi) && r.distance_mi !== "" ? +r.distance_mi : null };
@@ -471,7 +477,7 @@ Deno.serve(async (req) => {
         const counts: Record<string, number> = {};
         const campaigns: Record<string, number> = {};
         for (const r of all) { counts[r.status] = (counts[r.status] ?? 0) + 1; if (r.campaign) campaigns[r.campaign] = (campaigns[r.campaign] ?? 0) + 1; }
-        return json({ rows: data, counts, campaigns, sent_today: await sentToday(), cap: Number(await setting("agent_daily_cap") ?? 150) });
+        return json({ rows: data, counts, campaigns, sent_today: await sentToday(), cap: Math.max(0, Math.min(20, Number(await setting("agent_daily_cap") ?? 20) || 0)) });
       }
       case "edit": {
         const f: Record<string, string> = {};
@@ -481,6 +487,11 @@ Deno.serve(async (req) => {
       }
       case "approve": {
         const emails = (b.emails ?? []).map((e: string) => String(e).toLowerCase()).slice(0, 500);
+        // Managed lead-gen drafts are research-only until the coordinated campaign verifies
+        // the actual audit/demo/deck, signup and shared Gmail daily cap.
+        const { data: held, error: heldError } = await db.from("irun_sales_leads").select("email").in("email", emails).eq("product", "leadgen365").eq("status", "draft");
+        if (heldError) throw heldError;
+        if (held?.length) return json({ error: "Lead Generation drafts must be sent by the coordinated HSW365 campaign after verification; they remain saved. Select other products separately." }, 409);
         const { data } = await db.from("irun_sales_leads").update({ status: "approved", approved_at: new Date().toISOString() }).in("email", emails).eq("status", "draft").select("email,subject,body,product");
         return json({ approved: data?.length ?? 0, ...(await sendNow(data ?? [])) });
       }
