@@ -777,13 +777,16 @@
   "account": "hoodstar365",
   "caption": "Kitchen. car. glass. garage.\n\n30 microfiber cloths on one tear-off roll. Wipe, wash, use again.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR in the post or shop hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets (link in bio).\n\n#cleaninghacks #microfiber #cleantok #kitchenhacks #cardetailing #homeessentials #hsw365 #hsw365net",
   "at": "2026-12-28T00:00:00Z",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "posted_at": "2026-12-28T01:06:07.229442+00:00",
+  "post_id": "18035241149862796",
+  "permalink": "https://www.instagram.com/p/DheSHULGJxp/"
  },
  {
   "id": "push-11-reel-neck-massager",
@@ -1233,13 +1236,16 @@
   "at": "2026-12-27T23:00:00Z",
   "account": "hoodstar365",
   "caption": "Tired of paying for leads five other contractors also bought? \ud83d\udccd\n\nThe HSW365 Lead Network ranks local service sites in South Jersey. Each homeowner request goes to one partner contractor in that trade and county. Never shared, never resold.\n\n$125 a lead.\nScan the QR or tap the link in bio to claim your trade and county.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
-  "done": false,
+  "done": true,
   "hold": false,
   "keep_cadence": true,
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "posted_at": "2026-12-28T01:06:07.229442+00:00",
+  "post_id": "18118961684137984",
+  "permalink": "https://www.instagram.com/stories/hoodstar365/4061763715854787586"
  },
  {
   "id": "svc-11-reel-social-promo",
@@ -3332,5 +3338,39 @@
   "round": 2,
   "done": false,
   "at": "2027-01-18T19:00:00Z"
+ },
+ {
+  "image": "assets/ads/batch/hsw365-tear-off-microfiber-cleaning-roll-30-sheets/grid-feed.png",
+  "kind": "feed",
+  "account": "hoodstar365",
+  "caption": "Kitchen. car. glass. garage.\n\n30 microfiber cloths on one tear-off roll. Wipe, wash, use again.\n\nHSW365 Microfiber Roll, $10.99. Scan the QR in the post or shop hsw365.net/products/hsw365-tear-off-microfiber-cleaning-roll-30-sheets (link in bio).\n\n#cleaninghacks #microfiber #cleantok #kitchenhacks #cardetailing #homeessentials #hsw365 #hsw365net",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "product-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
+  "repeat_every_days": 14,
+  "id": "push-10-feed-hsw365-tear-off-microfib-grid-r2",
+  "base_id": "push-10-feed-hsw365-tear-off-microfib-grid",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-11T00:00:00Z"
+ },
+ {
+  "image": "assets/ads/services/lead-network/story.png",
+  "kind": "story",
+  "account": "hoodstar365",
+  "caption": "Tired of paying for leads five other contractors also bought? \ud83d\udccd\n\nThe HSW365 Lead Network ranks local service sites in South Jersey. Each homeowner request goes to one partner contractor in that trade and county. Never shared, never resold.\n\n$125 a lead.\nScan the QR or tap the link in bio to claim your trade and county.\n\n#contractorleads #homeserviceleads #southjersey #njcontractors #roofing #leadgeneration #hsw365media #hsw365",
+  "hold": false,
+  "keep_cadence": true,
+  "campaign": "service-push-dec18",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
+  "repeat_every_days": 22,
+  "id": "svc-10-story-lead-network-r2",
+  "base_id": "svc-10-story-lead-network",
+  "round": 2,
+  "done": false,
+  "at": "2027-01-18T23:00:00Z"
  }
 ]
