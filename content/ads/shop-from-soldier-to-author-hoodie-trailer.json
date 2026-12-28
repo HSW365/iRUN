@@ -1,0 +1,164 @@
+{
+  "kind": "trailer",
+  "account": "hsw365media",
+  "product": "from-soldier-to-author-hoodie",
+  "platform": "instagram",
+  "shots_dir": "content/shots/shop-from-soldier-to-author-hoodie",
+  "accent": "#f59e0b",
+  "title": "FROM SOLDIER TO",
+  "presents": "HOODSTARWORLD PRESENTS",
+  "end_dur": 4.2,
+  "open": {
+    "shot": "street",
+    "impact": "NOBODY",
+    "cy": 0.42,
+    "zoom": [
+      1.0,
+      1.1
+    ],
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "stare",
+      "cy": 0.45,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "shot": "crowd",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.26
+      ]
+    },
+    {
+      "card": {
+        "title": "From Soldier To \u00b7 what's inside",
+        "tag": "INCLUDED",
+        "rows": [
+          [
+            "Three panels. One",
+            "life."
+          ],
+          [
+            "Details",
+            "included"
+          ],
+          [
+            "10 oz heavyweight",
+            "fleece hoodie"
+          ]
+        ]
+      },
+      "bg": "night"
+    },
+    {
+      "shot": "night",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "tense": true
+    }
+  ],
+  "slams": [
+    {
+      "word": "WEAR",
+      "shot": "stage",
+      "cy": 0.42,
+      "zoom": [
+        1.0,
+        1.12
+      ]
+    },
+    {
+      "word": "YOUR",
+      "shot": "stage",
+      "cy": 0.42,
+      "zoom": [
+        1.06,
+        1.1800000000000002
+      ]
+    },
+    {
+      "word": "STORY",
+      "shot": "stage",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.2400000000000002
+      ]
+    }
+  ],
+  "callback": {
+    "shot": "morning",
+    "impact": "SOMEBODY",
+    "warm": true
+  },
+  "payoff": [
+    {
+      "shot": "out",
+      "cy": 0.45,
+      "warm": true
+    },
+    {
+      "shot": "product",
+      "cy": 0.45,
+      "warm": true
+    }
+  ],
+  "end": {
+    "wordmark": [
+      "From ",
+      "Soldier To"
+    ],
+    "tagline": "Turn negative into positive.",
+    "cta": "SCAN TO SHOP",
+    "lines": [
+      "$45  \u00b7  STRAIGHT TO CHECKOUT",
+      "HSW365.NET"
+    ],
+    "fine": "",
+    "link": "https://hsw365.net/cart/50508632817825:1"
+  },
+  "caption": "They looked right through him. And put his story on his chest. From Soldier To Author Hoodie, $45. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/from-soldier-to-author-hoodie (link in bio).",
+  "hashtags": [
+    "hsw365",
+    "hsw365co",
+    "shopnow"
+  ],
+  "vo": [
+    {
+      "file": "assets/voice/shop-from-soldier-to-author-hoodie/vo1.wav",
+      "at": 0.3,
+      "text": "They looked right through him."
+    },
+    {
+      "file": "assets/voice/shop-from-soldier-to-author-hoodie/vo2.wav",
+      "at": 4.0,
+      "text": "So he stopped waiting to be seen."
+    },
+    {
+      "file": "assets/voice/shop-from-soldier-to-author-hoodie/vo3.wav",
+      "at": 8.0,
+      "text": "And put his story on his chest."
+    },
+    {
+      "file": "assets/voice/shop-from-soldier-to-author-hoodie/vo4.wav",
+      "at": 12.4,
+      "text": "Now they look twice."
+    },
+    {
+      "file": "assets/voice/shop-from-soldier-to-author-hoodie/vo5.wav",
+      "at": 15.6,
+      "text": "From Soldier To. Scan to cop it."
+    }
+  ],
+  "vo_captions": true,
+  "duck": 0.55
+}
