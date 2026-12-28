@@ -53,7 +53,6 @@
  "scenes": [
   {
    "shot": "corner",
-   "sub": "Locked up. Counted out.",
    "cy": 0.45,
    "zoom": [
     1.04,
@@ -63,7 +62,6 @@
   },
   {
    "shot": "chains",
-   "sub": "Every door slammed shut.",
    "cy": 0.5,
    "zoom": [
     1.02,
@@ -73,7 +71,6 @@
   },
   {
    "shot": "sword_ignite",
-   "sub": "Then the light showed up.",
    "cy": 0.45,
    "zoom": [
     1.06,
@@ -121,17 +118,16 @@
    "shot": "dawn_wings",
    "warm": true,
    "cy": 0.4,
-   "dur": 2.0,
-   "sub": "Turn negative into positive."
+   "dur": 2.0
   }
  ],
  "shot_prompts": {
   "storm_roof": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, a towering warrior angel with vast white feathered wings standing on the edge of a city rooftop at night, seen from behind, face hidden in shadow, holding a long sword pointed down, lightning storm over the skyline, rain",
   "corner": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, a young Black and Puerto Rican man in a hoodie sitting alone on a wet street corner at night under a flickering streetlight, head down, despair, puddles reflecting neon",
-  "chains": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, close-up of heavy rusted chains and an open handcuff lying on cracked concrete in a dark alley, rain drops, cold blue light",
-  "sword_ignite": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, extreme close-up of a gleaming steel sword blade igniting with golden fire, sparks flying, a gloved armored hand on the hilt, dark background, embers",
-  "cut_chains": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, a golden glowing sword slicing through heavy iron chains, the chains shattering into sparks and light, slow motion, dark alley turning gold",
-  "dawn_wings": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric god rays, film grain, epic scale, no text, no logos, no watermark, the same young man in a hoodie standing tall on a rooftop at sunrise, arms open, huge wings of golden light spreading behind him, city skyline below, warm golden hour, hope, triumph"
+  "chains": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric light rays, film grain, no text, no logos, no watermark, macro close-up of thick rusted iron chains and an open steel handcuff lying in a puddle on cracked asphalt, rain drops splashing, cold blue streetlight, shallow depth of field, chains fill the frame",
+  "sword_ignite": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric light rays, film grain, no text, no logos, no watermark, extreme close-up of a long polished steel sword blade held upright, glowing with brilliant white-blue holy light running up the edge, sparks and light particles, dark stormy background, no face, no people visible except a hand on the hilt",
+  "cut_chains": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric light rays, film grain, no text, no logos, no watermark, close-up of a radiant white-and-silver sword blade cutting through a thick iron chain, the chain links bursting apart in bright white sparks and shards of light, motion blur, dark alley background, no people, no armor, no helmet",
+  "dawn_wings": "cinematic film still, photoreal, anamorphic, dramatic rim light, volumetric light rays, film grain, no text, no logos, no watermark, a young man in a hoodie seen from behind standing on a rooftop ledge at sunrise, arms spread wide, enormous translucent glowing white angel wings of light extending from his back, city skyline below, sun rays, triumphant, epic wide shot"
  },
  "vo_lines": [
   [
