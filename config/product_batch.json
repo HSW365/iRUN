@@ -348,6 +348,654 @@
         "hsw365",
         "hsw365net"
       ]
+    },
+    "turn-negative-into-positive-the-7-day-reset": {
+      "short": "7-DAY RESET",
+      "cta": "Start day 1",
+      "kicker": "VETERAN-BUILT EBOOK",
+      "palette": {
+        "bg": "#0b1020",
+        "bg2": "#111833",
+        "a1": "#f97316",
+        "a2": "#22d3ee",
+        "on_a1": "#0b1020",
+        "ink": "#3a1d06",
+        "soft1": "#fff1e6",
+        "soft2": "#e0fbff"
+      },
+      "launch": [
+        "EVERY L",
+        "IS A LESSON."
+      ],
+      "features": [
+        "7 daily themes",
+        "Reflection + tracker",
+        "Printable PDF"
+      ],
+      "clean": "Seven days to turn whatever happened into fuel.",
+      "bullets": [
+        "One concrete move each day",
+        "Guided questions with space to write",
+        "7-day tracker and a 30-day mission page"
+      ],
+      "split": "STOP LETTING LOSSES RUN YOUR LIFE.",
+      "sub": "Face it. Own it. Find the lesson. Turn it into fuel.",
+      "grid": [
+        "FACE IT. OWN IT.",
+        "TURN IT."
+      ],
+      "spec_title": "WHAT'S INSIDE",
+      "spec": [
+        "Face It, Own It, Find the Lesson",
+        "Cut the Drain, Build the Stack",
+        "Turn It Into Fuel",
+        "Set the Next Mission"
+      ],
+      "gift": "FOR ANYONE STARTING OVER.",
+      "gift_sub": "An 11-page printable reset from a veteran who has been there.",
+      "fine": "Digital PDF download.",
+      "hashtags": [
+        "turnnegativeintopositive",
+        "mindset",
+        "selfgrowth",
+        "motivation",
+        "comeback",
+        "hsw365"
+      ]
+    },
+    "while-you-sleep-ai-agent": {
+      "short": "WHILE YOU SLEEP",
+      "cta": "Get the guide",
+      "kicker": "28-PAGE PDF GUIDE",
+      "palette": {
+        "bg": "#070b1f",
+        "bg2": "#0c1430",
+        "a1": "#818cf8",
+        "a2": "#38bdf8",
+        "on_a1": "#070b1f",
+        "ink": "#1e1b4b",
+        "soft1": "#eef2ff",
+        "soft2": "#e0f2fe"
+      },
+      "launch": [
+        "YOUR INBOX,",
+        "SORTED BY MORNING."
+      ],
+      "features": [
+        "Gmail + Sheets",
+        "n8n Cloud",
+        "Replies in your voice"
+      ],
+      "clean": "Build a personal AI assistant for your small business.",
+      "bullets": [
+        "Pick which emails the agent reads",
+        "Keep a private log of open requests",
+        "Draft replies you approve before sending"
+      ],
+      "split": "WAKE UP TO ANSWERS, NOT CHAOS.",
+      "sub": "A step-by-step build with Gmail, Google Sheets and n8n Cloud.",
+      "grid": [
+        "READ. LOG. DRAFT.",
+        "YOU DECIDE."
+      ],
+      "spec_title": "WHAT YOU BUILD",
+      "spec": [
+        "An agent that reads the emails you choose",
+        "A private log of open requests",
+        "Drafts in your voice",
+        "You decide what to promise"
+      ],
+      "gift": "FOR THE OWNER WHO ANSWERS EMAIL AT MIDNIGHT.",
+      "gift_sub": "A 28-page PDF guide by Elvin Torres Sr.",
+      "fine": "Digital PDF download.",
+      "hashtags": [
+        "aiagent",
+        "smallbusiness",
+        "automation",
+        "n8n",
+        "productivity",
+        "hsw365"
+      ]
+    },
+    "ship-it-20-battle-tested-claude-prompts-to-build-launch-digital-products": {
+      "short": "SHIP IT",
+      "cta": "Get the prompts",
+      "kicker": "20 PROMPTS · 6 PHASES",
+      "palette": {
+        "bg": "#08140d",
+        "bg2": "#0c1f14",
+        "a1": "#22c55e",
+        "a2": "#a3e635",
+        "on_a1": "#08140d",
+        "ink": "#0a2e17",
+        "soft1": "#e8fbe9",
+        "soft2": "#f4fde0"
+      },
+      "launch": [
+        "DONE AND OUT",
+        "BEATS PERFECT."
+      ],
+      "features": [
+        "20 copy-paste prompts",
+        "Plan to Grow",
+        "Idea to paid product"
+      ],
+      "clean": "The prompts a one-man company kept reusing because they worked.",
+      "bullets": [
+        "Idea stress-tests and MVP cuts",
+        "Landing pages, payments, deploys",
+        "Launch content that sells"
+      ],
+      "split": "STOP PLANNING. START SHIPPING.",
+      "sub": "20 battle-tested prompts to build and launch digital products.",
+      "grid": [
+        "PLAN. BUILD.",
+        "SHIP. GROW."
+      ],
+      "spec_title": "6 PHASES",
+      "spec": [
+        "Plan and Build",
+        "Connect and Polish",
+        "Ship",
+        "Grow"
+      ],
+      "gift": "FOR THE BUILDER STUCK ON VERSION ONE.",
+      "gift_sub": "From idea to a live, paid product.",
+      "fine": "Digital download.",
+      "hashtags": [
+        "buildinpublic",
+        "indiehacker",
+        "aitools",
+        "startup",
+        "solofounder",
+        "hsw365"
+      ]
+    },
+    "cybersecurity-for-everybody-the-no-bs-beginners-guide-to-protecting-your-phone-computer-money-business-digital-life": {
+      "short": "CYBERSECURITY FOR EVERYONE",
+      "cta": "Protect yourself",
+      "kicker": "PLAIN-ENGLISH GUIDE",
+      "palette": {
+        "bg": "#03121a",
+        "bg2": "#062230",
+        "a1": "#06b6d4",
+        "a2": "#ef4444",
+        "on_a1": "#03121a",
+        "ink": "#083344",
+        "soft1": "#e0faff",
+        "soft2": "#ffe4e4"
+      },
+      "launch": [
+        "ONE CLICK",
+        "CAN EMPTY IT."
+      ],
+      "features": [
+        "Spot phishing",
+        "Lock every account",
+        "Beat AI scams"
+      ],
+      "clean": "Protect your phone, money and accounts without the jargon.",
+      "bullets": [
+        "Spot and shut down phishing",
+        "Set up two-factor the right way",
+        "Recover fast from a hack"
+      ],
+      "split": "THE SCAMMERS GOT SMARTER. NOW YOU DO TOO.",
+      "sub": "A no-jargon guide to staying safe in the digital age.",
+      "grid": [
+        "PHONE. MONEY.",
+        "ACCOUNTS."
+      ],
+      "spec_title": "YOU'LL LEARN HOW TO",
+      "spec": [
+        "Spot phishing before you click",
+        "Kill password reuse",
+        "Secure phone, computer and socials",
+        "Recover from an account takeover"
+      ],
+      "gift": "THE GUIDE YOUR PARENTS NEED.",
+      "gift_sub": "Plain English. No IT degree required.",
+      "fine": "Digital download.",
+      "hashtags": [
+        "cybersecurity",
+        "scamalert",
+        "onlinesafety",
+        "techtips",
+        "privacy",
+        "hsw365"
+      ]
+    },
+    "the-hsw365-blueprint-master-course-build-a-digital-empire-solo-with-ai": {
+      "short": "THE HSW365 BLUEPRINT",
+      "cta": "Start the course",
+      "kicker": "MASTER COURSE",
+      "palette": {
+        "bg": "#120a1f",
+        "bg2": "#1c1030",
+        "a1": "#c084fc",
+        "a2": "#f472b6",
+        "on_a1": "#120a1f",
+        "ink": "#3b0764",
+        "soft1": "#f5e8ff",
+        "soft2": "#ffe4f1"
+      },
+      "launch": [
+        "ONE PERSON.",
+        "ONE SYSTEM."
+      ],
+      "features": [
+        "9 modules",
+        "Mindset + build",
+        "30-day capstone"
+      ],
+      "clean": "Build a digital empire solo, with AI as your crew.",
+      "bullets": [
+        "LLC, payments and brand system",
+        "Build with AI, ship it, sell it",
+        "30-day capstone: ship your product"
+      ],
+      "split": "NO CO-FOUNDER. NO FUNDING. NO PERMISSION.",
+      "sub": "The whole machine one founder uses to run a company alone.",
+      "grid": [
+        "IDEA. BUILD.",
+        "SHIP. SCALE."
+      ],
+      "spec_title": "THE PATH",
+      "spec": [
+        "The Mindset Engine",
+        "Ideation and Validation",
+        "Build With AI, Ship It",
+        "Sell It, Scale It"
+      ],
+      "gift": "FOR THE ONE WHO'S DOING IT ALONE.",
+      "gift_sub": "SHIP IT plus the 7-Day Reset, in one path.",
+      "fine": "Digital course.",
+      "hashtags": [
+        "solofounder",
+        "aibusiness",
+        "entrepreneur",
+        "onlinecourse",
+        "buildwithai",
+        "hsw365"
+      ]
+    },
+    "solo-empire-the-one-man-founder-system": {
+      "short": "SOLO EMPIRE",
+      "cta": "Get the system",
+      "kicker": "THE ONE-MAN FOUNDER SYSTEM",
+      "palette": {
+        "bg": "#10070a",
+        "bg2": "#1d0c11",
+        "a1": "#f43f5e",
+        "a2": "#fb923c",
+        "on_a1": "#ffffff",
+        "ink": "#4c0519",
+        "soft1": "#ffe4e8",
+        "soft2": "#fff0e0"
+      },
+      "launch": [
+        "15+ APPS.",
+        "ONE PC."
+      ],
+      "features": [
+        "Built solo",
+        "AI as the team",
+        "Veteran-written"
+      ],
+      "clean": "The operating system behind a solo software, media and product empire.",
+      "bullets": [
+        "The Solo Empire Doctrine",
+        "Run it from a single Windows PC",
+        "Turn Negative Into Positive, made a machine"
+      ],
+      "split": "BEING ALONE IS NOT A WEAKNESS.",
+      "sub": "The exact system behind 15+ shipped apps, books and a streetwear line.",
+      "grid": [
+        "APPS. BOOKS.",
+        "MERCH. MEDIA."
+      ],
+      "spec_title": "BUILT WITH",
+      "spec": [
+        "No co-founder",
+        "No funding",
+        "No permission",
+        "AI as the team you never hired"
+      ],
+      "gift": "FOR THE FOUNDER WITH NO TEAM YET.",
+      "gift_sub": "The flagship of the HSW365 Media Build Series.",
+      "fine": "Digital course.",
+      "hashtags": [
+        "solofounder",
+        "entrepreneur",
+        "veteranowned",
+        "aibusiness",
+        "startup",
+        "hsw365"
+      ]
+    },
+    "hoodstarworld-hoodies": {
+      "short": "HOODSTARWORLD HOODIE",
+      "cta": "Shop the hoodie",
+      "kicker": "HEAVY BLEND HOODIE",
+      "palette": {
+        "bg": "#0a0f1a",
+        "bg2": "#101828",
+        "a1": "#ef4444",
+        "a2": "#60a5fa",
+        "on_a1": "#ffffff",
+        "ink": "#450a0a",
+        "soft1": "#ffe4e4",
+        "soft2": "#e0edff"
+      },
+      "launch": [
+        "REP THE",
+        "WORLD."
+      ],
+      "features": [
+        "8 oz heavy blend",
+        "Double-lined hood",
+        "XS to 5XL"
+      ],
+      "clean": "The HOODSTARWORLD hoodie. Built for the movement.",
+      "bullets": [
+        "50/50 heavy blend, pill-resistant",
+        "Double-lined hood, pouch pocket",
+        "Classic fit, XS to 5XL"
+      ],
+      "split": "WEAR WHERE YOU CAME FROM.",
+      "sub": "HOODSTARWORLD. Turn negative into positive.",
+      "grid": [
+        "HOOD. STAR.",
+        "WORLD."
+      ],
+      "spec_title": "THE DETAILS",
+      "spec": [
+        "Gildan heavy blend fleece",
+        "Color-matched drawcord",
+        "Rib knit with stretch",
+        "Sizes XS to 5XL"
+      ],
+      "gift": "THE HOODIE THEY'LL ACTUALLY WEAR.",
+      "gift_sub": "HOODSTARWORLD, from a veteran-owned brand.",
+      "fine": "",
+      "hashtags": [
+        "streetwear",
+        "hoodie",
+        "hoodstarworld",
+        "veteranowned",
+        "ootd",
+        "hsw365"
+      ]
+    },
+    "from-soldier-to-author-hoodie": {
+      "short": "SOLDIER TO AUTHOR",
+      "cta": "Shop the hoodie",
+      "kicker": "90s AIRBRUSH PRINT",
+      "palette": {
+        "bg": "#0b1530",
+        "bg2": "#102046",
+        "a1": "#2563eb",
+        "a2": "#f97316",
+        "on_a1": "#ffffff",
+        "ink": "#172554",
+        "soft1": "#e6eeff",
+        "soft2": "#fff0e3"
+      },
+      "launch": [
+        "THREE PANELS.",
+        "ONE LIFE."
+      ],
+      "features": [
+        "Soldier. Convict. Author.",
+        "10 oz fleece",
+        "Cobalt · orange · cream"
+      ],
+      "clean": "The real road from soldier to convict to published author.",
+      "bullets": [
+        "90s boardwalk airbrush style print",
+        "10 oz heavyweight fleece",
+        "Cobalt blue, burnt orange and cream"
+      ],
+      "split": "ONE CHAPTER IS NOT THE WHOLE BOOK.",
+      "sub": "Salute. Prison bars. The desk where the book got written.",
+      "grid": [
+        "SOLDIER. CONVICT.",
+        "AUTHOR."
+      ],
+      "spec_title": "THE STORY ON THE FRONT",
+      "spec": [
+        "Left: army fatigues, salute",
+        "Middle: light through the bars",
+        "Right: writing the book",
+        "The road Elvin Torres Sr. walked"
+      ],
+      "gift": "FOR ANYONE WHO REFUSED TO QUIT.",
+      "gift_sub": "Airbrush art with a true story behind it.",
+      "fine": "",
+      "hashtags": [
+        "airbrush",
+        "streetwear",
+        "veteran",
+        "author",
+        "secondchances",
+        "hsw365"
+      ]
+    },
+    "faith-over-fear": {
+      "short": "FAITH OVER FEAR",
+      "cta": "Get yours",
+      "kicker": "WHERE EVERY SURVIVOR BEGINS",
+      "palette": {
+        "bg": "#0c0f14",
+        "bg2": "#151a22",
+        "a1": "#f8fafc",
+        "a2": "#38bdf8",
+        "on_a1": "#0c0f14",
+        "ink": "#1e293b",
+        "soft1": "#f1f5f9",
+        "soft2": "#e0f2fe"
+      },
+      "launch": [
+        "ONE DECISION.",
+        "FAITH OVER FEAR."
+      ],
+      "features": [
+        "100% USA cotton",
+        "6 oz heavyweight",
+        "Veteran-built"
+      ],
+      "clean": "The starting line of the Survivor movement.",
+      "bullets": [
+        "Gildan Ultra Cotton, 6 oz",
+        "USA-grown cotton",
+        "The entry point into HSW365"
+      ],
+      "split": "BEFORE THE MOVEMENT, THERE WAS ONE CHOICE.",
+      "sub": "Everyone in the movement owns one.",
+      "grid": [
+        "FAITH.",
+        "OVER FEAR."
+      ],
+      "spec_title": "WHY IT EXISTS",
+      "spec": [
+        "Built by a U.S. Army veteran",
+        "From his lowest point",
+        "To a brand about turning it around",
+        "Start here"
+      ],
+      "gift": "FOR THE ONE GOING THROUGH IT RIGHT NOW.",
+      "gift_sub": "Faith over fear. Turn negative into positive.",
+      "fine": "",
+      "hashtags": [
+        "faithoverfear",
+        "faith",
+        "streetwear",
+        "survivor",
+        "motivation",
+        "hsw365"
+      ]
+    },
+    "hsw365-camo-set": {
+      "short": "HSW365 CAMO SET",
+      "cta": "Get the set",
+      "kicker": "TEE + SHORTS",
+      "palette": {
+        "bg": "#0d120b",
+        "bg2": "#151d11",
+        "a1": "#fb923c",
+        "a2": "#84cc16",
+        "on_a1": "#0d120b",
+        "ink": "#431407",
+        "soft1": "#fff1e6",
+        "soft2": "#f1fbe0"
+      },
+      "launch": [
+        "ONE PRICE.",
+        "FULL FIT."
+      ],
+      "features": [
+        "Camo tee + shorts",
+        "Shield + DOPE drip",
+        "S to 2XL"
+      ],
+      "clean": "Matching camo tee and shorts out of HOODSTARWORLD.",
+      "bullets": [
+        "WORLD wordmark with the HSW365 shield",
+        "DOPE drip graphic on the leg",
+        "Heavyweight camo, orange branding"
+      ],
+      "split": "SUIT UP FOR THE COMEBACK.",
+      "sub": "The HSW365 Camo Set. Tee and shorts, one price.",
+      "grid": [
+        "TEE.",
+        "SHORTS. SET."
+      ],
+      "spec_title": "IN THE SET",
+      "spec": [
+        "HSW365 Camo Tee",
+        "HSW365 Camo Shorts",
+        "Shield hit on the hip",
+        "Sizes S to 2XL"
+      ],
+      "gift": "THE FIT THAT TELLS THE STORY.",
+      "gift_sub": "Built for the ones who turn negative into positive.",
+      "fine": "",
+      "hashtags": [
+        "camo",
+        "streetwear",
+        "matchingset",
+        "hoodstarworld",
+        "fitcheck",
+        "hsw365"
+      ]
+    },
+    "friendy-five-ai-friends-who-always-show-up": {
+      "short": "FRIENDY",
+      "cta": "Start talking",
+      "kicker": "AI FRIENDS APP",
+      "palette": {
+        "bg": "#0f0a1c",
+        "bg2": "#181030",
+        "a1": "#f472b6",
+        "a2": "#a78bfa",
+        "on_a1": "#0f0a1c",
+        "ink": "#500724",
+        "soft1": "#ffe4f3",
+        "soft2": "#efe8ff"
+      },
+      "launch": [
+        "3 A.M.?",
+        "SOMEONE'S THERE."
+      ],
+      "features": [
+        "5 friends, 5 personalities",
+        "Any language",
+        "Always on"
+      ],
+      "clean": "Someone to talk to, always there.",
+      "bullets": [
+        "Maya hears you out first",
+        "Dre tells you the truth",
+        "Sage slows things down"
+      ],
+      "split": "NOBODY SHOULD FEEL ALONE AT 3 A.M.",
+      "sub": "Friendy listens, keeps it real and helps you turn negative into positive.",
+      "grid": [
+        "MAYA. DRE.",
+        "SAGE. KAI."
+      ],
+      "spec_title": "MEET YOUR FRIENDS",
+      "spec": [
+        "Maya: warm and ride-or-die",
+        "Dre: loyal, no-BS",
+        "Sage: calm and thoughtful",
+        "Kai: the hype friend"
+      ],
+      "gift": "FOR THE ONE WHO'S ALWAYS THERE FOR EVERYONE ELSE.",
+      "gift_sub": "Plans from $8 a month.",
+      "fine": "Friendy is an AI app, not a therapist or crisis service.",
+      "hashtags": [
+        "friendy",
+        "aiapp",
+        "mentalwellness",
+        "selfcare",
+        "talkitout",
+        "hsw365"
+      ]
+    },
+    "studio365-record-tune-mix-and-master-in-your-browser": {
+      "short": "HSW365studio",
+      "cta": "Record free",
+      "kicker": "BROWSER VOCAL STUDIO",
+      "palette": {
+        "bg": "#0a0a12",
+        "bg2": "#12121f",
+        "a1": "#22d3ee",
+        "a2": "#e879f9",
+        "on_a1": "#0a0a12",
+        "ink": "#083344",
+        "soft1": "#e0fbff",
+        "soft2": "#fbe8ff"
+      },
+      "launch": [
+        "RECORD IT TONIGHT.",
+        "RELEASE IT TONIGHT."
+      ],
+      "features": [
+        "Record · tune · mix",
+        "Master to streaming",
+        "No download"
+      ],
+      "clean": "A full vocal studio in your browser.",
+      "bullets": [
+        "Record over your beat, unlimited tracks",
+        "Key detection and pitch correction",
+        "Mix, master and export a finished file"
+      ],
+      "split": "NO STUDIO TIME. NO PLUGINS. NO EXCUSES.",
+      "sub": "First 3 projects free. Then from $15 a month.",
+      "grid": [
+        "RECORD. TUNE.",
+        "MIX. MASTER."
+      ],
+      "spec_title": "HOW IT WORKS",
+      "spec": [
+        "Drop in your beat",
+        "Record your lead and ad-libs",
+        "Tune it to key",
+        "Master and export"
+      ],
+      "gift": "FOR THE ARTIST WITH A BEAT AND NO BOOTH.",
+      "gift_sub": "Your first 3 projects are free.",
+      "fine": "",
+      "hashtags": [
+        "homestudio",
+        "recordingartist",
+        "musicproducer",
+        "indieartist",
+        "vocals",
+        "hsw365"
+      ]
     }
   }
 }
