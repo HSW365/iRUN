@@ -1,2 +1,2 @@
-series=vet365-veterans-first-my4svcfv
-episodes=1-1
+series=hoodlum-soldier
+episodes=1
