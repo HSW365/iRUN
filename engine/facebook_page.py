@@ -265,7 +265,14 @@ def fb_caption(text, link, tags_base, extra_tags=None, limit_tags=4):
     tags = re.findall(r"#\w+", body)
     body = re.sub(r"(?:\s*#\w+)+\s*$", "", body).rstrip()
     keep = []
-    for t in (extra_tags or []) + tags + tags_base:
+    def _as_list(v):
+        if not v:
+            return []
+        if isinstance(v, str):
+            return re.findall(r"#\w+", v) or [f"#{w}" for w in v.replace(",", " ").split()]
+        return list(v)
+    extra_tags, tags_base = _as_list(extra_tags), _as_list(tags_base)
+    for t in extra_tags + tags + tags_base:
         if t.lower() not in [k.lower() for k in keep]:
             keep.append(t)
     keep = keep[:limit_tags - 1] + [t for t in tags_base if t.lower() not in [k.lower() for k in keep[:limit_tags - 1]]][:1]
