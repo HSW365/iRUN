@@ -52,7 +52,7 @@ const JUNK = /(example\.|domain\.com|sentry|wixpress|godaddy|\.png|\.jpg|\.gif|\
 // ---------------------------------------------------------------- apps
 type App = { id: string; name: string; link: string; signup?: string; who: string; hook: string; pitch: string; offer: string; cta: string; targets: string[] };
 const APPS: App[] = [
-  { id: "leadgen365", name: "HSW365 Lead Generation", link: "https://hsw365.net",
+  { id: "leadgen365", name: "HSW365 Lead Generation", link: "https://hsw365.github.io/iRUN/lead-generation.html",
     who: "commercial HVAC, electrical, plumbing, roofing and general contractors",
     hook: "find more qualified commercial prospects",
     pitch: "HSW365 offers managed B2B prospect research, personalized outreach, appropriate follow-up, appointment qualification and reporting. We agree on your ideal customer and service area before starting.",
