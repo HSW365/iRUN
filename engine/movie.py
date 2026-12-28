@@ -40,6 +40,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cinema_quality as CQ  # noqa: E402
 import free_motion as FM  # noqa: E402
+import skyreels_motion as SKY  # noqa: E402
 FONTS = os.path.join(ROOT, "assets", "fonts")
 API = "https://gen.pollinations.ai"
 MEDIA = "https://media.pollinations.ai"
@@ -483,16 +484,23 @@ def make_clip(shot, cast, frame_url, work, seed, dur, cinema=False, provider=Non
     if provider == "free":
         talk = shot["t"] == "talk"
         prompt = motion_prompt(shot, cast, talk)
-        out = os.path.join(work, f"free_{_h(prompt, dur, ASPECT)}.mp4")
+        use_sky = SKY.enabled() and not talk
+        model = SKY.MODEL if use_sky else FM.MODEL
+        # Separate SkyReels cache from the existing LTX cache; never reuse one as the other.
+        cache_key = _h(prompt, dur, ASPECT, model) if use_sky else _h(prompt, dur, ASPECT)
+        out = os.path.join(work, f"free_{cache_key}.mp4")
         if not os.path.exists(out):
             tmp = out + ".new.mp4"
-            FM.clip(frame_url, prompt, dur, seed, tmp, wide=wide())  # Spent goes up to build(): try again tomorrow
+            if use_sky:
+                SKY.clip(frame_url, prompt, dur, seed, tmp)
+            else:
+                FM.clip(frame_url, prompt, dur, seed, tmp, wide=wide())  # Spent goes up to build(): try again tomorrow
             try:
                 CQ.inspect_clip(tmp, dur, audio=talk)
             except CQ.CinemaQualityError as e:
                 return None, None, [str(e)]
             os.replace(tmp, out)
-        return out, FM.MODEL, []
+        return out, model, []
     if provider == "elevenlabs":
         import elevenlabs as EL
         talk = shot["t"] == "talk"
