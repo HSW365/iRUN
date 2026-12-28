@@ -2,16 +2,10 @@ iRun credit check for trailer_job:
   ElevenLabs   not used                               free narrator voices
   Images       free tier (no token)                   ~40 images = ~11 min
   iRun Brain   2 AI lanes up                          ok
-  Disk         71.2 GB free                           needs ~2 GB
+  Disk         71.0 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-[0;93m2026-12-28 07:38:43.265205392 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[narrator:kokoro] vo1.wav  They said he was finished.
-[narrator:kokoro] vo2.wav  Locked up. Counted out. Forgotten.
-[narrator:kokoro] vo3.wav  But every soldier gets one more fight.
-[narrator:kokoro] vo4.wav  Turn negative into positive.
-[narrator:kokoro] vo5.wav  HSW365 Media. Scan to join the movement.
-[shots] storm_roof: pollinations
-[shots] corner: pollinations
+[shots] storm_roof: cached
+[shots] corner: cached
 [shots] chains: pollinations
 [shots] sword_ignite: pollinations
 [shots] cut_chains: pollinations
