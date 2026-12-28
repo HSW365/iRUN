@@ -142,6 +142,7 @@ details.card summary::after{content:"+";float:right;color:var(--muted)}details[o
       <p class="sub">Pick the app, say who to target and where. iRun finds the businesses, pulls their emails, writes a personal message to every one of them and waits for your approval. Follow-ups go out automatically.</p>
       <div class="ask">
         <div class="chips" id="apps"></div>
+        <div class="card" id="leadgenInfo" hidden style="padding:14px"><b>HSW365 Lead Generation — $2,000/month</b><p class="sub" style="margin:6px 0">Goal: 20 paying clients / $40,000 monthly gross recurring revenue. Research and draft qualified commercial prospects here; the coordinated outreach campaign handles verified sends. Signed clients, collected payments and actual recurring revenue are tracked separately from this target.</p><p class="sub" style="margin:0">Direct sending is disabled for this offer until the verified demo, signup and shared sending checks are completed.</p></div>
         <div class="prompt">
           <span style="font-size:18px">✦</span>
           <input id="who" placeholder="Who to target, e.g. barbershops, churches, plumbers, gyms">
@@ -211,11 +212,11 @@ const GROUPS = {
   sports: [["leisure", "sports_centre|stadium"]],
   community: [["amenity", "community_centre|social_centre|social_facility"], ["office", "ngo|association|charity"]],
 };
-const TARGETS = { calltwin: ["trades"], queenee: ["shops", "food"], ultimate: ["trades", "shops", "food", "health"], operator: ["food", "shops", "fitness"],
+const TARGETS = { leadgen365: ["trades"], calltwin: ["trades"], queenee: ["shops", "food"], ultimate: ["trades", "shops", "food", "health"], operator: ["food", "shops", "fitness"],
   irun: ["shops", "fitness", "beauty"], dispute365: ["auto", "realestate"], flipit: ["realestate"], klipit: ["gaming"], studio: ["music"],
   stream: ["worship", "venues"], nil: ["schools", "sports"], captureitlive: ["fitness"], speekzone: ["community"], friendy: ["community"],
   affiliate: ["shops", "fitness", "beauty"], investor: [] };
-const EXAMPLES = { calltwin: "plumbers, HVAC, roofers", queenee: "barbershops, salons, restaurants", ultimate: "contractors, dentists", operator: "restaurants, boutiques",
+const EXAMPLES = { leadgen365: "commercial HVAC, electrical, plumbing, roofing contractors", calltwin: "plumbers, HVAC, roofers", queenee: "barbershops, salons, restaurants", ultimate: "contractors, dentists", operator: "restaurants, boutiques",
   irun: "gyms, boutiques", dispute365: "car dealers, realtors", flipit: "real estate agents", klipit: "gaming lounges", studio: "music studios",
   stream: "churches", nil: "high schools", captureitlive: "yoga studios", speekzone: "community centers", friendy: "senior centers",
   affiliate: "boutiques, gyms", investor: "use “Add your own list” below" };
@@ -278,13 +279,14 @@ function log(text, cls = "") { const d = document.createElement("div"); d.classN
 function done(d, text, cls = "ok") { d.className = cls; d.innerHTML = `<i>${cls === "err" ? "✕" : "✓"}</i><span>${text}</span>`; }
 
 function renderApps() {
+  $("leadgenInfo").hidden = APP !== "leadgen365";
   $("apps").innerHTML = APPS.map((a) => `<button class="chip${a.id === APP ? " on" : ""}" data-id="${a.id}" title="${esc(a.hook)}">${esc(a.name)}</button>`).join("");
   $("apps").querySelectorAll(".chip").forEach((b) => (b.onclick = () => { APP = b.dataset.id; ls.set("sa_app", APP); renderApps(); }));
   $("who").placeholder = `Who to target for ${appName(APP)}, e.g. ${EXAMPLES[APP] ?? "barbershops"}`;
 }
 
 async function find() {
-  const who = $("who").value.trim(), where = $("where").value.trim() || "Vineland, NJ", limit = +$("limit").value;
+  const who = $("who").value.trim(), where = $("where").value.trim() || "Vineland, NJ", limit = APP === "leadgen365" ? Math.min(20, +$("limit").value) : +$("limit").value;
   if (APP === "investor") { $("ownBox").open = true; return toast("Investors aren't on the map. Paste their emails in “Add your own list”."); }
   const filters = filtersFor(APP, who);
   if (!filters.length) return toast("Say who to target, e.g. barbershops.");
