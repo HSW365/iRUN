@@ -1,0 +1,169 @@
+{
+  "kind": "trailer",
+  "account": "hsw365media",
+  "product": "the-hsw365-blueprint-master-course-build-a-digital-empire-solo-with-ai",
+  "platform": "instagram",
+  "shots_dir": "content/shots/shop-the-hsw365-blueprint-master-course-build",
+  "accent": "#e11d48",
+  "title": "THE HSW365 BLUEPRINT",
+  "presents": "HSW365 PRESENTS",
+  "end_dur": 4.2,
+  "open": {
+    "shot": "studio",
+    "impact": "SURVIVED",
+    "cy": 0.42,
+    "zoom": [
+      1.0,
+      1.1
+    ],
+    "dur": 2.0
+  },
+  "scenes": [
+    {
+      "shot": "close",
+      "cy": 0.45,
+      "zoom": [
+        1.04,
+        1.16
+      ]
+    },
+    {
+      "shot": "wall",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.26
+      ]
+    },
+    {
+      "card": {
+        "title": "THE HSW365 BLUEPRINT \u00b7 what's inside",
+        "tag": "INCLUDED",
+        "rows": [
+          [
+            "One person. One",
+            "phone. One system."
+          ],
+          [
+            "What's inside",
+            "included"
+          ],
+          [
+            "Module 0: The",
+            "Foundation Story"
+          ]
+        ]
+      },
+      "bg": "night"
+    },
+    {
+      "shot": "night",
+      "cy": 0.4,
+      "zoom": [
+        1.06,
+        1.18
+      ],
+      "tense": true
+    }
+  ],
+  "slams": [
+    {
+      "word": "HANG",
+      "shot": "hang",
+      "cy": 0.42,
+      "zoom": [
+        1.0,
+        1.12
+      ]
+    },
+    {
+      "word": "YOUR",
+      "shot": "hang",
+      "cy": 0.42,
+      "zoom": [
+        1.06,
+        1.1800000000000002
+      ]
+    },
+    {
+      "word": "PROOF",
+      "shot": "hang",
+      "cy": 0.42,
+      "zoom": [
+        1.12,
+        1.2400000000000002
+      ]
+    }
+  ],
+  "callback": {
+    "shot": "morning",
+    "impact": "DISPLAYED",
+    "warm": true
+  },
+  "payoff": [
+    {
+      "shot": "out",
+      "cy": 0.45,
+      "warm": true
+    },
+    {
+      "shot": "product",
+      "cy": 0.45,
+      "warm": true
+    }
+  ],
+  "end": {
+    "wordmark": [
+      "THE ",
+      "HSW365 BLUEPRINT"
+    ],
+    "tagline": "Turn negative into positive.",
+    "cta": "SCAN TO SHOP",
+    "lines": [
+      "$97  \u00b7  STRAIGHT TO CHECKOUT",
+      "HSW365.NET"
+    ],
+    "fine": "",
+    "link": "https://hsw365.net/cart/47929588285601:1"
+  },
+  "caption": "Every piece started as something he survived. Now twenty-five of each. Signed. THE HSW365 BLUEPRINT \u2014 Master Course: Build a Digital Empire Solo With AI, $97. Scan the QR in the video to go straight to checkout, or shop hsw365.net/products/the-hsw365-blueprint-master-course-build-a-digital-empire-solo-with-ai (link in bio).",
+  "hashtags": [
+    "digitalcourse",
+    "buildwithai",
+    "course",
+    "digitalproduct",
+    "solofounder",
+    "hsw365",
+    "hsw365co",
+    "shopnow"
+  ],
+  "vo": [
+    {
+      "file": "assets/voice/shop-the-hsw365-blueprint-master-course-build/vo1.wav",
+      "at": 0.3,
+      "text": "Every piece started as something he survived."
+    },
+    {
+      "file": "assets/voice/shop-the-hsw365-blueprint-master-course-build/vo2.wav",
+      "at": 4.0,
+      "text": "Bleached by hand. One of one."
+    },
+    {
+      "file": "assets/voice/shop-the-hsw365-blueprint-master-course-build/vo3.wav",
+      "at": 8.0,
+      "text": "Now twenty-five of each. Signed."
+    },
+    {
+      "file": "assets/voice/shop-the-hsw365-blueprint-master-course-build/vo4.wav",
+      "at": 12.4,
+      "text": "Hang it where you need the reminder."
+    },
+    {
+      "file": "assets/voice/shop-the-hsw365-blueprint-master-course-build/vo5.wav",
+      "at": 15.6,
+      "text": "THE HSW365 BLUEPRINT. Scan to own one."
+    }
+  ],
+  "vo_captions": true,
+  "duck": 0.55
+}
