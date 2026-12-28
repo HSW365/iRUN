@@ -317,8 +317,12 @@
    "mb": 10.9,
    "id": "m-s5",
    "kind": "story_short",
-   "status": "waiting_for_you",
-   "made": "2026-12-24T03:10:49+00:00"
+   "status": "live",
+   "made": "2026-12-24T03:10:49+00:00",
+   "uploaded": "2026-12-28T02:23:25+00:00",
+   "url": "https://www.youtube.com/shorts/VgBFUtnHWl0",
+   "video_id": "VgBFUtnHWl0",
+   "privacy": "public"
   }
  },
  "log": [
@@ -800,6 +804,18 @@
    "at": "2026-12-27T18:01:38+00:00",
    "agent": "description-writer",
    "text": "SEO description and links set on m-s4",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-28T02:23:25+00:00",
+   "agent": "upload-scheduler",
+   "text": "uploaded m-s5: Streamers: stop clipping by hand -> https://www.youtube.com/shorts/VgBFUtnHWl0",
+   "status": "done"
+  },
+  {
+   "at": "2026-12-28T02:23:25+00:00",
+   "agent": "description-writer",
+   "text": "SEO description and links set on m-s5",
    "status": "done"
   }
  ],
@@ -1431,7 +1447,7 @@
    "name": "ohnePixel"
   }
  ],
- "updated": "2026-12-27T22:12:23+00:00",
+ "updated": "2026-12-28T02:23:26+00:00",
  "trends": [
   "business",
   "agents",
@@ -1447,5 +1463,5 @@
   "chatgpt"
  ],
  "questions": [],
- "last_upload": "2026-12-27T18:01:38+00:00"
+ "last_upload": "2026-12-28T02:23:25+00:00"
 }
