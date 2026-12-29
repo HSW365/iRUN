@@ -3432,7 +3432,7 @@
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 1,
+  "tries": 2,
   "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/p28-faith-over-fear-launch-feed.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrci"
  },
  {
