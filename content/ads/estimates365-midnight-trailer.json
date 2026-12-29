@@ -1,0 +1,177 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "estimates365",
+ "platform": "instagram",
+ "shots_dir": "content/shots/estimates365-midnight",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#FB923C",
+ "impact_color": "#EF4444",
+ "title": "ESTIMATES365",
+ "presents": "AN HSW365 MEDIA FILM",
+ "look": "dark",
+ "title_style": "clean",
+ "slam_style": "stamp",
+ "cut_style": "dip",
+ "end_style": "center",
+ "score": {
+  "shift": 2,
+  "tempo": 1.1
+ },
+ "narrator": {
+  "blend": {
+   "bm_daniel": 0.6,
+   "am_eric": 0.4
+  },
+  "tone": "bright",
+  "speed": 0.98,
+  "exag": 0.45
+ },
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.3,
+ "end_dur": 4.2,
+ "hook": {
+  "text": "He lost the job at 1 AM. Not on the site.",
+  "dur": 2.2,
+  "y": 470
+ },
+ "bug": {
+  "text": "ESTIMATES365",
+  "pos": "tl"
+ },
+ "open": {
+  "shot": "kitchen_1am",
+  "impact": "LOST BID",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.1
+  ],
+  "dur": 2.2
+ },
+ "scenes": [
+  {
+   "shot": "phone_text",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "dur": 1.2
+  },
+  {
+   "shot": "wife_doorway",
+   "cy": 0.4,
+   "zoom": [
+    1.02,
+    1.12
+   ],
+   "dur": 1.2
+  },
+  {
+   "shot": "truck_photos",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.3
+  }
+ ],
+ "slams": [
+  {
+   "word": "PHOTOS",
+   "shot": "truck_photos",
+   "cy": 0.45,
+   "dur": 1.0
+  },
+  {
+   "word": "IN.",
+   "shot": "tablet_proposal",
+   "cy": 0.45,
+   "dur": 0.9
+  },
+  {
+   "word": "BID OUT.",
+   "shot": "handshake",
+   "cy": 0.4,
+   "dur": 1.1
+  }
+ ],
+ "callback": {
+  "shot": "kitchen_1am",
+  "impact": "SENT",
+  "zoom": [
+   1.1,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "handshake",
+   "warm": true,
+   "cy": 0.4,
+   "dur": 1.4
+  },
+  {
+   "shot": "home_dinner",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
+ ],
+ "shot_prompts": {
+  "kitchen_1am": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a tired Black contractor in his 40s in a work hoodie sitting at a kitchen table at 1 AM surrounded by paper blueprints, calculator and receipts, single overhead lamp, dark house, exhausted",
+  "phone_text": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, close-up of a man's rough hand holding a smartphone in a dark kitchen, the screen glow lighting his face from below, disappointed expression",
+  "wife_doorway": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a woman in a robe standing in a dark hallway doorway at night looking toward the kitchen light, worried, soft backlight",
+  "truck_photos": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a contractor in a hard hat and work jacket taking a photo of a roof with his phone from the bed of his pickup truck, morning light, suburban street",
+  "tablet_proposal": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, close-up of a contractor's hands holding a tablet on a pickup truck hood showing a clean itemized estimate document, morning job site, shallow focus",
+  "handshake": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a smiling contractor in a work jacket shaking hands with a homeowner couple on a front porch, golden hour, real candid moment",
+  "home_dinner": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, the same contractor sitting down to dinner with his family at 6 PM, laughing, warm kitchen light, candid"
+ },
+ "vo_lines": [
+  [
+   0.3,
+   "He lost the bid at one in the morning."
+  ],
+  [
+   3.6,
+   "Not on the job site. At the kitchen table."
+  ],
+  [
+   7.3,
+   "Now he snaps the photos from the truck."
+  ],
+  [
+   10.9,
+   "Estimates365 writes the line items and the proposal."
+  ],
+  [
+   15.9,
+   "Bid out the same day. Scan to start."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "ESTIMATES",
+   "365"
+  ],
+  "tagline": "AI estimates and proposal PDFs for contractors, same day.",
+  "cta": "SCAN TO START",
+  "lines": [
+   "SOFTWARE FROM $49/MO"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice.",
+  "link": "https://hsw365.net/products/ai-estimate-software-contractors"
+ },
+ "caption": "He lost the bid at 1 AM. Not on the job site. At the kitchen table.\n\nNow he takes the photos from the truck, and Estimates365 writes the line items, the takeoff and the proposal PDF. Bid out the same day, home by dinner.\n\nSoftware from $49 a month. Scan the QR or tap the link in bio.\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "contractorlife",
+  "estimatingsoftware",
+  "contractors",
+  "estimates365",
+  "hsw365media"
+ ]
+}

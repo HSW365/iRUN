@@ -5326,5 +5326,19 @@
   "round": 2,
   "done": false,
   "at": "2027-01-19T23:00:00Z"
+ },
+ {
+  "id": "estimates365-midnight-reel",
+  "video": "assets/ads/built/estimates365-midnight-ad.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "caption": "He lost the bid at 1 AM. Not on the job site. At the kitchen table.\n\nNow he takes the photos from the truck, and Estimates365 writes the line items, the takeoff and the proposal PDF. Bid out the same day, home by dinner.\n\nSoftware from $49 a month. Scan the QR or tap the link in bio.\n\nDramatization. AI-generated visuals and voice.\n\n#contractorlife #estimatingsoftware #contractors #estimates365 #hsw365media",
+  "at": "2026-12-29T18:00:00Z",
+  "done": false,
+  "hold": false,
+  "campaign": "estimates365-organic-dec29",
+  "owner_ok": true,
+  "approved": "owner yes 2026-12-29T02:16:42Z, posts on @hoodstar365",
+  "repeat_every_days": 14
  }
 ]
