@@ -64,7 +64,7 @@ CAMPAIGNS = [
         "name": "SEGA - STRANGER THAN HEAVEN Minami Story Trailer",
         "url": "https://contentrewards.com/c/campaigns/aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
         "docs": ["11Za6R1ttRXVhpP-G0Y9CAbOyy8TRULwZMJU8o29l6e0"],
-        "sources": ["ytsearch1:STRANGER THAN HEAVEN Minami Story Trailer"],
+        "sources": ["steam:4260840:Minami", "ytsearch1:STRANGER THAN HEAVEN Minami Story Trailer"],
         "logo": "https://crusercontent.com/organizations/a581a2a2-b79c-5f3c-b374-bab179ed49dc/campaigns/references/assets/97e582dc-7fa3-4e3c-8ec5-80b768c1a179.png",
         "hooks": ["SEGA's darkest story yet", "This trailer gave me chills", "Minami's story hits different"],
         "captions": {
@@ -137,7 +137,17 @@ def doc_links(doc_id):
 def download(src, dest):
     dest.mkdir(parents=True, exist_ok=True)
     try:
-        if src.startswith("ytsearch") or re.search(r"youtu\.?be|vimeo", src):
+        if src.startswith("steam:"):
+            _, appid, want = (src.split(":", 2) + [""])[:3]
+            j = requests.get(f"https://store.steampowered.com/api/appdetails?appids={appid}", headers=UA, timeout=60).json()
+            movies = (j.get(appid, {}).get("data") or {}).get("movies") or []
+            movies.sort(key=lambda m: want.lower() not in m.get("name", "").lower())
+            for k, mv in enumerate(movies[:2]):
+                u = (mv.get("mp4") or {}).get("max") or mv.get("hls_h264") or (mv.get("webm") or {}).get("max")
+                print("  steam movie:", mv.get("name"), bool(u))
+                if u:
+                    sh(["ffmpeg", "-y", "-v", "error", "-i", u, "-c", "copy", str(dest / f"steam{k}.mp4")], timeout=1800)
+        elif src.startswith("ytsearch") or re.search(r"youtu\.?be|vimeo", src):
             sh(["yt-dlp", "--no-playlist", "--js-runtimes", "node", "--playlist-items", "1:3", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
                 "--merge-output-format", "mp4", "--max-filesize", "1500M", "-o", str(dest / "%(id)s.%(ext)s"), src],
                timeout=1800)
@@ -147,7 +157,14 @@ def download(src, dest):
                timeout=3000)
         elif "drive.google.com" in src or "docs.google.com/file" in src:
             m = re.search(r"/d/([A-Za-z0-9_-]+)", src) or re.search(r"id=([A-Za-z0-9_-]+)", src)
-            sh(["gdown", "-O", str(dest) + "/", f"https://drive.google.com/uc?id={m.group(1)}"], timeout=3000)
+            f = dest / f"{m.group(1)}.mp4"
+            sh(["curl", "-sSL", "-A", UA["User-Agent"], "-o", str(f),
+                f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download&confirm=t"], timeout=3000)
+            kind = sh(["file", "-b", str(f)]).stdout
+            print("  drive file type:", kind.strip()[:60], f.stat().st_size)
+            if "HTML" in kind:
+                f.unlink()
+                sh(["gdown", "-O", str(dest) + "/", f"https://drive.google.com/uc?id={m.group(1)}"], timeout=3000)
         elif "dropbox.com" in src:
             u = re.sub(r"([?&])dl=0", r"\1dl=1", src)
             if "dl=1" not in u:
@@ -261,15 +278,22 @@ def render(src, start, length, hook, out, logo=None):
                 cur = (cur + " " + w).strip()
         lines.append(cur)
         wrapped = "\n".join(lines)
-    txt = out.with_suffix(".txt")
-    txt.write_text(wrapped)
+    lines = wrapped.split("\n")
+    txts = []
+    for k, line in enumerate(lines):
+        t = out.with_name(f"{out.stem}_l{k}.txt")
+        t.write_text(line)
+        txts.append(t)
+    draw = ",".join(
+        f"drawtext=fontfile={FONT}:textfile='{t}':fontsize=76:fontcolor=white:borderw=3:bordercolor=black:"
+        f"box=1:boxcolor=black@0.62:boxborderw=22:x=(w-text_w)/2:y={210 + k * 112}:enable='lt(t,4.5)'"
+        for k, t in enumerate(txts))
     vf = (
         "[0:v]split[a][b];"
         "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=28:2,eq=brightness=-0.18:saturation=1.2[bg];"
         "[b]scale='if(gt(a,9/16),1080,-2)':'if(gt(a,9/16),-2,1920)'[fg];"
         "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
-        f"drawtext=fontfile={FONT}:textfile='{txt}':fontsize=68:fontcolor=white:line_spacing=14:"
-        "box=1:boxcolor=black@0.62:boxborderw=26:x=(w-text_w)/2:y=230:enable='lt(t,4.5)'[v0]"
+        f"{draw}[v0]"
     )
     inputs = ["-ss", f"{start:.2f}", "-t", f"{length:.2f}", "-i", str(src)]
     if logo:
@@ -281,7 +305,8 @@ def render(src, start, length, hook, out, logo=None):
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "160k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", str(out)]
     sh(cmd, timeout=1200)
-    txt.unlink(missing_ok=True)
+    for t in txts:
+        t.unlink(missing_ok=True)
 
 
 def run_campaign(c):
