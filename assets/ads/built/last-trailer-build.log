@@ -2,12 +2,19 @@ iRun credit check for trailer_job:
   ElevenLabs   not used                               free narrator voices
   Images       free tier (no token)                   ~40 images = ~11 min
   iRun Brain   2 AI lanes up                          ok
-  Disk         74.5 GB free                           needs ~2 GB
+  Disk         70.4 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-[shots] storm_roof: cached
-[shots] corner: cached
-[shots] chains: cached
-[shots] sword_ignite: pollinations
-[shots] cut_chains: pollinations
-[shots] dawn_wings: cached
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/angel-sword-ad.mp4", "seconds": 19.45}
+[0;93m2026-12-29 02:32:23.158794123 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  He lost the bid at one in the morning.
+[narrator:kokoro] vo2.wav  Not on the job site. At the kitchen table.
+[narrator:kokoro] vo3.wav  Now he snaps the photos from the truck.
+[narrator:kokoro] vo4.wav  Estimates365 writes the line items and the proposal.
+[narrator:kokoro] vo5.wav  Bid out the same day. Scan to start.
+[shots] kitchen_1am: pollinations
+[shots] phone_text: pollinations
+[shots] wife_doorway: pollinations
+[shots] truck_photos: pollinations
+[shots] tablet_proposal: pollinations
+[shots] handshake: pollinations
+[shots] home_dinner: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/estimates365-midnight-ad.mp4", "seconds": 19.25}
