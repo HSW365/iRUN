@@ -53,6 +53,8 @@ def _post_instagram(it, now, image_url):
             Image.open(os.path.join(ROOT, rel)).convert("RGB").save(jpg, "JPEG", quality=92)
             urls.append(db.upload_public(jpg, f"flyers/{it['id']}/{n:02d}.jpg", content_type="image/jpeg"))
         return instagram.publish_carousel(urls, it.get("caption", ""), account=account)
+    if it.get("video_url"):   # Reel already hosted at a public URL (GitHub Pages)
+        return instagram.publish(it["video_url"], it.get("caption", ""), account=account)
     if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
         url = db.upload_public(os.path.join(ROOT, it["video"]), f"{account}/ads/{it['id']}.mp4",
                                "video/mp4", bucket="irun-media")
