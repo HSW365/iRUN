@@ -1299,7 +1299,9 @@
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/svc-12-feed-calltwin.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.s"
  },
  {
   "id": "svc-13-feed-irun-content",
@@ -3427,12 +3429,12 @@
   "account": "hoodstar365",
   "caption": "One decision. faith over fear.\n\nEveryone in the movement owns one.\n\nFAITH OVER FEAR, $21.99. Scan the QR in the post or shop hsw365.net/products/faith-over-fear (link in bio).\n\n#faithoverfear #faith #streetwear #survivor #motivation #hsw365",
   "at": "2026-12-29T13:30:00Z",
-  "done": false,
+  "done": "failed",
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 2,
+  "tries": 3,
   "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/p28-faith-over-fear-launch-feed.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrci"
  },
  {
@@ -5344,7 +5346,9 @@
   "campaign": "estimates365-organic-dec29",
   "owner_ok": true,
   "approved": "owner yes 2026-12-29T02:16:42Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/estimates365-midnight-reel.mp4 (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'l"
  },
  {
   "id": "book-god-who-am-i-reel",
