@@ -1,0 +1,50 @@
+name: iRun Hive (swarm missions, never posts)
+
+# One mission -> a Queen agent splits it into squads of up to 64 worker agents that work at the same time.
+# Simple tasks go to one fast free model, heavy tasks to a team of models + judge (iRun Brain), and strong results
+# become lessons the next mission starts from. Results: content/hive/runs/. Nothing is sent, posted or paid.
+on:
+  push:
+    branches: [main]
+    paths: ["content/hive/queue/*.json"]
+  workflow_dispatch:
+    inputs:
+      mission:
+        description: "what the hive should get done"
+        required: true
+      agents:
+        description: "worker agents (2-64)"
+        default: "40"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-hive
+  cancel-in-progress: false
+
+jobs:
+  hive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - name: Run the hive
+        env:
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MISSION: ${{ github.event.inputs.mission }}
+          AGENTS: ${{ github.event.inputs.agents || '40' }}
+        run: |
+          if [ -n "$MISSION" ]; then python engine/hive.py "$MISSION" --agents "$AGENTS"; else python engine/hive.py; fi
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "iRun"; git config user.email "irun@users.noreply.github.com"
+          git add content/hive 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "iRun Hive: mission results [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

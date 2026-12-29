@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a1206">
+<title>iRun Hive | 64 AI agents on one mission | HSW365 Media</title>
+<meta name="description" content="iRun Hive: one mission, up to 64 AI agents working it at the same time. A Queen agent plans, squad queens lead, worker agents deliver, and the hive learns from every mission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c04;--card:#21170a;--line:#4a3514;--text:#fff8ea;--mute:#c9b48b;--honey:#f5b52e;--amber:#ff8a1e;--red:#e2453b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh;background:
+radial-gradient(900px 520px at 100% -5%,#5b3a07 0,transparent 60%),radial-gradient(700px 500px at -10% 40%,#3d2604 0,transparent 55%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0l28 16v33L28 65 0 49V16zM28 65v33' fill='none' stroke='%23f5b52e' stroke-width='2'/%3E%3C/svg%3E")}
+.w{max-width:1100px;margin:0 auto;padding:64px 16px 80px;position:relative}
+.logo{width:72px;border-radius:10px;display:block;margin-bottom:22px}
+h1{font:400 clamp(48px,11vw,110px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+h1 span{display:block;background:linear-gradient(90deg,var(--honey),var(--amber),#ffe2a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:14px 0 26px;max-width:640px;font-size:17px}
+h2{font:400 30px Anton,Impact,sans-serif;text-transform:uppercase;margin:40px 0 14px;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.box{background:rgba(33,23,10,.88);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box b{display:block;font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;color:var(--honey);margin-bottom:6px}
+.box p{margin:0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat b{display:block;font:400 46px/1 Anton,Impact,sans-serif}.stat small{color:var(--mute)}
+.lane{display:flex;gap:12px;align-items:flex-start}.lane i{font-style:normal;font:400 30px/1 Anton,Impact,sans-serif;color:var(--honey);min-width:42px}
+.mission{cursor:pointer;margin-bottom:10px;transition:border-color .2s}.mission:hover{border-color:var(--honey)}
+.mission strong{font-size:16px}.mission div{color:var(--mute);font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0d0803;border:1px solid var(--line);border-radius:14px;padding:16px;font:14px/1.6 Inter,sans-serif;color:#f3e7cf;max-height:70vh;overflow:auto}
+.btn{font:800 13px Inter,sans-serif;border-radius:10px;border:1px solid var(--honey);background:var(--honey);color:#1a1206;padding:12px 16px;cursor:pointer}
+.gate{text-align:center;padding:40px 16px}
+.note{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="w">
+<img class="logo" src="assets/brand/hsw365media-logo.jpg" alt="HSW365 Media">
+<h1>iRun<span>Hive</span></h1>
+<p class="sub">One mission. Up to 64 AI agents working it at the same time. The Queen plans, squad queens lead, worker agents deliver, and the hive gets smarter after every mission. Turn negative into positive.</p>
+<div id="gate" class="box gate"><p>Owner only. Sign in with your PIN to open the hive.</p><button class="btn" onclick="HSW_OWNER_OPEN()">OWNER LOGIN</button></div>
+<div id="app" hidden>
+<div class="stats" id="stats"></div>
+
+<h2>How the hive works</h2>
+<div class="grid">
+<div class="box"><b>The Queen</b><p>Splits your mission into squads that run at the same time, each with its own squad queen and worker agents.</p></div>
+<div class="box"><b>Worker agents</b><p>Each one does one hands-on task and hands back finished work: copy, scripts, lead lists, plans, code.</p></div>
+<div class="box"><b>Squad queens</b><p>Review their workers, cut repeats, fix mistakes and merge everything into one deliverable.</p></div>
+<div class="box"><b>Learns over time</b><p>The Queen scores the heavy work. What scores 8 or better becomes a lesson the next mission starts from.</p></div>
+</div>
+
+<h2>Smart routing saves calls</h2>
+<div class="grid">
+<div class="box lane"><i>1-2</i><p><strong>Simple tasks</strong><br>One fast free model.</p></div>
+<div class="box lane"><i>3</i><p><strong>Mid tasks</strong><br>The best single model for that kind of job.</p></div>
+<div class="box lane"><i>4-5</i><p><strong>Heavy tasks</strong><br>A team of top models answers at once and a judge merges them.</p></div>
+</div>
+<p class="note">Most tasks never need the team, so a mission uses far fewer AI calls than sending everything to the strongest path. Every mission report shows the saving.</p>
+
+<h2>Missions</h2>
+<div id="missions"><p class="note">Loading…</p></div>
+<div id="read" hidden><button class="btn" onclick="document.getElementById('read').hidden=true">Back to missions</button><pre id="md"></pre></div>
+<p class="note">To start a mission, tell Claude what the hive should get done, or press Run on the iRun Hive workflow in GitHub. The hive only thinks and writes: it never sends, posts, emails or pays for anything.</p>
+
+<h2>Lessons the hive has learned</h2>
+<div id="lessons" class="grid"></div>
+</div>
+</main>
+<script src="owner-login.js?v=4"></script>
+<script src="assets/irun-owner.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function get(p){return fetch(p+"?t="+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function open(){
+  $("gate").hidden=true;$("app").hidden=false;
+  Promise.all([get("content/hive/memory.json").catch(function(){return {lessons:{},missions:0,calls:{}}}),get("content/hive/index.json").catch(function(){return []})]).then(function(x){
+    var mem=x[0],idx=x[1],c=mem.calls||{},roles=Object.keys(mem.lessons||{}),nl=roles.reduce(function(a,r){return a+mem.lessons[r].length},0);
+    var calls=(c.solo||0)+(c.best||0)+(c.team||0);
+    $("stats").innerHTML=[["64","agents per mission, max"],[mem.missions||0,"missions run"],[calls,"agent tasks done"],[nl,"lessons learned"]]
+      .map(function(s){return '<div class="box stat"><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></div>'}).join("");
+    $("missions").innerHTML=idx.length?idx.map(function(m){return '<div class="box mission" data-id="'+esc(m.id)+'"><strong>'+esc(m.mission)+'</strong><div>'+esc(m.agents)+' agents · '+esc(m.squads)+' squads · about '+esc(m.saved)+'% fewer AI calls · '+esc((m.finished||"").slice(0,10))+'</div></div>'}).join(""):'<p class="note">No missions yet.</p>';
+    document.querySelectorAll(".mission").forEach(function(el){el.onclick=function(){
+      fetch("content/hive/runs/"+el.dataset.id+".md?t="+Date.now()).then(function(r){return r.text()}).then(function(t){$("md").textContent=t;$("read").hidden=false;$("read").scrollIntoView({behavior:"smooth"})})}});
+    $("lessons").innerHTML=roles.length?roles.map(function(r){return '<div class="box"><b>'+esc(r)+'</b><p>'+mem.lessons[r].slice(-3).map(esc).join("<br><br>")+'</p></div>'}).join(""):'<p class="note">The hive starts learning after its first mission.</p>';
+  });
+}
+window.addEventListener("hsw-owner",function(e){if(e.detail.owner)open();else{$("app").hidden=true;$("gate").hidden=false}});
+})();
+</script>
+</body>
+</html>
