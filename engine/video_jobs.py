@@ -86,9 +86,14 @@ def run(job, work_root):
     song = fetch(job["song_path"], os.path.join(work, "song." + job["song_path"].rsplit(".", 1)[-1])) \
         if job.get("song_path") else None
     out = os.path.join(work, "video.mp4")
-    rep = musicvideo.build(photo, song, out, job["kind"], job["description"], job.get("style") or "cinematic",
-                           job.get("length_s") or 60, job.get("title") or "", job.get("artist") or "",
-                           os.path.join(work, "w"), progress)
+    if (job.get("style") or "").startswith("design-") and song:  # Music Video Design: one photo, one song, one click
+        import mvdesign
+        rep = mvdesign.build(photo, song, out, job["style"], job.get("title") or "", job.get("artist") or "",
+                             job.get("length_s") or 60, os.path.join(work, "w"), progress)
+    else:
+        rep = musicvideo.build(photo, song, out, job["kind"], job["description"], job.get("style") or "cinematic",
+                               job.get("length_s") or 60, job.get("title") or "", job.get("artist") or "",
+                               os.path.join(work, "w"), progress)
     progress(95, "Mastering the sound")
     import editor
     editor.safe_master(out)  # Edit Studio mastering: -14 LUFS streaming loudness + detail polish (keeps original on error)

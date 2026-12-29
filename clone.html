@@ -95,7 +95,7 @@ footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:
 
   <section class="hero">
     <div>
-      <span class="mono" style="color:var(--acc)">One face photo · Any song</span>
+      <span class="mono" style="color:var(--acc)">Music Video Design · One photo. One song. One click.</span>
       <h1>Your face.<em>Your clone.</em>Your video.</h1>
       <p>Upload one clear face photo and iRun keeps it as your clone. Drop in any song and your clone performs it, lips moving with your vocal, cut on the beat as a vertical music video.</p>
     </div>
@@ -139,7 +139,11 @@ footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:
           </div>
           <label class="f">Look</label>
           <div class="chips" id="styles">
-            <button type="button" data-s="studio" class="on">Studio session</button>
+            <button type="button" data-s="design-luxury" class="on">Music Video Design: Luxury</button>
+            <button type="button" data-s="design-street">Design: Street</button>
+            <button type="button" data-s="design-spiritual">Design: Spiritual</button>
+            <button type="button" data-s="design-studio">Design: Studio</button>
+            <button type="button" data-s="studio">Studio session</button>
             <button type="button" data-s="performance">Stage</button>
             <button type="button" data-s="cinematic">Cinematic</button>
             <button type="button" data-s="street">Street</button>
@@ -181,7 +185,7 @@ footer{border-top:1px solid #18181f;padding:26px 0 60px;color:#66667a;font-size:
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var token = function () { try { return localStorage.getItem("hsw_owner") || ""; } catch (e) { return ""; } };
-  var photo = null, song = null, style = "studio", hasClone = false, jobs = [];
+  var photo = null, song = null, style = "design-luxury", hasClone = false, jobs = [];
 
   function call(body) {
     body.app = APP; body.owner_token = token();

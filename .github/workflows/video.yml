@@ -47,7 +47,7 @@ jobs:
         if: steps.peek.outputs.n != '0'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli
-          pip install -q requests pillow segno numpy kokoro-onnx soundfile
+          pip install -q requests pillow segno numpy kokoro-onnx soundfile rembg onnxruntime gradio_client
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts faster-whisper
       - name: Vocal splitter (Demucs, free)
         if: steps.peek.outputs.n != '0'
@@ -91,6 +91,7 @@ jobs:
         if: steps.peek.outputs.n != '0'
         env:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           IRUN_MOVIE_ALLOW_PAID: ${{ vars.IRUN_MOVIE_ALLOW_PAID || '0' }}
           IRUN_MOVIE_ENGINE: ${{ vars.IRUN_MOVIE_ENGINE || 'auto' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

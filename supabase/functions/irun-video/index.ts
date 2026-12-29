@@ -47,7 +47,7 @@ const PLAN_DAYS = 30;
 const PHOTO = ["image/jpeg", "image/png", "image/webp"];
 const SONG = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/wave", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/ogg", "audio/flac"];
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/ogg": "ogg", "audio/flac": "flac" };
-const STYLES = ["studio", "cinematic", "street", "neon", "luxury", "dark", "dreamy", "vintage", "anime", "performance"];
+const STYLES = ["design-luxury", "design-street", "design-spiritual", "design-studio", "studio", "cinematic", "street", "neon", "luxury", "dark", "dreamy", "vintage", "anime", "performance"];
 
 type Who = { id: string; email?: string; pin?: boolean };
 const OWNER_EMAIL = OWNERS[0];

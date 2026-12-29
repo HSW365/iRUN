@@ -39,7 +39,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli
-          pip install -q requests pillow segno numpy kokoro-onnx soundfile
+          pip install -q requests pillow segno numpy kokoro-onnx soundfile rembg onnxruntime gradio_client
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts faster-whisper
       - name: Vocal splitter (Demucs, free)
         run: pip install -q demucs || echo "demucs not installed; lip-sync follows the full mix"
@@ -76,6 +76,7 @@ jobs:
       - name: Render
         env:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_NARRATOR_VOICE_ID: ${{ secrets.ELEVENLABS_NARRATOR_VOICE_ID }}
@@ -112,10 +113,15 @@ jobs:
           out = f"out/{slug}.mp4"
           res = {"slug": slug, "status": "failed"}
           try:
-              rep = musicvideo.build(f"{d}/photo.jpg", None if song == "-" else song, out, b.get("kind", "music_video"),
-                                     b.get("desc", ""), b.get("style", "cinematic"), b.get("length", 60),
-                                     b.get("title", ""), b.get("artist", ""), f"/tmp/work/{slug}",
-                                     brief=b)
+              if b.get("design"):  # Music Video Design: one photo, one song, one click
+                  import mvdesign
+                  rep = mvdesign.build(f"{d}/photo.jpg", song, out, b["design"], b.get("title", ""),
+                                       b.get("artist", "Hoodstar365"), b.get("length", 60), f"/tmp/work/{slug}")
+              else:
+                  rep = musicvideo.build(f"{d}/photo.jpg", None if song == "-" else song, out, b.get("kind", "music_video"),
+                                         b.get("desc", ""), b.get("style", "cinematic"), b.get("length", 60),
+                                         b.get("title", ""), b.get("artist", ""), f"/tmp/work/{slug}",
+                                         brief=b)
               key = os.environ.get("POLLINATIONS_TOKEN")
               def up(p, ctype):
                   if not key:  # no Pollinations key: publish to a GitHub release on this repo instead
@@ -132,11 +138,13 @@ jobs:
                   r.raise_for_status(); j = r.json(); return j.get("url") or f"https://media.pollinations.ai/{j['id']}"
               res.update(status="rendered", video=up(out, "video/mp4"), poster=up(out[:-4] + ".jpg", "image/jpeg"),
                          **{k: rep.get(k) for k in ("duration", "bpm", "song_start", "stills", "failed",
-                                                     "balance_start", "balance_end", "engine", "lyrics")})
+                                                     "balance_start", "balance_end", "engine", "lyrics",
+                                                     "design", "lip_sync", "lyric_words", "moving_locations")})
               if b.get("youtube"):  # "youtube": true in brief.json uploads the finished video
                   try:
                       import youtube
-                      res["youtube"] = youtube.publish(out, b.get("title") or slug, b.get("caption") or b.get("desc", ""))
+                      res["youtube"] = youtube.publish(out, b.get("yt_title") or b.get("title") or slug,
+                                                       b.get("caption") or b.get("desc", ""), b.get("tags", ()))
                   except Exception as e:
                       res["youtube_error"] = str(e)[-500:]
           except Exception as e:
