@@ -1,0 +1,55 @@
+name: iRun Campaign Clips (Content Rewards, never posts)
+
+# Cuts ready-to-post 9:16 clips for the paid clipping campaigns in engine/campaign_clips.py from each brand's
+# provided footage. Clips are saved as a GitHub release and in Supabase storage for review. Nothing is posted
+# or submitted; posting waits for the owner's yes.
+on:
+  workflow_dispatch:
+    inputs:
+      campaigns:
+        description: "Campaign slugs, space separated (blank = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irun-campaign-clips
+  cancel-in-progress: false
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      IRUN_BUCKET: irun-media
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core unzip
+          pip install -q requests numpy gdown yt-dlp
+      - name: Cut clips
+        run: python engine/campaign_clips.py ${{ github.event.inputs.campaigns }}
+      - name: Save clips as a release
+        if: always()
+        run: |
+          shopt -s nullglob
+          files=(out/campaign_clips/*/*.mp4 out/campaign_clips/manifest.json)
+          [ ${#files[@]} -eq 0 ] && exit 0
+          tag="campaign-clips-$(date +%Y%m%d-%H%M)"
+          gh release create "$tag" "${files[@]}" --title "Campaign clips $(date +%F)" \
+            --notes "Content Rewards clips for review. Not posted, not submitted." --prerelease
+          echo "RELEASE $tag"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-clips
+          path: out/campaign_clips
+          retention-days: 14
