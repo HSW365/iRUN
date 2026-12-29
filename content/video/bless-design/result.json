@@ -1,0 +1,19 @@
+{
+  "slug": "bless-design",
+  "status": "rendered",
+  "video": "https://github.com/HSW365/iRUN/releases/download/video-bless-design/bless-design.mp4",
+  "poster": "https://github.com/HSW365/iRUN/releases/download/video-bless-design/bless-design.jpg",
+  "duration": 61.7,
+  "bpm": 89.1,
+  "song_start": 115.15,
+  "stills": [],
+  "failed": [],
+  "balance_start": null,
+  "balance_end": null,
+  "engine": "free",
+  "lyrics": null,
+  "design": "Luxury",
+  "lip_sync": false,
+  "lyric_words": 15,
+  "moving_locations": false
+}
