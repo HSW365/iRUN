@@ -138,23 +138,29 @@ def download(src, dest):
     dest.mkdir(parents=True, exist_ok=True)
     try:
         if src.startswith("ytsearch") or re.search(r"youtu\.?be|vimeo", src):
-            sh(["yt-dlp", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
+            sh(["yt-dlp", "--no-playlist", "--js-runtimes", "node", "--playlist-items", "1:3", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
                 "--merge-output-format", "mp4", "--max-filesize", "1500M", "-o", str(dest / "%(id)s.%(ext)s"), src],
                timeout=1800)
         elif "drive.google.com/drive/folders" in src:
             fid = re.search(r"folders/([A-Za-z0-9_-]+)", src).group(1)
-            sh(["gdown", "--folder", "--remaining-ok", "-O", str(dest), f"https://drive.google.com/drive/folders/{fid}"],
+            sh(["gdown", "--folder", "-O", str(dest), f"https://drive.google.com/drive/folders/{fid}"],
                timeout=3000)
         elif "drive.google.com" in src or "docs.google.com/file" in src:
             m = re.search(r"/d/([A-Za-z0-9_-]+)", src) or re.search(r"id=([A-Za-z0-9_-]+)", src)
-            sh(["gdown", "--fuzzy", "-O", str(dest) + "/", f"https://drive.google.com/uc?id={m.group(1)}"], timeout=3000)
+            sh(["gdown", "-O", str(dest) + "/", f"https://drive.google.com/uc?id={m.group(1)}"], timeout=3000)
         elif "dropbox.com" in src:
             u = re.sub(r"([?&])dl=0", r"\1dl=1", src)
             if "dl=1" not in u:
                 u += ("&" if "?" in u else "?") + "dl=1"
             f = dest / "dropbox.bin"
-            sh(["curl", "-sSL", "-A", UA["User-Agent"], "-o", str(f), u], timeout=3000)
-            kind = sh(["file", "-b", str(f)]).stdout
+            kind = ""
+            for cand in (u, re.sub(r"([?&])dl=1", r"\1raw=1", u),
+                         u.replace("www.dropbox.com", "dl.dropboxusercontent.com")):
+                sh(["curl", "-sSL", "-A", UA["User-Agent"], "-o", str(f), cand], timeout=3000)
+                kind = sh(["file", "-b", str(f)]).stdout
+                print("  dropbox file type:", kind.strip()[:80], f.stat().st_size)
+                if "HTML" not in kind and "text" not in kind.lower():
+                    break
             if "Zip" in kind:
                 sh(["unzip", "-o", "-q", str(f), "-d", str(dest)])
                 f.unlink()
@@ -209,6 +215,7 @@ def scene_curve(path, total, step=0.5):
 
 def pick_windows(path, n, length):
     total = duration(path)
+    print(f"  {path.name}: {total:.1f}s")
     if total <= 0:
         return []
     if total <= length + 4:

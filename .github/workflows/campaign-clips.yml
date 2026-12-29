@@ -34,7 +34,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core unzip
-          pip install -q requests numpy gdown yt-dlp
+          pip install -q requests numpy gdown "yt-dlp[default]"
       - name: Cut clips
         run: python engine/campaign_clips.py ${{ github.event.inputs.campaigns }}
       - name: Save clips as a release
