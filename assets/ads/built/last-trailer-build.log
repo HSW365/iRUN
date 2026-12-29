@@ -1,12 +1,7 @@
 iRun credit check for trailer_job:
   ElevenLabs   not used                               free narrator voices
   Images       free tier (no token)                   ~40 images = ~11 min
-  iRun Brain   2 AI lanes up                          ok
-  Disk         75.1 GB free                           needs ~2 GB
+  iRun Brain   unreachable (HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retr) free writer fallback
+  Disk         71.0 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-[narrator:kokoro] vo1.wav  Hour five. The best play of his life.
-[narrator:kokoro] vo2.wav  And nobody clipped it.
-[narrator:kokoro] vo3.wav  Paste the link. Klip it finds the moment.
-[narrator:kokoro] vo4.wav  Cut vertical. Ready to post.
-[narrator:kokoro] vo5.wav  Plans start at ten dollars. Scan to sign up.
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/klipit-hour5-ad.mp4", "seconds": 19.25}
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/book-god-who-am-i-ad.mp4", "seconds": 21.049999999999997}
