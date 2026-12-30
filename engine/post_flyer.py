@@ -155,9 +155,10 @@ def main():
                     reposted_recently = True
                 print(f"{it['id']}: posted {res}")
             except Exception as e:  # keep the item open so the next run tries again, at most 3 times
-                it["tries"] = it.get("tries", 0) + 1
+                if "No Instagram token" not in str(e):  # a missing login waits; it never uses up the 3 tries
+                    it["tries"] = it.get("tries", 0) + 1
                 it["last_error"] = str(e)[:300]
-                if it["tries"] >= 3:
+                if it.get("tries", 0) >= 3:
                     it["done"] = "failed"
                 print(f"{it['id']}: failed {e}")
             changed = True
