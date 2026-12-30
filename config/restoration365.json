@@ -1,0 +1,249 @@
+{
+  "series": "HSW365 Restoration Garage",
+  "channel": "@hsw365media01",
+  "format": "9:16 56-second moving-video Shorts",
+  "synthetic_disclosure": true,
+  "paid_generation": false,
+  "episodes": [
+    {
+      "number": 1,
+      "category": "car",
+      "vehicle": "1969 Dodge Charger R/T",
+      "identity": "black with a satin black tail panel, concealed headlamps, five-spoke wheels",
+      "discovery": "a water-damaged garage",
+      "finish": "deep black"
+    },
+    {
+      "number": 2,
+      "category": "motorcycle",
+      "vehicle": "1972 Harley-Davidson Sportster XLCH",
+      "identity": "peanut tank, narrow spoked wheels, exposed V-twin, solo saddle",
+      "discovery": "a dusty rural shed",
+      "finish": "burgundy"
+    },
+    {
+      "number": 3,
+      "category": "boat",
+      "vehicle": "1964 Chris-Craft Super Sport",
+      "identity": "low mahogany runabout, wraparound windshield, chrome bow hardware",
+      "discovery": "an old boathouse",
+      "finish": "gloss varnished mahogany"
+    },
+    {
+      "number": 4,
+      "category": "car",
+      "vehicle": "1970 Chevrolet Chevelle SS",
+      "identity": "twin round headlights, cowl hood, twin stripes, five-spoke wheels",
+      "discovery": "a weathered barn",
+      "finish": "cranberry red"
+    },
+    {
+      "number": 5,
+      "category": "motorcycle",
+      "vehicle": "1975 Honda CB750",
+      "identity": "four headers, round headlamp, wire wheels, side covers",
+      "discovery": "a cluttered workshop",
+      "finish": "candy gold"
+    },
+    {
+      "number": 6,
+      "category": "boat",
+      "vehicle": "1970 Donzi 18 Classic",
+      "identity": "deep-V hull, two cockpit seats, low windshield",
+      "discovery": "an overgrown storage yard",
+      "finish": "white with navy stripe"
+    },
+    {
+      "number": 7,
+      "category": "car",
+      "vehicle": "1967 Ford Mustang fastback",
+      "identity": "fastback roof, long hood, three-segment taillights",
+      "discovery": "a dusty industrial warehouse",
+      "finish": "dark green"
+    },
+    {
+      "number": 8,
+      "category": "motorcycle",
+      "vehicle": "1948 Indian Chief",
+      "identity": "skirted fenders, springer fork, broad tank",
+      "discovery": "a forgotten garage",
+      "finish": "cream and maroon"
+    },
+    {
+      "number": 9,
+      "category": "boat",
+      "vehicle": "1960 Century Resorter",
+      "identity": "mahogany open cockpit, curved windshield, chromed fittings",
+      "discovery": "a lakeside shed",
+      "finish": "rich honey mahogany"
+    },
+    {
+      "number": 10,
+      "category": "car",
+      "vehicle": "1971 Plymouth Barracuda",
+      "identity": "wide grille, shaker hood, compact fastback profile",
+      "discovery": "a salvage garage",
+      "finish": "plum purple"
+    },
+    {
+      "number": 11,
+      "category": "motorcycle",
+      "vehicle": "1984 Harley-Davidson FXR",
+      "identity": "narrow tank, V-twin engine, twin shocks",
+      "discovery": "a dim repair shop",
+      "finish": "midnight blue"
+    },
+    {
+      "number": 12,
+      "category": "boat",
+      "vehicle": "1985 Boston Whaler Montauk 17",
+      "identity": "center console, railings, shallow white hull",
+      "discovery": "a marina storage lot",
+      "finish": "off-white and teak"
+    },
+    {
+      "number": 13,
+      "category": "car",
+      "vehicle": "1968 Pontiac GTO",
+      "identity": "split grille, stacked muscular proportions, sculpted rear quarters",
+      "discovery": "an abandoned storage unit",
+      "finish": "metallic blue"
+    },
+    {
+      "number": 14,
+      "category": "motorcycle",
+      "vehicle": "1976 Kawasaki KZ900",
+      "identity": "round headlamp, four-cylinder engine, twin shocks",
+      "discovery": "a dusty shed",
+      "finish": "metallic brown"
+    },
+    {
+      "number": 15,
+      "category": "boat",
+      "vehicle": "1977 Correct Craft Ski Nautique",
+      "identity": "low fiberglass ski boat, open cockpit, classic windshield",
+      "discovery": "a covered dock",
+      "finish": "white with red stripe"
+    },
+    {
+      "number": 16,
+      "category": "car",
+      "vehicle": "1970 Buick GSX",
+      "identity": "hood scoops, rear spoiler, black side stripes",
+      "discovery": "a weathered garage",
+      "finish": "Saturn yellow"
+    },
+    {
+      "number": 17,
+      "category": "motorcycle",
+      "vehicle": "1979 Harley-Davidson Low Rider",
+      "identity": "low saddle, broad V-twin, cast wheels",
+      "discovery": "a farm outbuilding",
+      "finish": "silver and black"
+    },
+    {
+      "number": 18,
+      "category": "boat",
+      "vehicle": "1959 Chris-Craft Capri",
+      "identity": "long mahogany deck, curved windshield, chrome cutwater",
+      "discovery": "a wooden boathouse",
+      "finish": "polished mahogany"
+    },
+    {
+      "number": 19,
+      "category": "car",
+      "vehicle": "1969 Chevrolet Camaro SS",
+      "identity": "long hood, short rear deck, distinctive front grille",
+      "discovery": "a dusty workshop",
+      "finish": "hugger orange"
+    },
+    {
+      "number": 20,
+      "category": "motorcycle",
+      "vehicle": "1969 Triumph Bonneville T120",
+      "identity": "parallel-twin engine, chrome tank panels, wire wheels",
+      "discovery": "a rural workshop",
+      "finish": "blue and silver"
+    },
+    {
+      "number": 21,
+      "category": "boat",
+      "vehicle": "1980 Formula 233",
+      "identity": "deep-V fiberglass hull, low cabin and windshield",
+      "discovery": "an old marina yard",
+      "finish": "white and cobalt blue"
+    },
+    {
+      "number": 22,
+      "category": "car",
+      "vehicle": "1970 Oldsmobile 442",
+      "identity": "dual hood scoops, broad front bumper, muscle coupe roof",
+      "discovery": "a farm shed",
+      "finish": "metallic bronze"
+    },
+    {
+      "number": 23,
+      "category": "motorcycle",
+      "vehicle": "1977 Harley-Davidson Electra Glide",
+      "identity": "large touring tank, classic V-twin, full front fender",
+      "discovery": "a dusty garage",
+      "finish": "black and cream"
+    },
+    {
+      "number": 24,
+      "category": "boat",
+      "vehicle": "1962 Glasspar G3",
+      "identity": "compact fiberglass runabout, wraparound screen",
+      "discovery": "a lakeside storage yard",
+      "finish": "turquoise and white"
+    },
+    {
+      "number": 25,
+      "category": "car",
+      "vehicle": "1968 Dodge Dart GTS",
+      "identity": "compact coupe body, black rear stripe, hood bulges",
+      "discovery": "a rusty metal barn",
+      "finish": "metallic green"
+    },
+    {
+      "number": 26,
+      "category": "motorcycle",
+      "vehicle": "1981 Honda CBX",
+      "identity": "six-cylinder engine, six headers, round headlamp",
+      "discovery": "a forgotten shed",
+      "finish": "red"
+    },
+    {
+      "number": 27,
+      "category": "boat",
+      "vehicle": "1973 Bertram 28",
+      "identity": "flybridge sport-fishing profile, deep-V hull",
+      "discovery": "an aging dry dock",
+      "finish": "white with blue canvas"
+    },
+    {
+      "number": 28,
+      "category": "car",
+      "vehicle": "1971 AMC Javelin AMX",
+      "identity": "prominent front fenders, long hood, fastback roof",
+      "discovery": "an old dealership workshop",
+      "finish": "metallic copper"
+    },
+    {
+      "number": 29,
+      "category": "motorcycle",
+      "vehicle": "1990 Harley-Davidson Fat Boy",
+      "identity": "solid disc wheels, wide fenders, V-twin",
+      "discovery": "a damp garage",
+      "finish": "silver"
+    },
+    {
+      "number": 30,
+      "category": "boat",
+      "vehicle": "1965 Century Coronado",
+      "identity": "mahogany deck, broad windshield and open cabin",
+      "discovery": "an old boathouse",
+      "finish": "deep gloss mahogany"
+    }
+  ]
+}
