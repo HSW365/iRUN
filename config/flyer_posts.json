@@ -845,7 +845,7 @@
   "kind": "feed",
   "account": "hoodstar365",
   "caption": "Ten minutes. hands free.\n\nStrap it on, press start, relax. GLOW shuts itself off when the session ends.\n\nHSW365 GLOW, $299. Scan the QR in the post or shop hsw365.net/products/hsw365-glow-led-red-light-therapy-mask (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #giftsforher #athomespa #hsw365 #hsw365net",
-  "at": "2026-12-30T00:00:00Z",
+  "at": "2026-12-31T00:00:00Z",
   "done": false,
   "hold": false,
   "keep_cadence": true,
@@ -3451,7 +3451,7 @@
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 1,
+  "tries": 2,
   "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/p28-the-hsw365-blueprint-mas-launch-feed.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'ls"
  },
  {
