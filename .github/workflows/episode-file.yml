@@ -6,7 +6,7 @@ on:
       ep: {description: "episode number", required: true, default: "1"}
       name: {description: "file name", required: true}
 permissions:
-  contents: read
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -32,8 +32,16 @@ jobs:
           json.dump(spec["episodes"], open("/tmp/series/episodes.json", "w"))
           PY
           python engine/movie.py hoodlum-soldier "$EP" /tmp/raw.mp4 --work /tmp/w --dir /tmp/series
-          ffmpeg -v error -y -i /tmp/raw.mp4 -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "out/$NAME.mp4"
+          ffmpeg -v error -y -i /tmp/raw.mp4 -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/$NAME.mp4"
           ffprobe -v error -show_entries format=duration,size -of compact "out/$NAME.mp4"
+      - name: Put the file on the Hoodlum Soldier downloads page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          gh release view hoodlum-soldier >/dev/null 2>&1 || gh release create hoodlum-soldier --title "Hoodlum Soldier episodes" --notes "Episode files for download."
+          gh release upload hoodlum-soldier "out/$NAME.mp4" --clobber
+          echo "DOWNLOAD https://github.com/${{ github.repository }}/releases/download/hoodlum-soldier/$NAME.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.inputs.name }}
