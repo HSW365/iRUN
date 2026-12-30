@@ -14,54 +14,164 @@
  "slam_style": "ghost",
  "cut_style": "whip",
  "end_style": "poster",
- "score": {"shift": -1, "tempo": 1.05},
- "narrator": {"blend": {"am_onyx": 0.6, "am_fenrir": 0.4}, "tone": "warm", "speed": 0.96, "exag": 0.5},
+ "score": {
+  "shift": -1,
+  "tempo": 1.05
+ },
+ "narrator": {
+  "blend": {
+   "am_onyx": 0.6,
+   "am_fenrir": 0.4
+  },
+  "tone": "warm",
+  "speed": 0.96,
+  "exag": 0.5
+ },
  "duck": 0.55,
  "vo_captions": true,
  "title_dur": 1.3,
  "end_dur": 4.2,
- "hook": {"text": "He knew more than the guy selling the course.", "dur": 2.2, "y": 470},
- "bug": {"text": "HSW365 MEDIA", "pos": "tl"},
- "open": {"shot": "night_shift", "impact": "0 SALES", "cy": 0.45, "zoom": [1.0, 1.1], "dur": 2.2},
+ "hook": {
+  "text": "He knew more than the guy selling the course.",
+  "dur": 2.2,
+  "y": 470
+ },
+ "bug": {
+  "text": "HSW365 MEDIA",
+  "pos": "tl"
+ },
+ "open": {
+  "shot": "night_shift",
+  "impact": "0 SALES",
+  "cy": 0.45,
+  "zoom": [
+   1.0,
+   1.1
+  ],
+  "dur": 2.2
+ },
  "scenes": [
-  {"shot": "notebook", "cy": 0.45, "zoom": [1.04, 1.14], "dur": 1.2},
-  {"shot": "phone_scroll", "cy": 0.45, "zoom": [1.02, 1.12], "dur": 1.2},
-  {"shot": "call_listen", "cy": 0.42, "zoom": [1.04, 1.16], "dur": 1.3}
+  {
+   "shot": "notebook",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.14
+   ],
+   "dur": 1.2
+  },
+  {
+   "shot": "phone_scroll",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.12
+   ],
+   "dur": 1.2
+  },
+  {
+   "shot": "call_listen",
+   "cy": 0.42,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.3
+  }
  ],
  "slams": [
-  {"word": "ASK.", "shot": "call_listen", "cy": 0.42, "dur": 1.0},
-  {"word": "BUILD.", "shot": "laptop_build", "cy": 0.45, "dur": 0.9},
-  {"word": "SELL.", "shot": "phone_sale", "cy": 0.45, "dur": 1.1}
+  {
+   "word": "ASK.",
+   "shot": "call_listen",
+   "cy": 0.42,
+   "dur": 1.0
+  },
+  {
+   "word": "BUILD.",
+   "shot": "laptop_build",
+   "cy": 0.45,
+   "dur": 0.9
+  },
+  {
+   "word": "SELL.",
+   "shot": "phone_sale",
+   "cy": 0.45,
+   "dur": 1.1
+  }
  ],
- "callback": {"shot": "night_shift", "impact": "FIRST SALE", "zoom": [1.1, 1.0], "dur": 1.2},
+ "callback": {
+  "shot": "night_shift",
+  "impact": "FIRST SALE",
+  "zoom": [
+   1.1,
+   1.0
+  ],
+  "dur": 1.2
+ },
  "payoff": [
-  {"shot": "phone_sale", "warm": true, "cy": 0.45, "dur": 1.4},
-  {"shot": "family_morning", "warm": true, "cy": 0.45, "dur": 2.0}
+  {
+   "shot": "phone_sale",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 1.4
+  },
+  {
+   "shot": "family_morning",
+   "warm": true,
+   "cy": 0.45,
+   "dur": 2.0
+  }
  ],
  "shot_prompts": {
-  "night_shift": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a tired Black man in his 50s in a security guard uniform sitting alone in a break room at 3 AM, fluorescent light, staring at his phone, quiet determination",
-  "notebook": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, close-up of a man's hands writing in a worn spiral notebook full of handwritten ideas on a small kitchen table at night, warm lamp light",
-  "phone_scroll": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a middle-aged man on a city bus at dawn watching a training video on his phone with earbuds in, focused, soft window light",
-  "call_listen": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a man on a phone call at a kitchen table taking notes and listening carefully, nodding, morning light through blinds",
-  "laptop_build": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, a man in a hoodie working on an old laptop at a kitchen table late at night, screen glow on his face, coffee mug, building something",
-  "phone_sale": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, close-up of a man smiling in disbelief looking at his phone, hand over his mouth, early morning kitchen, real candid emotion",
-  "family_morning": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real people, no text, no logos, no watermark, the same man hugging his teenage daughter in a sunny kitchen in the morning, both laughing, warm candid moment"
+  "night_shift": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, a Black American man in his late 50s with a bald head and a short gray beard in a navy security guard uniform sitting alone in a break room at 3 AM under fluorescent light, looking at his phone, tired but determined",
+  "notebook": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, close-up of the rough hands of a Black American man in his late 50s with a bald head and a short gray beard writing ideas in a worn spiral notebook on a small kitchen table at night, warm lamp light",
+  "phone_scroll": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, a Black American man in his late 50s with a bald head and a short gray beard in a work jacket on a city bus at dawn watching a video on his phone with earbuds in, focused, soft window light",
+  "call_listen": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, a Black American man in his late 50s with a bald head and a short gray beard in a gray t-shirt on a phone call at a kitchen table, taking notes and listening carefully, morning light through blinds",
+  "laptop_build": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, a Black American man in his late 50s with a bald head and a short gray beard in a black hoodie working on an old laptop at a kitchen table late at night, screen glow on his face, coffee mug",
+  "phone_sale": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, close-up of a Black American man in his late 50s with a bald head and a short gray beard smiling in disbelief at his phone, hand over his mouth, early morning kitchen, real candid emotion",
+  "family_morning": "cinematic film still, photoreal, 35mm, natural practical lighting, shallow depth of field, film grain, real person, no text, no logos, no watermark, a Black American man in his late 50s with a bald head and a short gray beard standing on his front porch at sunrise holding a coffee mug and his phone, proud quiet smile, warm golden light"
  },
  "vo_lines": [
-  [0.3, "He knew more than the guy selling the course."],
-  [3.6, "He just never knew how to sell what he knew."],
-  [7.3, "Then he talked to ten people. And built what they asked for."],
-  [11.4, "Free AI. No ad budget. One free training."],
-  [15.6, "Watch it free. Scan the code."]
+  [
+   0.3,
+   "He knew more than the guy selling the course."
+  ],
+  [
+   3.6,
+   "He just never knew how to sell what he knew."
+  ],
+  [
+   7.3,
+   "Then he talked to ten people. And built what they asked for."
+  ],
+  [
+   11.4,
+   "Free AI. No ad budget. One free training."
+  ],
+  [
+   15.6,
+   "Watch it free. Scan the code."
+  ]
  ],
  "end": {
-  "wordmark": ["FREE", "TRAINING"],
+  "wordmark": [
+   "FREE",
+   "TRAINING"
+  ],
   "tagline": "Build and sell digital products solo with free AI.",
   "cta": "SCAN TO WATCH FREE",
-  "lines": ["BY ELVIN TORRES SR. · HSW365 MEDIA"],
+  "lines": [
+   "BY ELVIN TORRES SR. \u00b7 HSW365 MEDIA"
+  ],
   "fine": "Dramatization. AI-generated visuals and voice. No income promised.",
   "link": "https://hsw365.net/pages/free-training"
  },
  "caption": "He knew more than the guy selling the course. He just never knew how to sell what he knew.\n\nI made a free training on exactly that: how I build and sell digital products by myself with free AI, and market them for $0. Talk to 10 people first, build what they ask for, then sell it.\n\nWatch it free. Scan the QR or tap the link in bio.\n\nDramatization. AI-generated visuals and voice.",
- "hashtags": ["digitalproducts", "freetraining", "solofounder", "makemoneywithai", "hsw365media"]
+ "hashtags": [
+  "digitalproducts",
+  "freetraining",
+  "solofounder",
+  "makemoneywithai",
+  "hsw365media"
+ ]
 }
