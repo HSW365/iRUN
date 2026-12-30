@@ -24,6 +24,7 @@ import db  # noqa: E402
 import footage  # noqa: E402
 import instagram  # noqa: E402
 import pinterest  # noqa: E402
+import pubhost  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CFG = os.path.join(ROOT, "config", "flyer_posts.json")
@@ -51,13 +52,13 @@ def _post_instagram(it, now, image_url):
         for n, rel in enumerate(it["images"], 1):
             jpg = os.path.join("/tmp", f"{it['id']}-{n:02d}.jpg")
             Image.open(os.path.join(ROOT, rel)).convert("RGB").save(jpg, "JPEG", quality=92)
-            urls.append(db.upload_public(jpg, f"flyers/{it['id']}/{n:02d}.jpg", content_type="image/jpeg"))
+            urls.append(pubhost.public_url(jpg, f"flyers/{it['id']}/{n:02d}.jpg", "image/jpeg"))
         return instagram.publish_carousel(urls, it.get("caption", ""), account=account)
     if it.get("video_url"):   # Reel already hosted at a public URL (GitHub Pages)
         return instagram.publish(it["video_url"], it.get("caption", ""), account=account)
     if it.get("video"):   # scheduled Reel: videos live in the irun-media bucket
-        url = db.upload_public(os.path.join(ROOT, it["video"]), f"{account}/ads/{it['id']}.mp4",
-                               "video/mp4", bucket="irun-media")
+        url = pubhost.public_url(os.path.join(ROOT, it["video"]), f"{account}/ads/{it['id']}.mp4",
+                                 "video/mp4", bucket="irun-media")
         return instagram.publish(url, it.get("caption", ""), account=account)
     return instagram.publish_image(image_url(), it.get("caption", ""), account=account, story=it.get("kind") == "story")
 
@@ -133,7 +134,7 @@ def main():
             if "url" not in cache:
                 jpg = os.path.join("/tmp", f"{it['id']}.jpg")
                 Image.open(os.path.join(ROOT, it["image"])).convert("RGB").save(jpg, "JPEG", quality=92)
-                cache["url"] = db.upload_public(jpg, f"flyers/{it['id']}.jpg", content_type="image/jpeg")
+                cache["url"] = pubhost.public_url(jpg, f"flyers/{it['id']}.jpg", "image/jpeg")
             return cache["url"]
 
         if ig:

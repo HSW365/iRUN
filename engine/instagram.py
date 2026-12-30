@@ -13,8 +13,16 @@ GRAPH = "https://graph.instagram.com/v23.0"
 
 def access_token(account=accounts.MAIN):
     name = accounts.token_name("instagram", account)
-    stored = db.get_token(name) if db.enabled() else None
-    tok = (stored or {}).get("value") or (os.environ.get("IG_ACCESS_TOKEN") if account == accounts.MAIN else None)
+    try:
+        stored = db.get_token(name) if db.enabled() else None
+    except Exception:  # noqa: BLE001  token store offline: use the GitHub secret login
+        stored = None
+    env = os.environ.get(f"IG_TOKEN_{account.upper()}") or os.environ.get("IG_ACCESS_TOKEN")
+    tok = (stored or {}).get("value") or env
+    if tok and not stored and account != accounts.MAIN:
+        me = requests.get(f"{GRAPH}/me", params={"fields": "username", "access_token": tok}, timeout=30)
+        if not me.ok or str(me.json().get("username", "")).lower() != account.lower():
+            raise RuntimeError(f"The Instagram login in GitHub secrets is not @{account}.")
     if not tok:
         raise RuntimeError(f"No Instagram token for @{account}. See SETUP.md.")
     # Long-lived tokens last 60 days; refresh on every run (allowed once the token is >24h old).
@@ -23,10 +31,11 @@ def access_token(account=accounts.MAIN):
     if r.ok and "access_token" in r.json():
         tok = r.json()["access_token"]
         exp = (dt.datetime.utcnow() + dt.timedelta(seconds=r.json().get("expires_in", 0))).isoformat() + "Z"
-        if db.enabled():
-            db.set_token(name, tok, expires_at=exp)
-    elif db.enabled() and not stored:
-        db.set_token(name, tok)
+        try:
+            if db.enabled():
+                db.set_token(name, tok, expires_at=exp)
+        except Exception:  # noqa: BLE001
+            pass
     return tok
 
 
