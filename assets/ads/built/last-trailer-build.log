@@ -2,13 +2,8 @@ iRun credit check for trailer_job:
   ElevenLabs   not used                               free narrator voices
   Images       free tier (no token)                   ~40 images = ~11 min
   iRun Brain   unreachable (HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retr) free writer fallback
-  Disk         74.6 GB free                           needs ~2 GB
+  Disk         70.7 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-[narrator:kokoro] vo1.wav  He knew more than the guy selling the course.
-[narrator:kokoro] vo2.wav  He just never knew how to sell what he knew.
-[narrator:kokoro] vo3.wav  Then he talked to ten people. And built what they asked for.
-[narrator:kokoro] vo4.wav  Free AI. No ad budget. One free training.
-[narrator:kokoro] vo5.wav  Watch it free. Scan the code.
 [shots] night_shift: pollinations
 [shots] notebook: pollinations
 [shots] phone_scroll: pollinations
