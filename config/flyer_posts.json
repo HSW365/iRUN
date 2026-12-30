@@ -1187,7 +1187,9 @@
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/svc-08-story-front-office.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfk"
  },
  {
   "id": "svc-09-reel-aeo-audit",
@@ -1942,7 +1944,9 @@
   "campaign": "estimates365-organic-dec29",
   "repeat_every_days": 30,
   "owner_ok": true,
-  "approved": "owner yes 2026-12-29T02:16:42Z, posts on @hoodstar365"
+  "approved": "owner yes 2026-12-29T02:16:42Z, posts on @hoodstar365",
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/slide-estimates365-hottake/01.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivx"
  },
  {
   "id": "slide-secured365-hottake",
@@ -3446,12 +3450,12 @@
   "account": "hoodstar365",
   "caption": "One person. one system.\n\nThe whole machine one founder uses to run a company alone.\n\nTHE HSW365 BLUEPRINT, $97. Scan the QR in the post or shop hsw365.net/products/the-hsw365-blueprint-master-course-build-a-digital-empire-solo-with-ai (link in bio).\nDigital course.\n\n#solofounder #aibusiness #entrepreneur #onlinecourse #buildwithai #hsw365",
   "at": "2026-12-30T02:30:00Z",
-  "done": false,
+  "done": "failed",
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 2,
+  "tries": 3,
   "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/p28-the-hsw365-blueprint-mas-launch-feed.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'ls"
  },
  {
@@ -3465,7 +3469,9 @@
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
-  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365"
+  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/p28-from-soldier-to-author-h-launch-feed.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'ls"
  },
  {
   "id": "p28-while-you-sleep-ai-agent-launch-feed",
