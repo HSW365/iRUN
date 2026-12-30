@@ -29,6 +29,14 @@ LINES = [
 ]
 QUESTIONS = ["Why am I suffering?", "What is my purpose?", "Why is the world divided?", "What does the Bible really teach?"]
 FEATURES = ["AVAILABLE 24/7", "VOICE AND TEXT CONVERSATIONS", "MULTIPLE LANGUAGES", "MEMBERSHIPS FROM $8/MONTH", "START FREE"]
+# A new cut can change the script in config/tbt30.json (lines, questions, features) without touching this file.
+try:
+    _cfg = json.load(open(os.path.join(ROOT, "config", "tbt30.json")))
+    LINES = _cfg.get("lines") or LINES
+    QUESTIONS = _cfg.get("questions") or QUESTIONS
+    FEATURES = _cfg.get("features") or FEATURES
+except Exception:
+    pass
 T1, T2, T3, T4 = 6.5, 15.0, 23.0, 30.0
 
 

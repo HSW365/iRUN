@@ -26,6 +26,13 @@ PHONES = {
     "phone4": "young Asian man on a city rooftop at dusk looking at his smartphone, wind in his hair, skyline lights behind him",
     "phone5": "Middle Eastern woman in her twenties in a hijab by a rainy bus window holding a smartphone, reflection on the glass, quiet emotion",
 }
+try:  # a new cut can change the script and people in config/tbt30.json
+    import json as _json
+    _cfg = _json.load(open(os.path.join(ROOT, "config", "tbt30.json")))
+    LINES = _cfg.get("lines") or LINES
+    PHONES = _cfg.get("phones") or PHONES
+except Exception:
+    pass
 LOOK = ("cinematic film still, photoreal, real person, natural skin texture, shallow depth of field, 35mm, warm golden "
         "highlights, deep shadows, vertical composition, fully clothed, modest, no text, no logos, no watermark")
 

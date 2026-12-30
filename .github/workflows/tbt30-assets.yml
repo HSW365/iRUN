@@ -65,15 +65,17 @@ jobs:
           ln -s "$PWD/lipsync-models/checkpoints" .sadtalker/checkpoints
           mkdir -p .sadtalker/gfpgan && ln -s "$PWD/$W" .sadtalker/gfpgan/weights
           mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
-          mkdir -p content/shots/tbt30
-          curl -fSL --retry 3 https://raw.githubusercontent.com/HSW365/truth-be-told/main/public/media/portrait.jpg -o content/shots/tbt30/portrait.jpg
+          D=content/shots/$(jq -r '.dir // "tbt30"' config/tbt30.json); echo "TBT_DIR=$D" >> $GITHUB_ENV
+          mkdir -p $D
+          P=$(jq -r '.portrait_url // empty' config/tbt30.json)
+          [ -s $D/portrait.jpg ] || curl -fSL --retry 3 "${P:-https://raw.githubusercontent.com/HSW365/truth-be-told/main/public/media/portrait.jpg}" -o $D/portrait.jpg
       - name: Build assets
-        run: python engine/tbt30_assets.py content/shots/tbt30 2>&1 | tee content/shots/tbt30/build.log
+        run: python engine/tbt30_assets.py $TBT_DIR 2>&1 | tee $TBT_DIR/build.log
       - name: Keep assets
         if: always()
         run: |
           git config user.name "iRun"; git config user.email "hsw365media@gmail.com"
-          rm -rf content/shots/tbt30/.st* content/shots/tbt30/portrait_720.jpg
-          git add content/shots/tbt30 assets/voice/tbt_jesus_ref.wav 2>/dev/null || true
+          rm -rf $TBT_DIR/.st* $TBT_DIR/portrait_720.jpg
+          git add $TBT_DIR assets/voice/tbt_jesus_ref.wav 2>/dev/null || true
           git diff --cached --quiet || git commit -m "iRun: Truth Be Told 30s trailer assets [skip ci]"
           for i in 1 2 3 4 5 6 7 8 9 10; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5)); done
