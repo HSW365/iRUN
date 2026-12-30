@@ -852,7 +852,9 @@
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/push-12-feed-hsw365-glow-led-red-ligh-split.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve "
  },
  {
   "id": "push-13-reel-hsw365-tear-off-microfib",
@@ -1290,7 +1292,7 @@
   "id": "svc-12-feed-calltwin",
   "image": "assets/ads/services/calltwin/feed.png",
   "kind": "feed",
-  "at": "2026-12-29T21:00:00Z",
+  "at": "2026-12-30T21:00:00Z",
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
   "done": false,
@@ -3448,7 +3450,9 @@
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
-  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365"
+  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
+  "tries": 1,
+  "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/site/flyers/p28-the-hsw365-blueprint-mas-launch-feed.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'ls"
  },
  {
   "id": "p28-from-soldier-to-author-h-launch-feed",
@@ -5341,13 +5345,13 @@
   "account": "hoodstar365",
   "caption": "He lost the bid at 1 AM. Not on the job site. At the kitchen table.\n\nNow he takes the photos from the truck, and Estimates365 writes the line items, the takeoff and the proposal PDF. Bid out the same day, home by dinner.\n\nSoftware from $49 a month. Scan the QR or tap the link in bio.\n\nDramatization. AI-generated visuals and voice.\n\n#contractorlife #estimatingsoftware #contractors #estimates365 #hsw365media",
   "at": "2026-12-29T18:00:00Z",
-  "done": false,
+  "done": "failed",
   "hold": false,
   "campaign": "estimates365-organic-dec29",
   "owner_ok": true,
   "approved": "owner yes 2026-12-29T02:16:42Z, posts on @hoodstar365",
   "repeat_every_days": 14,
-  "tries": 2,
+  "tries": 3,
   "last_error": "HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/estimates365-midnight-reel.mp4 (Caused by NameResolutionError(\"HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'l"
  },
  {
