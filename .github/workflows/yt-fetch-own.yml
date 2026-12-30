@@ -1,0 +1,20 @@
+name: iRun fetch own YouTube video (owner download)
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "video id on his channel", required: true}
+      name: {description: "file name", required: true}
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: pip install -q -U yt-dlp && sudo apt-get install -y -qq ffmpeg
+      - run: yt-dlp -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 -o "${{ github.event.inputs.name }}.mp4" "https://www.youtube.com/shorts/${{ github.event.inputs.id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.name }}
+          path: ${{ github.event.inputs.name }}.mp4
+          retention-days: 7
