@@ -721,7 +721,8 @@
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "push-09-reel-survivor-collection-foun",
@@ -1302,7 +1303,8 @@
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
   "repeat_every_days": 22,
-  "tries": 0
+  "tries": 0,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "svc-13-feed-irun-content",
@@ -1317,7 +1319,8 @@
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "svc-14-feed-estimates365",
@@ -3436,7 +3439,8 @@
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 0
+  "tries": 0,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "p28-the-hsw365-blueprint-mas-launch-feed",
@@ -5364,7 +5368,9 @@
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z to post; QR to hsw365.net per owner 2026-12-29T14:30:07Z",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "tries": 1,
+  "last_error": "Pages did not serve site-media/hoodstar365/ads/book-god-who-am-i-reel.mp4 in time"
  },
  {
   "id": "cr-modo-rips-1",
