@@ -12,7 +12,7 @@
  */
 (function () {
   if (window.__hswOwnerLoaded) return; window.__hswOwnerLoaded = true;
-  var API = "https://lsxdlmrjrcivxwgfkpop.supabase.co/functions/v1/owner-pin";
+  var API = "https://hsw365-chat.onrender.com/owner";
   var KEY = "hsw_owner";
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
