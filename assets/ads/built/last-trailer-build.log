@@ -2,13 +2,96 @@ iRun credit check for trailer_job:
   ElevenLabs   not used                               free narrator voices
   Images       free tier (no token)                   ~40 images = ~11 min
   iRun Brain   unreachable (HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retr) free writer fallback
-  Disk         70.7 GB free                           needs ~2 GB
+  Disk         70.3 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-[shots] night_shift: pollinations
-[shots] notebook: pollinations
-[shots] phone_scroll: pollinations
-[shots] call_listen: pollinations
-[shots] laptop_build: pollinations
-[shots] phone_sale: pollinations
-[shots] family_morning: pollinations
+[companies] unavailable: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /rest/v1/irun_companies?select=*&order=created_at.asc&status=eq.active (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connection.py", line 259, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/20261231182552-free-training-ad.mp4 (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/iRUN/iRUN/engine/run.py", line 543, in <module>
+    main()
+  File "/home/runner/work/iRUN/iRUN/engine/run.py", line 413, in main
+    sys.exit(post_video(a))
+             ^^^^^^^^^^^^^
+  File "/home/runner/work/iRUN/iRUN/engine/run.py", line 384, in post_video
+    video_url = db.upload_public(path, f"{acct['id']}/ads/{stamp}-{os.path.basename(path)}")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/iRUN/iRUN/engine/db.py", line 70, in upload_public
+    r = requests.post(
+        ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/20261231182552-free-training-ad.mp4 (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
+[shots] night_shift: cached
+[shots] notebook: cached
+[shots] phone_scroll: cached
+[shots] call_listen: cached
+[shots] laptop_build: cached
+[shots] phone_sale: cached
+[shots] family_morning: cached
 {"video": "/home/runner/work/iRUN/iRUN/engine/../out/free-training-ad.mp4", "seconds": 19.25}
+Traceback (most recent call last):
+  File "/home/runner/work/iRUN/iRUN/engine/trailer_job.py", line 157, in <module>
+    main()
+  File "/home/runner/work/iRUN/iRUN/engine/trailer_job.py", line 150, in main
+    subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--account", a.account or spec.get("account", "hoodstar365"),
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/iRUN/iRUN/engine/run.py', '--account', 'hoodstar365', '--platform', 'instagram', '--video', '/home/runner/work/iRUN/iRUN/engine/../out/free-training-ad.mp4', '--caption', 'He knew more than the guy selling the course. He just never knew how to sell what he knew.\n\nI made a free training on exactly that: how I build and sell digital products by myself with free AI, and market them for $0. Talk to 10 people first, build what they ask for, then sell it.\n\nWatch it free. Scan the QR or tap the link in bio.\n\nDramatization. AI-generated visuals and voice.\n\n#digitalproducts #freetraining #solofounder #makemoneywithai #hsw365media', '--mode', 'live']' returned non-zero exit status 1.
