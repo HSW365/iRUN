@@ -1,48 +1,98 @@
 {
-  "_about": "iRun Real Reels (engine/real_reel.py): Reels cut from real footage of real people (Mixkit free stock, free commercial license), never AI people. Run .github/workflows/real-reels.yml. Nothing posts until the owner approves a Reel in assets/facebook/reels/ready.json.",
-  "reels": {
-    "calltwin": {
-      "voice": "af_heart:0.7,af_bella:0.3",
-      "scenes": [
-        {
-          "search": [
-            "plumber",
-            "worker",
-            "construction"
-          ],
-          "cap": "YOU'RE ON A *JOB*.",
-          "vo": "You're on a job. Hands full."
-        },
-        {
-          "search": [
-            "smartphone",
-            "phone",
-            "mobile"
-          ],
-          "cap": "THE PHONE *RINGS*.",
-          "vo": "The phone rings. You can't pick up."
-        },
-        {
-          "search": [
-            "phone-call",
-            "call",
-            "talking"
-          ],
-          "cap": "THEY CALL THE *NEXT* GUY.",
-          "vo": "So they call the next guy on Google."
-        },
-        {
-          "search": [
-            "happy",
-            "smile",
-            "man"
-          ],
-          "cap": "CALLTWIN *ANSWERS* FOR YOU.",
-          "vo": "CallTwin answers every call, day or night, and texts you the lead."
-        }
-      ],
-      "outro": "Scan the code to get CallTwin.",
-      "caption": "Your phone rang while you were on a job. That caller just hired somebody else. 📞\n\nCallTwin answers your business line 24/7, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month. Scan the QR at the end."
+ "_about": "iRun Real Reels (engine/real_reel.py): Reels cut from real footage of real people (Mixkit free stock, free commercial license), never AI people. Run .github/workflows/real-reels.yml. Nothing posts until the owner approves a Reel in assets/facebook/reels/ready.json.",
+ "reels": {
+  "calltwin": {
+   "voice": "af_heart:0.7,af_bella:0.3",
+   "scenes": [
+    {
+     "search": [
+      "plumber",
+      "worker",
+      "construction"
+     ],
+     "cap": "YOU'RE ON A *JOB*.",
+     "vo": "You're on a job. Hands full."
+    },
+    {
+     "search": [
+      "smartphone",
+      "phone",
+      "mobile"
+     ],
+     "cap": "THE PHONE *RINGS*.",
+     "vo": "The phone rings. You can't pick up."
+    },
+    {
+     "search": [
+      "phone-call",
+      "call",
+      "talking"
+     ],
+     "cap": "THEY CALL THE *NEXT* GUY.",
+     "vo": "So they call the next guy on Google."
+    },
+    {
+     "search": [
+      "happy",
+      "smile",
+      "man"
+     ],
+     "cap": "CALLTWIN *ANSWERS* FOR YOU.",
+     "vo": "CallTwin answers every call, day or night, and texts you the lead."
     }
+   ],
+   "outro": "Scan the code to get CallTwin.",
+   "caption": "Your phone rang while you were on a job. That caller just hired somebody else. 📞\n\nCallTwin answers your business line 24/7, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month. Scan the QR at the end."
+  },
+  "clone-build": {
+   "svc": {
+    "id": "clone-build",
+    "name": "Free Training",
+    "link": "https://hsw365.net/pages/free-training"
+   },
+   "voice": "owner",
+   "min_scene": 2.4,
+   "scenes": [
+    {
+     "search": [
+      "microphone",
+      "recording-studio",
+      "podcast"
+     ],
+     "cap": "THIS ISN'T MY VOICE. IT'S MY *AI* *CLONE*.",
+     "vo": "This isn't my real voice. It's my A I clone."
+    },
+    {
+     "search": [
+      "typing",
+      "laptop",
+      "keyboard"
+     ],
+     "cap": "61. ARMY VET. *NO* *TEAM*.",
+     "vo": "I'm sixty one. Army vet. No team. No investors."
+    },
+    {
+     "search": [
+      "programming",
+      "coding",
+      "computer"
+     ],
+     "cap": "APPS. BOOKS. A STORE. *SOLO*.",
+     "vo": "I built apps, books and a store by myself, with A I."
+    },
+    {
+     "search": [
+      "mechanic",
+      "barber",
+      "chef",
+      "carpenter"
+     ],
+     "cap": "YOU KNOW SOMETHING PEOPLE *PAY* TO LEARN.",
+     "vo": "You know something people would pay to learn, too."
+    }
+   ],
+   "outro": "Comment the word build. I'll send you my training, free.",
+   "caption": "This isn't my real voice. It's my AI clone.\n\nI'm 61, an Army veteran, and I built my apps, books and store by myself with AI. Now I'm showing you how I do it: turn what you already know into a digital product, find your first 10 buyers, and market it for $0.\n\nComment BUILD and I'll send you the free training. \n\nVoice: AI clone of Elvin Torres Sr., used by him. Stock footage. No income promised.\n\n#digitalproducts #aiclone #solofounder #veteranowned #sellonline #hsw365media"
   }
+ }
 }

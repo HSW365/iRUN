@@ -3,7 +3,7 @@ Every run: finds new comments on recent posts -> public thank-you reply + privat
 and new inbound DMs -> thank-you DM. State in config/autoreply_state.json so nobody gets answered twice.
 Note: Instagram's API exposes comments, DMs, mentions and story replies. It does NOT expose likes, follows,
 shares or reposts to any app (ManyChat included), so those can't be answered automatically."""
-import json, os, sys, requests
+import json, os, re, sys, requests
 sys.path.insert(0, os.path.dirname(__file__))
 import instagram
 
@@ -20,11 +20,18 @@ def get(path, tok, **p):
     return requests.get(f"{GRAPH}/{path}", params=p, timeout=30).json()
 
 
+def keyword(text):
+    """The {"public", "dm"} answer for a keyword in the text ("Build!", "BUILD please"), or None. config: "keywords"."""
+    words = set(re.findall(r"[A-Z0-9]+", (text or "").upper()))
+    return next((v for k, v in CFG.get("keywords", {}).items() if k.upper() in words), None)
+
+
 def main():
     if not CFG.get("enabled"):
         return print("auto-reply off")
     acct = CFG.get("account", "hoodstar365")
     tok = instagram.access_token(acct)
+    instagram.OWNER_OK["on"] = True  # answers people who wrote to us; it never publishes a post
     uid = str(instagram.user_id(tok, acct))
     me = get("me", tok, fields="username").get("username", "")
     seeding = not state.get("seeded")  # first run: mark old comments seen, don't spam history
@@ -37,10 +44,12 @@ def main():
             done_c.add(c["id"])
             if seeding:
                 continue
+            kw = keyword(c.get("text"))
+            pub, dm = (kw["public"], kw["dm"]) if kw else (CFG["public_reply"], CFG["dm_reply"])
             r1 = requests.post(f"{GRAPH}/{c['id']}/replies", timeout=30,
-                               data={"message": f"@{c.get('username','')} {CFG['public_reply']}", "access_token": tok}).json()
+                               data={"message": f"@{c.get('username','')} {pub}", "access_token": tok}).json()
             r2 = requests.post(f"{GRAPH}/{uid}/messages", timeout=30, json={
-                "recipient": {"comment_id": c["id"]}, "message": {"text": CFG["dm_reply"]}},
+                "recipient": {"comment_id": c["id"]}, "message": {"text": dm}},
                 params={"access_token": tok}).json()
             print("comment", c["id"], "reply:", r1.get("id") or r1, "dm:", r2.get("message_id") or r2)
             sent += 1
@@ -51,12 +60,14 @@ def main():
             continue
         frm = msgs[0].get("from", {})
         sid = frm.get("id")
-        if not sid or frm.get("username") == me or sid in done_u:
+        kw = keyword(msgs[0].get("message"))
+        mark = f"{sid}:{msgs[0].get('id', '')}" if kw else sid  # a keyword is answered even for someone we greeted before
+        if not sid or frm.get("username") == me or mark in done_u:
             continue
-        done_u.add(sid)
+        done_u.update({sid, mark})
         if seeding:
             continue
-        txt = CFG["dm_keywords_reply"] if "invest" in (msgs[0].get("message") or "").lower() else CFG["dm_reply"]
+        txt = kw["dm"] if kw else CFG["dm_keywords_reply"] if "invest" in (msgs[0].get("message") or "").lower() else CFG["dm_reply"]
         r = requests.post(f"{GRAPH}/{uid}/messages", timeout=30, json={"recipient": {"id": sid}, "message": {"text": txt}},
                           params={"access_token": tok}).json()
         print("dm", sid, r.get("message_id") or r)
