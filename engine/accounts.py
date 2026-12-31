@@ -18,7 +18,7 @@ def load():
         if isinstance(p, str):
             with open(os.path.join(ROOT, p)) as f:
                 a["products"] = json.load(f)["products"]
-        a.setdefault("platforms", ["tiktok", "instagram"])
+        a.setdefault("platforms", ["instagram"])  # owner Dec 30: TikTok out of iRun
         a.setdefault("enabled", True)
         a.setdefault("lead_bot", False)
     return accts + operator_accounts({a["id"] for a in accts})

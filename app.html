@@ -93,7 +93,7 @@ canvas#stage{display:none}
       <h2>New video</h2>
       <div class="row">
         <div><label>App to promote</label><select id="product"></select></div>
-        <div><label>Platform</label><select id="platform"><option value="tiktok">TikTok</option><option value="instagram">Instagram Reels</option></select></div>
+        <div><label>Platform</label><select id="platform"><option value="instagram" selected>Instagram Reels</option></select></div>
       </div>
       <label>Angle (optional)</label><input id="angle" placeholder="Leave blank to auto-pick">
       <div class="btns"><button class="btn" id="btnWrite">Write script</button></div>
@@ -522,7 +522,7 @@ $("btnRender").onclick = async () => {
 
 /* ---------- today's 6 ---------- */
 $("btnBatch").onclick = async () => {
-  const plan = ["tiktok", "tiktok", "instagram", "tiktok", "tiktok", "instagram"];
+  const plan = ["instagram", "instagram", "instagram", "instagram", "instagram", "instagram"];
   const day = Math.floor(Date.now() / 864e5);
   $("btnBatch").disabled = true; $("btnStop").hidden = false; STOP = false;
   for (let k = 0; k < plan.length && !STOP; k++) {

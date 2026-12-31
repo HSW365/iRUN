@@ -51,7 +51,7 @@ def to_account(c):
     handles = c.get("handles") or {}
     handle = (p.get("handle") or handles.get("instagram") or handles.get("tiktok") or "").lstrip("@")
     plan = plan_of(c)
-    platforms = list(p.get("platforms") or ["tiktok", "instagram"])
+    platforms = [x for x in (p.get("platforms") or ["instagram"]) if x != "tiktok"] or ["instagram"]
     if plan["name"] in ("Elite", "Comp") and "youtube" not in platforms:
         platforms.append("youtube")
     return {

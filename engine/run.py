@@ -45,7 +45,7 @@ import writer  # noqa: E402
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 # UTC hour -> platforms. 4 TikTok + 2 Instagram per account per day (8am, 11am, 2pm, 6pm ET during EDT).
 # GitHub often starts scheduled runs late, so a run belongs to the nearest slot at or before its start hour.
-SCHEDULE = {12: ["tiktok"], 15: ["tiktok", "instagram", "youtube"], 18: ["tiktok"], 22: ["tiktok", "instagram", "youtube"]}
+SCHEDULE = {12: [], 15: ["instagram", "youtube"], 18: [], 22: ["instagram", "youtube"]}  # owner Dec 30: TikTok out of iRun
 FACELESS_HOUR = 22  # the slot where an account's daily faceless video goes out on every platform in that slot
 
 
@@ -377,7 +377,7 @@ def post_video(a):
     path = a.video if os.path.isabs(a.video) else os.path.join(ROOT, a.video)
     if not os.path.exists(path):
         return f"No video at {a.video}"
-    pfs = {"both": ["tiktok", "instagram"], "all": ["tiktok", "instagram", "youtube"], "instagram,youtube": ["instagram", "youtube"]}.get(a.platform, [a.platform or "instagram"])
+    pfs = {"both": ["instagram"], "all": ["instagram", "youtube"], "instagram,youtube": ["instagram", "youtube"], "tiktok": ["instagram"]}.get(a.platform, [a.platform or "instagram"])
     video_url = None
     if "instagram" in pfs:
         stamp = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
@@ -428,14 +428,14 @@ def main():
     sync_products(accts)
 
     now = dt.datetime.utcnow()
-    if a.platform == "both":
-        wanted = ["tiktok", "instagram"]
+    if a.platform in ("both", "tiktok"):
+        wanted = ["instagram"]
     elif a.platform == "all":
-        wanted = ["tiktok", "instagram", "youtube"]
+        wanted = ["instagram", "youtube"]
     elif a.platform:
-        wanted = a.platform.split(",")
+        wanted = [x for x in a.platform.split(",") if x != "tiktok"] or ["instagram"]
     elif a.idea or a.kind == "faceless":
-        wanted = ["tiktok", "instagram", "youtube"]
+        wanted = ["instagram", "youtube"]
     else:
         wanted = slot_platforms(now.hour)
     want_faceless = bool(a.idea) or a.kind == "faceless" or (
