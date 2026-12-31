@@ -714,7 +714,7 @@
   "kind": "feed",
   "account": "hoodstar365",
   "caption": "Warmth and pressure for tired hands.\n\nDesk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.\n\nHSW365 PALM, $64.99. Scan the QR in the post or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net",
-  "at": "2026-12-30T19:00:00Z",
+  "at": "2026-12-31T19:00:00Z",
   "done": false,
   "hold": false,
   "keep_cadence": true,
@@ -854,7 +854,8 @@
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
   "repeat_every_days": 14,
-  "tries": 0
+  "tries": 0,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "push-13-reel-hsw365-tear-off-microfib",
@@ -884,7 +885,8 @@
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "push-14-reel-survivor-collection-foun",
@@ -5354,7 +5356,8 @@
   "owner_ok": true,
   "approved": "owner yes 2026-12-29T02:16:42Z, posts on @hoodstar365",
   "repeat_every_days": 14,
-  "tries": 0
+  "tries": 0,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "book-god-who-am-i-reel",
@@ -5370,7 +5373,7 @@
   "approved": "owner yes 2026-12-28T15:33:44Z to post; QR to hsw365.net per owner 2026-12-29T14:30:07Z",
   "repeat_every_days": 14,
   "tries": 1,
-  "last_error": "Pages did not serve site-media/hoodstar365/ads/book-god-who-am-i-reel.mp4 in time"
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "cr-modo-rips-1",
