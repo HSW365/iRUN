@@ -846,7 +846,7 @@
   "kind": "feed",
   "account": "hoodstar365",
   "caption": "Ten minutes. hands free.\n\nStrap it on, press start, relax. GLOW shuts itself off when the session ends.\n\nHSW365 GLOW, $299. Scan the QR in the post or shop hsw365.net/products/hsw365-glow-led-red-light-therapy-mask (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#ledmask #redlighttherapy #skincare #selfcare #giftsforher #athomespa #hsw365 #hsw365net",
-  "at": "2026-12-31T00:00:00Z",
+  "at": "2027-01-01T00:00:00Z",
   "done": false,
   "hold": false,
   "keep_cadence": true,
@@ -878,7 +878,7 @@
   "kind": "feed",
   "account": "hoodstar365",
   "caption": "Most routines skip the neck.\n\nLight, warmth and micro-vibration in one curved head that follows your jawline.\n\nHSW365 SCULPT, $21.99. Scan the QR in the post or shop hsw365.net/products/neck-massager (link in bio).\nFor cosmetic use. Not a medical device. Results vary.\n\n#neckcare #jawline #ledlighttherapy #skincareroutine #selfcare #giftsforher #hsw365 #hsw365net",
-  "at": "2026-12-31T00:00:00Z",
+  "at": "2027-01-01T00:00:00Z",
   "done": false,
   "hold": false,
   "keep_cadence": true,
@@ -1190,7 +1190,8 @@
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
   "repeat_every_days": 22,
-  "tries": 0
+  "tries": 0,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "svc-09-reel-aeo-audit",
@@ -3471,7 +3472,8 @@
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 0
+  "tries": 1,
+  "last_error": "Pages did not serve site-media/flyers/p28-from-soldier-to-author-h-launch-feed.jpg in time"
  },
  {
   "id": "p28-while-you-sleep-ai-agent-launch-feed",
