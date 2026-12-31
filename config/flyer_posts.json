@@ -5416,7 +5416,8 @@
   "at": "2026-12-31T19:00:00Z",
   "done": false,
   "campaign": "contentrewards-modo-rips",
-  "owner_ok": true
+  "owner_ok": true,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "cr-modo-rips-4",
@@ -5504,6 +5505,8 @@
   "at": "2026-12-31T18:45:00Z",
   "done": false,
   "campaign": "free-training-dec31",
-  "owner_ok": true
+  "owner_ok": true,
+  "tries": 1,
+  "last_error": "Self-check: the video link answers 404, not posting a broken file"
  }
 ]
