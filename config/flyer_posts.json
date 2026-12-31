@@ -1295,7 +1295,7 @@
   "id": "svc-12-feed-calltwin",
   "image": "assets/ads/services/calltwin/feed.png",
   "kind": "feed",
-  "at": "2026-12-30T21:00:00Z",
+  "at": "2026-12-31T21:00:00Z",
   "account": "hoodstar365",
   "caption": "Your phone rang. You were on a job. That caller just hired somebody else. \ud83d\udcde\n\nCallTwin is a 24/7 AI receptionist for your business line.\nIt picks up when you can't, takes the job details and texts you the lead.\n\n$500 setup, then $99 a month.\nScan the QR in the post or tap the link in bio to get set up.\n\n#aireceptionist #virtualreceptionist #smallbusinessowner #contractors #plumber #hvac #missedcalls #calltwin #hsw365media #hsw365",
   "done": false,
@@ -1312,7 +1312,7 @@
   "id": "svc-13-feed-irun-content",
   "image": "assets/ads/services/irun-content/feed.png",
   "kind": "feed",
-  "at": "2026-12-30T21:00:00Z",
+  "at": "2026-12-31T21:00:00Z",
   "account": "hoodstar365",
   "caption": "You didn't start a business to be a full-time content creator. \ud83c\udfac\n\niRun's AI team makes your videos, writes the captions and hashtags, and posts for you.\nStarter: 30 posts a month for $99. Growth: 90 posts for $200.\n\nScan the QR or tap the link in bio and we set it up for you.\n\n#socialmediamarketing #contentcreation #smallbusinessmarketing #donforyou #socialmediamanager #instagramgrowth #irun #hsw365media #hsw365",
   "done": false,
@@ -3456,7 +3456,8 @@
   "campaign": "promo-push-dec28",
   "owner_ok": true,
   "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
-  "tries": 0
+  "tries": 1,
+  "last_error": "Pages did not serve site-media/flyers/p28-the-hsw365-blueprint-mas-launch-feed.jpg in time"
  },
  {
   "id": "p28-from-soldier-to-author-h-launch-feed",
@@ -3483,7 +3484,8 @@
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
-  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365"
+  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "p28-friendy-five-ai-friends--launch-feed",
