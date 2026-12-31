@@ -5432,5 +5432,18 @@
   "done": false,
   "tries": 0,
   "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
+ },
+ {
+  "id": "truth-be-told-promo-new-jesus",
+  "video": "assets/movie/truth-be-told/promo-new-jesus.mp4",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "owner_ok": true,
+  "hold": true,
+  "campaign": "truth-be-told",
+  "caption": "What would you ask Jesus if he could answer you back?\n\nTruth Be Told lets you talk with an AI portrayal of Jesus, face to face, by voice or text. Ask about God, the Bible, the church, your pain, your purpose. He listens, answers honestly and remembers what you told him.\n\nStart free today. Scan the QR or go to truth-be-told-tlmr.onrender.com/?join=1\n\n#TruthBeTold #Jesus #Faith #Bible #HSW365Media",
+  "at": "2026-12-31T02:00:00Z",
+  "done": false,
+  "tries": 0
  }
 ]
