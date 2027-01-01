@@ -1,4 +1,4 @@
-[0;93m2026-12-31 00:47:40.021468432 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2027-01-01 01:04:47.413980151 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 [narrator:kokoro] vo1.wav  Your neck ages first.
 [narrator:kokoro] vo2.wav  And most routines skip it.
 [narrator:kokoro] vo3.wav  Light, warmth and vibration.
@@ -48,7 +48,7 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/urllib3/util/retry.py", line 564, in increment
     raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/20261231004859-shop-neck-massager-ad.mp4 (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/20270101010602-shop-neck-massager-ad.mp4 (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
 
 During handling of the above exception, another exception occurred:
 
@@ -78,7 +78,7 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
     raise ConnectionError(e, request=request)
-requests.exceptions.ConnectionError: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/20261231004859-shop-neck-massager-ad.mp4 (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retries exceeded with url: /storage/v1/object/irun-media/hoodstar365/ads/20270101010602-shop-neck-massager-ad.mp4 (Caused by NameResolutionError("HTTPSConnection(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Failed to resolve 'lsxdlmrjrcivxwgfkpop.supabase.co' ([Errno -2] Name or service not known)"))
 {
   "product": "HSW365 SCULPT \u2014 LED Neck & Jawline Device",
   "price": 21.99,
