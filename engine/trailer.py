@@ -392,6 +392,9 @@ class Trailer:
         for k, line in enumerate(_wrap(e.get("fine", ""), f_tiny, W * 0.86)[:2]):
             d.text(((W - f_tiny.getlength(line)) / 2, 1690 + k * 34), line, font=f_tiny, fill=(110, 110, 124, 255))
         t = "HSW365 MEDIA"; d.text(((W - f_small.getlength(t)) / 2, 1770), t, font=f_small, fill=(150, 150, 162, 255))
+        if self.logo is not None:  # the HSW365 Media logo goes on every end card
+            big = self.logo.resize((int(self.logo.width * 1.6), int(self.logo.height * 1.6)), Image.LANCZOS)
+            lay.alpha_composite(big, ((W - big.width) // 2, 1390 + max(0, (270 - big.height) // 2)))
         return lay
 
     def _end_poster(self, e, lay, d, wm):
