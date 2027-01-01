@@ -5512,7 +5512,8 @@
   "done": false,
   "campaign": "free-training-dec31",
   "owner_ok": true,
-  "tries": 0
+  "tries": 0,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "speekzone-free-speech-reel",
