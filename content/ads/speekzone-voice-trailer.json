@@ -1,0 +1,209 @@
+{
+ "kind": "trailer",
+ "account": "hoodstar365",
+ "product": "speekzone",
+ "platform": "instagram",
+ "shots_dir": "content/shots/speekzone-voice",
+ "logo": "assets/flyers/src/hsw365media-logo.png",
+ "accent": "#FE2C55",
+ "impact_color": "#8B6BFF",
+ "title": "SPEEKZONE",
+ "presents": "HSW365 MEDIA PRESENTS",
+ "look": "dark",
+ "title_style": "photo",
+ "slam_style": "stamp",
+ "cut_style": "glitch",
+ "end_style": "center",
+ "score": {
+  "shift": 2,
+  "tempo": 1.12
+ },
+ "narrator": {
+  "blend": {
+   "am_puck": 0.55,
+   "am_adam": 0.45
+  },
+  "tone": "bright",
+  "speed": 1.0,
+  "exag": 0.6
+ },
+ "duck": 0.55,
+ "vo_captions": true,
+ "title_dur": 1.3,
+ "end_dur": 4.4,
+ "hook": {
+  "text": "3 hours on this video. 41 views. The algorithm buried her.",
+  "dur": 2.3,
+  "y": 470
+ },
+ "bug": {
+  "text": "SPEEKZONE",
+  "pos": "tl"
+ },
+ "open": {
+  "shot": "muted",
+  "impact": "MUTED",
+  "cy": 0.42,
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "dur": 2.3
+ },
+ "scenes": [
+  {
+   "card": {
+    "title": "Your post · Insights",
+    "tag": "BURIED",
+    "rows": [
+     [
+      "Views",
+      "41"
+     ],
+     [
+      "Reach",
+      "Limited by the algorithm"
+     ],
+     [
+      "Followers who saw it",
+      "3%"
+     ]
+    ]
+   },
+   "bg": "scroll",
+   "dur": 1.6
+  },
+  {
+   "shot": "tape",
+   "cy": 0.45,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "dur": 1.2
+  },
+  {
+   "shot": "rooftop",
+   "cy": 0.45,
+   "zoom": [
+    1.02,
+    1.12
+   ],
+   "dur": 1.3
+  }
+ ],
+ "slams": [
+  {
+   "word": "SAY",
+   "shot": "mic",
+   "cy": 0.5,
+   "dur": 1.0
+  },
+  {
+   "word": "IT",
+   "shot": "scroll",
+   "cy": 0.5,
+   "dur": 1.3,
+   "panel": {
+    "label": "SPEEKZONE",
+    "title": "Your feed",
+    "working": "Newest first...",
+    "done": "No algorithm · every post in order",
+    "steps": [
+     "Post",
+     "Seen",
+     "Heard"
+    ]
+   }
+  },
+  {
+   "word": "LOUD",
+   "shot": "crowd",
+   "cy": 0.45,
+   "dur": 1.1
+  }
+ ],
+ "callback": {
+  "shot": "muted",
+  "impact": "HEARD",
+  "zoom": [
+   1.12,
+   1.0
+  ],
+  "dur": 1.2
+ },
+ "payoff": [
+  {
+   "shot": "comments",
+   "warm": true,
+   "cy": 0.42,
+   "dur": 1.3
+  },
+  {
+   "shot": "hero",
+   "warm": true,
+   "cy": 0.38,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "dur": 1.9
+  }
+ ],
+ "shot_prompts": {
+  "muted": "a young Black woman content creator in her late 20s with long braids recording herself on a smartphone in a dim apartment at night, ring light switched off, the phone screen casting harsh red light on her frustrated face, tense moment, vertical portrait",
+  "scroll": "extreme close up of a thumb scrolling a smartphone in a dark room, cold blue screen glow, reflections in the glass, shallow depth of field, moody",
+  "tape": "dramatic close up portrait of a young Latino man with a strip of black gaffer tape over his mouth, eyes intense and defiant, lit only by a phone screen from below, red and violet rim light, dark background",
+  "rooftop": "a diverse group of young creators standing on a city rooftop at night holding up their phones filming, neon red and violet city lights behind them, wind in their jackets, energy, wide shot",
+  "mic": "close up of a handheld black microphone inches from a speaker's mouth, stage light haze, red rim light, sweat and intensity, shallow depth of field",
+  "crowd": "a packed crowd of young people at night raising lit smartphones in the air, red and violet stage lights, haze, euphoric energy, low angle",
+  "comments": "the same young Black woman with long braids now laughing on her couch holding her phone, warm golden lamp light, notifications glowing on her face, joyful candid moment",
+  "hero": "the young Black woman with long braids looking straight into the camera holding her phone up toward the viewer, confident smile, red and violet rim light, dark background, bold advertising portrait"
+ },
+ "vo_lines": [
+  [
+   0.3,
+   "They muted her. Forty one views. Post buried."
+  ],
+  [
+   3.9,
+   "On their apps, the algorithm decides who gets heard."
+  ],
+  [
+   7.6,
+   "Not on Speek Zone. Every post in order. Newest first.",
+   "Not on SpeekZone. Every post in order. Newest first."
+  ],
+  [
+   11.6,
+   "Free speech. Free to join."
+  ],
+  [
+   16.0,
+   "Scan the code. Follow Hoodstar three six five on Speek Zone.",
+   "Scan the code. Follow Hoodstar365 on SpeekZone."
+  ]
+ ],
+ "end": {
+  "wordmark": [
+   "SPEEK",
+   "ZONE"
+  ],
+  "tagline": "The free speech video app. No algorithm. Every post in order.",
+  "cta": "SCAN · JOIN FREE",
+  "lines": [
+   "FOLLOW @HOODSTAR365 ON SPEEKZONE",
+   "hsw365.github.io/SPEEKZONE"
+  ],
+  "fine": "Dramatization. AI-generated visuals and voice. Free to join; blue check optional at $9.99/mo.",
+  "link": "https://hsw365.github.io/SPEEKZONE/?u=hoodstar365&signup"
+ },
+ "caption": "Three hours on a video. Forty one views. The algorithm decided nobody should see it.\n\nSpeekZone is the free speech video app: no algorithm, every post shows in order, newest first. Free to join and free forever. The blue check is optional.\n\nScan the QR to join free and follow me on SpeekZone (link in bio): hsw365.github.io/SPEEKZONE/?u=hoodstar365\n\nDramatization. AI-generated visuals and voice.",
+ "hashtags": [
+  "freespeech",
+  "speekzone",
+  "noalgorithm",
+  "contentcreator",
+  "hoodstar365"
+ ]
+}
