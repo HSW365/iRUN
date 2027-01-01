@@ -1,13 +1,41 @@
 {
   "note": "Owner Jan 1 2027: one episode a day until each series is done, then the next book. Episodes render free in iRun, post to YouTube @hsw365media01 and Instagram @hoodstar365.",
-  "youtube": {"account": "hsw365media01", "handle": "@hsw365media01"},
+  "youtube": {
+    "account": "hsw365media01",
+    "handle": "@hsw365media01"
+  },
   "instagram": "hoodstar365",
   "queue": [
-    {"series": "hoodlum-soldier", "title": "Hoodlum Soldier", "next": 2, "last": 25},
-    {"series": "soldier-2-convict", "title": "Soldier 2 Convict", "next": 1, "waiting": "script"},
-    {"series": "ride-out", "title": "Ride Out", "next": 1, "waiting": "script"},
-    {"series": "max-journey", "title": "Max Journey", "next": 1, "waiting": "script"},
-    {"series": "god-who-am-i", "title": "God, Who Am I?", "next": 1, "waiting": "script"}
+    {
+      "series": "hoodlum-soldier",
+      "title": "Hoodlum Soldier",
+      "next": 2,
+      "last": 25
+    },
+    {
+      "series": "soldier-2-convict",
+      "title": "Soldier 2 Convict",
+      "next": 1,
+      "waiting": "script"
+    },
+    {
+      "series": "ride-out",
+      "title": "Ride Out",
+      "next": 1,
+      "waiting": "script"
+    },
+    {
+      "series": "max-journey",
+      "title": "Max Journey",
+      "next": 1,
+      "waiting": "script"
+    },
+    {
+      "series": "god-who-am-i",
+      "title": "God, Who Am I?",
+      "next": 1,
+      "waiting": "script"
+    }
   ],
   "youtube_pending": [],
   "done": []
