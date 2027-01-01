@@ -1181,7 +1181,7 @@
   "id": "svc-08-story-front-office",
   "image": "assets/ads/services/front-office/story.png",
   "kind": "story",
-  "at": "2027-01-01T06:28:08Z",
+  "at": "2027-01-02T06:28:08Z",
   "account": "hoodstar365",
   "caption": "Contractors: every missed call is a job for your competitor. \ud83d\udd27\n\nThe HSW365 AI Front Office gives you a website, a 24/7 AI receptionist and content made and posted every month, managed by one team.\n\n$997 a month.\nScan the QR or tap the link in bio to see if you qualify and book a 20-minute call.\n\n#hvacbusiness #plumbingbusiness #contractorbusiness #homeservices #aireceptionist #contractormarketing #hsw365media #hsw365",
   "done": false,
@@ -1341,7 +1341,7 @@
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
   "repeat_every_days": 22,
   "tries": 1,
-  "last_error": "Pages did not serve site-media/flyers/svc-14-feed-estimates365.jpg in time"
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "svc-15-feed-secured365",
@@ -1356,7 +1356,9 @@
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "tries": 1,
+  "last_error": "Pages did not serve site-media/flyers/svc-15-feed-secured365.jpg in time"
  },
  {
   "id": "svc-16-feed-queenee",
@@ -1943,7 +1945,7 @@
   "kind": "carousel",
   "account": "hoodstar365",
   "caption": "Unpopular opinion: writing bids at midnight is costing you jobs\n\nEstimates365 builds the line items, takeoffs and the proposal PDF for you.\n\nEstimates365, Software from $49/mo. Scan the QR on the last slide or tap the link in bio to sign up.\n\n#contractorlife #estimatingsoftware #contractors #estimates365 #hsw365media",
-  "at": "2027-01-01T12:28:08Z",
+  "at": "2027-01-02T12:28:08Z",
   "done": false,
   "hold": false,
   "keep_cadence": true,
@@ -3531,7 +3533,8 @@
   "hold": false,
   "campaign": "promo-push-dec28",
   "owner_ok": true,
-  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365"
+  "approved": "owner yes 2026-12-28T15:33:44Z, posts on @hoodstar365",
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "p28-cybersecurity-for-everyb-launch-feed",
@@ -5538,6 +5541,7 @@
   "at": "2027-01-01T17:00:00Z",
   "done": false,
   "campaign": "clone-build",
-  "owner_ok": true
+  "owner_ok": true,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  }
 ]
