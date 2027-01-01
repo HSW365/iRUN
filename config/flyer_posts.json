@@ -916,7 +916,8 @@
   "campaign": "product-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-17T23:56:52Z, posts on @hoodstar365",
-  "repeat_every_days": 14
+  "repeat_every_days": 14,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "svc-01-reel-calltwin",
@@ -1338,7 +1339,9 @@
   "campaign": "service-push-dec18",
   "owner_ok": true,
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
-  "repeat_every_days": 22
+  "repeat_every_days": 22,
+  "tries": 1,
+  "last_error": "Pages did not serve site-media/flyers/svc-14-feed-estimates365.jpg in time"
  },
  {
   "id": "svc-15-feed-secured365",
@@ -5429,7 +5432,8 @@
   "at": "2026-12-31T21:00:00Z",
   "done": false,
   "campaign": "contentrewards-modo-rips",
-  "owner_ok": true
+  "owner_ok": true,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "hoodlum-soldier-ep01-reel",
@@ -5493,7 +5497,8 @@
   "at": "2026-12-31T20:00:00Z",
   "done": false,
   "campaign": "contentrewards-sega-sth",
-  "owner_ok": true
+  "owner_ok": true,
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "free-training-reel",
@@ -5506,7 +5511,7 @@
   "done": false,
   "campaign": "free-training-dec31",
   "owner_ok": true,
-  "tries": 1,
+  "tries": 2,
   "last_error": "Self-check: the video link answers 404, not posting a broken file"
  }
 ]
