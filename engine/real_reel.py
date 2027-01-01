@@ -83,11 +83,15 @@ def build(svc, spec, workdir):
         clips.append(got)
     lines = [sc["vo"] for sc in scenes] + [spec.get("outro", "Scan the code to get started.")]
     vodir = os.path.join(workdir, "vo")
-    os.environ["IRUN_NARRATOR"] = "kokoro"
-    os.environ["IRUN_NARRATOR_BLEND"] = spec.get("voice", svc.get("voice", "af_heart:0.7,af_bella:0.3"))
-    narrator.main(vodir, lines)
+    if spec.get("voice") == "owner":  # Elvin's own cloned voice (engine/myvoice.py); say so on screen and in the caption
+        import myvoice
+        myvoice.main(vodir, lines)
+    else:
+        os.environ["IRUN_NARRATOR"] = "kokoro"
+        os.environ["IRUN_NARRATOR_BLEND"] = spec.get("voice", svc.get("voice", "af_heart:0.7,af_bella:0.3"))
+        narrator.main(vodir, lines)
     vos = [sb.pcm(os.path.join(vodir, f"vo{i + 1}.wav")) for i in range(len(lines))]
-    durs = [max(3.2, len(v) / sb.SR + 0.6) for v in vos[:-1]] + [max(4.4, len(vos[-1]) / sb.SR + 1.6)]
+    durs = [max(spec.get("min_scene", 3.2), len(v) / sb.SR + 0.6) for v in vos[:-1]] + [max(4.4, len(vos[-1]) / sb.SR + 1.6)]
     lt = sb.logo_tile(88)
     lt_path = os.path.join(workdir, "logo.png")
     lt.save(lt_path)
@@ -169,7 +173,9 @@ def main():
     ready = {r["key"]: r for r in (json.load(open(ready_path)) if os.path.exists(ready_path) else [])}
     for sid in want:
         try:
-            info = build(svcs[sid], cfg["reels"][sid], os.path.join(ROOT, "out", "real", sid))
+            spec = cfg["reels"][sid]
+            info = build(spec.get("svc") or svcs[sid], spec,  # "svc" inline = a reel that is not in service_ads.json
+                         os.path.join(ROOT, "out", "real", sid))
             info["approved"] = ready.get(sid, {}).get("approved", False)
             ready[sid] = info
             print(f"[real] {sid}: {info['video']} ({info['seconds']}s)")
