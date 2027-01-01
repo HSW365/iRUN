@@ -2,6 +2,20 @@ iRun credit check for trailer_job:
   ElevenLabs   not used                               free narrator voices
   Images       free tier (no token)                   ~40 images = ~11 min
   iRun Brain   unreachable (HTTPSConnectionPool(host='lsxdlmrjrcivxwgfkpop.supabase.co', port=443): Max retr) free writer fallback
-  Disk         71.0 GB free                           needs ~2 GB
+  Disk         70.1 GB free                           needs ~2 GB
   Runner time  free (public repo)                     355 min limit, job ~60 min
-{"video": "/home/runner/work/iRUN/iRUN/engine/../out/book-god-who-am-i-ad.mp4", "seconds": 21.049999999999997}
+[0;93m2027-01-01 03:03:29.331197866 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[narrator:kokoro] vo1.wav  They muted her. Forty one views. Post buried.
+[narrator:kokoro] vo2.wav  On their apps, the algorithm decides who gets heard.
+[narrator:kokoro] vo3.wav  Not on Speek Zone. Every post in order. Newest first.
+[narrator:kokoro] vo4.wav  Free speech. Free to join.
+[narrator:kokoro] vo5.wav  Scan the code. Follow Hoodstar three six five on Speek Zone.
+[shots] muted: pollinations
+[shots] scroll: pollinations
+[shots] tape: pollinations
+[shots] rooftop: pollinations
+[shots] mic: pollinations
+[shots] crowd: pollinations
+[shots] comments: pollinations
+[shots] hero: pollinations
+{"video": "/home/runner/work/iRUN/iRUN/engine/../out/speekzone-voice-ad.mp4", "seconds": 20.15}
