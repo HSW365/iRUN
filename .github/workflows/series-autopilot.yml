@@ -1,0 +1,76 @@
+name: iRun Series Autopilot (one episode a day)
+# Owner Jan 1 2027: one episode a day of each book series until it is done, then the next book.
+# Films free in iRun (HF_TOKEN), posts to YouTube @hsw365media01 and queues the Instagram Reel on @hoodstar365.
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 9 AM ET
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: irun-series-autopilot
+  cancel-in-progress: false
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Today's episode
+        id: pick
+        env:
+          HF: ${{ secrets.HF_TOKEN }}
+          YT: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          IG: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          echo "ready: HF_TOKEN=$([ -n "$HF" ] && echo yes || echo no) IG_ACCESS_TOKEN=$([ -n "$IG" ] && echo yes || echo no) YOUTUBE_REFRESH_TOKEN=$([ -n "$YT" ] && echo yes || echo no)"
+          J=$(python engine/series_autopilot.py pick)
+          echo "job=$J" >> "$GITHUB_OUTPUT"; echo "today: ${J:-nothing}"
+          if [ -z "$HF" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; echo "Waiting on the free HF_TOKEN secret"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Install
+        if: steps.pick.outputs.go == '1' && steps.pick.outputs.job != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli
+          pip install -q requests pillow segno numpy kokoro-onnx soundfile gradio_client
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts faster-whisper
+      - uses: actions/cache@v4
+        if: steps.pick.outputs.go == '1' && steps.pick.outputs.job != ''
+        with:
+          path: assets/voice/models
+          key: kokoro-v1.0
+      - name: Film and post
+        if: steps.pick.outputs.go == '1' && steps.pick.outputs.job != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          IRUN_MOVIE_ENGINE: free
+          IRUN_MOVIE_ALLOW_PAID: "0"
+          IRUN_NARRATOR: kokoro
+          SUPABASE_URL: https://lsxdlmrjrcivxwgfkpop.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p assets/voice/models && (cd assets/voice/models && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sSL -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done)
+          set -- ${{ steps.pick.outputs.job }}; S=$1; N=$2; NN=$(printf "%02d" $N)
+          mkdir -p out
+          set +e
+          python engine/movie.py "$S" "$N" "out/raw.mp4" --work /tmp/work --cinema 2>&1 | tee out/log.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          if [ $code -ne 0 ] || [ ! -s out/raw.mp4 ]; then echo "Episode $N did not finish today; it tries again tomorrow."; tail -20 out/log.txt; exit 0; fi
+          ffmpeg -v error -y -i out/raw.mp4 -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/ep$NN.mp4"
+          (cd engine && python series_autopilot.py finish "$S" "$N" "../out/ep$NN.mp4")
+          gh release view "$S" >/dev/null 2>&1 || gh release create "$S" --title "$S episodes" --notes "Episode files."
+          cp "out/ep$NN.mp4" "out/$S-ep$NN.mp4"; gh release upload "$S" "out/$S-ep$NN.mp4" --clobber
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "iRun" && git config user.email "hsw365media@gmail.com"
+          git add config/series_autopilot.json config/flyer_posts.json assets/movie 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "iRun series autopilot: progress"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
