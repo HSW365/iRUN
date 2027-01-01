@@ -41,6 +41,8 @@ def shots(spec, seed):
             poster_shots.build(spec)
         else:
             print("[shots] poster shots: cached")
+    if spec.get("footage"):  # real live-action clips (free-license stock) instead of generated pictures
+        footage(spec, d)
     look = BRIGHT if spec.get("look") == "bright" else LOOK
     refs = spec.get("shot_refs", {})
     for i, (name, prompt) in enumerate(spec.get("shot_prompts", {}).items()):
@@ -53,6 +55,30 @@ def shots(spec, seed):
         print(f"[shots] {name}: {src}")
     for name, c in spec.get("composites", {}).items():
         composite(d, name, c)
+
+
+def footage(spec, d):
+    """"footage": {"<shot>": {"url": "https://...mp4", "ss": 1.5, "t": 5}} downloads a real clip, trims it, fits it to
+    1080x1920 and writes <shot>.mp4 (played by trailer.py instead of a still) plus <shot>.jpg (its first frame).
+    Only use clips whose license allows commercial use (e.g. Mixkit Stock Video Free License); note it in "footage_license"."""
+    import urllib.request
+    for name, f in spec["footage"].items():
+        f = {"url": f} if isinstance(f, str) else f
+        mp4, jpg = os.path.join(d, f"{name}.mp4"), os.path.join(d, f"{name}.jpg")
+        if os.path.exists(mp4) and os.path.exists(jpg) and not os.environ.get("IRUN_FRESH_SHOTS"):
+            print(f"[footage] {name}: cached"); continue
+        src = os.path.join(d, f".{name}-src.mp4")
+        req = urllib.request.Request(f["url"], headers={"User-Agent": "Mozilla/5.0 (iRun footage)"})
+        with urllib.request.urlopen(req, timeout=120) as r, open(src, "wb") as o:
+            o.write(r.read())
+        vf = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920"
+        if f.get("cx") is not None:  # horizontal focus for wide clips: 0 = left edge, 1 = right edge
+            vf = f"scale=-2:1920:flags=lanczos,crop=1080:1920:(iw-1080)*{float(f['cx'])}:0"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(f.get("ss", 0)), "-i", src, "-t", str(f.get("t", 5)), "-an",
+                        "-vf", vf + ",fps=30", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", mp4], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-frames:v", "1", "-q:v", "2", jpg], check=True)
+        os.remove(src)
+        print(f"[footage] {name}: real clip from {f['url'].split('/')[2]}")
 
 
 def clean(path, cut=0.055):
