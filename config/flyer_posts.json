@@ -5505,15 +5505,14 @@
   "id": "free-training-reel",
   "kind": "reel",
   "account": "hoodstar365",
-  "video": "assets/ads/built/free-training-ad.mp4",
-  "video_url": "https://hsw365.github.io/iRUN/assets/ads/built/free-training-ad.mp4",
+  "video": "assets/reels/free-training.mp4",
+  "video_url": "https://hsw365.github.io/iRUN/assets/reels/free-training.mp4",
   "caption": "He knew more than the guy selling the course. He just never knew how to sell what he knew.\n\nI made a free training on exactly that: how I build and sell digital products by myself with free AI, and market them for $0. Talk to 10 people first, build what they ask for, then sell it.\n\nWatch it free. Scan the QR or tap the link in bio.\n\nDramatization. AI-generated visuals and voice.\n\n#digitalproducts #freetraining #solofounder #makemoneywithai #hsw365media",
   "at": "2026-12-31T18:45:00Z",
-  "done": "failed",
+  "done": false,
   "campaign": "free-training-dec31",
   "owner_ok": true,
-  "tries": 3,
-  "last_error": "Self-check: the video link answers 404, not posting a broken file"
+  "tries": 0
  },
  {
   "id": "speekzone-free-speech-reel",
@@ -5527,5 +5526,17 @@
   "campaign": "speekzone-free-speech-jan1",
   "hold": true,
   "note": "Waiting on the owner's yes before posting."
+ },
+ {
+  "id": "clone-build-reel",
+  "kind": "reel",
+  "account": "hoodstar365",
+  "video": "assets/facebook/reels/clone-build/reel.mp4",
+  "video_url": "https://hsw365.github.io/iRUN/assets/facebook/reels/clone-build/reel.mp4",
+  "caption": "This isn't my real voice. It's my AI clone.\n\nI'm 61, an Army veteran, and I built my apps, books and store by myself with AI. Now I'm showing you how I do it: turn what you already know into a digital product, find your first 10 buyers, and market it for $0.\n\nComment BUILD and I'll send you the free training. \n\nVoice: AI clone of Elvin Torres Sr., used by him. Stock footage. No income promised.\n\n#digitalproducts #aiclone #solofounder #veteranowned #sellonline #hsw365media",
+  "at": "2027-01-01T17:00:00Z",
+  "done": false,
+  "campaign": "clone-build",
+  "owner_ok": true
  }
 ]
