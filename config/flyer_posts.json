@@ -714,7 +714,7 @@
   "kind": "feed",
   "account": "hoodstar365",
   "caption": "Warmth and pressure for tired hands.\n\nDesk work, gaming, lifting, long drives. PALM wraps your hand in warm, rhythmic compression.\n\nHSW365 PALM, $64.99. Scan the QR in the post or shop hsw365.net/products/hsw365-palm-heated-air-compression-hand-massager (link in bio).\nWellness device for comfort and relaxation. Not a medical device.\n\n#handmassager #selfcare #giftideas #giftsforhim #giftsformom #wellness #hsw365 #hsw365net",
-  "at": "2027-01-01T19:00:00Z",
+  "at": "2027-01-02T19:00:00Z",
   "done": false,
   "hold": false,
   "keep_cadence": true,
@@ -1358,7 +1358,7 @@
   "approved": "owner yes 2026-12-18T06:33:47Z, posts on @hoodstar365",
   "repeat_every_days": 22,
   "tries": 1,
-  "last_error": "Pages did not serve site-media/flyers/svc-15-feed-secured365.jpg in time"
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "id": "svc-16-feed-queenee",
@@ -2806,7 +2806,8 @@
   "base_id": "push-01-feed-neck-massager-split",
   "round": 2,
   "done": false,
-  "at": "2027-01-02T00:00:00Z"
+  "at": "2027-01-02T00:00:00Z",
+  "last_error": "No Instagram token for @hoodstar365. See SETUP.md."
  },
  {
   "image": "assets/ads/services/calltwin/story.png",
